@@ -12,7 +12,7 @@ export const dnaRepairAndTranscription: View[] = [
     place: 'dna-ligase',
     notes: [
       { text: 'The break', sub: 'two ends, not yet joined', at: [-7.7, -1.8, 6.8], d: [-205, -100] },
-      { text: 'First piece', at: [22, 5, 15], d: [170, -10], tone: '#b0452b' },
+      { text: 'First piece', at: [22, 5, 15], d: [150, -210], tone: '#b0452b' },
       { text: 'Second piece', at: [-7, 11, 4], d: [-190, -90], tone: '#a8475a' },
       { text: 'Ligase', sub: 'three parts, one ring', at: [-10, -26, 14], d: [-190, 50], tone: '#a85c1c' },
     ],
@@ -69,9 +69,9 @@ export const dnaRepairAndTranscription: View[] = [
     place: 'rna-polymerase',
     shot: { height: 116, at: [18, -4, 0], wide: 1.1 },
     notes: [
-      { text: 'New RNA', at: [2, 3, 5], d: [-190, -30], tone: '#b0452b' },
+      { text: 'New RNA', at: [2, 3, 5], d: [-170, -190], tone: '#b0452b' },
       { text: 'DNA strand being read', at: [22, 1, -5], d: [40, 150], tone: '#2c3f86' },
-      { text: 'Other DNA strand', at: [48, 3, -10], d: [90, -120], tone: '#1f6a9c' },
+      { text: 'Other DNA strand', at: [48, 3, -10], d: [110, -200], tone: '#1f6a9c' },
     ],
     claims: [
       {

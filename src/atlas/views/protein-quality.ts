@@ -21,7 +21,7 @@ export const proteinQuality: View[] = [
         text: 'Room for one protein',
         sub: 'shut off from the rest',
         at: [0, 45, -30],
-        d: [230, 20],
+        d: [310, -60],
         tone: '#1f6f60',
       },
       {

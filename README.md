@@ -17,13 +17,13 @@ Like an online map, but of living things. Search for a cell, a molecule or an id
 
 ## What is on it
 
-Three topics are drawn so far: chemical bonds and lipids, nucleic acids, and cells and their parts. Translation has begun. Another 30, from enzymes to cancer to the immune system, are open: the site shows what is checked, what is drawn and what nobody has drawn yet.
+68 ideas are drawn so far, from chemical bonds to antibodies, HIV drugs and CRISPR. About 100 are open, most of them things that move: the site shows what is checked, what is drawn and what nobody has drawn yet.
 
 - **One world, true sizes.** The base pair sits in the helix, the helix in the chromatin, the chromatin in the nucleus. A bar in the corner always shows the scale.
 - **Each idea in the form it needs.** Some are places to look around, some play like a short film you can drag through, some put things side by side, some are data.
 - **Real molecules.** Proteins, DNA and RNA come from the Protein Data Bank.
 - **Honest about itself.** Each idea lists its sources, what was measured, and what the picture simplifies.
-- **Simple first.** The map opens with clear shapes and names. Press Detailed in the corner to see the crowded cell.
+- **Map and satellite.** The map opens with clear shapes and names. Press Satellite in the corner for the same place in film quality, with real light and shadow.
 - **Checked in the open.** Press Review anywhere. Nothing on the map has been checked by an expert yet: [be the first](BIO_REVIEW.md).
 
 Two longer zooms made before the map are still here: [lung to KRAS G12C](https://openbiology.vercel.app/scene/lung-to-kras-g12c) and [lymph node to T cell receptor](https://openbiology.vercel.app/scene/lymph-node-tcr).

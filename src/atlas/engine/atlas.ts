@@ -689,7 +689,8 @@ export class Atlas {
     if (!this.untouched || this.flight || this.playing || this.rewinding || this.left) return
     if (Math.abs((story ?? this.story) - rest) > 0.01 || Math.abs(this.story - rest) > 0.01) return
     if (shot && JSON.stringify(shot) !== JSON.stringify(own)) return
-    return { id: view ?? place, fit: this.fit }
+    // an idea without a camera of its own shares the picture of its place
+    return { id: own ? view : place, fit: this.fit }
   }
   /** Everything needed for the first picture. */
   async open(goal: Goal) {

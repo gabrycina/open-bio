@@ -29,7 +29,7 @@ export const chromatin: View[] = [
         text: 'Lysine 16 of histone H4',
         sub: 'a spot for a tag',
         at: [26.8, 20.4, 22.5],
-        d: [205, -10],
+        d: [180, -250],
         tone: '#3a4fc4',
       },
     ],

@@ -1,8 +1,8 @@
 // The map: every place, what it sits in, and how large it really is. Adding a place here
 // and a drawing in build/atlas/places is all it takes to extend the world.
-import { CELL, NUCLEUS, onSurface } from './shape'
-import { molecules } from './molecules'
-import type { Place } from './types'
+import { CELL, NUCLEUS, onSurface } from './shape.ts'
+import { molecules } from './molecules.ts'
+import type { Place } from './types.ts'
 
 const UM = 1e-6,
   NM = 1e-9,

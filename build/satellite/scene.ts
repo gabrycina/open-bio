@@ -15,7 +15,7 @@ const dust = (p: { kind: string; look: { fine?: boolean }; numbers: Record<strin
 
 const PIXELS = 1200 // the live map chooses its detail for a window this tall
 export const everything = () => [
-  ...views.map((v) => v.id),
+  ...views.filter((v) => v.shot).map((v) => v.id),
   ...places.filter((p) => p.levels.length).map((p) => p.id),
 ]
 

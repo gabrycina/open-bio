@@ -12,7 +12,7 @@ export const invasionAndNewTherapies: View[] = [
     place: 'her2',
     notes: [
       { text: 'HER2', sub: 'the part outside the cell', at: [-30, 35, 0], d: [-190, -30], tone: '#a8475a' },
-      { text: 'Trastuzumab', sub: 'one gripping arm', at: [40, -28, 0], d: [170, -40], tone: '#23675b' },
+      { text: 'Trastuzumab', sub: 'one gripping arm', at: [40, -28, 0], d: [120, -190], tone: '#23675b' },
       { text: 'The cell surface is below', at: [-14, -52, 0], d: [-150, -35], tone: '#8a3a60' },
     ],
     claims: [

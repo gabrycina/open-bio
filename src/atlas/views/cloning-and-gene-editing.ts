@@ -13,7 +13,7 @@ export const cloningAndGeneEditing: View[] = [
     shot: { height: 88 },
     notes: [
       { text: 'Cut in one strand', at: [-7.3, 6.7, 11.4], d: [-240, -60] },
-      { text: 'Cut in the other', at: [7.3, -6.7, 11.4], d: [250, 60] },
+      { text: 'Cut in the other', at: [7.3, -6.7, 11.4], d: [300, 60] },
       { text: 'EcoRI', sub: 'first copy', at: [-10, 28, 5], d: [-190, -20], tone: '#6a5b9c' },
       { text: 'EcoRI', sub: 'second copy', at: [10, -28, 5], d: [190, 20], tone: '#4a4590' },
     ],

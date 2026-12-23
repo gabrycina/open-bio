@@ -12,12 +12,12 @@ export const virusesAndEffluxPumps: View[] = [
     place: 'cold-virus',
     notes: [
       { text: 'One corner', sub: 'five blocks meet here', at: [-31.4, -33.8, 151], d: [-330, 150] },
-      { text: 'One block', at: [30, -20, 127], d: [330, 60], tone: '#2b56a0' },
+      { text: 'One block', at: [30, -20, 127], d: [300, 250], tone: '#2b56a0' },
       {
         text: 'The next corner',
         sub: 'five more blocks',
         at: [105, 55, 100],
-        d: [190, -90],
+        d: [150, -190],
         tone: '#1f6a9c',
       },
     ],
