@@ -7,6 +7,7 @@ import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
+import { signalsAndNerves } from './places/signals-and-nerves'
 import { Pack } from './pack'
 
 /** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
@@ -77,6 +78,7 @@ const drawings: Record<string, () => Drawn> = {
   ras: proteins.ras,
   'amino-acids': proteins.aminoAcids,
   'histone-charge': proteins.histoneCharge,
+  ...signalsAndNerves,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

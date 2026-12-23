@@ -1,0 +1,193 @@
+// Places about signals, membranes, nerves and bacteria. Drawn in
+// build/atlas/places/signals-and-nerves.ts.
+import type { Source } from '../content/citations'
+import type { Place, Shot, Sign } from './types'
+
+const pdb = (id: string, locator = 'Coordinates'): Source => ({ type: 'pdb', id, locator }),
+  doi = (id: string, locator: string): Source => ({ type: 'doi', id, locator })
+interface Row {
+  /** also the name of its drawing, unless `pack` says otherwise */
+  id: string
+  pack?: string
+  name: string
+  also: string[]
+  in: string
+  /** metres per unit; ångströms unless said */
+  unit?: number
+  radius: number
+  shot: Shot
+  rest?: number
+  signs?: Sign[]
+  about: string
+  sources: Source[]
+}
+const ROWS: Row[] = [
+  {
+    id: 'nuclear-address',
+    pack: 'address',
+    name: 'Importin with an address',
+    also: ['nuclear localization signal', 'NLS', 'importin alpha', 'SV40'],
+    in: 'nucleus',
+    radius: 56,
+    shot: { height: 84, wide: 1.4 },
+    about: 'Importin alpha, the reader of addresses, holding the seven letters that mean "nucleus".',
+    sources: [pdb('1EJL')],
+  },
+  {
+    id: 'prion',
+    name: 'Prion protein, two shapes',
+    also: ['PrP', 'mad cow disease', 'amyloid', 'misfolding', 'Creutzfeldt-Jakob'],
+    in: 'cell',
+    radius: 90,
+    shot: { height: 104, wide: 1.8, at: [0, 2, 0] },
+    about: 'The prion protein as it should be, and a stack of misfolded copies.',
+    sources: [pdb('1QLX'), pdb('7LNA')],
+  },
+  {
+    id: 'kinase-and-phosphatase',
+    pack: 'phosphate',
+    name: 'Kinase and phosphatase',
+    also: ['insulin receptor', 'PTP1B', 'phosphorylation'],
+    in: 'cell',
+    radius: 70,
+    shot: { height: 84, wide: 1.5, at: [2, 3, 0] },
+    about: 'The working part of the insulin receptor, and the enzyme that switches it off again.',
+    sources: [pdb('1IR3'), pdb('1G1H')],
+  },
+  {
+    id: 'light-gated-channel',
+    pack: 'light-gate',
+    name: 'Channelrhodopsin',
+    also: ['ChR2', 'optogenetics', 'retinal', 'algae'],
+    in: 'membrane',
+    radius: 62,
+    shot: { height: 84, wide: 1.4 },
+    about: 'A channel from an alga that opens when light hits it.',
+    sources: [pdb('6EID')],
+  },
+  {
+    id: 'adenylate-cyclase',
+    pack: 'cyclase',
+    name: 'Adenylate cyclase',
+    also: ['adenylyl cyclase', 'cyclic AMP', 'cAMP', 'second messenger', 'G protein'],
+    in: 'membrane',
+    radius: 120,
+    shot: { height: 202, wide: 1.4, at: [4, -20, 0] },
+    rest: 1,
+    about: 'An enzyme in the membrane that turns ATP into cyclic AMP when a G protein tells it to.',
+    sources: [pdb('6R3Q')],
+  },
+  {
+    id: 'two-ways-in',
+    pack: 'through',
+    name: 'Cortisol and adrenaline',
+    also: ['steroid hormone', 'glucocorticoid receptor', 'surface receptor'],
+    in: 'membrane',
+    radius: 100,
+    shot: { height: 150, wide: 1.4, at: [0, -20, 0] },
+    rest: 1,
+    about: 'Two hormones and their receptors: one inside the cell, one in its membrane.',
+    sources: [pdb('4P6X'), pdb('4LDO')],
+  },
+  {
+    id: 'pump-and-leak',
+    pack: 'resting',
+    name: 'Sodium pump and potassium channel',
+    also: ['resting potential', 'Na,K-ATPase', 'TRAAK', 'K2P', 'ion gradient'],
+    in: 'membrane',
+    radius: 120,
+    shot: { height: 190, wide: 1.4, at: [0, 4, 0] },
+    rest: 0.3,
+    about: 'The pump that trades sodium for potassium, next to a channel that lets potassium leak out.',
+    sources: [pdb('3WGU'), pdb('3KDP'), pdb('3UM7')],
+  },
+  {
+    id: 'sodium-channel',
+    pack: 'sodium-gate',
+    name: 'Voltage-gated sodium channel',
+    also: ['action potential', 'NavAb', 'voltage sensor', 'depolarization'],
+    in: 'membrane',
+    radius: 78,
+    shot: { height: 104, wide: 1.4 },
+    rest: 1,
+    about: 'A channel that feels the voltage across the membrane. This one is from a bacterium.',
+    sources: [pdb('6P6W'), pdb('5VB8')],
+  },
+  {
+    id: 'egf-receptor',
+    pack: 'pair',
+    name: 'EGF receptor',
+    also: ['receptor tyrosine kinase', 'EGFR', 'RTK', 'growth factor', 'dimer'],
+    in: 'membrane',
+    radius: 170,
+    shot: { height: 340, wide: 1.1, at: [0, 14, 0] },
+    rest: 1,
+    about: 'A receptor for a growth signal. It works only as a pair.',
+    sources: [pdb('3NJP'), pdb('2M20'), pdb('2GS6')],
+  },
+  {
+    id: 'penicillin-and-vancomycin',
+    pack: 'wall-drugs',
+    name: 'Penicillin and vancomycin',
+    also: ['antibiotics', 'cell wall', 'penicillin-binding protein', 'transpeptidase', 'D-Ala-D-Ala'],
+    in: 'sizes',
+    radius: 78,
+    shot: { height: 88, wide: 1.6 },
+    about: 'Two antibiotics that stop bacteria from building their wall, each caught at work.',
+    sources: [pdb('1PWC'), pdb('1FVM')],
+  },
+  {
+    id: 'proteasome',
+    pack: 'shredder',
+    name: 'Proteasome',
+    also: ['26S proteasome', 'ubiquitin', 'protein degradation'],
+    in: 'cell',
+    radius: 215,
+    shot: { height: 470, wide: 1.1, at: [0, -6, 0] },
+    rest: 0.55,
+    about: 'The machine that takes tagged proteins apart. The front is cut away.',
+    sources: [pdb('6MSE')],
+  },
+  {
+    id: 'efflux-pump',
+    pack: 'efflux',
+    name: 'Efflux pump',
+    also: ['AcrAB-TolC', 'antibiotic resistance', 'E. coli', 'multidrug resistance'],
+    in: 'sizes',
+    radius: 260,
+    shot: { height: 440, wide: 1.1, at: [0, 46, 0] },
+    rest: 0.6,
+    about: 'A pump of E. coli that reaches through both of its membranes. The front is cut away.',
+    sources: [pdb('5O66'), pdb('4DX5')],
+  },
+  {
+    id: 'nuclear-pore',
+    pack: 'pore',
+    name: 'Nuclear pore',
+    also: ['nuclear pore complex', 'NPC', 'importin', 'nuclear import', 'nuclear envelope'],
+    in: 'nucleus',
+    radius: 900,
+    shot: { height: 1330, wide: 1.4, pitch: 0.24 },
+    rest: 0.45,
+    about: 'A gate in the wall of the nucleus, built from about a thousand proteins. The front is cut away.',
+    sources: [pdb('7R5J'), pdb('1EJL'), pdb('1A49')],
+  },
+]
+void doi
+/** Benches of one parent stand in a column beside it, on the other side from the older ones. */
+export const signalsAndNerves = (parents: Place[]): Place[] => {
+  const beside = new Map<string, number>()
+  return ROWS.map(({ pack, unit = 1e-10, in: parent, ...row }) => {
+    const up = parents.find((p) => p.id === parent)!,
+      k = beside.get(parent) ?? 0
+    beside.set(parent, k + 1)
+    return {
+      ...row,
+      in: parent,
+      at: [-up.radius * 3, up.radius * 0.4 * (k - 3), 0],
+      unit,
+      quiet: true,
+      levels: [{ pack: `${pack ?? row.id}-0`, from: 0 }],
+    }
+  })
+}

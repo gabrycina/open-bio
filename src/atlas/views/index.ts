@@ -18,7 +18,9 @@ import { neurons } from './neurons.ts'
 import { nucleicAcids } from './nucleic-acids.ts'
 import { proteinQuality } from './protein-quality.ts'
 import { signaling } from './signaling.ts'
+import { signalsAndNerves } from './signals-and-nerves.ts'
 import { tCellsAndAntibodies } from './t-cells-and-antibodies.ts'
+import { trafficAndWalls } from './traffic-and-walls.ts'
 import { translation } from './translation.ts'
 import { virusesAndEffluxPumps } from './viruses-and-efflux-pumps.ts'
 import { chartsCells } from './charts-cells.ts'
@@ -47,7 +49,9 @@ export const views: View[] = [
   ...nucleicAcids,
   ...proteinQuality,
   ...signaling,
+  ...signalsAndNerves,
   ...tCellsAndAntibodies,
+  ...trafficAndWalls,
   ...translation,
   ...virusesAndEffluxPumps,
   ...chartsCells,
