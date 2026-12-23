@@ -22,6 +22,7 @@ import { machinesOfDna } from './machines-of-dna.ts'
 import { cellWalls } from './cell-walls.ts'
 import { makingAndMoving } from './making-and-moving.ts'
 import { nerves } from './nerves.ts'
+import { finalThree } from './final-three.ts'
 import { lastCells } from './last-cells.ts'
 import { neurons } from './neurons.ts'
 import { numbersOfLifeViews } from './numbers-of-life.ts'
@@ -66,6 +67,7 @@ export const views: View[] = [
   ...makingAndMoving,
   ...nerves,
   ...lastCells,
+  ...finalThree,
   ...neurons,
   ...nucleicAcids,
   ...numbersOfLifeViews,
