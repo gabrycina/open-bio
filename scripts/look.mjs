@@ -1,6 +1,5 @@
 // npm run look -- <view or place>[@story] ...
 // Saves a picture of each to shots/atlas/. With no names, all views at rest.
-// Add --detail for the detailed style.
 // npm run thumbs
 // Saves the pictures the panel shows, for every idea and place, in three sizes: the large one
 // on top of a card, one for tiles, and a tiny one for lists. All the tiny ones share a single
@@ -15,6 +14,7 @@ await server.listen()
 const { views, viewById } = await server.ssrLoadModule('/src/atlas/views/index.ts'),
   { placeById } = await server.ssrLoadModule('/src/atlas/places.ts'),
   { places } = await server.ssrLoadModule('/src/atlas/places.ts'),
+  painted = JSON.parse(await readFile('src/atlas/painted/index.json', 'utf8')),
   thumbs = process.argv.includes('--thumbs'),
   names = process.argv.slice(2).filter((n) => !n.startsWith('--')),
   wanted = names.length
@@ -30,7 +30,7 @@ const browser = await chromium.launch({
 })
 await mkdir(thumbs ? 'src/atlas/thumbs' : 'shots/atlas', { recursive: true })
 try {
-  const url = `http://localhost:${server.httpServer.address().port}/lab.html${process.argv.includes('--detail') ? '?detail' : ''}`,
+  const url = `http://localhost:${server.httpServer.address().port}/lab.html`,
     queue = [...wanted]
   // three pages at once: enough to be quick, few enough not to starve the graphics chip
   await Promise.all(
@@ -54,6 +54,19 @@ try {
         if (story !== undefined) goal.story = Number(story)
         else if (view?.story) goal.story = placeById.get(view.place).rest ?? 1
         await page.evaluate((g) => window.show(g), goal)
+        // the painted picture, where there is one, lies over the live drawing as on the page
+        await page.evaluate(async (boxes) => {
+          document.querySelector('img')?.remove()
+          const still = window.frame().still,
+            box = still && boxes[still.id]
+          if (!box) return
+          const each = innerHeight / still.fit,
+            img = new Image()
+          img.src = `/src/atlas/painted/${still.id}.webp`
+          await img.decode()
+          img.style = `position:absolute;left:${innerWidth / 2 + box[0] * each}px;top:${innerHeight / 2 + box[1] * each}px;width:${box[2] * each}px`
+          document.body.append(img)
+        }, painted)
         if (thumbs)
           await writeFile(
             `src/atlas/thumbs/${id}.webp`,

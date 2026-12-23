@@ -1,6 +1,6 @@
-// npm run satellite -- <view or place id> ...
+// npm run paint -- <view or place id> ...
 // Paints ideas and places in film quality with Blender (free, from blender.org): real light,
-// soft shadows, true spheres. The map fades these in when it comes to rest in satellite style.
+// soft shadows, true spheres. The map fades these in when it comes to rest.
 // Needs `blender` on the path, or BLENDER=/path/to/it. Uses the graphics chip if it can.
 //   --samples=96  light rays per pixel     --pixels=1800  height of the frame
 //   --shard=0/4   every fourth one, to split the work over several graphics cards; give each
@@ -14,7 +14,7 @@ import { createServer } from 'vite'
 
 const args = process.argv.slice(2),
   option = (name, or) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? or,
-  OUT = option('out', 'src/atlas/satellite'),
+  OUT = option('out', 'src/atlas/painted'),
   vite = await createServer({
     server: { middlewareMode: true, ws: false },
     appType: 'custom',
@@ -22,9 +22,9 @@ const args = process.argv.slice(2),
     configFile: false,
     optimizeDeps: { noDiscovery: true },
   }),
-  work = await mkdtemp(join(tmpdir(), 'satellite-'))
+  work = await mkdtemp(join(tmpdir(), 'paint-'))
 try {
-  const { sceneOf, everything } = await vite.ssrLoadModule('/build/satellite/scene.ts'),
+  const { sceneOf, everything } = await vite.ssrLoadModule('/build/paint/scene.ts'),
     [part, of] = option('shard', '0/1').split('/').map(Number),
     names = args.filter((a) => !a.startsWith('--')),
     wanted = (names.length ? names : everything()).filter((_, i) => i % of === part),
@@ -57,7 +57,7 @@ try {
         '--python-exit-code',
         '1',
         '-P',
-        'build/satellite/paint.py',
+        'build/paint/paint.py',
         '--',
         join(work, 'jobs.json'),
         option('samples', '96'),

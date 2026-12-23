@@ -21,7 +21,6 @@ export interface MapState {
 export function useMap(
   box: RefObject<HTMLDivElement | null>,
   first: Goal,
-  detail: boolean,
   cover: { left: number; bottom: number },
   onPick: (place: string) => void,
 ) {
@@ -31,11 +30,10 @@ export function useMap(
     last = useRef<Frame | null>(null),
     pick = useRef(onPick),
     // where a map that has to start again should open
-    wanted = useRef({ go: first, detail }),
+    wanted = useRef({ go: first }),
     covered = useRef(cover),
     measure = useRef<() => Size>(null)
   pick.current = onPick
-  wanted.current.detail = detail
   covered.current = cover
 
   useEffect(() => {
@@ -130,10 +128,6 @@ export function useMap(
   useEffect(() => {
     if (measure.current) worker.current?.postMessage({ type: 'size', size: measure.current() })
   }, [cover.left, cover.bottom])
-
-  useEffect(() => {
-    worker.current?.postMessage({ type: 'style', detail } satisfies Command)
-  }, [detail])
 
   const map = useMemo<MapControls>(
     () => ({

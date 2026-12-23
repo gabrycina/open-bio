@@ -12,17 +12,18 @@ import {
   PlayIcon,
   PlusIcon,
   ReviewIcon,
+  StarLineIcon,
 } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
 import { pathTo, placeById } from '../places'
-import { checks, fetchMinis, thumbOf, tileOf } from './library'
-import { IdeaPanel, PlacePanel, Results, SearchField, TopicPanel, TopicsPanel, type Actions } from './panels'
+import { checks, fetchMinis, thumbOf } from './library'
+import { HomePanel, IdeaPanel, PlacePanel, Results, SearchField, TopicPanel } from './panels'
 import { Rail, useRecent } from './Rail'
 import { checksHere, goalOfCheck, pinsOf, ReviewPanel, useAnswers } from './review'
 import { beside, goalOf, pathOf, subjectOf, visitPlace } from './route'
-import { StarCard } from './StarCard'
+import { openStar, StarCard } from './StarCard'
 import { Still } from './Still'
 import { Tags } from './Tags'
 import { useMap, type MapControls } from './useMap'
@@ -39,8 +40,6 @@ function useNarrow() {
   }, [])
   return is
 }
-/** past this the picture on top of the panel is gone, and the search box gets a white bar */
-const SCROLLED = 190
 type Sheet = 'low' | 'half' | 'full'
 
 export function MapPage({ path }: { path: string }) {
@@ -51,28 +50,22 @@ export function MapPage({ path }: { path: string }) {
     [tall, setTall] = useState(innerHeight),
     [query, setQuery] = useState(''),
     [searching, setSearching] = useState(false),
-    [scrolled, setScrolled] = useState(false),
     recent = useRecent(path),
     [reviewing, setReviewing] = useState(() => new URLSearchParams(location.search).has('review')),
     [active, setActive] = useState<string>(),
     answers = useAnswers(),
     box = useRef<HTMLDivElement>(null),
     input = useRef<HTMLInputElement>(null),
-    kept = useRef<{ body: React.ReactNode; key?: string }>(null),
     first = useRef<Goal>(goalOf(subject) ?? { place: 'cell' }),
-    // with nothing picked, the map has the window to itself
-    panel = small || reviewing || subject.type !== 'home',
-    shown = panel && open,
     sheetHeight = sheet === 'low' ? 132 : Math.round(tall * (sheet === 'half' ? 0.46 : 0.9)),
     cover = useMemo(
       () =>
         small
           ? { left: 0, bottom: sheet === 'full' ? Math.round(tall * 0.46) : sheetHeight }
-          : { left: RAIL + (shown ? PANEL : 0), bottom: 0 },
-      [small, shown, sheet, sheetHeight, tall],
+          : { left: RAIL + (open ? PANEL : 0), bottom: 0 },
+      [small, open, sheet, sheetHeight, tall],
     ),
-    [detail, setDetail] = useState(() => localStorage.getItem('open-bio-style') === 'detailed'),
-    [state, map] = useMap(box, first.current, detail, cover, visitPlace)
+    [state, map] = useMap(box, first.current, cover, visitPlace)
 
   useEffect(() => {
     const f = () => setTall(innerHeight)
@@ -115,12 +108,34 @@ export function MapPage({ path }: { path: string }) {
     ),
     again = () => map.send({ type: 'fly', ...(goalOf(subject) ?? { place: state.here }) })
 
-  const close = () => {
+  /** one step towards the start */
+  const up = () => {
     if (reviewing) return review(false)
-    // the panel goes, the camera stays
-    flown.current = '/'
-    go('/')
+    const above = subject.type === 'place' && subject.place.in
+    go(
+      subject.type === 'view'
+        ? pathOf.topic(subject.view.topic)
+        : above && above !== 'cell' && placeById.get(above)!.levels.length
+          ? pathOf.place(above)
+          : '/',
+    )
   }
+  // Hands on the map move the panel along: it always tells about what is in front of you. An
+  // idea stays open while somebody looks around it.
+  const at = useRef<string>(undefined)
+  useEffect(
+    () =>
+      map.onFrame(({ here, rest, touched }) => {
+        if (!touched) return void (at.current = here)
+        if (!rest || here === at.current) return
+        at.current = here
+        if (reviewing || !['home', 'place'].includes(subject.type)) return
+        const to = here === 'cell' || here === 'world' ? '/' : pathOf.place(here)
+        flown.current = to
+        go(to, true)
+      }),
+    [map, subject, reviewing],
+  )
   const done = () => {
     setQuery('')
     input.current?.blur()
@@ -173,8 +188,7 @@ export function MapPage({ path }: { path: string }) {
       else if (e.key === '+' || e.key === '=') map.send({ type: 'zoom', amount: 0.5, x: 0.5, y: 0.5 })
       else if (e.key === '-') map.send({ type: 'zoom', amount: -0.5, x: 0.5, y: 0.5 })
       else if (e.key === 'r') review(!reviewing)
-      else if (e.key === 'd') setDetail(!detail)
-      else if (e.key === 'Escape' && !small && panel) close()
+      else if (e.key === 'Escape') up()
       else if (e.key === ' ' && subject.type === 'view' && subject.view.story && !t.matches('button, a'))
         map.send({ type: state.playing ? 'pause' : 'play' })
       else if (
@@ -198,9 +212,7 @@ export function MapPage({ path }: { path: string }) {
         ? subject.place.name
         : subject.type === 'topic'
           ? subject.topic.name
-          : subject.type === 'topics'
-            ? 'Topics'
-            : undefined
+          : undefined
   useEffect(() => {
     document.title = title ? `${title} | Open Bio` : 'Open Bio: one connected picture of biology'
   }, [title])
@@ -213,17 +225,10 @@ export function MapPage({ path }: { path: string }) {
     ),
     story = subject.type === 'view' && !!subject.view.story
   const results = <Results query={query} recent={recent} onDone={done} warm={warm} />,
-    act: Actions = {
-      center: again,
-      review: () => review(true),
-      play: story ? () => map.send({ type: state.playing ? 'pause' : 'play' }) : undefined,
-      playing: state.playing,
-    },
+    check = () => review(true),
     finding = small && (searching || !!query.trim())
   let body: React.ReactNode
-  // a panel on its way out keeps what it shows, and one that is not there loads nothing
-  if (!panel) body = kept.current?.body
-  else if (finding) body = results
+  if (finding) body = results
   else if (reviewing)
     body = (
       <ReviewPanel
@@ -236,43 +241,52 @@ export function MapPage({ path }: { path: string }) {
       />
     )
   else if (subject.type === 'view')
-    body = <IdeaPanel view={subject.view} show={(target) => select(target)} act={act} warm={warm} />
-  else if (subject.type === 'place') body = <PlacePanel place={subject.place} act={act} warm={warm} />
+    body = <IdeaPanel view={subject.view} show={select} check={check} warm={warm} />
+  else if (subject.type === 'place') body = <PlacePanel place={subject.place} check={check} warm={warm} />
   else if (subject.type === 'topic') body = <TopicPanel topic={subject.topic} warm={warm} />
   else
     body = (
-      <TopicsPanel
+      <HomePanel
         lead={
           subject.type === 'missing'
-            ? 'That address does not lead anywhere. Search, or pick one of these.'
-            : subject.type === 'home'
-              ? 'One connected picture of biology. Search for something, tap a name on the map, or start with a topic.'
-              : undefined
+            ? 'That address does not lead anywhere. Search, or pick a topic.'
+            : 'One connected picture, from a whole cell down to its atoms. Pick a topic, or zoom into the map.'
         }
         warm={warm}
+        more={
+          small && (
+            <section>
+              <h2>Take part</h2>
+              <p className="pair">
+                <button className="button" onClick={check}>
+                  <ReviewIcon /> Check the map
+                </button>
+                <button className="button" onClick={openStar}>
+                  <StarLineIcon /> Star
+                </button>
+              </p>
+            </section>
+          )
+        }
       />
     )
-  const key = panel ? (finding ? 'search' : reviewing ? 'review' + path : path) : kept.current?.key
-  if (panel) kept.current = { body, key }
-  const picture = !small && !reviewing && (subject.type === 'view' || subject.type === 'place'),
+  const key = finding ? 'search' : reviewing ? 'review' + path : path === '/topics' ? '/' : path,
     field = (
       <SearchField
         ref={input}
         value={query}
-        title={small ? undefined : title}
         onFocus={(on) => {
           setSearching(on)
           if (small && on && sheet === 'low') setSheet('half')
         }}
         onChange={setQuery}
-        onClose={!small && panel ? close : undefined}
       />
     ),
     trail = pathTo(state.here).slice(1)
 
   return (
     <div
-      className={`map${shown ? '' : ' shut'}${small ? ' small' : ''}`}
+      className={`map${open ? '' : ' shut'}${small ? ' small' : ''}`}
       style={{ '--left': `${cover.left}px` } as React.CSSProperties}
     >
       <div className={`canvas${state.over ? ' over' : ''}`} ref={box}>
@@ -288,13 +302,13 @@ export function MapPage({ path }: { path: string }) {
             }}
           />
         )}
-        <Still map={map} on={detail && state.phase === 'ready'} cover={cover} />
+        <Still map={map} cover={cover} />
         <Tags map={map} cover={cover} open={left} onPlace={visitPlace} onPin={select} />
       </div>
       {state.phase === 'failed' && <p className="notice">{state.message}</p>}
 
       <aside
-        className={`panel ${sheet}${reviewing ? ' reviewing' : ''}${picture && !scrolled ? '' : ' bar'}`}
+        className={`panel ${sheet}${reviewing ? ' reviewing' : ''}`}
         style={small ? { height: sheetHeight } : undefined}
         aria-label={reviewing ? 'Review' : 'Search and details'}
       >
@@ -307,33 +321,20 @@ export function MapPage({ path }: { path: string }) {
             {field}
           </header>
         )}
-        <div
-          className="body"
-          key={key}
-          ref={(el) => {
-            if (el) setScrolled(el.scrollTop > SCROLLED)
-          }}
-          onScroll={(e) => setScrolled(e.currentTarget.scrollTop > SCROLLED)}
-        >
+        <div className="body" key={key}>
           {body}
         </div>
       </aside>
       {!small && (
         <>
-          <Rail
-            path={path}
-            recent={recent}
-            reviewing={reviewing}
-            onReview={() => review(!reviewing)}
-            warm={warm}
-          />
+          <Rail path={path} reviewing={reviewing} onReview={review} />
           <div className={`search${searching ? ' open' : ''}`}>
             {field}
             {searching && <div className="found">{results}</div>}
           </div>
         </>
       )}
-      {!small && panel && (
+      {!small && (
         <button
           className="fold"
           onClick={() => setOpen(!open)}
@@ -351,7 +352,7 @@ export function MapPage({ path }: { path: string }) {
         </button>
       )}
 
-      {(small || trail.length > 1) && (
+      {trail.length > 1 && (
         <nav className="trail" aria-label="Where you are">
           {trail.map((p) => (
             <Link key={p.id} href={pathOf.place(p.id)} aria-current={p.id === state.here || undefined}>
@@ -360,34 +361,16 @@ export function MapPage({ path }: { path: string }) {
           ))}
         </nav>
       )}
-      {(small || reviewing) && (
-        <button
-          className={`review-switch${reviewing ? ' on' : ''}`}
-          onClick={() => review(!reviewing)}
-          aria-pressed={reviewing}
-        >
-          {reviewing ? <CloseIcon /> : <ReviewIcon />}
-          {reviewing ? 'Stop reviewing' : 'Review'}
+      {reviewing && (
+        <button className="review-switch on" onClick={() => review(false)}>
+          <CloseIcon />
+          Stop reviewing
         </button>
       )}
 
       {story && state.phase === 'ready' && (
         <Story map={map} playing={state.playing} name={title ?? ''} bottom={cover.bottom} left={cover.left} />
       )}
-      <button
-        className="style"
-        style={{
-          backgroundImage: `url(${tileOf(detail ? 'cell' : 'cell-detailed')})`,
-          ...(small && { bottom: cover.bottom + (story ? 84 : 16) }),
-        }}
-        onClick={() => {
-          setDetail(!detail)
-          localStorage.setItem('open-bio-style', detail ? 'simple' : 'detailed')
-        }}
-        title={detail ? 'Show the simple map' : 'Show rich pictures with real light'}
-      >
-        <span>{detail ? 'Map' : 'Satellite'}</span>
-      </button>
       <div className="tools" style={{ bottom: cover.bottom + 16 }}>
         {!placeById.get(state.here)?.mixed && <Scale map={map} />}
         <div>

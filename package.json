@@ -21,7 +21,7 @@
     "bake": "node scripts/bake.mjs",
     "look": "node scripts/look.mjs",
     "thumbs": "node scripts/look.mjs --thumbs",
-    "satellite": "node scripts/satellite.mjs"
+    "paint": "node scripts/paint.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",

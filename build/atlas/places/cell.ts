@@ -130,7 +130,7 @@ export function cell() {
     hair.add(P, Q, 7, HUE.coral)
   }
   pack
-    .balls('receptors', coat, coatColor, { spec: 0.2, fine: true })
+    .balls('receptors', coat, coatColor, { spec: 0.2, fine: true, crowd: true })
     .mesh('surface', hair.build(), { fine: true })
 
   // rough endoplasmic reticulum: sheets with holes, wrapped around the nucleus
@@ -150,7 +150,7 @@ export function cell() {
     mito.push({ p, q: randomQuat(r), s: 0.36 + r() * 0.1 })
     colors.push([HUE.brick, HUE.coral, HUE.brick][(r() * 3) | 0])
   }
-  // the simple map keeps a few of everything
+  // the first picture has a few of everything, the rest arrives after it
   const some = 11,
     skin = {
       skin: 'mitochondrion',
@@ -170,13 +170,17 @@ export function cell() {
     bubbleColor.push([HUE.leaf, HUE.honey, HUE.iris, HUE.sky, HUE.coral][(r() * 5) | 0])
   }
   for (let i = 0; i < 9000; i++) {
-    dust.push({ p: inside(0.96), s: 0.018 + r() * 0.028 })
-    dustColor.push([HUE.amber, HUE.blue, HUE.lilac, HUE.honey, HUE.leaf][(r() * 5) | 0])
+    const speck = { p: inside(0.96), s: 0.018 + r() * 0.028 },
+      color = [HUE.amber, HUE.blue, HUE.lilac, HUE.honey, HUE.leaf][(r() * 5) | 0]
+    // a real cell is far fuller; none are drawn where they would hide the nucleus
+    if (i % 2 || Math.hypot(speck.p.x - NUC.x, speck.p.y - NUC.y) < NUCLEUS.radius * 1.08) continue
+    dust.push(speck)
+    dustColor.push(color)
   }
   pack
     .balls('vesicles', bubbles.slice(0, 26), bubbleColor.slice(0, 26), { spec: 0.5 })
     .balls('more vesicles', bubbles.slice(26), bubbleColor.slice(26), { spec: 0.5, fine: true })
-    .balls('proteins', dust, dustColor, { spec: 0.1, drift: 0.02, fine: true })
+    .balls('proteins', dust, dustColor, { spec: 0.1, drift: 0.02, fine: true, crowd: true })
 
   const hub = V(-2.4, 1.9, 1.2),
     mt = new Tubes(),
@@ -193,7 +197,7 @@ export function cell() {
   return {
     'cell-0': pack
       .mesh('microtubules', few.build(), { spec: 0.1 })
-      .mesh('more microtubules', mt.build(), { spec: 0.1, fine: true }),
+      .mesh('more microtubules', mt.build(), { spec: 0.1, fine: true, crowd: true }),
   }
 }
 

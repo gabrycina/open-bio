@@ -1,4 +1,4 @@
-# Run by scripts/satellite.mjs inside Blender. Everything arrives in units of the distance
+# Run by scripts/paint.mjs inside Blender. Everything arrives in units of the distance
 # from the camera to its target, looking down -z, so one set of lights suits every scene.
 import json
 import math

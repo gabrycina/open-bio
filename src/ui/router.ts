@@ -5,9 +5,10 @@ const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((f) => f())
 addEventListener('popstate', notify)
 
-export function go(path: string) {
+/** `quiet` keeps the step out of the browser's history. */
+export function go(path: string, quiet = false) {
   if (path === location.pathname + location.search) return
-  history.pushState(null, '', path)
+  history[quiet ? 'replaceState' : 'pushState'](null, '', path)
   notify()
 }
 export const usePath = () =>

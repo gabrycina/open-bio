@@ -7,4 +7,4 @@ shots
 *.log
 .DS_Store
 *.tsbuildinfo
-.satellite
+.fine

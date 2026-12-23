@@ -11,18 +11,17 @@ export type Subject =
   | { type: 'view'; view: View }
   | { type: 'place'; place: Place }
   | { type: 'topic'; topic: Topic }
-  | { type: 'topics' }
   | { type: 'missing' }
 
 export function subjectOf(path: string): Subject {
   const [, page, id = ''] = path.split('/')
-  if (!page) return { type: 'home' }
+  // /topics is where the list used to be
+  if (!page || (page === 'topics' && !id)) return { type: 'home' }
   const view = viewById.get(id),
     place = placeById.get(id),
     topic = topicById.get(id)
   if (page === 'idea' && view) return { type: 'view', view }
   if (page === 'place' && place?.levels.length) return { type: 'place', place }
-  if (page === 'topics' && !id) return { type: 'topics' }
   if (page === 'topic' && topic) return { type: 'topic', topic }
   return { type: 'missing' }
 }

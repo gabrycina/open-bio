@@ -11,7 +11,7 @@ import { makeChecks } from '../src/atlas/content'
 import { cameraFor, makeFlight, pointIn, spotOf } from '../src/atlas/engine/space'
 import { pathTo, placeById, places } from '../src/atlas/places'
 import record from '../src/atlas/reviews.json'
-import satellite from '../src/atlas/satellite/index.json'
+import painted from '../src/atlas/painted/index.json'
 import { viewById, views } from '../src/atlas/views'
 import { codons } from '../src/atlas/ui/boards'
 import { spread } from '../src/atlas/ui/charts'
@@ -75,9 +75,9 @@ test('every picture is there in all three sizes', () => {
 })
 
 test('every painted picture shows something on the map, and we know where it goes', () => {
-  const files = readdirSync('src/atlas/satellite').filter((f) => f.endsWith('.webp'))
-  expect(files.map((f) => f.replace('.webp', '')).sort()).toEqual(Object.keys(satellite).sort())
-  for (const id of Object.keys(satellite)) expect(viewById.has(id) || placeById.has(id), id).toBe(true)
+  const files = readdirSync('src/atlas/painted').filter((f) => f.endsWith('.webp'))
+  expect(files.map((f) => f.replace('.webp', '')).sort()).toEqual(Object.keys(painted).sort())
+  for (const id of Object.keys(painted)) expect(viewById.has(id) || placeById.has(id), id).toBe(true)
 })
 
 test('numbers come back as they went in', () => {

@@ -15,9 +15,11 @@ const dust = (p: { kind: string; look: { fine?: boolean }; numbers: Record<strin
 
 const PIXELS = 1200 // the live map chooses its detail for a window this tall
 export const everything = () => [
-  ...views.filter((v) => v.shot).map((v) => v.id),
-  ...places.filter((p) => p.levels.length).map((p) => p.id),
+  ...views.filter((v) => v.shot && !LIVE.has(v.place)).map((v) => v.id),
+  ...places.filter((p) => p.levels.length && !LIVE.has(p.id)).map((p) => p.id),
 ]
+/** Crowded scenes inside the cell are clearer as the live map draws them. */
+const LIVE = new Set(['cell', 'nucleus', 'golgi', 'mitochondria', 'mitochondrion'])
 
 export function sceneOf(id: string, file: string) {
   const view = viewById.get(id),
@@ -54,7 +56,7 @@ export function sceneOf(id: string, file: string) {
         .makeRotationFromQuaternion(back)
         .multiply(new THREE.Matrix4().compose(rel, s.q, new THREE.Vector3(k, k, k)))
     for (const pack of [level.pack, level.pack + '-fine']) {
-      const fine = `.satellite/${pack}.bin`,
+      const fine = `.fine/${pack}.bin`,
         path = existsSync(fine) ? fine : `src/atlas/packs/${pack}.bin`
       if (existsSync(path))
         for (const p of unpack(path, s.place.rest ?? 0).filter((p) => !dust(p)))

@@ -9,7 +9,7 @@ export interface Pin {
   on?: boolean
 }
 export type Command =
-  | { type: 'open'; canvas: OffscreenCanvas; size: Size; calm: boolean; detail: boolean; go: Goal }
+  | { type: 'open'; canvas: OffscreenCanvas; size: Size; calm: boolean; go: Goal }
   | { type: 'size'; size: Size }
   | { type: 'visible'; on: boolean }
   | ({ type: 'fly'; quick?: boolean } & Goal)
@@ -21,8 +21,6 @@ export type Command =
   | { type: 'click'; x: number; y: number }
   /** fetch a place before anyone asks for it */
   | { type: 'warm'; place: string }
-  /** the simple map, or every detail */
-  | { type: 'style'; detail: boolean }
   | { type: 'play' }
   | { type: 'pause' }
   | { type: 'story'; at: number }
@@ -75,6 +73,8 @@ export type Update =
       flying: boolean
       story: number
       playing: boolean
+      /** somebody has turned, slid or zoomed since the last flight */
+      touched: boolean
       /** place under the pointer */
       over?: string
       /** a view or place whose ready-made picture lines up with this frame, and how far the

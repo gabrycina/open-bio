@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { SOURCE_NAME, sourceUrl, type Source } from '../../content/citations'
 import { formatLength } from '../../engine/units'
 import {
-  CenterIcon,
+  BackIcon,
   CloseIcon,
   LinkIcon,
-  PauseIcon,
-  PlayIcon,
-  ReviewIcon,
+  MinusIcon,
+  NextIcon,
+  PlusIcon,
   SearchIcon,
   ShareIcon,
   StageIcon,
@@ -31,7 +31,6 @@ import {
   reviewers,
   stageOf,
   status,
-  thumbOf,
   tileOf,
   type Found,
   type Topic,
@@ -64,34 +63,23 @@ export function Mini({ id }: { id: string }) {
 export function SearchField({
   ref,
   value,
-  title,
   onChange,
   onFocus,
-  onClose,
 }: {
   ref: Ref<HTMLInputElement>
   value: string
-  /** what is open now, shown while nobody is typing */
-  title?: string
   onChange(q: string): void
   onFocus(on: boolean): void
-  /** there is something open that the cross can close */
-  onClose?(): void
 }) {
-  const [typing, setTyping] = useState(false),
-    focus = (on: boolean) => {
-      setTyping(on)
-      onFocus(on)
-    }
   return (
     <label className="field">
       <SearchIcon />
       <input
         ref={ref}
-        value={typing ? value : value || title || ''}
-        onFocus={() => focus(true)}
-        onBlur={() => focus(false)}
-        placeholder="Search the map"
+        value={value}
+        onFocus={() => onFocus(true)}
+        onBlur={() => onFocus(false)}
+        placeholder="Search ideas and places"
         aria-label="Search places and ideas"
         autoComplete="off"
         spellCheck={false}
@@ -103,12 +91,8 @@ export function SearchField({
           }
         }}
       />
-      {(value || onClose) && (
-        <button
-          type="button"
-          onClick={() => (value ? onChange('') : onClose!())}
-          aria-label={value ? 'Clear the search' : 'Close'}
-        >
+      {value && (
+        <button type="button" onClick={() => onChange('')} aria-label="Clear the search">
           <CloseIcon />
         </button>
       )}
@@ -209,15 +193,60 @@ export function Results({
   )
 }
 
+// ---- moving around ---------------------------------------------------------------
+/** The top of every page but the first: the way back, always in the same spot. */
+function Back({ href, to, children }: { href: string; to: string; children?: ReactNode }) {
+  return (
+    <div className="back">
+      <Link href={href}>
+        <BackIcon />
+        <span>{to}</span>
+      </Link>
+      {children}
+    </div>
+  )
+}
+export interface Step {
+  href: string
+  /** what it does, as in "Next" */
+  does: string
+  name: string
+  warm?(): void
+}
+/** The bottom of every page: one step back, and one large button for the way on. */
+function Steps({ back, on, zoom }: { back?: Step; on?: Step; zoom?: boolean }) {
+  return (
+    <nav className="foot steps" aria-label="Go on">
+      {back && (
+        <Link href={back.href} title={`${back.does}: ${back.name}`} aria-label={`${back.does}: ${back.name}`}>
+          {zoom ? <MinusIcon /> : <BackIcon />}
+        </Link>
+      )}
+      {on && (
+        <Link className="on" href={on.href} onPointerEnter={on.warm}>
+          <span>
+            <small>{on.does}</small>
+            <b>{on.name}</b>
+          </span>
+          {zoom ? <PlusIcon /> : <NextIcon />}
+        </Link>
+      )}
+    </nav>
+  )
+}
+
 // ---- lists --------------------------------------------------------------------
 const across = (p: Place) =>
   p.mixed ? 'Not to scale' : `${formatLength(tidySize((p.across ?? 2 * p.radius) * p.unit))} across`
 /** Two digits are all a drawing can promise. */
 const tidySize = (m: number) => Number(m.toPrecision(2))
+const count = (n: number, what: string) => `${n} ${what}${n === 1 ? '' : 's'}`
 
-function Cards({ list, warm, row }: { list: View[]; warm: Warm; row?: boolean }) {
+function Ideas({ list, warm }: { list: View[]; warm: Warm }) {
+  // several ideas about one picture: the same picture again and again would say nothing
+  const bare = list.length > 1 && list.every((v) => !v.shot && v.place === list[0].place)
   return (
-    <ul className={row ? 'cards row' : 'cards'}>
+    <ul className={bare ? 'ideas bare' : 'ideas'}>
       {list.map((v) => (
         <li key={v.id}>
           <Link
@@ -225,8 +254,11 @@ function Cards({ list, warm, row }: { list: View[]; warm: Warm; row?: boolean })
             onPointerEnter={() => warm(v.place, v.id)}
             onFocus={() => warm(v.place, v.id)}
           >
-            <img src={tileOf(v.id)} alt="" loading="lazy" />
-            <b>{v.title}</b>
+            {!bare && <img src={tileOf(v.id)} alt="" loading="lazy" />}
+            <span>
+              <b>{v.title}</b>
+              <small>{v.idea}</small>
+            </span>
           </Link>
         </li>
       ))}
@@ -234,76 +266,69 @@ function Cards({ list, warm, row }: { list: View[]; warm: Warm; row?: boolean })
   )
 }
 
-const WORD = { checked: 'Checked by an expert', drawn: 'On the map', open: 'Open to draw' }
-const STAGES = ['checked', 'drawn', 'open'] as const
-/** What the three marks mean, and how much there is of each. */
-function Legend() {
-  const count = { checked: 0, drawn: 0, open: 0 }
-  for (const t of topics) for (const i of t.ideas) count[stageOf(i.views)]++
+/** The first page: every topic, in reading order. */
+export function HomePanel({ lead, warm, more }: { lead: string; warm: Warm; more?: ReactNode }) {
+  const areas = [...new Set(topics.map((t) => t.area))],
+    done = views.filter((v) => stageOf([v]) === 'checked').length,
+    inner = placeById.get('nucleus')!
   return (
-    <ul className="legend">
-      {(count.open ? STAGES : STAGES.slice(0, 2)).map((s) => (
-        <li key={s} title={WORD[s]}>
-          <StageIcon stage={s} />
-          <b>{count[s]}</b> {{ checked: 'checked', drawn: 'on the map', open: 'to draw' }[s]}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-/** Every topic, and how far each one is. On a phone this is also the first thing below the map. */
-export function TopicsPanel({ lead, warm }: { lead?: string; warm: Warm }) {
-  const areas = [...new Set(topics.map((t) => t.area))]
-  return (
-    <>
-      {lead ? <p className="lead">{lead}</p> : <h1>Topics</h1>}
-      <Legend />
+    <div className="page">
+      <h1>Explore biology</h1>
+      <p className="lead">{lead}</p>
       {areas.map((area) => (
-        <section className="area" key={area}>
+        <section key={area}>
           <h2>{area}</h2>
-          <ul className="topics">
+          <ul className="results places">
             {topics
               .filter((t) => t.area === area)
-              .map((t) => {
-                const stage = stageOf(t.views),
-                  left = t.ideas.filter((i) => !i.views.length).length
-                return (
-                  <li key={t.id} className={stage}>
-                    <Link href={pathOf.topic(t.id)} title={WORD[stage]}>
-                      <StageIcon stage={stage} />
-                      <span>{t.name}</span>
-                      <small>{left ? `${left} to draw` : `${t.ideas.length} ideas`}</small>
-                    </Link>
-                    {!!t.views.length && <Cards list={t.views} warm={warm} row />}
-                  </li>
-                )
-              })}
+              .map((t) => (
+                <li key={t.id}>
+                  <Link href={pathOf.topic(t.id)}>
+                    <Mini id={t.views[0]?.id ?? ''} />
+                    <span>
+                      <b>{t.name}</b>
+                      <small>{count(t.ideas.length, 'idea')}</small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
           </ul>
         </section>
       ))}
+      {more}
       <footer className="fine">
         <p>
-          <Link href="/reviewers">How checking works</Link> <a href={REPO}>Code on GitHub</a>
+          {done
+            ? `${done} of ${views.length} ideas are checked by experts.`
+            : 'No idea is checked by an expert yet.'}{' '}
+          <Link href="/reviewers">How checking works</Link>
+        </p>
+        <p>
+          <a href={REPO}>Code on GitHub</a>
         </p>
         <p>
           Earlier zooms: <Link href="/scene/lung-to-kras-g12c">lung to KRAS G12C</Link>,{' '}
           <Link href="/scene/lymph-node-tcr">lymph node to T cell receptor</Link>
         </p>
       </footer>
-    </>
+      <Steps
+        zoom
+        on={{ href: pathOf.place(inner.id), does: 'Zoom in', name: inner.name, warm: () => warm(inner.id) }}
+      />
+    </div>
   )
 }
 
 export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
   const waiting = topic.ideas.filter((i) => !i.views.length),
-    at = topics.indexOf(topic),
-    [back, next] = [topics[at - 1], topics[at + 1]]
+    before = topics[topics.indexOf(topic) - 1],
+    first = topic.views[0]
   return (
-    <>
+    <div className="page">
+      <Back href="/" to="All topics" />
       <h1>{topic.name}</h1>
-      <p className="sub">{topic.area}</p>
-      {!!topic.views.length && <Cards list={topic.views} warm={warm} />}
+      <p className="sub">{count(topic.ideas.length, 'idea')}</p>
+      <Ideas list={topic.views} warm={warm} />
       {!!waiting.length && (
         <section>
           <h2>Open to draw</h2>
@@ -311,7 +336,7 @@ export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
             Know one of these well? Take it, and it goes on the map with your name.{' '}
             <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>How it works</a>
           </p>
-          <ul className="ideas">
+          <ul className="open">
             {waiting.map((i) => (
               <li key={i.text}>
                 <a href={drawUrl(topic, i)} target="_blank" rel="noreferrer">
@@ -327,15 +352,18 @@ export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
           </ul>
         </section>
       )}
-      <nav className="steps">
-        {back ? <Link href={pathOf.topic(back.id)}>{back.name}</Link> : <span />}
-        {next && (
-          <Link className="next" href={pathOf.topic(next.id)}>
-            {next.name}
-          </Link>
-        )}
-      </nav>
-    </>
+      <Steps
+        back={before && { href: pathOf.topic(before.id), does: 'Topic before', name: before.name }}
+        on={
+          first && {
+            href: pathOf.view(first),
+            does: 'Start',
+            name: first.title,
+            warm: () => warm(first.place, first.id),
+          }
+        }
+      />
+    </div>
   )
 }
 
@@ -365,39 +393,24 @@ export function State({ target }: { target: string }) {
     </span>
   )
 }
-function Trust({ targets }: { targets: string[] }) {
-  const done = targets.filter((t) => status.items[t].state === 'checked').length
+/** How sure we are, and the way to help. */
+function Trust({ targets, check }: { targets: string[]; check(): void }) {
+  const done = targets.filter((t) => status.items[t].state === 'checked').length,
+    all = done === targets.length
   return (
     <p className="trust">
-      <StageIcon stage={done === targets.length ? 'checked' : 'drawn'} />
+      <StageIcon stage={all ? 'checked' : 'drawn'} />
       {done === 0
-        ? 'Not checked by an expert yet'
-        : done === targets.length
-          ? 'Everything here is checked by experts'
-          : `${done} of ${targets.length} things checked by experts`}
+        ? 'Not checked by an expert yet.'
+        : all
+          ? 'Everything here is checked by experts.'
+          : `${done} of ${targets.length} things checked by experts.`}
+      {!all && (
+        <button className="inline" onClick={check}>
+          Help check it
+        </button>
+      )}
     </p>
-  )
-}
-
-/** What a visitor can do with the thing that is open. */
-export interface Actions {
-  center(): void
-  review(): void
-  /** only for things that move */
-  play?(): void
-  playing: boolean
-}
-function Act({
-  icon,
-  main,
-  children,
-  ...rest
-}: { icon: ReactNode; main?: boolean } & ComponentProps<'button'>) {
-  return (
-    <button className={main ? 'main' : undefined} {...rest}>
-      <i>{icon}</i>
-      {children}
-    </button>
   )
 }
 function Share() {
@@ -408,229 +421,184 @@ function Share() {
     return () => clearTimeout(later)
   }, [done])
   return (
-    <Act
-      icon={<ShareIcon />}
+    <button
+      className="share"
       title="Copy the link"
       onClick={() =>
         navigator.clipboard.writeText(location.origin + location.pathname).then(() => setDone(true))
       }
     >
+      <ShareIcon />
       <span aria-live="polite">{done ? 'Copied' : 'Share'}</span>
-    </Act>
-  )
-}
-
-/** One thing on the map: its picture, its name, what can be done with it, and tabs. */
-function Card({
-  id,
-  title,
-  sub,
-  targets,
-  act,
-  tabs,
-}: {
-  id: string
-  title: string
-  sub: ReactNode
-  targets: string[]
-  act: Actions
-  tabs: [name: string, body: ReactNode][]
-}) {
-  const [at, setAt] = useState(0)
-  return (
-    <>
-      <img className="hero" src={thumbOf(id)} alt="" />
-      <h1>{title}</h1>
-      <p className="sub">{sub}</p>
-      <Trust targets={targets} />
-      <div className="tabs" role="group" aria-label="Show">
-        {tabs.map(([name], i) => (
-          <button key={name} aria-pressed={i === at} onClick={() => setAt(i)}>
-            {name}
-          </button>
-        ))}
-      </div>
-      {at === 0 && (
-        <div className="acts">
-          {act.play && (
-            <Act main icon={act.playing ? <PauseIcon /> : <PlayIcon />} onClick={act.play}>
-              {act.playing ? 'Pause' : 'Play'}
-            </Act>
-          )}
-          <Act
-            main={!act.play}
-            icon={<CenterIcon />}
-            title="Bring it back to the middle"
-            onClick={act.center}
-          >
-            Center
-          </Act>
-          <Act icon={<ReviewIcon />} title="Say what is right and wrong here" onClick={act.review}>
-            Check
-          </Act>
-          <Share />
-        </div>
-      )}
-      {tabs[at][1]}
-    </>
+    </button>
   )
 }
 
 export function IdeaPanel({
   view,
   show,
-  act,
+  check,
   warm,
 }: {
   view: View
   show(target: string): void
-  act: Actions
+  check(): void
   warm: Warm
 }) {
   const topic = topicById.get(view.topic)!,
-    place = placeById.get(view.place)!,
-    next = beside(view, 1)
+    [before, next] = [beside(view, -1), beside(view, 1)]
   return (
-    <Card
-      id={view.id}
-      title={view.title}
-      sub={
-        <>
-          Idea in <Link href={pathOf.topic(topic.id)}>{lower(topic.name)}</Link>
-        </>
-      }
-      targets={checks.ofView.get(view.id)!.map((c) => c.target)}
-      act={act}
-      tabs={[
-        [
-          'Overview',
-          <>
-            <p className="lead">{view.caption}</p>
-            {view.board && <Board of={view.board} />}
-            <section>
-              <h2>What the picture simplifies</h2>
-              <ul className="plain">
-                {view.simplified.map((s) => (
-                  <li key={s}>{s}</li>
+    <div className="page">
+      <Back href={pathOf.topic(topic.id)} to={topic.name}>
+        <Share />
+      </Back>
+      <h1>{view.title}</h1>
+      <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} check={check} />
+      <p className="lead">{view.caption}</p>
+      {view.board && <Board of={view.board} />}
+      <section>
+        <h2>Facts</h2>
+        <ul className="claims">
+          {view.claims.map((c) => (
+            <li key={c.id}>
+              <button onClick={() => show(`claim:${c.id}`)} title="Show it in the picture">
+                {c.text}
+              </button>
+              <p className="fine">
+                {BASIS[c.basis]}. {c.sources.length > 1 ? 'Sources: ' : 'Source: '}
+                {c.sources.map((s, i) => (
+                  <span key={s.type + s.id + s.locator}>
+                    {i > 0 && ', '}
+                    <a href={sourceUrl(s)} target="_blank" rel="noreferrer" title={s.locator}>
+                      {SOURCE_NAME[s.type]}
+                      {s.type !== 'openstax' && ` ${s.id}`}
+                    </a>
+                  </span>
                 ))}
-              </ul>
-            </section>
-            <section>
-              <h2>On the map</h2>
-              <Rows list={[place]} warm={warm} />
-            </section>
-            {next && (
-              <section>
-                <h2>Next idea</h2>
-                <ul className="results places">
-                  <li>
-                    <Link href={pathOf.view(next)} onPointerEnter={() => warm(next.place, next.id)}>
-                      <Mini id={next.id} />
-                      <span>
-                        <b>{next.title}</b>
-                        <small>{topicById.get(next.topic)!.name}</small>
-                      </span>
-                    </Link>
-                  </li>
-                </ul>
-              </section>
-            )}
-          </>,
-        ],
-        [
-          'Facts',
-          <ul className="claims">
-            {view.claims.map((c) => (
-              <li key={c.id}>
-                <button onClick={() => show(`claim:${c.id}`)} title="Show it in the picture">
-                  {c.text}
-                </button>
-                {c.sources.map((s) => (
-                  <SourceLine key={s.type + s.id + s.locator} source={s} />
-                ))}
-                <p className="fine">
-                  {BASIS[c.basis]}. <State target={`claim:${c.id}`} />
-                </p>
-              </li>
-            ))}
-          </ul>,
-        ],
-      ]}
-    />
+                {status.items[`claim:${c.id}`].state !== 'unchecked' && (
+                  <>
+                    . <State target={`claim:${c.id}`} />
+                  </>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>What the picture simplifies</h2>
+        <ul className="plain">
+          {view.simplified.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
+      <Steps
+        back={before && { href: pathOf.view(before), does: 'Idea before', name: before.title }}
+        on={
+          next && {
+            href: pathOf.view(next),
+            does:
+              next.topic === view.topic
+                ? `Next, ${topic.views.indexOf(next) + 1} of ${topic.views.length}`
+                : `Next topic: ${lower(topicById.get(next.topic)!.name)}`,
+            name: next.title,
+            warm: () => warm(next.place, next.id),
+          }
+        }
+      />
+    </div>
   )
 }
 
 // ---- one place ----------------------------------------------------------------
 const lower = (s: string) => s.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())
+/** Long lists open when asked. */
+const FEW = 6
 function Rows({ list, warm }: { list: Place[]; warm: Warm }) {
+  const [all, setAll] = useState(list.length <= FEW + 1)
   return (
-    <ul className="results places">
-      {list.map((p) => (
-        <li key={p.id}>
-          <Link href={pathOf.place(p.id)} onPointerEnter={() => warm(p.id)}>
-            <Mini id={p.id} />
-            <span>
-              <b>{p.name}</b>
-              <small>{across(p)}</small>
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="results places">
+        {(all ? list : list.slice(0, FEW)).map((p) => (
+          <li key={p.id}>
+            <Link href={pathOf.place(p.id)} onPointerEnter={() => warm(p.id)}>
+              <Mini id={p.id} />
+              <span>
+                <b>{p.name}</b>
+                <small>{across(p)}</small>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {!all && (
+        <button className="inline more-rows" onClick={() => setAll(true)}>
+          Show all {list.length}
+        </button>
+      )}
+    </>
   )
 }
-export function PlacePanel({ place, act, warm }: { place: Place; act: Actions; warm: Warm }) {
+export function PlacePanel({ place, check, warm }: { place: Place; check(): void; warm: Warm }) {
   const ideas = views.filter((v) => v.place === place.id),
     within = inside(place.id),
-    up = place.in && placeById.get(place.in)
+    // places that sit right there on the map, and things kept on a bench of their own
+    [deeper, benches] = [within.filter((p) => !p.quiet), within.filter((p) => p.quiet)],
+    parent = place.in ? placeById.get(place.in) : undefined,
+    up = parent?.levels.length ? parent : undefined,
+    out: Step | undefined = up && {
+      href: up.id === 'cell' ? '/' : pathOf.place(up.id),
+      does: 'Zoom out',
+      name: up.name,
+    }
   return (
-    <Card
-      id={place.id}
-      title={place.name}
-      sub={
-        <>
-          {across(place)}
-          {up && !!up.levels.length && (
-            <>
-              , in the <Link href={pathOf.place(up.id)}>{lower(up.name)}</Link>
-            </>
-          )}
-        </>
-      }
-      targets={[`place:${place.id}`]}
-      act={act}
-      tabs={[
-        [
-          'Overview',
-          <>
-            <p className="lead">{place.about}</p>
-            {!!within.length && (
-              <section>
-                <h2>Go inside</h2>
-                <Rows list={within} warm={warm} />
-              </section>
-            )}
-            {!!ideas.length && (
-              <section>
-                <h2>Ideas shown here</h2>
-                <Cards list={ideas} warm={warm} />
-              </section>
-            )}
-          </>,
-        ],
-        [
-          'Sources',
-          <>
-            <p className="lead">Where the shape comes from.</p>
-            {place.sources.map((s) => (
-              <SourceLine key={s.type + s.id + s.locator} source={s} />
-            ))}
-            <p className="fine">
-              <State target={`place:${place.id}`} />
-            </p>
-          </>,
-        ],
-      ]}
-    />
+    <div className="page">
+      <Back href={out?.href ?? '/'} to={up?.name ?? 'All topics'}>
+        <Share />
+      </Back>
+      <h1>{place.name}</h1>
+      <p className="sub">{across(place)}</p>
+      <Trust targets={[`place:${place.id}`]} check={check} />
+      <p className="lead">{place.about}</p>
+      {!!deeper.length && (
+        <section>
+          <h2>Inside</h2>
+          <Rows list={deeper} warm={warm} />
+        </section>
+      )}
+      {!!ideas.length && (
+        <section>
+          <h2>Ideas shown here</h2>
+          <Ideas list={ideas} warm={warm} />
+        </section>
+      )}
+      {!!benches.length && (
+        <section>
+          <h2>Up close</h2>
+          <Rows list={benches} warm={warm} />
+        </section>
+      )}
+      <section>
+        <h2>Where the shape comes from</h2>
+        {place.sources.map((s) => (
+          <SourceLine key={s.type + s.id + s.locator} source={s} />
+        ))}
+      </section>
+      <Steps
+        zoom={!!deeper.length}
+        back={out}
+        on={
+          deeper[0]
+            ? {
+                href: pathOf.place(deeper[0].id),
+                does: 'Zoom in',
+                name: deeper[0].name,
+                warm: () => warm(deeper[0].id),
+              }
+            : ideas[0] && { href: pathOf.view(ideas[0]), does: 'See an idea', name: ideas[0].title }
+        }
+      />
+    </div>
   )
 }

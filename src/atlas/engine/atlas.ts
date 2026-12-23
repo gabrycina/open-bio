@@ -36,7 +36,7 @@ interface Tile {
   group?: THREE.Group
   actors: Actor[]
   show: { value: number }
-  /** the parts only the detailed style shows, if it has any */
+  /** small parts that arrive after the rest, if it has any */
   fine?: { state: 'none' | 'asked' | 'ready'; show: number }
   lastUsed: number
 }
@@ -77,9 +77,6 @@ export class Atlas {
   /** how far the camera steps back so the subject fits the free part of the window */
   private fit = 1
   private span = 1.2
-  /** 0: the simple map. 1: every detail. Moves smoothly between the two. */
-  private detail = 0
-  private wantDetail = 0
   story = 0
   playing = false
   private rewinding = false
@@ -90,17 +87,17 @@ export class Atlas {
   private awake = 0
   private fading = false
   over?: string
+  /** somebody is going in, and has not stopped yet */
+  private inward = false
   /** true from arrival until somebody turns, slides or zooms */
   private untouched = true
 
   constructor(
     private renderer: THREE.WebGLRenderer,
     private calm: boolean,
-    detail = false,
     /** called when something arrived that the resting map should show */
     private arrived: () => void = () => {},
   ) {
-    this.detail = this.wantDetail = detail ? 1 : 0
     this.paper = new Screen(renderer)
     for (const spot of spots.values()) {
       const group = new THREE.Group()
@@ -206,14 +203,11 @@ export class Atlas {
     this.pause()
     this.story = clamp(at)
   }
-  setDetail(on: boolean) {
-    this.wantDetail = on ? 1 : 0
-    if (this.calm) this.detail = this.wantDetail
-  }
   setPins(pins: Pin[]) {
     this.pins = pins
   }
   private hands() {
+    this.inward = false
     if (this.flight) {
       if (this.stage !== this.flight.to.place) this.enter(this.flight.to)
       this.flight = null
@@ -263,6 +257,17 @@ export class Atlas {
       aim.c.lerp(p, 1 - (h / aim.h) ** (1 + 3 * pull))
     }
     aim.h = h
+    this.inward = amount > 0
+  }
+  /** Between a thing and what is inside it lies a lot of nothing. Somebody who stops there on
+   *  the way in is taken the rest of the way: this names where to. */
+  bound(): string | undefined {
+    if (!this.inward || this.aim || this.flight) return
+    this.inward = false
+    const room = this.sites.get(this.around(this.cam.c, this.cam.h / this.fit))!,
+      next = this.nearestInside(room, 0, 0),
+      H = this.size.height
+    if (room.size > H * 2 && next?.seen && next.size > H * 0.03) return next.place.id
   }
   private nearestInside(room: Site, px: number, py: number) {
     let best: Site | undefined,
@@ -471,7 +476,7 @@ export class Atlas {
         if (on) t.show.value = Math.min(1, t.show.value + rate)
         else if (full || best < 0) t.show.value = Math.max(0, t.show.value - rate)
         if (t.show.value !== was) this.fading = true
-        if (on && t.fine && this.wantDetail) {
+        if (on && t.fine) {
           wanted++
           if (t.fine.state === 'none') this.loadFine(t)
           else if (t.fine.state === 'ready') {
@@ -493,8 +498,10 @@ export class Atlas {
           for (const a of t.actors) {
             a.tell(story)
             if (!a.part.look.fine) continue
-            a.uniforms.uShow.value = t.show.value * this.detail * t.fine!.show
-            a.mesh.visible = this.detail > 0
+            // from close by, a crowd of tiny things only hides what somebody came to see
+            const clear = a.part.look.crowd ? smooth(0.78, 0.52, s.size / H) : 1
+            a.uniforms.uShow.value = t.show.value * t.fine!.show * clear
+            a.mesh.visible = clear > 0
           }
         }
       })
@@ -632,40 +639,19 @@ export class Atlas {
   }
   /** Draws the next moment. Once nothing changes any more, `rest` says that this picture stands. */
   frame(dt: number) {
-    const step = dt / 0.35
     this.age += dt
     if (!this.calm) this.clock += dt * Math.max(0, this.awake / REST)
     this.air.uTime.value = this.clock
-    this.detail += clamp(this.wantDetail - this.detail, -step, step)
-    this.air.uPlain.value = 1 - this.detail
     this.move(dt)
     const loaded = this.place(dt)
     if (Math.floor(this.age / 5) !== Math.floor((this.age - dt) / 5)) this.tidy()
-    if (
-      this.flight ||
-      this.aim ||
-      this.playing ||
-      this.rewinding ||
-      this.fading ||
-      this.detail !== this.wantDetail
-    )
-      this.wake()
+    if (this.flight || this.aim || this.playing || this.rewinding || this.fading) this.wake()
     else this.awake -= dt
     const rest = this.awake <= 0
     this.lens.quaternion.copy(this.cam.q)
     this.lens.position.copy(Z).applyQuaternion(this.cam.q)
     this.lens.updateMatrixWorld()
-    this.paper.draw(
-      {
-        scene: this.scene,
-        aperture: 0.007 * this.detail,
-        focus: 0.34,
-        ao: 0.4 + 0.35 * this.detail,
-        ink: 0.62 - 0.26 * this.detail,
-      },
-      this.lens,
-      !rest,
-    )
+    this.paper.draw(this.scene, this.lens, !rest)
     return { ...this.report(), loaded, rest }
   }
   report() {
@@ -679,6 +665,7 @@ export class Atlas {
       playing: this.playing || this.rewinding,
       over: this.over,
       still: this.still(),
+      touched: !this.untouched,
     }
   }
   /** The ready-made picture that shows exactly this, if the camera stands where it was taken. */
