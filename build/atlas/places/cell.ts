@@ -2,7 +2,7 @@
 import { HUE } from '../../../src/atlas/palette'
 import * as THREE from 'three'
 import type { BufferGeometry, Vector3 } from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {
   Tubes,
   meshSDF,
@@ -243,12 +243,19 @@ export function nucleus() {
   }
 }
 
+/** Triangles share their corners, so that the light runs smoothly over them. */
+const welded = (g: BufferGeometry) => {
+  g.deleteAttribute('normal')
+  g.deleteAttribute('uv')
+  return mergeVertices(g, 1e-5)
+}
+
 export function golgi() {
   const r = rng(31),
     sheets: BufferGeometry[] = [],
     v = V()
   for (let i = 0; i < 6; i++) {
-    const g = new THREE.IcosahedronGeometry(1, 14),
+    const g = welded(new THREE.IcosahedronGeometry(1, 14)),
       p = g.attributes.position,
       s = V(1.5 - Math.abs(i - 2) * 0.16, 0.082, 0.66 - Math.abs(i - 2.5) * 0.06),
       o = V((r() - 0.5) * 0.2, i * 0.27 - 0.65, (r() - 0.5) * 0.2)

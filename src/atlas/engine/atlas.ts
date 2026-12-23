@@ -3,14 +3,14 @@
 import * as THREE from 'three'
 import type { Quaternion, Vector3 } from 'three'
 import { V, clamp, smooth } from '../../engine/geometry'
-import { Pipeline } from '../../engine/pipeline'
 import { HUE } from '../palette'
 import { pathTo } from '../places'
 import type { Level } from '../types'
 import { viewById } from '../views'
-import { makeAir, PAPER } from './dress'
+import { makeAir } from './dress'
 import type { Goal, Pin, Size, Tag } from './messages'
-import { fetchPack, makeActor, type Actor } from './pack'
+import { fetchPack, makeActor, packUrl, type Actor, type Pack } from './pack'
+import { Screen } from './screen'
 import {
   TAN,
   cameraFor,
@@ -26,6 +26,8 @@ import {
 const MIN_HEIGHT = 7e-10,
   MAX_HEIGHT = 1.1e-3,
   FADE = 0.22, // seconds
+  /** after the last movement: time for notes to settle and drifting things to slow down */
+  REST = 0.7,
   AT_ONCE = 4 // downloads
 
 interface Tile {
@@ -34,6 +36,8 @@ interface Tile {
   group?: THREE.Group
   actors: Actor[]
   show: { value: number }
+  /** the parts only the detailed style shows, if it has any */
+  fine?: { state: 'none' | 'asked' | 'ready'; show: number }
   lastUsed: number
 }
 interface Site extends Spot {
@@ -54,7 +58,7 @@ const X = V(1, 0, 0),
 export class Atlas {
   private scene = new THREE.Scene()
   private lens = new THREE.PerspectiveCamera(32, 1, 0.05, 9)
-  private pipe: Pipeline
+  private paper: Screen
   private air = makeAir()
   private sites = new Map<string, Site>()
   private cam: Camera = cameraFor('cell')
@@ -79,21 +83,23 @@ export class Atlas {
   story = 0
   playing = false
   private rewinding = false
+  /** drives what drifts by itself, and stands still when the map rests */
   private clock = 0
+  private age = 0
+  /** seconds until the map rests */
+  private awake = 0
+  private fading = false
   over?: string
 
   constructor(
     private renderer: THREE.WebGLRenderer,
     private calm: boolean,
     detail = false,
+    /** called when something arrived that the resting map should show */
+    private arrived: () => void = () => {},
   ) {
     this.detail = this.wantDetail = detail ? 1 : 0
-    this.pipe = new Pipeline(renderer, 1)
-    const U = this.pipe.comp.uniforms
-    U.uBg0.value.set(PAPER[0])
-    U.uBg1.value.set(PAPER[1])
-    U.uPop.value = 1
-    U.uWhite.value = 1
+    this.paper = new Screen(renderer)
     for (const spot of spots.values()) {
       const group = new THREE.Group()
       group.matrixAutoUpdate = false
@@ -106,6 +112,7 @@ export class Atlas {
           state: 'none',
           actors: [],
           show: { value: 0 },
+          fine: packUrl(level.pack + '-fine') ? { state: 'none', show: 0 } : undefined,
           lastUsed: 0,
         })),
         size: 0,
@@ -295,8 +302,7 @@ export class Atlas {
     fetchPack(t.level.pack)
       .then(async (pack) => {
         const group = new THREE.Group()
-        t.actors = pack.header.parts.map((part) => makeActor(pack, part, this.air, t.show))
-        group.add(...t.actors.map((a) => a.mesh))
+        t.actors = this.cast(pack, group, t.show)
         group.matrixAutoUpdate = false
         await this.renderer.compileAsync(group, this.lens, this.scene)
         t.group = group
@@ -304,9 +310,45 @@ export class Atlas {
       })
       .catch(() => {
         t.state = 'failed'
-        setTimeout(() => (t.state = 'none'), 4000)
+        setTimeout(() => {
+          t.state = 'none'
+          this.arrived()
+        }, 4000)
       })
-      .finally(() => this.loading--)
+      .finally(() => {
+        this.loading--
+        this.arrived()
+      })
+  }
+  private cast(pack: Pack, group: THREE.Group, show: { value: number }) {
+    const actors = pack.header.parts.map((part) => makeActor(pack, part, this.air, show))
+    group.add(...actors.map((a) => a.mesh))
+    return actors
+  }
+  private loadFine(t: Tile) {
+    const fine = t.fine!,
+      { group } = t
+    if (fine.state !== 'none' || !group || this.loading >= AT_ONCE) return
+    fine.state = 'asked'
+    this.loading++
+    fetchPack(t.level.pack + '-fine')
+      .then(async (pack) => {
+        const extra = new THREE.Group(),
+          actors = this.cast(pack, extra, { value: 0 })
+        await this.renderer.compileAsync(extra, this.lens, this.scene)
+        if (t.group !== group) return // cleared away in the meantime
+        group.add(...extra.children)
+        t.actors.push(...actors)
+        fine.state = 'ready'
+      })
+      .catch(() => {
+        // it is only decoration: try again the next time the map moves
+        fine.state = 'none'
+      })
+      .finally(() => {
+        this.loading--
+        this.arrived()
+      })
   }
   warm(id: string) {
     const s = this.sites.get(id)!,
@@ -317,7 +359,7 @@ export class Atlas {
   private tidy() {
     for (const s of this.sites.values())
       s.tiles.forEach((t, i) => {
-        if (!i || t.state !== 'ready' || t.show.value > 0 || this.clock - t.lastUsed < 45) return
+        if (!i || t.state !== 'ready' || t.show.value > 0 || this.age - t.lastUsed < 45) return
         t.actors.forEach((a) => {
           a.mesh.geometry.dispose()
           ;(a.mesh.material as THREE.Material).dispose()
@@ -325,20 +367,21 @@ export class Atlas {
         t.actors = []
         t.group = undefined
         t.state = 'none'
+        if (t.fine) t.fine = { state: 'none', show: 0 }
       })
   }
 
   // ---- one frame --------------------------------------------------------------
-  resize(size: Size, scale: number) {
+  /** share: how much of the full size is drawn, in each direction, while things move */
+  resize(size: Size, share: number) {
     const first = this.size.width === 1
     this.size = size
-    const w = Math.max(2, Math.round(size.width * size.ratio * scale)),
-      h = Math.max(2, Math.round(size.height * size.ratio * scale)),
+    const w = Math.max(2, Math.round(size.width * size.ratio)),
+      h = Math.max(2, Math.round(size.height * size.ratio)),
       fit = this.room()
     if (!first) this.cam.h *= fit / this.fit
     this.fit = fit
-    this.renderer.setSize(w, h, false)
-    this.pipe.resize(w, h)
+    this.paper.resize(w, h, share)
     this.lens.aspect = w / h
     this.lens.updateProjectionMatrix()
     // the subject sits in the middle of the part no panel covers
@@ -391,6 +434,7 @@ export class Atlas {
       rate = dt / FADE
     let wanted = 0,
       have = 0
+    this.fading = false
     for (const s of this.sites.values()) {
       s.rel.copy(s.p).sub(c).divideScalar(D).applyQuaternion(back)
       s.away = 1 - s.rel.z
@@ -417,21 +461,34 @@ export class Atlas {
       while (best > 0 && s.tiles[best].state !== 'ready') best--
       const full = best >= 0 && s.tiles[best].show.value >= 1
       s.tiles.forEach((t, i) => {
-        const on = i === best
+        const on = i === best,
+          was = t.show.value
         if (on) t.show.value = Math.min(1, t.show.value + rate)
         else if (full || best < 0) t.show.value = Math.max(0, t.show.value - rate)
+        if (t.show.value !== was) this.fading = true
+        if (on && t.fine && this.wantDetail) {
+          wanted++
+          if (t.fine.state === 'none') this.loadFine(t)
+          else if (t.fine.state === 'ready') {
+            have++
+            if (t.fine.show < 1) {
+              t.fine.show = Math.min(1, t.fine.show + rate)
+              this.fading = true
+            }
+          }
+        }
         const draw = !!t.group && t.show.value > 0
         if (t.group) {
           if (draw && t.group.parent !== s.group) s.group.add(t.group)
           else if (!draw && t.group.parent) s.group.remove(t.group)
         }
         if (draw) {
-          t.lastUsed = this.clock
+          t.lastUsed = this.age
           const story = s.place.id === this.stage ? this.story : (s.place.rest ?? 0)
           for (const a of t.actors) {
             a.tell(story)
             if (!a.part.look.fine) continue
-            a.uniforms.uShow.value = t.show.value * this.detail
+            a.uniforms.uShow.value = t.show.value * this.detail * t.fine!.show
             a.mesh.visible = this.detail > 0
           }
         }
@@ -564,20 +621,36 @@ export class Atlas {
     return best
   }
 
+  /** Something is about to change: draw until it has. */
+  wake() {
+    this.awake = REST
+  }
+  /** Draws the next moment. Once nothing changes any more, `rest` says that this picture stands. */
   frame(dt: number) {
-    this.clock += dt
-    this.air.uTime.value = this.clock
     const step = dt / 0.35
+    this.age += dt
+    if (!this.calm) this.clock += dt * Math.max(0, this.awake / REST)
+    this.air.uTime.value = this.clock
     this.detail += clamp(this.wantDetail - this.detail, -step, step)
     this.air.uPlain.value = 1 - this.detail
     this.move(dt)
     const loaded = this.place(dt)
-    if (Math.floor(this.clock / 5) !== Math.floor((this.clock - dt) / 5)) this.tidy()
+    if (Math.floor(this.age / 5) !== Math.floor((this.age - dt) / 5)) this.tidy()
+    if (
+      this.flight ||
+      this.aim ||
+      this.playing ||
+      this.rewinding ||
+      this.fading ||
+      this.detail !== this.wantDetail
+    )
+      this.wake()
+    else this.awake -= dt
+    const rest = this.awake <= 0
     this.lens.quaternion.copy(this.cam.q)
     this.lens.position.copy(Z).applyQuaternion(this.cam.q)
     this.lens.updateMatrixWorld()
-    this.pipe.draw(
-      0,
+    this.paper.draw(
       {
         scene: this.scene,
         aperture: 0.007 * this.detail,
@@ -586,10 +659,11 @@ export class Atlas {
         ink: 0.62 - 0.26 * this.detail,
       },
       this.lens,
-      1,
-      0,
+      !rest,
     )
-    this.pipe.composite(0)
+    return { ...this.report(), loaded, rest }
+  }
+  report() {
     this.over = this.pointer ? this.pick(...this.pointer)?.place.id : undefined
     return {
       tags: this.tags(),
@@ -599,7 +673,6 @@ export class Atlas {
       story: this.story,
       playing: this.playing || this.rewinding,
       over: this.over,
-      loaded,
     }
   }
   /** Everything needed for the first picture. */

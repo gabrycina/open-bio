@@ -3,7 +3,10 @@ import { describe, expect, test } from 'vitest'
 import * as THREE from 'three'
 import { AREAS, slug } from '../src/atlas/topics'
 import map from '../curriculum/mit-7016-map.json'
+import { readdirSync } from 'node:fs'
 import { packPrints } from '../build/catalog-plugin'
+import minis from '../src/atlas/minis.json'
+import { ARRAYS, squeeze, unsqueeze } from '../src/atlas/packing'
 import { makeChecks } from '../src/atlas/content'
 import { cameraFor, makeFlight, pointIn, spotOf } from '../src/atlas/engine/space'
 import { pathTo, placeById, places } from '../src/atlas/places'
@@ -57,6 +60,30 @@ describe('places', () => {
     const used = new Set(places.flatMap((p) => p.levels.map((l) => l.pack)))
     expect(Object.keys(prints).filter((k) => !used.has(k))).toEqual([])
   })
+})
+
+test('every picture is there in all three sizes', () => {
+  const large = readdirSync('src/atlas/thumbs').sort(),
+    ids = large.map((f) => f.replace('.webp', '')).sort()
+  expect(readdirSync('src/atlas/tiles').sort(), 'run npm run thumbs').toEqual(large)
+  expect(minis, 'run npm run thumbs').toEqual(ids)
+  for (const id of [...views.map((v) => v.id), ...places.filter((p) => p.levels.length).map((p) => p.id)])
+    expect(ids, 'run npm run thumbs').toContain(id)
+})
+
+test('numbers come back as they went in', () => {
+  const r = (n: number) => Array.from({ length: n }, (_, i) => Math.imul(i + 1, 2654435761))
+  for (const [type, size] of [
+    ['Int16', 4],
+    ['Int8', 4],
+    ['Uint8', 4],
+    ['Uint16', 1],
+    ['Uint32', 1],
+  ] as const) {
+    const a = ARRAYS[type].from([...r(396), 0, 32767, -32768, 65535]),
+      bytes = squeeze(a, size)
+    expect(unsqueeze(bytes, 0, { type, size, offset: 0, length: a.length })).toEqual(a)
+  }
 })
 
 test('drawings use only the colors of the palette', () => {

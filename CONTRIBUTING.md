@@ -1,12 +1,31 @@
 # Contributing
 
-> **New drawings are on hold.** The way to add to the map is still settling, and work started today might have to be redone. It will be written down here once it holds.
+Most of the map is still empty, and every open idea can be yours. [The topics](https://openbiology.vercel.app/topics) show how far each one is:
 
-What helps today, with no code:
+- a solid check: drawn, and checked by an expert
+- a ring with a dot: on the map, but no expert has looked at it yet
+- a dashed circle: open, nobody has drawn it
+
+## Draw an idea
+
+1. **Take it.** Press "Draw it" next to an open idea. That opens an issue, so that two people never draw the same thing. If nothing happens for 14 days, it is open again.
+2. **Set up.** You need Node 24 or newer and Chrome.
+
+   ```bash
+   git clone https://github.com/gabrycina/open-bio && cd open-bio
+   npm install
+   npm run dev
+   ```
+
+3. **Draw it.** [AGENTS.md](AGENTS.md#adding-an-idea) has the steps. It is written for coding agents and works just as well for people. You do not need an agent, and you may use any.
+4. **Look at it.** `npm run look -- <idea>` saves pictures. Open every one of them. This is where good drawings are made.
+5. **Open a pull request.** A draft early is great. Run `npm run check` first.
+
+## Help without code
 
 - **Check facts.** If you know the science, start with [BIO_REVIEW.md](BIO_REVIEW.md). One answer already helps.
 - **Report a problem.** Open an issue and paste the address of the page you were on.
-- **Suggest an idea.** Tell us what you wish you could see. The [topics](https://openbiology.vercel.app/topics) list what we already want to draw.
+- **Suggest an idea** that is not on the list.
 
 ## Sources
 

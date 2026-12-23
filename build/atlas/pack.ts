@@ -1,10 +1,12 @@
 // Writes packs: small binary files that go to the graphics chip almost unchanged. Positions
 // are stored as 16-bit numbers inside a box, so an atom costs 12 bytes and a lipid 20.
+import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import * as THREE from 'three'
 import type { BufferGeometry, Quaternion, Vector3 } from 'three'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { ArrayName, Look, Part, Slab } from '../../src/atlas/types'
+import { ARRAYS, squeeze, type Numbers } from '../../src/atlas/packing'
 import { HUE } from '../../src/atlas/palette'
 
 export interface Item {
@@ -32,24 +34,12 @@ function shared(g: BufferGeometry) {
 
 export class Pack {
   private parts: Part[] = []
-  private chunks: Uint8Array[] = []
-  private size = 0
+  private numbers = new Map<Slab, Numbers>()
 
   private slab(type: ArrayName, size: number, data: ArrayLike<number>): Slab {
-    const make = {
-        Int16: Int16Array,
-        Int8: Int8Array,
-        Uint8: Uint8Array,
-        Uint16: Uint16Array,
-        Uint32: Uint32Array,
-        Float32: Float32Array,
-      }[type],
-      a = make.from(data),
-      bytes = new Uint8Array(Math.ceil(a.byteLength / 4) * 4)
-    bytes.set(new Uint8Array(a.buffer, a.byteOffset, a.byteLength))
-    const out = { type, size, offset: this.size, length: a.length }
-    this.chunks.push(bytes)
-    this.size += bytes.length
+    const a = ARRAYS[type].from(data),
+      out = { type, size, offset: 0, length: a.length }
+    this.numbers.set(out, a)
     return out
   }
   private box(points: Iterable<Vector3>): Part['box'] {
@@ -280,18 +270,39 @@ export class Pack {
     return this
   }
 
-  bytes() {
-    const head = new TextEncoder().encode(JSON.stringify({ parts: this.parts })),
-      start = Math.ceil((8 + head.length) / 4) * 4,
-      out = new Uint8Array(start + this.size)
-    out.set(new TextEncoder().encode('OBP1'))
+  get fine() {
+    return this.parts.some((p) => p.look.fine)
+  }
+  /** What only the detailed style shows goes in a file of its own, so the simple map never waits for it. */
+  bytes(fine = false) {
+    const chunks = new Map<string, { at: number; bytes: Uint8Array }>()
+    let size = 0
+    const parts = this.parts
+        .filter((p) => !!p.look.fine === fine)
+        .map((p) => ({
+          ...p,
+          slabs: Object.fromEntries(
+            Object.entries(p.slabs).map(([name, list]) => [
+              name,
+              list.map((s) => {
+                const bytes = squeeze(this.numbers.get(s)!, s.size),
+                  // the front and the back of a membrane are the same points: store them once
+                  key = s.type + s.size + createHash('sha1').update(bytes).digest('hex')
+                if (!chunks.has(key)) {
+                  chunks.set(key, { at: size, bytes })
+                  size += bytes.length
+                }
+                return { ...s, offset: chunks.get(key)!.at }
+              }),
+            ]),
+          ),
+        })),
+      head = new TextEncoder().encode(JSON.stringify({ parts })),
+      out = new Uint8Array(8 + head.length + size)
+    out.set(new TextEncoder().encode('OBP2'))
     new DataView(out.buffer).setUint32(4, head.length, true)
     out.set(head, 8)
-    let at = start
-    for (const c of this.chunks) {
-      out.set(c, at)
-      at += c.length
-    }
+    for (const { at, bytes } of chunks.values()) out.set(bytes, 8 + head.length + at)
     return gzipSync(out, { level: 9 })
   }
 }

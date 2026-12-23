@@ -8,7 +8,7 @@ An online map does not hold one giant picture. It holds places with exact positi
 
 - A **place** is somewhere you can go: a cell, a ribosome, a base pair. It has a position inside its parent, a true size, and one or more drawings, from rough to fine. Which one is on screen depends only on how large it looks.
 - A **view** is one idea, shown at a place: a camera position, notes, claims with sources, and what the picture simplifies. Something that happens over time has a story from 0 to 1 that can be played or dragged.
-- A **pack** is a drawing, worked out ahead of time and stored as a small binary file that goes to the graphics chip almost unchanged. Nothing is modelled in the browser, so opening a place is a download and nothing else.
+- A **pack** is a drawing, worked out ahead of time and stored as a small binary file. Nothing is modelled in the browser, so opening a place is a download and nothing else.
 
 Not every idea is a zoom. Of the 173 on our list, 78 are processes, 36 are data, 27 are comparisons, 26 are places to look at, and 6 are about how sizes connect. The `kind` of a view says which.
 
@@ -17,6 +17,13 @@ Not every idea is a zoom. Of the 173 on our list, 78 are processes, 36 are data,
 The **simple** map is the default: matte shapes, clear outlines, few things, and names on top. The **detailed** one adds light, texture and crowding. The switch is in the corner, like the satellite view of an online map. Both draw the same packs. A part marked `fine: true` is left out of the simple style, so mark whatever is atmosphere and keep whatever carries the idea. `signs` on a place are the printed names of its parts.
 
 Names are printed straight on the picture, as on a paper map: no cards. `tone` tints a name like the thing it names, or makes it white on something dark. A large thing carries its name, a smaller one has it just below, and one too small to see gets a dot. If the centre of a place is busy, give `label` a calmer point.
+
+## What keeps it fast
+
+- **At rest it does nothing.** When nothing moves, no frames are drawn. If you add something that changes the picture, call `wake()`, or it will not show.
+- **Fewer pixels in motion, all of them at rest.** `src/atlas/engine/screen.ts` does this. The simple style is one pass; blur exists only in the detailed one.
+- **Nobody waits for what they do not see.** `fine` parts have a file of their own. Lists take their pictures from one shared sheet (`minis.webp`), tiles from `tiles/`, and only an open card loads the large one. All three come from `npm run thumbs`.
+- **Few triangles.** Round things are `balls`, two triangles each. A copy that is 60 pixels wide does not need 10,000. Check a new drawing with `npm run bake`, which prints its size.
 
 Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one color wherever it appears.
 

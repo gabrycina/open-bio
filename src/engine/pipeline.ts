@@ -7,10 +7,10 @@ import type { Stage } from './zoom'
 const QUAD_VERT = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`
 
 // contact shading + thin ink contours, both read from the depth buffer
-const INK_FRAG = /* glsl */ `
-varying vec2 vUv; uniform sampler2D tC,tD; uniform vec2 uRes; uniform float uNear,uFar,uDist,uAO,uInk; uniform vec3 uInkColor; uniform vec2 uFade;
+export const INK = /* glsl */ `
+uniform sampler2D tC,tD; uniform vec2 uRes; uniform float uNear,uFar,uDist,uAO,uInk; uniform vec3 uInkColor; uniform vec2 uFade;
 float Z(vec2 uv){ float d=texture2D(tD,uv).x; return uNear*uFar/(uFar-d*(uFar-uNear))/uDist; }
-void main(){
+vec4 inked(){
   vec4 c=texture2D(tC,vUv);
   float d0=texture2D(tD,vUv).x;
   if(d0<.99999){
@@ -34,11 +34,24 @@ void main(){
     c.rgb=mix(c.rgb,uInkColor*c.a,ink);
     c*=1.-smoothstep(uFade.x,uFade.y,z); // distance dissolves into the paper, never into silhouettes
   }
-  gl_FragColor=c;
+  return c;
+}`
+const INK_FRAG = `varying vec2 vUv; ${INK} void main(){ gl_FragColor=inked(); }`
+
+/** Light to screen colors: a little extra color, soft highlights, white kept white. */
+export const FINISH = /* glsl */ `
+uniform float uPop,uWhite;
+vec4 finish(vec3 col,vec2 q){
+  float lum=dot(col,vec3(.2126,.7152,.0722)); col=mix(vec3(lum),col,uPop);
+  vec3 x=max(col,0.); col=mix(x,1.-exp(-(x-.9)/.1)*.1,step(.9,x));
+  col*=mix(1.-.04*smoothstep(.55,1.15,length(q)),1.0382,uWhite); // undoes the curve above, so white is white
+  col=mix(col*12.92,1.055*pow(max(col,1e-5),vec3(1./2.4))-.055,step(.0031308,col));
+  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
+  return vec4(col,1.);
 }`
 
-const COMP_FRAG = /* glsl */ `
-varying vec2 vUv; uniform vec2 uRes; uniform vec3 uBg0,uBg1; uniform float uMix,uTime,uSpread,uPop,uWhite; uniform vec2 uIris,uHaze; uniform vec3 uHazeUp,uHazeDown;
+const COMP_FRAG = /* glsl */ `${FINISH}
+varying vec2 vUv; uniform vec2 uRes; uniform vec3 uBg0,uBg1; uniform float uMix,uTime,uSpread; uniform vec2 uIris,uHaze; uniform vec3 uHazeUp,uHazeDown;
 uniform sampler2D tA,tB,tDA,tDB; uniform vec4 uCamA,uCamB; /* near far dist */ uniform vec4 uDofA,uDofB; /* aperture, range, veil, on */
 float coc(sampler2D t,vec2 uv,vec4 cam,vec4 dof,out float z){
   float d=texture2D(t,uv).x; float c=0.; z=99.;
@@ -70,15 +83,10 @@ void main(){
   if(m>.001) B=gather(tB,tDB,uCamB,uDofB);
   vec4 S=mix(A,B,m);
   vec3 col=bg*(1.-clamp(S.a,0.,1.))+S.rgb;
-  float lum=dot(col,vec3(.2126,.7152,.0722)); col=mix(vec3(lum),col,uPop);
-  vec3 x=max(col,0.); col=mix(x,1.-exp(-(x-.9)/.1)*.1,step(.9,x));
-  col*=mix(1.-.04*smoothstep(.55,1.15,length(q)),1.0382,uWhite); // undoes the curve above, so white is white
-  col=mix(col*12.92,1.055*pow(max(col,1e-5),vec3(1./2.4))-.055,step(.0031308,col));
-  col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=finish(col,q);
 }`
 
-const pass = (fragmentShader: string, uniforms: Record<string, unknown>) =>
+export const screenPass = (fragmentShader: string, uniforms: Record<string, unknown>) =>
   new THREE.ShaderMaterial({
     vertexShader: QUAD_VERT,
     fragmentShader,
@@ -107,7 +115,7 @@ export class Pipeline {
     private count: 1 | 2 = 2,
   ) {
     this.quad.frustumCulled = false
-    this.inkMat = pass(INK_FRAG, {
+    this.inkMat = screenPass(INK_FRAG, {
       tC: null,
       tD: null,
       uRes: new THREE.Vector2(),
@@ -119,7 +127,7 @@ export class Pipeline {
       uInkColor: new THREE.Color('#3b2140'),
       uFade: new THREE.Vector2(90, 99),
     })
-    this.comp = pass(COMP_FRAG, {
+    this.comp = screenPass(COMP_FRAG, {
       uRes: new THREE.Vector2(),
       uBg0: new THREE.Color(),
       uBg1: new THREE.Color(),
@@ -145,11 +153,7 @@ export class Pipeline {
   // Rebuilt rather than resized: resizing in place can leave a depth texture at the
   // old size, which makes the framebuffer incomplete and the scale render blank.
   resize(w: number, h: number) {
-    this.slots.forEach((s) => {
-      s.raw.depthTexture?.dispose()
-      s.raw.dispose()
-      s.ink.dispose()
-    })
+    this.dispose()
     this.slots = Array.from({ length: this.count }, () => ({
       raw: new THREE.WebGLRenderTarget(w, h, {
         type: THREE.HalfFloatType,
@@ -200,8 +204,16 @@ export class Pipeline {
     c['uCam' + k].value.set(camera.near, camera.far, dist, 0)
     c['uDof' + k].value.set(stage.aperture ?? 0.01, stage.focus ?? 0.25, veil, 1)
   }
-  composite(mix: number) {
+  composite(mix: number, onto: THREE.WebGLRenderTarget | null = null) {
     this.comp.uniforms.uMix.value = mix
-    this.pass(this.comp, null)
+    this.pass(this.comp, onto)
+  }
+  dispose() {
+    this.slots.forEach((s) => {
+      s.raw.depthTexture?.dispose()
+      s.raw.dispose()
+      s.ink.dispose()
+    })
+    this.slots = []
   }
 }

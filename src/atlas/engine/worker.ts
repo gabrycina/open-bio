@@ -3,54 +3,70 @@ import * as THREE from 'three'
 import { Atlas } from './atlas'
 import type { Command, Size, Update } from './messages'
 
+type Frame = Extract<Update, { type: 'frame' }>
 const send = (u: Update) => postMessage(u)
 let atlas: Atlas | undefined,
   size: Size,
-  scale = 1,
+  /** how much of the full sharpness is drawn, in each direction, while things move */
+  share = 1,
   visible = true,
   running = false,
+  shown: Frame | undefined,
   last = 0,
   slow = 0,
   settled = 0
 const waiting: Command[] = []
 
 function tick(now: number) {
-  if (!visible) {
-    running = false
-    return
-  }
-  requestAnimationFrame(tick)
   // the first frame can be stamped a moment before run() was called
   const ms = Math.max(0, now - last)
   last = now
-  send({ type: 'frame', ...atlas!.frame(Math.min(0.05, ms / 1000)), ms })
-  // a machine that cannot keep up gets fewer pixels, never fewer frames
-  if (++settled > 40 && ms < 250) {
+  shown = { type: 'frame', ...atlas!.frame(Math.min(0.05, ms / 1000)), ms }
+  send(shown)
+  // A map that nobody touches costs nothing.
+  running = visible && !shown.rest
+  if (!running) return
+  requestAnimationFrame(tick)
+  // a machine that cannot keep up gets fewer pixels while moving, never fewer frames
+  if (++settled > 20 && ms < 250) {
     slow = ms > 21 ? slow + 1 : Math.max(0, slow - 0.4)
-    if (slow > 14 && size.ratio * scale > 0.75) {
-      scale *= 0.85
+    if (slow > 10 && size.ratio * share > 0.6) {
+      share *= 0.8
       slow = settled = 0
-      atlas!.resize(size, scale)
+      atlas!.resize(size, share)
     }
   }
 }
 function run() {
-  if (running) return
+  atlas?.wake()
+  if (running || !visible || !atlas) return
   running = true
+  settled = 0
   last = performance.now()
   requestAnimationFrame(tick)
 }
 function handle(c: Command) {
   if (c.type === 'visible') {
     visible = c.on
-    if (visible && atlas) run()
+    run()
   } else if (!atlas) waiting.push(c)
-  else if (c.type === 'size') atlas.resize((size = c.size), scale)
+  else if (c.type === 'point') {
+    atlas.point(c.x, c.y)
+    // a resting map stays at rest: only the page needs to know what is under the pointer
+    if (running || !shown) return
+    const now = atlas.report()
+    if (now.over !== shown.over) send((shown = { ...shown, ...now }))
+  } else {
+    act(atlas, c)
+    run()
+  }
+}
+function act(atlas: Atlas, c: Command) {
+  if (c.type === 'size') atlas.resize((size = c.size), share)
   else if (c.type === 'fly') c.quick ? atlas.jump(c) : atlas.fly(c)
   else if (c.type === 'orbit') atlas.orbit(c.x, c.y)
   else if (c.type === 'pan') atlas.pan(c.x, c.y)
   else if (c.type === 'zoom') atlas.zoom(c.amount, c.x, c.y)
-  else if (c.type === 'point') atlas.point(c.x, c.y)
   else if (c.type === 'click') {
     const place = atlas.at(c.x, c.y)
     if (place) send({ type: 'picked', place })
@@ -69,9 +85,11 @@ async function open(c: Extract<Command, { type: 'open' }>) {
       stencil: false,
       powerPreference: 'high-performance',
     }),
-    a = new Atlas(renderer, c.calm, c.detail)
+    a = new Atlas(renderer, c.calm, c.detail, run)
   size = c.size
-  a.resize(size, scale)
+  // dense screens have pixels to spare
+  share = size.ratio > 1.5 ? 0.75 : 1
+  a.resize(size, share)
   await a.open(c.go)
   a.frame(0)
   atlas = a

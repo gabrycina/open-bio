@@ -10,6 +10,7 @@ import {
   ReviewIcon,
   SearchIcon,
   ShareIcon,
+  StageIcon,
 } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
@@ -19,20 +20,26 @@ import { views } from '../views'
 import { BOARDS } from './boards'
 import {
   REPO,
+  MINIS,
   checks,
+  drawUrl,
   find,
   inside,
+  miniOf,
   topicById,
   topics,
   reviewers,
+  stageOf,
   status,
   thumbOf,
+  tileOf,
   type Found,
   type Topic,
 } from './library'
 import { beside, pathOf } from './route'
 
-type Warm = (place: string) => void
+/** fetches a place, and the large picture on its card, before it is opened */
+type Warm = (place: string, picture?: string) => void
 export const KIND: Record<Kind, string> = {
   place: 'A look around',
   process: 'Something that happens',
@@ -41,6 +48,17 @@ export const KIND: Record<Kind, string> = {
   zoom: 'How sizes connect',
 }
 const BASIS = { measured: 'Measured', modelled: 'Worked out from data', illustrated: 'Drawn to explain' }
+
+/** A tiny picture, cut from the one sheet that holds them all. */
+export function Mini({ id }: { id: string }) {
+  const at = miniOf(id)
+  return (
+    <i
+      className="mini"
+      style={at && ({ backgroundImage: `url(${MINIS})`, '--x': at.x, '--y': at.y } as React.CSSProperties)}
+    />
+  )
+}
 
 // ---- search -------------------------------------------------------------------
 export function SearchField({
@@ -137,7 +155,7 @@ export function Results({
   useEffect(() => {
     list.current?.children[at]?.scrollIntoView({ block: 'nearest' })
     const f = found[at]
-    if (f && f.type !== 'idea') warm(f.type === 'view' ? f.view.place : f.place.id)
+    if (f && f.type !== 'idea') f.type === 'view' ? warm(f.view.place, f.view.id) : warm(f.place.id)
   }, [at, query])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -162,12 +180,17 @@ export function Results({
     // pressing a row must not take the cursor out of the search box before the click lands
     <ul className="results" ref={list} onMouseDown={(e) => e.preventDefault()}>
       {found.map((f, i) => {
-        const id = f.type === 'view' ? f.view.id : f.type === 'place' ? f.place.id : f.idea.text,
-          image = thumbOf(id)
+        const id = f.type === 'view' ? f.view.id : f.type === 'place' ? f.place.id : f.idea.text
         return (
           <li key={f.type + id} aria-selected={i === at}>
             <Link href={hrefOf(f)} onClick={onDone} onPointerEnter={() => setAt(i)}>
-              {image ? <img src={image} alt="" /> : <i />}
+              {f.type === 'idea' ? (
+                <i className="mini none">
+                  <StageIcon stage="open" />
+                </i>
+              ) : (
+                <Mini id={id} />
+              )}
               <span>
                 <b>{f.type === 'view' ? f.view.title : f.type === 'place' ? f.place.name : f.idea.text}</b>
                 <small>
@@ -191,13 +214,17 @@ const across = (p: Place) => `${formatLength(tidySize(2 * p.radius * p.unit))} a
 /** Two digits are all a drawing can promise. */
 const tidySize = (m: number) => Number(m.toPrecision(2))
 
-function Cards({ list, warm }: { list: View[]; warm: Warm }) {
+function Cards({ list, warm, row }: { list: View[]; warm: Warm; row?: boolean }) {
   return (
-    <ul className="cards">
+    <ul className={row ? 'cards row' : 'cards'}>
       {list.map((v) => (
         <li key={v.id}>
-          <Link href={pathOf.view(v)} onPointerEnter={() => warm(v.place)} onFocus={() => warm(v.place)}>
-            <img src={thumbOf(v.id)} alt="" loading="lazy" />
+          <Link
+            href={pathOf.view(v)}
+            onPointerEnter={() => warm(v.place, v.id)}
+            onFocus={() => warm(v.place, v.id)}
+          >
+            <img src={tileOf(v.id)} alt="" loading="lazy" />
             <b>{v.title}</b>
           </Link>
         </li>
@@ -206,43 +233,53 @@ function Cards({ list, warm }: { list: View[]; warm: Warm }) {
   )
 }
 
-/** Everything drawn so far, by topic, then all there is to draw. On a phone this is also the
- *  first thing below the map. */
+const WORD = { checked: 'Checked by an expert', drawn: 'On the map', open: 'Open to draw' }
+/** What the three marks mean, and how much there is of each. */
+function Legend() {
+  const count = { checked: 0, drawn: 0, open: 0 }
+  for (const t of topics) for (const i of t.ideas) count[stageOf(i.views)]++
+  return (
+    <ul className="legend">
+      {(['checked', 'drawn', 'open'] as const).map((s) => (
+        <li key={s} title={WORD[s]}>
+          <StageIcon stage={s} />
+          <b>{count[s]}</b> {{ checked: 'checked', drawn: 'on the map', open: 'to draw' }[s]}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Every topic, and how far each one is. On a phone this is also the first thing below the map. */
 export function TopicsPanel({ lead, warm }: { lead?: string; warm: Warm }) {
   const areas = [...new Set(topics.map((t) => t.area))]
   return (
     <>
       {lead ? <p className="lead">{lead}</p> : <h1>Topics</h1>}
-      {topics
-        .filter((t) => t.views.length)
-        .map((t) => (
-          <section key={t.id}>
-            <h2>
-              <Link href={pathOf.topic(t.id)}>{t.name}</Link>
-            </h2>
-            <Cards list={t.views} warm={warm} />
-          </section>
-        ))}
-      <section>
-        <h2>Everything we want to draw</h2>
-        {areas.map((area) => (
-          <div className="area" key={area}>
-            <h3>{area}</h3>
-            <ul className="topics">
-              {topics
-                .filter((t) => t.area === area)
-                .map((t) => (
-                  <li key={t.id} className={t.views.length ? 'drawn' : undefined}>
-                    <Link href={pathOf.topic(t.id)}>
-                      {t.name}
-                      {!!t.views.length && <small>On the map</small>}
+      <Legend />
+      {areas.map((area) => (
+        <section className="area" key={area}>
+          <h2>{area}</h2>
+          <ul className="topics">
+            {topics
+              .filter((t) => t.area === area)
+              .map((t) => {
+                const stage = stageOf(t.views),
+                  left = t.ideas.filter((i) => !i.views.length).length
+                return (
+                  <li key={t.id} className={stage}>
+                    <Link href={pathOf.topic(t.id)} title={WORD[stage]}>
+                      <StageIcon stage={stage} />
+                      <span>{t.name}</span>
+                      <small>{left ? `${left} to draw` : `${t.ideas.length} ideas`}</small>
                     </Link>
+                    {!!t.views.length && <Cards list={t.views} warm={warm} row />}
                   </li>
-                ))}
-            </ul>
-          </div>
-        ))}
-      </section>
+                )
+              })}
+          </ul>
+        </section>
+      ))}
       <footer className="fine">
         <p>
           <Link href="/reviewers">How checking works</Link> <a href={REPO}>Code on GitHub</a>
@@ -267,12 +304,22 @@ export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
       {!!topic.views.length && <Cards list={topic.views} warm={warm} />}
       {!!waiting.length && (
         <section>
-          <h2>Not drawn yet</h2>
+          <h2>Open to draw</h2>
+          <p className="fine">
+            Know one of these well? Take it, and it goes on the map with your name.{' '}
+            <a href={`${REPO}/blob/main/CONTRIBUTING.md`}>How it works</a>
+          </p>
           <ul className="ideas">
             {waiting.map((i) => (
               <li key={i.text}>
-                {i.text}
-                <small>{KIND[i.kind]}</small>
+                <a href={drawUrl(topic, i)} target="_blank" rel="noreferrer">
+                  <StageIcon stage="open" />
+                  <span>
+                    {i.text}
+                    <small>{KIND[i.kind]}</small>
+                  </span>
+                  <em>Draw it</em>
+                </a>
               </li>
             ))}
           </ul>
@@ -320,7 +367,7 @@ function Trust({ targets }: { targets: string[] }) {
   const done = targets.filter((t) => status.items[t].state === 'checked').length
   return (
     <p className="trust">
-      <ReviewIcon />
+      <StageIcon stage={done === targets.length ? 'checked' : 'drawn'} />
       {done === 0
         ? 'Not checked by an expert yet'
         : done === targets.length
@@ -476,8 +523,8 @@ export function IdeaPanel({
                 <h2>Next idea</h2>
                 <ul className="results places">
                   <li>
-                    <Link href={pathOf.view(next)} onPointerEnter={() => warm(next.place)}>
-                      <img src={thumbOf(next.id)} alt="" loading="lazy" />
+                    <Link href={pathOf.view(next)} onPointerEnter={() => warm(next.place, next.id)}>
+                      <Mini id={next.id} />
                       <span>
                         <b>{next.title}</b>
                         <small>{topicById.get(next.topic)!.name}</small>
@@ -520,7 +567,7 @@ function Rows({ list, warm }: { list: Place[]; warm: Warm }) {
       {list.map((p) => (
         <li key={p.id}>
           <Link href={pathOf.place(p.id)} onPointerEnter={() => warm(p.id)}>
-            <img src={thumbOf(p.id)} alt="" loading="lazy" />
+            <Mini id={p.id} />
             <span>
               <b>{p.name}</b>
               <small>{across(p)}</small>

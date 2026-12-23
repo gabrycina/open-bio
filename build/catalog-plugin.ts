@@ -4,7 +4,9 @@
 //   virtual:pictures      a fingerprint of each scene's drawing code and data
 //   virtual:packs         a fingerprint of each drawing in the atlas
 //   virtual:topics        what the atlas covers, and the ideas in each topic
+import { places } from '../src/atlas/places.ts'
 import { AREAS, slug } from '../src/atlas/topics.ts'
+import { views } from '../src/atlas/views/index.ts'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
@@ -59,19 +61,21 @@ export const pictures = () => Object.fromEntries(sceneSlugs().map((s) => [s, pic
 
 const PACKS = 'src/atlas/packs'
 /** Taken after unzipping, so a new version of the zip program changes nothing. */
-export const packPrints = () =>
-  Object.fromEntries(
-    readdirSync(PACKS)
-      .filter((f) => f.endsWith('.bin'))
-      .sort()
-      .map((f) => [
-        f.slice(0, -4),
-        createHash('sha256')
-          .update(gunzipSync(readFileSync(join(PACKS, f))))
-          .digest('hex')
-          .slice(0, 14),
-      ]),
+export const packPrints = () => {
+  const files = readdirSync(PACKS).sort(),
+    print = (name: string) => {
+      const h = createHash('sha256')
+      // the detailed parts belong to the same drawing
+      for (const f of [name + '.bin', name + '-fine.bin'])
+        if (files.includes(f)) h.update(gunzipSync(readFileSync(join(PACKS, f))))
+      return h.digest('hex').slice(0, 14)
+    }
+  return Object.fromEntries(
+    files
+      .filter((f) => f.endsWith('.bin') && !f.endsWith('-fine.bin'))
+      .map((f) => [f.slice(0, -4), print(f.slice(0, -4))]),
   )
+}
 export const topics = () => {
   const { lectures } = JSON.parse(readFileSync('curriculum/mit-7016-map.json', 'utf8')) as {
     lectures: { topic: string; concepts: { text: string; kind: string }[] }[]
@@ -110,8 +114,8 @@ export function catalog(): Plugin {
 }
 
 /**
- * Asks for the map's engine and its first drawing as soon as the page starts to arrive,
- * instead of one after the other. Both are cached for good, so nothing loads twice.
+ * Asks for the map's engine, the typeface and the first drawing as soon as the page starts to
+ * arrive, instead of one after the other. All are cached for good, so nothing loads twice.
  */
 export function headStart(): Plugin {
   return {
@@ -121,17 +125,32 @@ export function headStart(): Plugin {
       order: 'post',
       handler(_, { bundle }) {
         const files = Object.values(bundle ?? {}),
-          pack = files.find((f) => /cell-0-[^/]+\.bin$/.test(f.fileName)),
+          // the smallest drawings travel inside the engine and have no file of their own
+          pack = (name: string) =>
+            files.find((f) => new RegExp(`/${name}-[\\w-]{8}\\.bin$`).test(f.fileName))?.fileName,
           engine = files.find(
             (f) =>
               /worker-[^/]+\.js$/.test(f.fileName) &&
               String(f.type === 'asset' ? f.source : f.code).includes('chromatin-0'),
-          )
-        if (!pack || !engine) throw new Error('The first files of the map were not found in the build.')
+          )?.fileName,
+          font = files.find((f) => /mona-sans-latin-standard[^/]*\.woff2$/.test(f.fileName))?.fileName,
+          // which drawing opens at which address
+          first: Record<string, string | undefined> = {}
+        for (const p of places) if (p.levels.length) first['place/' + p.id] = pack(p.levels[0].pack)
+        for (const v of views) first['idea/' + v.id] = first['place/' + v.place]
+        if (!first['place/cell'] || !engine || !font)
+          throw new Error('The first files of the map were not found in the build.')
+        const packs = [...new Set(Object.values(first).filter((f) => !!f))],
+          at = Object.fromEntries(Object.entries(first).map(([k, f]) => [k, f ? packs.indexOf(f) : -1]))
         return [
           {
             tag: 'script',
-            children: `/^\\/(scene|reviewers|contribute)/.test(location.pathname)||(fetch('/${engine.fileName}'),location.pathname==='/'&&fetch('/${pack.fileName}'))`,
+            children: `{const p=location.pathname.slice(1).replace(/\\/$/,''),a=${JSON.stringify(at)},f=${JSON.stringify(packs)};/^(scene|reviewers|contribute)/.test(p)||(fetch('/${engine}'),(k=>k<0||fetch('/'+f[k]))(a[p]??a['place/cell']))}`,
+            injectTo: 'head-prepend',
+          },
+          {
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/' + font, crossorigin: true },
             injectTo: 'head-prepend',
           },
         ]

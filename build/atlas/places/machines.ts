@@ -56,7 +56,7 @@ export function ribosome() {
 }
 
 /** 1JFF: one tubulin pair, upright, its outer face towards +x. */
-function tubulin(h = 0.5) {
+function tubulin(h = 0.8) {
   const raw = nm(readPDB('1JFF')),
     protein = raw.filter((a) => a.chain === 'A' || a.chain === 'B'),
     drug = raw.filter((a) => a.res === 'TA1'),
@@ -216,7 +216,7 @@ export function motor() {
     times = Array.from({ length: n }, (_, i) => i / (n - 1))
   return {
     'motor-0': new Pack()
-      .swarm('microtubule', tubulin(0.6), flat, HUE.white, { spec: 0.16 })
+      .swarm('microtubule', tubulin(), flat, HUE.white, { spec: 0.16 })
       .swarm('kinesin', shape, heads, [HUE.berry, HUE.amber], { times, spec: 0.25 })
       .sticks('stalk', rods, 0.75, HUE.plum, { times })
       .balls('vesicle', cargo, [HUE.honey, ...studs.map((_, i) => [HUE.sea, HUE.berry, HUE.blue][i % 3])], {

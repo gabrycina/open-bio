@@ -8,15 +8,13 @@ const canvas = document.body.appendChild(document.createElement('canvas')),
   off = canvas.transferControlToOffscreen(),
   send = (c: Command, t: Transferable[] = []) => worker.postMessage(c, t),
   ratio = Number(new URLSearchParams(location.search).get('ratio') ?? 1)
-let last: Extract<Update, { type: 'frame' }> | undefined,
-  steady = 0
+type Frame = Extract<Update, { type: 'frame' }>
+let last: Frame | undefined
+const settled = () => !!last?.rest && last.loaded === 1
 worker.onmessage = ({ data }: MessageEvent<Update>) => {
   if (data.type === 'failed') document.body.dataset.failed = data.message
   if (data.type === 'ready') document.body.dataset.ready = ''
-  if (data.type === 'frame') {
-    steady = !data.flying && data.loaded === 1 ? steady + 1 : 0
-    last = data
-  }
+  if (data.type === 'frame') last = data
 }
 Object.assign(window, {
   send,
@@ -24,10 +22,9 @@ Object.assign(window, {
   /** goes somewhere and waits until everything there has loaded and faded in */
   async show(goal: Goal) {
     send({ type: 'fly', quick: true, ...goal })
-    steady = 0
     await new Promise((r) => setTimeout(r, 60))
-    steady = 0
-    while (steady < 40) await new Promise((r) => setTimeout(r, 16))
+    last = undefined
+    while (!settled()) await new Promise((r) => setTimeout(r, 16))
   },
 })
 send(

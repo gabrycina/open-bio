@@ -4,7 +4,7 @@
 import * as THREE from 'three'
 import { GLSL_NOISE } from '../../engine/materials'
 import type { Part } from '../types'
-import { SKINS } from './skins'
+import { SKINS, SPECK } from './skins'
 
 /** Shared by everything on screen. Distances are in units of the camera's distance. */
 export interface Air {
@@ -139,7 +139,7 @@ export function dress(part: Part, air: Air, show: { value: number }, moves: bool
     uAlphaRim: { value: k.alphaRim ?? 1 },
     uAlphaPow: { value: k.alphaPow ?? 2 },
   }
-  const noise = skin.vert || skin.frag ? GLSL_NOISE : '',
+  const noise = skin.vert || skin.frag ? GLSL_NOISE + SPECK : '',
     material = new THREE.ShaderMaterial({
       uniforms,
       vertexShader: `${noise}${COMMON}${moves ? MOVE : ''}${VERTEX[part.kind](moves, skin.vert ?? '')}`,

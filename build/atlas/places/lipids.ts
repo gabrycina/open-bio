@@ -1,8 +1,8 @@
 // Fats and membranes. Units: nanometres, except single molecules, which are in ångströms.
 import { HUE } from '../../../src/atlas/palette'
+import type { Look } from '../../../src/atlas/types'
 import * as THREE from 'three'
-import type { BufferGeometry, Quaternion, Vector3 } from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import type { Quaternion, Vector3 } from 'three'
 import { Tubes, noise, randomDir, randomQuat, resample, rng } from '../../../src/engine/geometry'
 import { Pack, type Item } from '../pack'
 import { ELEMENT, V, centre, pose, radius, readSDF } from '../molecules'
@@ -12,17 +12,8 @@ export const HEAD = HUE.blue,
   UP = V(0, 1, 0)
 export const AREA = 0.64 // nm² of membrane per lipid, doi:10.1016/j.bbamem.2011.07.022
 
-const tint = (g: BufferGeometry, c: string) => {
-  const k = new THREE.Color(c),
-    n = g.attributes.position.count,
-    a = new Float32Array(n * 3)
-  for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3)
-  g.setAttribute('color', new THREE.BufferAttribute(a, 3))
-  g.deleteAttribute('uv')
-  return g
-}
-/** One lipid as a simple shape: the head at the origin, tails hanging 1.9 nm down. */
-export function lipid({ tails = 2, head = 0.36, thick = 0.115 } = {}) {
+/** The tails of one lipid, hanging 1.9 nm down from the origin, where its head is. */
+function tail({ tails = 2, thick = 0.115 } = {}) {
   const t = new Tubes()
   for (let k = 0; k < tails; k++) {
     const x = tails > 1 ? (k - 0.5) * 0.4 : 0,
@@ -34,12 +25,33 @@ export function lipid({ tails = 2, head = 0.36, thick = 0.115 } = {}) {
       )
     t.add(P, R, 5, TAIL)
   }
-  const tail = t.build()
-  tail.deleteAttribute('uv')
-  return mergeGeometries([
-    tint(new THREE.IcosahedronGeometry(head, 2), HEAD).toNonIndexed(),
-    tail.toNonIndexed(),
-  ])!
+  const g = t.build()
+  g.deleteAttribute('uv')
+  return g
+}
+/** Many lipids. The heads are true spheres of two triangles each, which is five times less to
+ *  draw than modelled ones, and rounder. */
+function crowd(
+  pack: Pack,
+  name: string,
+  states: Item[] | Item[][],
+  { shape, head = 0.36, shades, ...look }: Crowd = {},
+) {
+  const S = (Array.isArray(states[0]) ? states : [states]) as Item[][],
+    dye = new THREE.Color(HEAD)
+  return pack.swarm(name, tail(shape), S, shades ?? HUE.white, look).balls(
+    name + ', heads',
+    S.map((s) => s.map((x) => ({ p: x.p, s: head * (x.s ?? 1) }))),
+    shades ? shades.map((k) => new THREE.Color(k).multiply(dye)) : HEAD,
+    look,
+  )
+}
+type Crowd = Look & {
+  shape?: { tails?: number; thick?: number }
+  head?: number
+  /** how light each one is */
+  shades?: string[]
+  times?: number[]
 }
 const stand = (dir: Vector3, spin: number): Quaternion =>
   new THREE.Quaternion()
@@ -79,15 +91,13 @@ export function membrane() {
     const p = V((wr() - 0.5) * 46, (wr() - 0.5) * 17, (wr() - 0.5) * 46)
     if (Math.abs(p.y) > 2.6 && Math.hypot(p.x, p.z) < 23) water.push({ p, s: 0.14 })
   }
-  const far = new Pack().mesh('sheet', new THREE.CylinderGeometry(R, R, 4.6, 64, 1).toNonIndexed(), {
-    color: HUE.blue,
-    alpha: 0.9,
-  })
-  void far
   return {
-    'membrane-0': new Pack()
-      .swarm('lipids', lipid(), items, colors, { drift: 0.05, spec: 0.3 })
-      .balls('water', water, HUE.sky, { drift: 0.25, spec: 0.5, fine: true }),
+    'membrane-0': crowd(new Pack(), 'lipids', items, { shades: colors, drift: 0.05, spec: 0.3 }).balls(
+      'water',
+      water,
+      HUE.sky,
+      { drift: 0.25, spec: 0.5, fine: true },
+    ),
   }
 }
 
@@ -151,14 +161,13 @@ export function assembly() {
       s: 0.17,
     }))
   return {
-    'assembly-0': new Pack()
-      .swarm('lipids', lipid({ thick: 0.14 }), states, HUE.white, {
-        times: [0, 0.27, 0.56, 0.72, 0.86, 1],
-        spread: 0.5,
-        drift: 0.09,
-        spec: 0.3,
-      })
-      .balls('water', water, HUE.ice, { drift: 0.5, spec: 0.5 }),
+    'assembly-0': crowd(new Pack(), 'lipids', states, {
+      shape: { thick: 0.14 },
+      times: [0, 0.27, 0.56, 0.72, 0.86, 1],
+      spread: 0.5,
+      drift: 0.09,
+      spec: 0.3,
+    }).balls('water', water, HUE.ice, { drift: 0.5, spec: 0.5 }),
   }
 }
 
@@ -202,14 +211,14 @@ export function micelle() {
   }
   const times = [0, 0.5, 1]
   return {
-    'micelle-0': new Pack()
-      .swarm('fats', lipid({ tails: 1, head: 0.3, thick: 0.17 }), [loose, near, end], HUE.white, {
-        times,
-        spread: 0.6,
-        drift: 0.07,
-        spec: 0.3,
-      })
-      .balls('water', water, HUE.sky, { times, drift: 0.2, spec: 0.6 }),
+    'micelle-0': crowd(new Pack(), 'fats', [loose, near, end], {
+      shape: { tails: 1, thick: 0.17 },
+      head: 0.3,
+      times,
+      spread: 0.6,
+      drift: 0.07,
+      spec: 0.3,
+    }).balls('water', water, HUE.sky, { times, drift: 0.2, spec: 0.6 }),
   }
 }
 
@@ -380,13 +389,13 @@ export function ldl(full = false) {
   }
   for (const p of path) open(p) ? flush() : run.push(p)
   flush()
-  return new Pack()
-    .balls(
-      'core',
-      core,
-      core.map((_, i) => (i % 5 ? HUE.honey : HUE.amber)),
-      { spec: 0.35 },
-    )
-    .swarm('surface', lipid({ head: 0.42 }), skinItems, HUE.white, { spec: 0.3 })
-    .mesh('apoB', belt.build(), { spec: 0.3 })
+  const pack = new Pack().balls(
+    'core',
+    core,
+    core.map((_, i) => (i % 5 ? HUE.honey : HUE.amber)),
+    { spec: 0.35 },
+  )
+  return crowd(pack, 'surface', skinItems, { head: 0.42, spec: 0.3 }).mesh('apoB', belt.build(), {
+    spec: 0.3,
+  })
 }

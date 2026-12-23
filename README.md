@@ -32,7 +32,7 @@ If you like where this is going, a star helps other people find it.
 
 ## Contributing
 
-**New drawings are on hold** while the way to add them settles, so that nobody's work has to be redone. Checking facts and reporting problems are welcome now. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Most of the map is still empty. Pick any idea marked "Draw it" in [the topics](https://openbiology.vercel.app/topics), check a fact you know well, or report what looks wrong. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Run it
 
