@@ -10,7 +10,7 @@ import { Logo, NextIcon, SearchIcon, StarLineIcon } from '../ui/icons'
 import { Link } from '../ui/Link'
 import { go } from '../ui/router'
 import { Dish } from './Dish'
-import { CUTS, LOOPS, WALK } from './media'
+import { CUTS, LOOPS } from './media'
 import { People } from './People'
 import './landing.css'
 
@@ -475,42 +475,59 @@ function Strip() {
   )
 }
 
-// ---- the end: a motor that walks as you scroll --------------------------------------------
+// ---- the end: two motors that walk --------------------------------------------------------
+/** One step of the motor, in nanometers from the point it glides along with: x forward, y up from
+ *  the middle of the track. The feet take turns: one holds on while the other passes it. */
+function stride(gone: number) {
+  const n = Math.floor(gone / 8),
+    t = gone / 8 - n,
+    // the free foot leaves gently, hurries and lands gently
+    on = t - Math.sin(2 * Math.PI * t) / 9,
+    holds = [4 - 8 * t, TOP],
+    swings = [16 * on - 4 - 8 * t, TOP + 4.2 * Math.sin(Math.PI * t) ** 2],
+    feet = n % 2 ? [swings, holds] : [holds, swings]
+  return { feet, neck: [(holds[0] + swings[0]) / 2, (holds[1] + swings[1]) / 2 + 5.6] }
+}
+const TOP = 15.8,
+  LOAD = [-8, TOP + 41]
 function Walk() {
   const track = useRef<HTMLDivElement>(null),
     motors = useRef<HTMLDivElement>(null)
   useEffect(() => {
     let frame = 0,
-      last = performance.now(),
-      gone = 0,
-      y = scrollY,
-      seen = false
-    const [across, down] = WALK.sheet,
-      n = across * down
+      last = 0,
+      gone = 0
     const tick = (now: number) => {
-      const all = [...motors.current!.children] as HTMLElement[],
+      const { width: W, height } = track.current!.getBoundingClientRect(),
         // the track is 30 nm high, so this is one nanometer on this screen
-        nm = track.current!.offsetHeight / 30,
-        W = track.current!.offsetWidth,
-        wide = all[0].offsetWidth
-      if (!calm()) gone += Math.min(60, now - last) * 0.012 + Math.max(0, scrollY - y) * 0.05
+        nm = height / 30,
+        round = W / nm + 60
+      if (last) gone += Math.min(60, now - last) * 0.012
       last = now
-      y = scrollY
       // two of them, half a way apart, so that one is always there
-      all.forEach((el, i) => {
-        const x = ((gone * nm + W * 0.34 + (i * (W + wide)) / 2) % (W + wide)) - wide,
-          // it stands on the track, one foot at a time: 24 pictures for every 16 nm
-          k = Math.floor((gone / 16 + i * 0.4) * n) % n
-        el.style.transform = `translateX(${x}px)`
-        el.style.backgroundPosition = `${((k % across) / (across - 1)) * 100}% ${(Math.floor(k / across) / (down - 1)) * 100}%`
+      ;[...motors.current!.children].forEach((el, i) => {
+        const [footA, legA, stalk, load, legB, footB] = el.children as unknown as HTMLElement[],
+          { feet, neck } = stride(gone + i * 5),
+          x = ((gone + W / nm / 3 + (i * round) / 2) % round) - 30,
+          put = (e: HTMLElement, [a, b]: number[], more = '') =>
+            (e.style.transform = `translate(${(x + a) * nm}px, ${-b * nm}px) ${more}`),
+          rod = (e: HTMLElement, a: number[], b: number[]) =>
+            put(
+              e,
+              a,
+              `rotate(${Math.atan2(b[0] - a[0], b[1] - a[1])}rad) scaleY(${Math.hypot(b[0] - a[0], b[1] - a[1])})`,
+            )
+        put(load, LOAD)
+        rod(stalk, neck, [LOAD[0] + 3, LOAD[1] - 18])
+        ;[legA, legB].forEach((leg, k) => rod(leg, [feet[k][0], feet[k][1] + 2], neck))
+        ;[footA, footB].forEach((foot, k) => put(foot, feet[k], `rotate(${(feet[k][1] - TOP) * 0.07}rad)`))
       })
-      if (seen && !calm()) frame = requestAnimationFrame(tick)
+      if (!calm()) frame = requestAnimationFrame(tick)
     }
     const watch = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting
       cancelAnimationFrame(frame)
-      last = performance.now()
-      if (seen) frame = requestAnimationFrame(tick)
+      last = 0
+      if (e.isIntersecting) frame = requestAnimationFrame(tick)
     })
     watch.observe(track.current!)
     return () => {
@@ -523,13 +540,20 @@ function Walk() {
       className="walk"
       role="img"
       aria-label="Two kinesin motor proteins walk along a track, each pulling its load"
-      style={{ '--across': WALK.sheet[0], '--down': WALK.sheet[1] } as CSSProperties}
     >
-      <div ref={motors}>
-        <div className="motor" style={{ backgroundImage: `url(${media('walk.webp')})` }} />
-        <div className="motor" style={{ backgroundImage: `url(${media('walk.webp')})` }} />
-      </div>
       <div className="track" ref={track} style={{ backgroundImage: `url(${media('track.webp')})` }} />
+      <div ref={motors}>
+        {[0, 1].map((i) => (
+          <div className="motor" key={i}>
+            <img src={media('foot-far.webp')} alt="" />
+            <i />
+            <i />
+            <img className="load" src={media('load.webp')} alt="" />
+            <i />
+            <img src={media('foot-near.webp')} alt="" />
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

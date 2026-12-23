@@ -11,6 +11,7 @@ export const CUTS: Record<
     place: string
     only: string[]
     shot?: Shot
+    story?: number
     size?: [number, number]
     box?: Box
     solid?: boolean
@@ -34,6 +35,28 @@ export const CUTS: Record<
     box: [0.34, 0, 0.32, 1],
     tube: 12.5,
   },
+  // the walking motor in parts, as it stands before its first step
+  load: {
+    place: 'motor',
+    only: ['motor/vesicle'],
+    story: 0,
+    shot: { height: 43, at: [-68, 56.8, 0], yaw: 0, pitch: 0, wide: 0.1 },
+    size: [430, 430],
+  },
+  'foot-far': {
+    place: 'motor',
+    only: ['motor/kinesin'],
+    story: 0,
+    shot: { height: 8, at: [-64, 15.8, -1.1], yaw: 0, pitch: 0, wide: 0.1 },
+    size: [120, 120],
+  },
+  'foot-near': {
+    place: 'motor',
+    only: ['motor/kinesin'],
+    story: 0,
+    shot: { height: 8, at: [-56, 15.8, 1.1], yaw: 0, pitch: 0, wide: 0.1 },
+    size: [120, 120],
+  },
   mitochondrion: {
     place: 'mitochondrion',
     only: ['mitochondrion'],
@@ -41,8 +64,6 @@ export const CUTS: Record<
     box: [0.09, 0.32, 0.84, 0.34],
   },
 }
-/** The walking motor: a sheet of frames, `across` by `down`. */
-export const WALK = { sheet: [6, 4], size: [500, 625] } as const
 /** Ideas that play, and molecules that turn. */
 export const LOOPS: Record<
   string,
