@@ -16,7 +16,7 @@ import './landing.css'
 const files = import.meta.glob<string>('./media/*', { eager: true, query: '?url', import: 'default' }),
   media = (name: string) => files[`./media/${name}`]
 const paintings = import.meta.glob<string>(
-  '../atlas/painted/{ribosome,antibody,her2,transfer-rna,cold-virus,embryo,hemoglobin,cas9,proteasome}.webp',
+  '../atlas/painted/{ribosome,transfer-rna,proteasome,dna-ligase,retinoblastoma-protein,microtubule,ras,telomerase}.webp',
   { eager: true, query: '?url', import: 'default' },
 )
 const painted = (id: string) => paintings[`../atlas/painted/${id}.webp`]
@@ -53,7 +53,7 @@ function useScroll(draw: () => void) {
 }
 
 // ---- the search ------------------------------------------------------------------
-const TRY = ['how a cell divides', 'CRISPR', 'antibody', 'why DNA twists', 'hemoglobin', 'cancer']
+const TRY = ['how a cell divides', 'CRISPR', 'how DNA is copied', 'antibody', 'hemoglobin', 'cancer']
 const hrefOf = (h: Hit) =>
   h.type === 'view'
     ? pathOf.view(h.view)
@@ -73,7 +73,7 @@ function Search() {
   const [query, setQuery] = useState(''),
     [k, setK] = useState(0),
     [on, setOn] = useState(0),
-    hits = query.trim() ? find(query, 5) : [],
+    hits = query.trim() ? find(query, 4) : [],
     open = () => go(hits[on] ? hrefOf(hits[on]) : pathOf.home)
   useEffect(() => {
     if (query || calm()) return
@@ -95,7 +95,10 @@ function Search() {
             <li key={hrefOf(h)} role="option" id={`front-hit-${i}`} aria-selected={i === on}>
               <Link href={hrefOf(h)} tabIndex={-1} onPointerEnter={() => setOn(i)}>
                 <b>{nameOf(h)}</b>
-                {h.type === 'topic' ? `Topic, ${h.topic.ideas.length} ideas` : (h.why ?? '')}
+                {h.type === 'topic'
+                  ? `Topic, ${h.topic.ideas.length} ideas`
+                  : (h.why ??
+                    (h.type === 'view' ? h.view.caption : h.type === 'place' ? h.place.about : h.topic.name))}
               </Link>
             </li>
           ))}
@@ -139,18 +142,18 @@ const StarButton = ({ primary }: { primary?: boolean }) => (
 )
 
 // ---- the cell that comes apart -----------------------------------------------------
-/** What bursts out of the cell: where it heads, in shares of the window, and how large it gets. */
+/** What bursts out of the cell: where it heads, in shares of the window, and how large it gets.
+ *  Only things that a human cell really has inside. */
 const BURST: [src: string, x: number, y: number, size: number, turn: number, at: number][] = [
-  [painted('ribosome'), -0.62, -0.42, 0.34, -30, 0.06],
-  [painted('cas9'), 0.68, -0.5, 0.42, 24, 0.1],
-  [painted('antibody'), 0.66, 0.42, 0.36, 40, 0],
-  [painted('hemoglobin'), -0.72, 0.3, 0.34, 50, 0.14],
-  [painted('cold-virus'), -0.3, -0.92, 0.26, 20, 0.02],
-  [painted('her2'), 0.24, -0.95, 0.28, -26, 0.16],
-  [painted('transfer-rna'), -0.34, 0.9, 0.24, -44, 0.08],
-  [painted('proteasome'), 0.42, 0.98, 0.26, 32, 0.12],
-  [painted('embryo'), 0.86, -0.04, 0.24, 0, 0.2],
-  [media('mitochondrion.webp'), -0.9, -0.06, 0.4, -18, 0.18],
+  [painted('ribosome'), -0.62, -0.42, 0.36, -30, 0.02],
+  [painted('dna-ligase'), 0.66, -0.48, 0.32, 24, 0.06],
+  [painted('retinoblastoma-protein'), 0.7, 0.5, 0.34, 40, 0],
+  [painted('telomerase'), -0.72, 0.34, 0.32, 50, 0.08],
+  [painted('ras'), -0.24, -0.92, 0.24, 20, 0],
+  [painted('proteasome'), 0.24, -0.95, 0.28, -26, 0.1],
+  [painted('transfer-rna'), -0.36, 0.9, 0.24, -44, 0.04],
+  [painted('microtubule'), 0.92, -0.04, 0.07, 28, 0.12],
+  [media('mitochondrion.webp'), -0.94, -0.04, 0.4, -18, 0.1],
 ]
 /** The two parts that leave the cell and settle further down the page. */
 const PARTS = ['nucleus', 'golgi'] as const
@@ -175,15 +178,15 @@ function Hero() {
     // the camera goes in: the shell grows past the window and fades
     const grow = 1 + ease(clamp(p / 0.8)) * 2.1
     body.current!.style.transform = `scale(${grow})`
-    body.current!.style.opacity = String(1 - ease(clamp((p - 0.26) / 0.4)))
+    body.current!.style.opacity = String(1 - ease(clamp((p - 0.16) / 0.42)))
     for (const [i, img] of [...burst.current!.children].entries()) {
       const [, dx, dy, , turn, late] = BURST[i],
-        t = clamp((p - 0.05 - late * 0.6) / 0.72),
-        far = t ** 1.5 * 1.15,
-        s = mix(0.05, 1.25, t)
+        t = clamp((p - 0.04 - late) / 0.82),
+        far = 0.14 + t ** 1.4 * 1.02,
+        s = mix(0.22, 1.25, t)
       ;(img as HTMLElement).style.transform =
         `translate(-50%, -50%) translate(${dx * far * W}px, ${dy * far * H}px) rotate(${turn * t}deg) scale(${s})`
-      ;(img as HTMLElement).style.opacity = String(clamp(t / 0.1))
+      ;(img as HTMLElement).style.opacity = String(clamp(t / 0.08))
     }
     // the parts: from their spot in the cell to their spot on the page
     const at = box.getBoundingClientRect()
@@ -222,33 +225,36 @@ function Hero() {
     return () => removeEventListener('pointermove', lean)
   }, [])
   return (
-    <section className="hero" ref={stage}>
-      <div className="stage">
-        <h1 ref={word}>
-          <span>Open</span> <span>Bio</span>
-        </h1>
-        <div className="cell" ref={cell}>
-          <img
-            ref={body}
-            src={media('cell-body.webp')}
-            alt="An animal cell, cut open: mitochondria, membranes and hundreds of small things around its nucleus"
-            fetchPriority="high"
-          />
-        </div>
-        <div className="burst" ref={burst} aria-hidden="true">
-          {BURST.map(([src, , , size]) => (
-            <img key={src} src={src} alt="" decoding="async" style={{ width: `${size * 100}vmin` }} />
-          ))}
-        </div>
-        <div className="foot" ref={foot}>
-          <p>Zoom from a living cell down to its atoms.</p>
-          <div>
-            <Search />
-            <StarButton />
+    <>
+      <section className="hero" ref={stage}>
+        <div className="stage">
+          <h1 ref={word}>
+            <span>Open</span> <span>Bio</span>
+          </h1>
+          <div className="cell" ref={cell}>
+            <img
+              ref={body}
+              src={media('cell-body.webp')}
+              alt="An animal cell, cut open: mitochondria, membranes and hundreds of small things around its nucleus"
+              fetchPriority="high"
+            />
+          </div>
+          <div className="burst" ref={burst} aria-hidden="true">
+            {BURST.map(([src, , , size]) => (
+              <img key={src} src={src} alt="" decoding="async" style={{ width: `${size * 100}vmin` }} />
+            ))}
           </div>
         </div>
+      </section>
+      {/* on top of everything, or the nucleus would lie over what the search finds */}
+      <div className="foot" ref={foot}>
+        <p>Zoom from a living cell down to its atoms.</p>
+        <div>
+          <Search />
+          <StarButton />
+        </div>
       </div>
-    </section>
+    </>
   )
 }
 
@@ -313,28 +319,30 @@ const Part = ({ id, src }: { id: string; src: string }) => (
     <img src={src} alt="" decoding="async" />
   </Tile>
 )
-const idea = (loop: string, shape?: Shape) => {
-  const v = viewById.get(LOOPS[loop].view!)!
-  return <Play loop={loop} shape={shape} name={v.title} href={pathOf.view(v)} />
-}
+const idea = (loop: string, name: string, shape?: Shape) => (
+  <Play loop={loop} shape={shape} name={name} href={pathOf.view(viewById.get(LOOPS[loop].view!)!)} />
+)
+const IDEAS = topics.reduce((n, t) => n + t.ideas.length, 0)
 const Shelf = () => (
-  <section className="shelf" aria-label="Some of what is on the map">
+  <section className="shelf">
+    <h2>All on one map</h2>
+    <p>{IDEAS} ideas, from a whole cell to single atoms. Press one to fly there.</p>
     <ul>
       <Part id="golgi" src={media('cell-golgi.webp')} />
       <Part id="nucleus" src={media('cell-nucleus.webp')} />
-      {idea('virus', 'cog')}
-      {idea('motor', 'wide')}
-      {idea('synapse')}
-      {idea('mitosis', 'round')}
-      {idea('ribosome')}
-      {idea('ras', 'cog')}
+      {idea('virus', 'A virus leaves a cell', 'cog')}
+      {idea('motor', 'A motor that walks', 'wide')}
+      {idea('synapse', 'One nerve cell calls the next')}
+      {idea('mitosis', 'One cell becomes two', 'round')}
+      {idea('ribosome', 'Building a protein')}
+      {idea('ras', 'Ras, a switch for growth', 'cog')}
       <Play loop="dna" shape="round" name="DNA double helix" href={pathOf.place('dna')} />
-      {idea('replication', 'wide')}
+      {idea('replication', 'Copying DNA', 'wide')}
       <Play loop="cas9" name="Cas9, the gene scissors" href="/idea/guide-finds-cas9-cuts" />
-      {idea('embryo', 'round')}
-      {idea('swallow')}
+      {idea('embryo', 'Your first week', 'round')}
+      {idea('swallow', 'The cell swallows')}
     </ul>
-    <p>
+    <p className="on">
       <Link className="pill primary" href={pathOf.home}>
         Open the map
       </Link>
@@ -351,11 +359,12 @@ const sources = new Set(
 const checked = checks.all.filter((c) => status.items[c.target].state === 'checked').length
 const LINES: [string, ReactNode][] = [
   ['Topics', topics.length],
-  ['Ideas', topics.reduce((n, t) => n + t.ideas.length, 0)],
-  ['Ideas that play', views.filter((v) => v.story).length],
+  ['Ideas', IDEAS],
+  ['Ideas that move', views.filter((v) => v.story).length],
   ['Measured molecules', [...sources].filter((s) => s.startsWith('pdb')).length],
   ['Sources', sources.size],
-  ['Things to check', checks.all.length],
+  ['Facts to check', checks.all.length],
+  ['Price', 0],
   ['Checked by an expert', checked],
 ]
 /** One bar for each letter of a real piece of DNA: the twelve pairs of the helix on the map. */
@@ -384,14 +393,10 @@ function Strip() {
                 <dd>{v}</dd>
               </div>
             ))}
-            <div>
-              <dt>Price</dt>
-              <dd>0</dd>
-            </div>
           </dl>
           <p>
-            Every fact links to the paper it came from. {checked ? 'Some' : 'None'} of it has been checked by
-            an expert yet. If you studied biology, that last line is yours.
+            Every fact links to the paper it came from. {checked ? 'Most still need' : 'None has had'} the
+            eyes of an expert. Studied biology? That last line is yours.
           </p>
           <div className="bars" aria-hidden="true">
             {[...LETTERS].map((l, i) => (

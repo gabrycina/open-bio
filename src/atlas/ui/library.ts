@@ -135,30 +135,49 @@ const index: Entry[] = [
       })),
   ),
 ]
-/** Everyday words, and what the map calls them. */
-const CALLED: Record<string, string> = {
-  nerve: 'neuron',
-  sugar: 'carbohydrate',
-  fat: 'lipid',
-  virus: 'viral',
-}
+/** How everyday words start, and what the map calls them. */
+const CALLED: [string, string][] = [
+  ['nerv', 'neuron'],
+  ['sugar', 'carbohydrate'],
+  ['fat', 'lipid'],
+  ['viru', 'viral'],
+  ['divid', 'mitosis'],
+]
+/** Words of a question that say nothing about what is asked. */
+const FILLER = new Set(
+  'a an and are be by can do does for from get gets how i in into is it its made make of on or s so that the to what when where which who why with work works'.split(
+    ' ',
+  ),
+)
 /** Every word must match the start of a word somewhere. Names count most. */
 export function find(query: string, most = 24): Hit[] {
-  const words = plain(query)
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => (w.length > 3 ? w.replace(/s$/, '') : w))
+  const said = plain(query)
+      .replace(/[^a-z0-9.]+/g, ' ')
+      .split(' ')
+      .filter(Boolean),
+    asked = said.filter((w) => !FILLER.has(w)),
+    words = (asked.length ? asked : said).map((w) =>
+      w.length > 5 ? w.replace(/(ing|ed|es|e|s)$/, '') : w.length > 3 ? w.replace(/s$/, '') : w,
+    )
   if (!words.length) return []
   const starts = (text: string, w: string) => {
       const t = ' ' + plain(text).replace(/[^a-z0-9.]+/g, ' ')
-      return t.includes(' ' + w) || (w in CALLED && t.includes(' ' + CALLED[w]))
+      return (
+        t.includes(' ' + w) ||
+        (/i$/.test(w) && t.includes(` ${w.slice(0, -1)}y`)) ||
+        CALLED.some(([k, v]) => w.startsWith(k) && t.includes(' ' + v))
+      )
     },
     hits = index
       .map((e) => ({ ...e, names: [e.title, ...(e.called ?? [])].join(' ') }))
       .filter((e) => words.every((w) => starts(e.names, w) || e.rest.some((r) => starts(r, w))))
       .map((e) => {
         const named = words.filter((w) => starts(e.names, w)).length,
-          first = words.find((w) => !starts(e.names, w))
+          first = words.find((w) => !starts(e.names, w)),
+          // what it is about, not only a detail that mentions the word
+          about = words.filter(
+            (w) => !starts(e.names, w) && e.rest.slice(0, 2).some((r) => starts(r, w)),
+          ).length
         return {
           found: e.found,
           why: first && e.rest.flatMap((r) => r.split(/(?<=\.) /)).find((r) => starts(r, first)),
@@ -166,6 +185,8 @@ export function find(query: string, most = 24): Hit[] {
           score:
             (e.found.type === 'topic' && !named ? 5 : e.weight) +
             named * 4 +
+            (e.found.type === 'topic' ? 0 : about) +
+            (e.found.type === 'view' && e.found.view.story ? 0.5 : 0) +
             (plain(e.title).startsWith(words[0]) ? 2 : 0),
         }
       })

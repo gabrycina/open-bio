@@ -1,7 +1,7 @@
 // The part that matters most: who makes this, and how to join.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HUE } from '../atlas/palette'
-import { REPO } from '../atlas/ui/library'
+import { REPO, reviewers } from '../atlas/ui/library'
 import { NextIcon } from '../ui/icons'
 import { Link } from '../ui/Link'
 
@@ -9,10 +9,10 @@ const API = REPO.replace('github.com', 'api.github.com/repos'),
   PLACES = 20
 interface Person {
   login: string
-  avatar_url: string
-  html_url: string
-  type: string
+  type?: string
 }
+/** Experts who checked something count as much as people who wrote code. */
+const experts: Person[] = Object.values(reviewers).flatMap((r) => (r.github ? [{ login: r.github }] : []))
 interface Issue {
   number: number
   title: string
@@ -25,7 +25,7 @@ interface Issue {
  *  Without an answer the page still says everything that matters. */
 function useProject() {
   const box = useRef<HTMLElement>(null),
-    [people, setPeople] = useState<Person[]>([]),
+    [people, setPeople] = useState(experts),
     [issues, setIssues] = useState<Issue[]>([])
   useEffect(() => {
     const ask = async <T,>(what: string) => {
@@ -38,7 +38,12 @@ function useProject() {
         if (!e.isIntersecting) return
         watch.disconnect()
         ask<Person[]>(`contributors?per_page=${PLACES}`)
-          .then((l) => setPeople(l.filter((p) => p.type === 'User')))
+          .then((l) =>
+            setPeople([
+              ...l.filter((p) => p.type === 'User'),
+              ...experts.filter((e) => !l.some((p) => p.login === e.login)),
+            ]),
+          )
           .catch(() => {})
         ask<Issue[]>('issues?state=open&labels=good%20first%20issue&per_page=20')
           .then((l) => setIssues(l.filter((i) => !i.pull_request && !i.assignees.length).slice(0, 5)))
@@ -87,8 +92,8 @@ export function People({ star }: { star: ReactNode }) {
     <section className="people" id="join" ref={box}>
       <h2>There is room for you</h2>
       <p>
-        Open Bio belongs to whoever builds it. These are its first {PLACES} places
-        {free ? `, and ${free} are free` : ', and every one is taken. Make it more'}.
+        Open Bio belongs to whoever builds it. Check a fact or finish an issue, and a cell is yours.
+        {free ? ` ${free} of the first ${PLACES} are free.` : ''}
       </p>
       <ul className="cells">
         {Array.from({ length: PLACES }, (_, k) => {
@@ -96,8 +101,8 @@ export function People({ star }: { star: ReactNode }) {
           return (
             <li key={k}>
               {p ? (
-                <a href={p.html_url} title={p.login}>
-                  <img src={`${p.avatar_url}&s=160`} alt={p.login} loading="lazy" />
+                <a href={`https://github.com/${p.login}`} title={p.login}>
+                  <img src={`https://github.com/${p.login}.png?size=160`} alt={p.login} loading="lazy" />
                 </a>
               ) : (
                 <a href={`${REPO}/issues`} aria-hidden="true" tabIndex={-1}>
@@ -117,7 +122,7 @@ export function People({ star }: { star: ReactNode }) {
         </div>
         <div>
           <h3>Check a fact</h3>
-          <p>You studied biology. Tell us what is right and what is wrong, one question at a time.</p>
+          <p>Studied biology? Tell us what is right and what is wrong, one question at a time.</p>
           <Link className="pill" href="/map?review">
             Start checking
           </Link>

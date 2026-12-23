@@ -256,6 +256,12 @@ describe('search', () => {
     ['walks', 'a-motor-that-walks'],
     ['nerves', 'neurons-and-action-potentials'],
     ['hemoglobin', 'enzymes-and-hemoglobin'],
+    // what the front page suggests
+    ['how a cell divides', 'one-cell-becomes-two'],
+    ['how DNA is copied', 'dna-replication'],
+    ['antibody', 'an-antibody-against-her2'],
+    ['CRISPR', 'guide-finds-cas9-cuts'],
+    ['cancer', 'cancer-genes'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
     // whichever is open today: ideas are drawn all the time
