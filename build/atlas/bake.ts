@@ -5,6 +5,8 @@ import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
+import * as dnaMachines from './places/machines-of-dna'
+import * as dnaStories from './places/machines-of-dna-stories'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import { Pack } from './pack'
@@ -77,6 +79,19 @@ const drawings: Record<string, () => Drawn> = {
   ras: proteins.ras,
   'amino-acids': proteins.aminoAcids,
   'histone-charge': proteins.histoneCharge,
+  dimer: dnaMachines.dimer,
+  repair: dnaMachines.repair,
+  proofreading: dnaMachines.proofreading,
+  telomerase: dnaMachines.telomerase,
+  'cap-and-tail': dnaMachines.capAndTail,
+  synthetase: dnaMachines.synthetase,
+  integrase: dnaMachines.integrase,
+  fork: dnaStories.fork,
+  pcr: dnaStories.pcr,
+  splicing: dnaStories.splicing,
+  'two-messages': dnaStories.twoMessages,
+  reading: dnaStories.reading,
+  mutations: dnaStories.mutations,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
