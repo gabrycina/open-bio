@@ -5,6 +5,7 @@ import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
 import * as cellsThatAct from './places/cells-that-act'
 import * as cellsThatDivide from './places/cells-that-divide'
+import * as lastCells from './places/last-cells'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as nucleic from './places/nucleic'
@@ -81,6 +82,7 @@ const drawings: Record<string, () => Drawn> = {
   'histone-charge': proteins.histoneCharge,
   ...cellsThatDivide.drawings,
   ...cellsThatAct.drawings,
+  ...lastCells.drawings,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
