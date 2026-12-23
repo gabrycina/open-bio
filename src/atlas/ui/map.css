@@ -1102,48 +1102,6 @@
   background: rgb(255 255 255 / 0.92);
   box-shadow: 0 1px 3px rgb(33 31 36 / 0.16);
 }
-.map .chips {
-  position: absolute;
-  top: 16px;
-  left: 498px;
-  right: 16px;
-  z-index: 1;
-  display: flex;
-  gap: 8px;
-  overflow: auto;
-  padding: 2px 2px 6px;
-  margin: -2px;
-  scrollbar-width: none;
-  pointer-events: none;
-}
-.map .chips a {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 15px 0 6px;
-  border-radius: 19px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 560;
-  text-decoration: none;
-  box-shadow: 0 1px 3px rgb(33 31 36 / 0.2);
-  pointer-events: auto;
-}
-.map .chips a:hover {
-  background: var(--wash);
-}
-.map .chips [aria-current] {
-  background: var(--tint-2);
-}
-.map .chips img {
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  object-fit: cover;
-}
 .map .trail:empty {
   display: none;
 }
@@ -1312,6 +1270,16 @@
 }
 .map .style:hover span {
   color: var(--accent);
+}
+
+/* no room for the slider and the scale side by side: the scale moves up */
+@media (max-width: 1239px) {
+  .map .story {
+    width: 240px;
+  }
+  .map .story ~ .tools .scale {
+    margin-bottom: 62px;
+  }
 }
 
 /* ---- phones: the panel becomes a sheet ---- */

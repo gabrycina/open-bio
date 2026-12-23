@@ -502,6 +502,8 @@ export class Atlas {
     for (const s of this.sites.values()) {
       if (!s.seen || s.place.quiet || s.place.label === false || !s.place.in) continue
       if (s.place.id === this.stage && s.size > H * 0.16) continue
+      // no name over a thing that is still on its way
+      if (s.tiles[0]?.state === 'asked') continue
       const parent = this.sites.get(s.place.in)!.size,
         { x, y, away } = project(s.place.label ? pointIn(s, s.place.label) : s.p),
         opacity =

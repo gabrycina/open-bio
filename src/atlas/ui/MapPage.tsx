@@ -17,7 +17,7 @@ import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
 import { pathTo, placeById } from '../places'
-import { checks, lectures, thumbOf } from './library'
+import { checks, thumbOf } from './library'
 import {
   IdeaPanel,
   LecturePanel,
@@ -340,28 +340,13 @@ export function MapPage({ path }: { path: string }) {
         </button>
       )}
 
-      {small || trail.length > 1 ? (
+      {(small || trail.length > 1) && (
         <nav className="trail" aria-label="Where you are">
           {trail.map((p) => (
             <Link key={p.id} href={pathOf.place(p.id)} aria-current={p.id === state.here || undefined}>
               {p.name}
             </Link>
           ))}
-        </nav>
-      ) : (
-        <nav className="chips" aria-label="Lectures">
-          {lectures
-            .filter((l) => l.views.length)
-            .map((l) => (
-              <Link
-                key={l.number}
-                href={pathOf.lecture(l.number)}
-                aria-current={(subject.type === 'lecture' && subject.lecture === l) || undefined}
-              >
-                <img src={thumbOf(l.views[0].id)} alt="" />
-                {l.topic}
-              </Link>
-            ))}
         </nav>
       )}
       {(small || reviewing) && (
