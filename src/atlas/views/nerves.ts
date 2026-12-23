@@ -108,7 +108,7 @@ export const nerves: View[] = [
       },
     ],
     simplified: [
-      'Drawn by hand. Real sleeves are about a hundred times longer than thick, and have far more layers than six',
+      'Drawn by hand. Real sleeves are far longer than shown, and have many more layers',
       'The race uses the factor of 20. In many damaged fibers the signal does not crawl but stops',
       'The front of one sleeve is cut away to show the layers',
     ],

@@ -304,6 +304,46 @@ const ROWS: Row[] = [
       pdb('1UBQ'),
     ],
   },
+  {
+    id: 'peptidoglycan-net',
+    pack: 'net',
+    name: 'The net around a bacterium',
+    also: ['peptidoglycan', 'cell wall', 'murein', 'sacculus', 'turgor', 'lysis', 'E. coli'],
+    in: 'sizes',
+    unit: 1e-6,
+    radius: 2.2,
+    shot: { height: 3.3, wide: 1.35, at: [0.1, 0, 0], yaw: 0.12, pitch: 0.06 },
+    about: 'Two bacteria in the net that holds them. One net is torn, and the cell pushes out.',
+    sources: [
+      doi(
+        '10.1073/pnas.0808035105',
+        'Abstract: strands lie along the surface and run around the cell like hoops',
+      ),
+      doi('10.1016/j.molcel.2012.09.016', 'Abstract: a bulge forms before the cell bursts'),
+    ],
+  },
+  {
+    id: 'gram-stain',
+    pack: 'stain',
+    name: 'Two kinds of bacterial wall',
+    also: [
+      'Gram-positive',
+      'Gram-negative',
+      'Gram stain',
+      'crystal violet',
+      'cell envelope',
+      'outer membrane',
+    ],
+    in: 'sizes',
+    radius: 860,
+    shot: { height: 1040, wide: 1.55, at: [0, 190, 0] },
+    rest: 0.4,
+    about: 'A thick wall and a thin one, cut, at the same scale. A purple dye tells them apart.',
+    sources: [
+      doi('10.1111/j.1365-2958.2005.04535.x', 'Abstract: a gap of 22 nm and a wall of 33 nm in B. subtilis'),
+      pdb('5O66', 'Coordinates of a pump that spans both membranes of E. coli'),
+    ],
+  },
 ]
 /** Benches of one parent stand in a column beside it, on the other side from the older ones. */
 export const signalsAndNerves = (parents: Place[]): Place[] => {

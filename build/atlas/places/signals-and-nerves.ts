@@ -2912,6 +2912,204 @@ function wnt() {
   }
 }
 
+/** Two rod-shaped bacteria without their outer membrane, in micrometres, drawn by hand. The net
+ * around them is drawn far too coarse, or nothing of it would be seen. On the right it is torn. */
+function net() {
+  const R = 0.5,
+    HALF = 0.72, // of the straight part
+    OUT = R + 0.045,
+    r = rng(61),
+    // a point on the rod: s runs along its outline from one pole to the other, a around it
+    CAP = (Math.PI / 2) * OUT,
+    LONG = 2 * HALF + 2 * CAP,
+    on = (s: number, a: number, o = OUT) => {
+      if (s < CAP) {
+        const u = s / OUT
+        return V(Math.sin(u) * o * Math.cos(a), -HALF - Math.cos(u) * o, Math.sin(u) * o * Math.sin(a))
+      }
+      if (s > LONG - CAP) {
+        const u = (LONG - s) / OUT
+        return V(Math.sin(u) * o * Math.cos(a), HALF + Math.cos(u) * o, Math.sin(u) * o * Math.sin(a))
+      }
+      return V(o * Math.cos(a), -HALF + s - CAP, o * Math.sin(a))
+    },
+    tear = V(0.42, 0.2, 0.36),
+    HOLE = 0.34,
+    ROWS = 34,
+    pack = new Pack(),
+    turned = [spin(0, 0, 0.2).setPosition(-1.05, 0, 0), spin(0, 0, -0.12).setPosition(0.78, 0, 0)]
+  turned.forEach((m, k) => {
+    const strands: [Vector3, Vector3][] = [],
+      links: [Vector3, Vector3][] = [],
+      put = (into: [Vector3, Vector3][], a: Vector3, b: Vector3) => {
+        const far = Math.min(a.distanceTo(tear), b.distanceTo(tear))
+        if (k && far < HOLE) return
+        // at the edge of the tear the net is pushed outwards
+        const push = (p: Vector3) =>
+          k
+            ? p
+                .clone()
+                .addScaledVector(
+                  V(p.x, 0, p.z).normalize(),
+                  0.11 * Math.max(0, 1 - (p.distanceTo(tear) - HOLE) / 0.16),
+                )
+            : p
+        into.push([push(a).applyMatrix4(m), push(b).applyMatrix4(m)])
+      }
+    for (let i = 0; i < ROWS; i++) {
+      const s = ((i + 0.6) / (ROWS + 0.2)) * LONG,
+        round = Math.max(0.05, Math.hypot(on(s, 0).x, on(s, 0).z)),
+        n = Math.max(6, Math.round((2 * Math.PI * round) / 0.075)),
+        bend = (j: number) => s + 0.012 * Math.sin(j * 1.3 + i * 2.1)
+      let left = 4 + Math.floor(r() * 14)
+      for (let j = 0; j < n; j++) {
+        const a = (j / n) * 2 * Math.PI,
+          b = ((j + 1) / n) * 2 * Math.PI
+        // strands have ends: now and then one is missing
+        if (left-- > 0) put(strands, on(bend(j), a), on(bend(j + 1), b))
+        else left = 6 + Math.floor(r() * 16)
+        if (i < ROWS - 1 && (j + i) % 2 === 0) {
+          const next = ((i + 1.6) / (ROWS + 0.2)) * LONG
+          put(links, on(bend(j), a), on(next, a + (r() - 0.5) * 0.06))
+        }
+      }
+    }
+    const body = new THREE.CapsuleGeometry(R, 2 * HALF, 24, 64, 1).applyMatrix4(m)
+    pack
+      .mesh('cell ' + (k + 1), body, { color: HUE.peach, spec: 0.12 })
+      .sticks('strands ' + (k + 1), strands, 0.0125, HUE.sea, { spec: 0.2 })
+      .sticks('links ' + (k + 1), links, 0.0075, HUE.honey, { spec: 0.2 })
+    if (k) {
+      const dir = V(tear.x, 0, tear.z).normalize(),
+        profile = [
+          [0, 0.33],
+          [0.05, 0.3],
+          [0.1, 0.275],
+          [0.15, 0.285],
+          [0.22, 0.335],
+          [0.32, 0.385],
+          [0.42, 0.39],
+          [0.52, 0.355],
+          [0.6, 0.29],
+          [0.66, 0.2],
+          [0.69, 0.1],
+          [0.7, 0.001],
+        ].map(([h, w]) => new THREE.Vector2(w, h)),
+        smooth = new THREE.SplineCurve(profile).getPoints(60),
+        bulge = new THREE.LatheGeometry(smooth, 64)
+          .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dir))
+          .translate(dir.x * 0.4, tear.y, dir.z * 0.4)
+          .applyMatrix4(m)
+      pack.mesh('bulge', bulge, { color: HUE.peach, spec: 0.12, side: 'double' })
+    }
+  })
+  return { 'net-0': pack, points: { tear: tear.clone().applyMatrix4(turned[1]) } }
+}
+
+/** The walls of two kinds of bacteria, cut, at one scale in ångströms. Drawn by hand from measured
+ * distances: left a gap of 220 and a wall of 330, right two membranes as far apart as the pump
+ * 5O66 holds them, with one thin layer between. The dye is drawn far too large. */
+function stain() {
+  const T = moments(48),
+    r = rng(83),
+    THICK = [238, 568],
+    OUTER = 283,
+    LEFT = [-790, -70],
+    RIGHT = [70, 790],
+    pack = new Pack(),
+    strands: [Vector3, Vector3][] = [],
+    links: [Vector3, Vector3][] = [],
+    layer = ([x0, x1]: number[], y: number, z: number, wild: number) => {
+      const line: Vector3[] = []
+      for (let x = x0; x <= x1; x += 24) line.push(V(x, y + (r() - 0.5) * wild, z + (r() - 0.5) * 6))
+      line.slice(1).forEach((p, i) => strands.push([line[i], p]))
+      return line
+    }
+  for (const z of [0, -34]) {
+    let below: Vector3[] | undefined
+    for (let y = THICK[0] + 8; y <= THICK[1]; y += 29) {
+      const line = layer(LEFT, y, z, 12)
+      if (below) line.forEach((p, i) => (i + Math.round(y / 29)) % 2 === 0 && links.push([below![i], p]))
+      below = line
+    }
+    layer(RIGHT, 178, z, 9)
+  }
+  const thin = strands.filter(([a]) => a.x > 0)
+  thin.forEach(([a], i) => i % 2 === 0 && links.push([a, a.clone().add(V(4, -20, 0))]))
+  pack
+    .sticks('strands', strands, 6.2, HUE.sea, { spec: 0.2 })
+    .sticks('links', links, 3.4, HUE.honey, { spec: 0.2 })
+  bilayer(pack, { x: LEFT as [number, number], z: [-20, 4], gap: 11 })
+  bilayer(pack, { x: RIGHT as [number, number], z: [-20, 4], gap: 11 })
+  // the outer membrane comes off in pieces when the alcohol comes
+  const heads: Vector3[] = [],
+    tails: [Vector3, Vector3][] = [],
+    PIECES = 5,
+    wide = (RIGHT[1] - RIGHT[0]) / PIECES,
+    which = (x: number) => Math.max(0, Math.min(PIECES - 1, Math.floor((x - RIGHT[0]) / wide))),
+    loose = (p: Vector3, t: number) => {
+      const k = which(p.x),
+        a = 0.46 + ((k * 3) % 5) * 0.025,
+        g = ease(a, a + 0.3, t),
+        c = V(RIGHT[0] + (k + 0.5) * wide, OUTER, 0),
+        turn = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), [0.7, -0.5, 0.4, -0.8, 0.6][k] * g)
+      return p
+        .clone()
+        .sub(c)
+        .applyQuaternion(turn)
+        .add(c)
+        .add(V((k - 2) * 60 * g, 760 * g, 0))
+    }
+  for (const z of [4, -6, -16])
+    for (let x = RIGHT[0]; x <= RIGHT[1]; x += 11)
+      for (const s of [1, -1]) {
+        const p = V(x + (z === -6 ? 5 : 0), OUTER + s * 18, z)
+        heads.push(p)
+        for (const k of [-1, 1])
+          tails.push([p.clone().add(V(k * 1.7, -s * 3, 0)), p.clone().add(V(k * 2, -s * 17.3, 0))])
+      }
+  const S = [0, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.86, 1]
+  pack
+    .balls(
+      'outer membrane heads',
+      S.map((t) => heads.map((p) => ({ p: loose(p, t), s: 4.3 }))),
+      HUE.stone,
+      { times: S, spec: 0.1 },
+    )
+    .sticks(
+      'outer membrane tails',
+      S.map((t) => tails.map(([a, b]) => [loose(a, t), loose(b, t)] as [Vector3, Vector3])),
+      1.15,
+      HUE.sand,
+      { times: S, spec: 0.1 },
+    )
+  // the dye goes into both cells; the alcohol takes it out of one
+  const N = 96,
+    dye = [LEFT, RIGHT].flatMap(([x0, x1], side) =>
+      Array.from({ length: N }, (_, i) => {
+        const home = V(
+            x0 + 22 + ((i * 0.618) % 1) * (x1 - x0 - 44),
+            -46 - ((i * 0.7548) % 1) * 176,
+            (r() - 0.5) * 20,
+          ),
+          from = V(home.x + (r() - 0.5) * 200, 700 + r() * 260, 20),
+          a = r() * 0.12,
+          come = along([from, V(home.x + (r() - 0.5) * 40, 300, 16), home], a, a + 0.25),
+          out = V(home.x + (r() - 0.5) * 260, 760 + r() * 240, 20),
+          b = 0.56 + r() * 0.2,
+          leave = along([home, V(home.x + (r() - 0.5) * 60, 150, 16), out], b, b + 0.22)
+        return (t: number) => (side && t > b ? leave(t) : come(t)).add(V(0, Math.sin(t * 20 + i) * 3, 0))
+      }),
+    )
+  pack.balls(
+    'dye',
+    T.map((t) => dye.map((f) => ({ p: f(t), s: 14 }))),
+    HUE.plum,
+    { times: T, spec: 0.25 },
+  )
+  return { 'stain-0': pack, points: { strands: strands.length, links: links.length, tails: tails.length } }
+}
+
 export const signalsAndNerves = {
   address,
   prion,
@@ -2934,4 +3132,6 @@ export const signalsAndNerves = {
   'cyclin-end': cyclinEnd,
   cascade,
   wnt,
+  net,
+  stain,
 }
