@@ -241,15 +241,7 @@ export function phospholipid() {
     side = atoms[ends[0]].p.clone().sub(atoms[ends[1]].p).applyQuaternion(q),
     face = new THREE.Quaternion().setFromAxisAngle(UP, Math.atan2(side.z, side.x)),
     A = atoms.map((a) => ({ ...a, p: a.p.clone().sub(c).applyQuaternion(q).applyQuaternion(face) })),
-    top = Math.max(...A.map((a) => a.p.y)),
-    color = (a: (typeof A)[number]) =>
-      a.el !== 'C' && a.el !== 'H'
-        ? ELEMENT[a.el]
-        : a.el === 'H'
-          ? '#ffffff'
-          : a.p.y > top - 9.5
-            ? HEAD
-            : '#e3ad2f'
+    color = (a: (typeof A)[number]) => (a.el === 'C' ? '#e3ad2f' : ELEMENT[a.el])
   return {
     'phospholipid-0': new Pack()
       .balls(

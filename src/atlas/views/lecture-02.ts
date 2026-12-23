@@ -19,6 +19,7 @@ export const lecture02: View[] = [
         d: [120, -30],
         tone: '#b86a08',
       },
+      { text: 'Nitrogen', sub: 'one atom', at: [-0.57, 15.94, -0.36], d: [-110, 20], tone: '#2b56c4' },
       { text: 'Carbon', at: [3.36, 0.18, 1.14], d: [110, 40], tone: '#96700a' },
     ],
     claims: [
