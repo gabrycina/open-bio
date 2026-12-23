@@ -1,9 +1,9 @@
 import type { View } from '../types'
 
-export const lecture11: View[] = [
+export const cells: View[] = [
   {
     id: 'cells-of-every-size',
-    lecture: 11,
+    topic: 'cells-and-their-parts',
     idea: 'Cells vary enormously in size and shape',
     kind: 'comparison',
     title: 'Cells of every size',
@@ -48,7 +48,7 @@ export const lecture11: View[] = [
   },
   {
     id: 'rooms-of-a-cell',
-    lecture: 11,
+    topic: 'cells-and-their-parts',
     idea: 'Membranes divide a eukaryotic cell into compartments',
     kind: 'place',
     title: 'A cell has rooms',
@@ -84,7 +84,7 @@ export const lecture11: View[] = [
   },
   {
     id: 'mitochondria-meet-and-part',
-    lecture: 11,
+    topic: 'cells-and-their-parts',
     idea: 'Mitochondria have their own DNA, fuse and divide, and pass from the mother',
     kind: 'process',
     title: 'Mitochondria meet and part',
@@ -129,7 +129,7 @@ export const lecture11: View[] = [
   },
   {
     id: 'a-tube-that-grows-and-shrinks',
-    lecture: 11,
+    topic: 'cells-and-their-parts',
     idea: 'Microtubules grow and shrink and can pull loads',
     kind: 'process',
     title: 'A tube that grows and shrinks',
@@ -165,7 +165,7 @@ export const lecture11: View[] = [
   },
   {
     id: 'a-motor-that-walks',
-    lecture: 11,
+    topic: 'cells-and-their-parts',
     idea: 'Microtubules grow and shrink and can pull loads',
     kind: 'process',
     title: 'A motor that walks',
@@ -214,7 +214,7 @@ export const lecture11: View[] = [
   },
   {
     id: 'the-cell-swallows',
-    lecture: 11,
+    topic: 'cells-and-their-parts',
     idea: 'Endocytosis brings outside material into the cell',
     kind: 'process',
     title: 'The cell swallows',

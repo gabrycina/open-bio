@@ -3,7 +3,8 @@
 //   virtual:open-lessons  the front matter of every prompt in prompts/intro-to-bio/open
 //   virtual:pictures      a fingerprint of each scene's drawing code and data
 //   virtual:packs         a fingerprint of each drawing in the atlas
-//   virtual:course        the lectures the atlas follows, and the ideas in each
+//   virtual:topics        what the atlas covers, and the ideas in each topic
+import { AREAS, slug } from '../src/atlas/topics.ts'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
@@ -71,14 +72,15 @@ export const packPrints = () =>
           .slice(0, 14),
       ]),
   )
-export const course = () => {
-  const map = JSON.parse(readFileSync('curriculum/mit-7016-map.json', 'utf8'))
-  return map.lectures.map(
-    (l: Record<string, never> & { concepts: { text: string; kind: string; at: string }[] }) => ({
-      number: l.lecture,
-      topic: l.topic,
-      url: l.url,
-      ideas: l.concepts.map(({ text, kind, at }) => ({ text, kind, at })),
+export const topics = () => {
+  const { lectures } = JSON.parse(readFileSync('curriculum/mit-7016-map.json', 'utf8')) as {
+    lectures: { topic: string; concepts: { text: string; kind: string }[] }[]
+  }
+  return AREAS.flatMap(([area, names]) =>
+    names.map((name) => {
+      const found = lectures.find((l) => l.topic === name)
+      if (!found) throw new Error(`No ideas are listed for the topic ${name}.`)
+      return { id: slug(name), name, area, ideas: found.concepts.map(({ text, kind }) => ({ text, kind })) }
     }),
   )
 }
@@ -88,7 +90,7 @@ export function catalog(): Plugin {
     'virtual:open-lessons': openLessons,
     'virtual:pictures': pictures,
     'virtual:packs': packPrints,
-    'virtual:course': course,
+    'virtual:topics': topics,
   }
   return {
     name: 'open-bio-catalog',

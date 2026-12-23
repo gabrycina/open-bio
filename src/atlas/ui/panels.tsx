@@ -10,7 +10,6 @@ import {
   ReviewIcon,
   SearchIcon,
   ShareIcon,
-  WatchIcon,
 } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
@@ -23,13 +22,13 @@ import {
   checks,
   find,
   inside,
-  lectureByNumber,
-  lectures,
+  topicById,
+  topics,
   reviewers,
   status,
   thumbOf,
   type Found,
-  type Lecture,
+  type Topic,
 } from './library'
 import { beside, pathOf } from './route'
 
@@ -103,7 +102,7 @@ const hrefOf = (f: Found) =>
     ? pathOf.view(f.view)
     : f.type === 'place'
       ? pathOf.place(f.place.id)
-      : pathOf.lecture(f.lecture.number)
+      : pathOf.topic(f.topic.id)
 
 /** Somewhere to start for a visitor who has not been anywhere yet. */
 const STARTS: Found[] = ['nucleus', 'membrane', 'mitochondrion', 'dna', 'ribosome'].map((id) => ({
@@ -173,10 +172,10 @@ export function Results({
                 <b>{f.type === 'view' ? f.view.title : f.type === 'place' ? f.place.name : f.idea.text}</b>
                 <small>
                   {f.type === 'view'
-                    ? `Idea in lecture ${f.view.lecture}`
+                    ? `Idea in ${lower(topicById.get(f.view.topic)!.name)}`
                     : f.type === 'place'
                       ? `Place, ${across(f.place)}`
-                      : `Lecture ${f.lecture.number}, not drawn yet`}
+                      : `${f.topic.name}, not drawn yet`}
                 </small>
               </span>
             </Link>
@@ -207,38 +206,42 @@ function Cards({ list, warm }: { list: View[]; warm: Warm }) {
   )
 }
 
-/** Everything drawn so far, by lecture. On a phone this is also the first thing below the map. */
-export function LecturesPanel({ lead, warm }: { lead?: string; warm: Warm }) {
-  const drawn = lectures.filter((l) => l.views.length)
+/** Everything drawn so far, by topic, then all there is to draw. On a phone this is also the
+ *  first thing below the map. */
+export function TopicsPanel({ lead, warm }: { lead?: string; warm: Warm }) {
+  const areas = [...new Set(topics.map((t) => t.area))]
   return (
     <>
-      {lead ? <p className="lead">{lead}</p> : <h1>Lectures</h1>}
-      {drawn.map((l) => (
-        <section key={l.number}>
-          <h2>
-            <Link href={pathOf.lecture(l.number)}>{l.topic}</Link>
-          </h2>
-          <Cards list={l.views} warm={warm} />
-        </section>
-      ))}
+      {lead ? <p className="lead">{lead}</p> : <h1>Topics</h1>}
+      {topics
+        .filter((t) => t.views.length)
+        .map((t) => (
+          <section key={t.id}>
+            <h2>
+              <Link href={pathOf.topic(t.id)}>{t.name}</Link>
+            </h2>
+            <Cards list={t.views} warm={warm} />
+          </section>
+        ))}
       <section>
-        <h2>All {lectures.length} lectures</h2>
-        <p className="fine">
-          In the order of{' '}
-          <a href="https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/">MIT 7.016</a>. Open Bio
-          is independent and not affiliated with MIT.
-        </p>
-        <ol className="lectures">
-          {lectures.map((l) => (
-            <li key={l.number} value={l.number} className={l.views.length ? 'drawn' : undefined}>
-              <Link href={pathOf.lecture(l.number)}>
-                <span>{l.number}</span>
-                {l.topic}
-                {!!l.views.length && <small>Drawn</small>}
-              </Link>
-            </li>
-          ))}
-        </ol>
+        <h2>Everything we want to draw</h2>
+        {areas.map((area) => (
+          <div className="area" key={area}>
+            <h3>{area}</h3>
+            <ul className="topics">
+              {topics
+                .filter((t) => t.area === area)
+                .map((t) => (
+                  <li key={t.id} className={t.views.length ? 'drawn' : undefined}>
+                    <Link href={pathOf.topic(t.id)}>
+                      {t.name}
+                      {!!t.views.length && <small>On the map</small>}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        ))}
       </section>
       <footer className="fine">
         <p>
@@ -253,48 +256,37 @@ export function LecturesPanel({ lead, warm }: { lead?: string; warm: Warm }) {
   )
 }
 
-/** The recording, opened at the minute the idea comes up, is on the lecture's own page. */
-export function LecturePanel({ lecture, warm }: { lecture: Lecture; warm: Warm }) {
-  const waiting = lecture.ideas.filter((i) => !i.views.length)
+export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
+  const waiting = topic.ideas.filter((i) => !i.views.length),
+    at = topics.indexOf(topic),
+    [back, next] = [topics[at - 1], topics[at + 1]]
   return (
     <>
-      <h1>{lecture.topic}</h1>
-      <p className="fine">
-        Lecture {lecture.number} of {lectures.length}.{' '}
-        <a href={lecture.url} target="_blank" rel="noreferrer">
-          Watch it at MIT OpenCourseWare
-        </a>
-      </p>
-      {!!lecture.views.length && <Cards list={lecture.views} warm={warm} />}
+      <h1>{topic.name}</h1>
+      <p className="sub">{topic.area}</p>
+      {!!topic.views.length && <Cards list={topic.views} warm={warm} />}
       {!!waiting.length && (
         <section>
-          <h2>{lecture.views.length ? 'Not drawn yet' : 'Ideas in this lecture, not drawn yet'}</h2>
+          <h2>Not drawn yet</h2>
           <ul className="ideas">
             {waiting.map((i) => (
               <li key={i.text}>
                 {i.text}
-                <small>
-                  {KIND[i.kind]}, at {i.at}
-                </small>
+                <small>{KIND[i.kind]}</small>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <Steps back={lectureByNumber.get(lecture.number - 1)} next={lectureByNumber.get(lecture.number + 1)} />
+      <nav className="steps">
+        {back ? <Link href={pathOf.topic(back.id)}>{back.name}</Link> : <span />}
+        {next && (
+          <Link className="next" href={pathOf.topic(next.id)}>
+            {next.name}
+          </Link>
+        )}
+      </nav>
     </>
-  )
-}
-function Steps({ back, next }: { back?: Lecture; next?: Lecture }) {
-  return (
-    <nav className="steps">
-      {back ? <Link href={pathOf.lecture(back.number)}>Lecture {back.number}</Link> : <span />}
-      {next && (
-        <Link className="next" href={pathOf.lecture(next.number)}>
-          Lecture {next.number}
-        </Link>
-      )}
-    </nav>
   )
 }
 
@@ -349,23 +341,13 @@ export interface Actions {
 function Act({
   icon,
   main,
+  children,
   ...rest
-}: { icon: ReactNode; main?: boolean } & (
-  ({ href: string } & ComponentProps<'a'>) | ({ href?: undefined } & ComponentProps<'button'>)
-)) {
-  const inner = (
-    <>
+}: { icon: ReactNode; main?: boolean } & ComponentProps<'button'>) {
+  return (
+    <button className={main ? 'main' : undefined} {...rest}>
       <i>{icon}</i>
-      {rest.children}
-    </>
-  )
-  return rest.href ? (
-    <a target="_blank" rel="noreferrer" {...(rest as ComponentProps<'a'>)}>
-      {inner}
-    </a>
-  ) : (
-    <button className={main ? 'main' : undefined} {...(rest as ComponentProps<'button'>)}>
-      {inner}
+      {children}
     </button>
   )
 }
@@ -396,7 +378,6 @@ function Card({
   sub,
   targets,
   act,
-  watch,
   tabs,
 }: {
   id: string
@@ -404,8 +385,6 @@ function Card({
   sub: ReactNode
   targets: string[]
   act: Actions
-  /** the recording this idea comes from */
-  watch?: string
   tabs: [name: string, body: ReactNode][]
 }) {
   const [at, setAt] = useState(0)
@@ -440,11 +419,6 @@ function Card({
           <Act icon={<ReviewIcon />} title="Say what is right and wrong here" onClick={act.review}>
             Check
           </Act>
-          {watch && (
-            <Act icon={<WatchIcon />} title="Watch the lecture at MIT OpenCourseWare" href={watch}>
-              Watch
-            </Act>
-          )}
           <Share />
         </div>
       )}
@@ -464,8 +438,7 @@ export function IdeaPanel({
   act: Actions
   warm: Warm
 }) {
-  const lecture = lectureByNumber.get(view.lecture)!,
-    at = lecture.ideas.find((i) => i.text === view.idea)?.at,
+  const topic = topicById.get(view.topic)!,
     Board = view.board && BOARDS[view.board],
     place = placeById.get(view.place)!,
     next = beside(view, 1)
@@ -475,12 +448,11 @@ export function IdeaPanel({
       title={view.title}
       sub={
         <>
-          Idea in <Link href={pathOf.lecture(lecture.number)}>{lower(lecture.topic)}</Link>
+          Idea in <Link href={pathOf.topic(topic.id)}>{lower(topic.name)}</Link>
         </>
       }
       targets={checks.ofView.get(view.id)!.map((c) => c.target)}
       act={act}
-      watch={lecture.url}
       tabs={[
         [
           'Overview',
@@ -498,7 +470,6 @@ export function IdeaPanel({
             <section>
               <h2>On the map</h2>
               <Rows list={[place]} warm={warm} />
-              {at && <p className="fine">Comes up at {at} in the recording of the lecture.</p>}
             </section>
             {next && (
               <section>
@@ -509,7 +480,7 @@ export function IdeaPanel({
                       <img src={thumbOf(next.id)} alt="" loading="lazy" />
                       <span>
                         <b>{next.title}</b>
-                        <small>{lectureByNumber.get(next.lecture)!.topic}</small>
+                        <small>{topicById.get(next.topic)!.name}</small>
                       </span>
                     </Link>
                   </li>

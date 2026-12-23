@@ -1,5 +1,5 @@
 // Everything the page and the maintainer's scripts need to know about the map besides the
-// drawings: the lectures, what can be checked, and what has been checked.
+// drawings: the topics, what can be checked, and what has been checked.
 import { claimHash, fingerprint, statusOf, type Citations, type Reviewers } from '../content/citations'
 import { placeById, places } from './places'
 import type { Place, View, ViewClaim } from './types'

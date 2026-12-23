@@ -1,9 +1,9 @@
 import type { View } from '../types'
 
-export const lecture02: View[] = [
+export const chemicalBonds: View[] = [
   {
     id: 'elements-of-life',
-    lecture: 2,
+    topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'A few elements (C, H, N, O, P, S) make up most of a cell',
     kind: 'data',
     title: 'Life uses very few elements',
@@ -41,7 +41,7 @@ export const lecture02: View[] = [
   },
   {
     id: 'strong-and-weak-bonds',
-    lecture: 2,
+    topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Covalent bonds are strong; hydrogen bonds, charge and packing forces are weak but add up',
     kind: 'comparison',
     title: 'Strong bonds, weak bonds',
@@ -86,7 +86,7 @@ export const lecture02: View[] = [
   },
   {
     id: 'oil-hides-from-water',
-    lecture: 2,
+    topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Hydrophobic parts cluster away from water',
     kind: 'process',
     title: 'Oil hides from water',
@@ -128,7 +128,7 @@ export const lecture02: View[] = [
   },
   {
     id: 'membranes-build-themselves',
-    lecture: 2,
+    topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Phospholipids assemble into bilayers on their own',
     kind: 'process',
     title: 'Membranes build themselves',
@@ -182,7 +182,7 @@ export const lecture02: View[] = [
   },
   {
     id: 'straight-and-bent-fats',
-    lecture: 2,
+    topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Saturated, cis and trans fatty acids pack differently',
     kind: 'comparison',
     title: 'Straight fats pack, bent fats do not',
@@ -224,7 +224,7 @@ export const lecture02: View[] = [
   },
   {
     id: 'how-fat-travels',
-    lecture: 2,
+    topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Cholesterol and lipoproteins carry fats through blood',
     kind: 'place',
     title: 'How fat travels in blood',

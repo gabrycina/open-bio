@@ -1,5 +1,5 @@
-// The page's own index of the map: lectures, what is drawn, and search.
-import course from 'virtual:course'
+// The page's own index of the map: topics, what is drawn, and search.
+import list from 'virtual:topics'
 import prints from 'virtual:packs'
 import type { Citations, Reviewers } from '../../content/citations'
 import people from '../../content/reviewers.json'
@@ -21,26 +21,24 @@ export const status = atlasStatus(
 export interface Idea {
   text: string
   kind: Kind
-  /** where in the recording it comes up, minutes:seconds */
-  at: string
   views: View[]
 }
-export interface Lecture {
-  number: number
-  topic: string
-  url: string
+export interface Topic {
+  id: string
+  name: string
+  area: string
   ideas: Idea[]
   views: View[]
 }
-export const lectures: Lecture[] = course.map((l) => ({
-  ...l,
-  ideas: l.ideas.map((i) => ({
-    ...i,
-    views: views.filter((v) => v.lecture === l.number && v.idea === i.text),
-  })),
-  views: views.filter((v) => v.lecture === l.number),
-}))
-export const lectureByNumber = new Map(lectures.map((l) => [l.number, l]))
+export const topics: Topic[] = list.map((t) => {
+  const own = views.filter((v) => v.topic === t.id)
+  return {
+    ...t,
+    ideas: t.ideas.map((i) => ({ ...i, views: own.filter((v) => v.idea === i.text) })),
+    views: own,
+  }
+})
+export const topicById = new Map(topics.map((t) => [t.id, t]))
 export const visible = places.filter((p) => p.levels.length)
 export const inside = (id: string) => visible.filter((p) => p.in === id)
 
@@ -52,9 +50,7 @@ const pictures = import.meta.glob<string>('../thumbs/*.webp', {
 export const thumbOf = (id: string) => pictures[`../thumbs/${id}.webp`] as string | undefined
 
 export type Found =
-  | { type: 'view'; view: View }
-  | { type: 'place'; place: Place }
-  | { type: 'idea'; lecture: Lecture; idea: Idea }
+  { type: 'view'; view: View } | { type: 'place'; place: Place } | { type: 'idea'; topic: Topic; idea: Idea }
 interface Entry {
   found: Found
   title: string
@@ -80,7 +76,7 @@ const index: Entry[] = [
       [
         view.idea,
         view.caption,
-        `lecture ${view.lecture}`,
+        topicById.get(view.topic)!.name,
         placeById.get(view.place)!.name,
         ...(placeById.get(view.place)!.also ?? []),
         ...view.claims.flatMap((c) => c.sources.map((s) => s.id)),
@@ -88,13 +84,13 @@ const index: Entry[] = [
     ),
     weight: 8,
   })),
-  ...lectures.flatMap((lecture) =>
-    lecture.ideas
+  ...topics.flatMap((topic) =>
+    topic.ideas
       .filter((i) => !i.views.length)
       .map((idea) => ({
-        found: { type: 'idea' as const, lecture, idea },
+        found: { type: 'idea' as const, topic, idea },
         title: plain(idea.text),
-        rest: plain(`${lecture.topic} lecture ${lecture.number}`),
+        rest: plain(`${topic.name} ${topic.area}`),
         weight: 0,
       })),
   ),

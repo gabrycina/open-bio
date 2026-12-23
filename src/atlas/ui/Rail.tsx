@@ -1,9 +1,10 @@
 // The slim column on the left: the ways in, and the places visited lately.
 import { useEffect, useState } from 'react'
-import { BookIcon, CodeIcon, Logo, ReviewIcon } from '../../ui/icons'
+import { Logo, ReviewIcon, StarLineIcon, TopicsIcon } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { REPO, thumbOf, type Found } from './library'
 import { pathOf, subjectOf } from './route'
+import { starAsked } from './StarCard'
 
 const KEY = 'open-bio-recent'
 const load = (): string[] => {
@@ -45,11 +46,11 @@ export function Rail({
       <Link href="/" className="home" aria-label="Open Bio, the whole cell" title="Open Bio">
         <Logo />
       </Link>
-      <Link href="/lectures" aria-current={/^\/lecture/.test(path) || undefined}>
+      <Link href="/topics" aria-current={/^\/topic/.test(path) || undefined}>
         <i>
-          <BookIcon />
+          <TopicsIcon />
         </i>
-        Lectures
+        Topics
       </Link>
       <button className="check" onClick={onReview} aria-pressed={reviewing}>
         <i>
@@ -84,11 +85,18 @@ export function Rail({
           })}
         </ul>
       )}
-      <a className="last" href={REPO} target="_blank" rel="noreferrer">
+      <a
+        className="last"
+        href={REPO}
+        target="_blank"
+        rel="noreferrer"
+        title="Star Open Bio on GitHub"
+        onClick={starAsked}
+      >
         <i>
-          <CodeIcon />
+          <StarLineIcon />
         </i>
-        Code
+        Star
       </a>
     </nav>
   )

@@ -30,9 +30,9 @@ export default function Classic({ page, slug }: { page: string; slug?: string })
         <ScenePage key={slug} lesson={lesson} start={0} />
       ) : (
         <main className="page">
-          <h1>This lesson is not here</h1>
+          <h1>This page is not here</h1>
           <p>
-            Lessons now live on one map. <Link href="/">Open it</Link>
+            Everything now lives on one map. <Link href="/">Open it</Link>
           </p>
         </main>
       )}
