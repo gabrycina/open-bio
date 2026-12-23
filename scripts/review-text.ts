@@ -7,7 +7,7 @@ export function parseReview(text: string) {
       text.match(new RegExp(`^${label}: *(.+)$`, 'm')))?.[1].trim() ?? ''
   const items: ReviewItem[] = [
     ...text.matchAll(
-      /^((?:claim|scale):[a-z0-9-]+) (correct|wrong|not_my_field) ([0-9a-f]{14})(?: (.+))?$/gm,
+      /^((?:claim|scale|view|place):[a-z0-9-]+) (correct|wrong|not_my_field) ([0-9a-f]{14})(?: (.+))?$/gm,
     ),
   ].map(([, target, verdict, hash, note]) => ({
     target,

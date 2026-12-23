@@ -1,7 +1,7 @@
 // Where the camera is along the zoom, and how it gets to where the visitor wants it.
 // Distances are measured in zoom (the logarithm of size), so every scroll step is the
 // same magnification at every scale.
-import { clamp } from '../engine/geometry'
+import { clamp } from '../engine/math'
 
 const SAMPLES = 600
 /** the fastest move, as a share of the whole zoom per second */

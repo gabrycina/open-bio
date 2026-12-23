@@ -1,0 +1,188 @@
+// Guards the map: what these check is what is easy to break when adding a place or an idea.
+import { describe, expect, test } from 'vitest'
+import * as THREE from 'three'
+import map from '../curriculum/mit-7016-map.json'
+import { packPrints } from '../build/catalog-plugin'
+import { makeChecks } from '../src/atlas/content'
+import { cameraFor, makeFlight, pointIn, spotOf } from '../src/atlas/engine/space'
+import { pathTo, placeById, places } from '../src/atlas/places'
+import record from '../src/atlas/reviews.json'
+import { views } from '../src/atlas/views'
+import { find } from '../src/atlas/ui/library'
+import {
+  statusOf,
+  validateClaim,
+  validateReviews,
+  validateSource,
+  type Review,
+} from '../src/content/citations'
+import reviewers from '../src/content/reviewers.json'
+import type { Reviewers } from '../src/content/citations'
+import { parseReview } from '../scripts/review-text'
+
+const prints = packPrints(),
+  checks = makeChecks(prints),
+  DASHES = /—|--/
+
+describe('places', () => {
+  test.each(places.map((p) => [p.id, p] as const))('%s', (id, p) => {
+    expect(places.filter((q) => q.id === id)).toHaveLength(1)
+    if (p.in) expect(places.indexOf(placeById.get(p.in)!)).toBeLessThan(places.indexOf(p))
+    for (const l of p.levels) expect(prints, `run npm run bake: ${l.pack} is missing`).toHaveProperty(l.pack)
+    // detail comes in steps, from far to near
+    expect(p.levels.map((l) => l.from)).toEqual(p.levels.map((l) => l.from).sort((a, b) => a - b))
+    expect(p.sources.flatMap((s) => validateSource(s, `place ${id}`))).toEqual([])
+    if (p.levels.length) expect(p.sources.length, 'where does its shape come from?').toBeGreaterThan(0)
+    expect(p.about + p.name).not.toMatch(DASHES)
+  })
+  test('nothing sits outside what holds it, unless it is a bench shown alone', () => {
+    for (const p of places) {
+      if (!p.in || p.quiet || p.in === 'world') continue
+      const s = spotOf(p.id),
+        up = spotOf(p.in)
+      expect(s.p.distanceTo(up.p), p.id).toBeLessThan(up.r * 1.05)
+      expect(s.r, p.id).toBeLessThan(up.r)
+    }
+  })
+  test('every drawing is used', () => {
+    const used = new Set(places.flatMap((p) => p.levels.map((l) => l.pack)))
+    expect(Object.keys(prints).filter((k) => !used.has(k))).toEqual([])
+  })
+})
+
+describe('ideas', () => {
+  const claimIds = views.flatMap((v) => v.claims.map((c) => c.id))
+  test('ids are never used twice', () => {
+    expect(new Set(claimIds).size).toBe(claimIds.length)
+    expect(new Set(views.map((v) => v.id)).size).toBe(views.length)
+  })
+  test.each(views.map((v) => [v.id, v] as const))('%s', (_, v) => {
+    const idea = map.lectures.find((l) => l.lecture === v.lecture)?.concepts.find((c) => c.text === v.idea)
+    expect(idea, `"${v.idea}" is not an idea of lecture ${v.lecture} in the course map`).toBeTruthy()
+    expect(placeById.get(v.place)?.levels.length).toBeGreaterThan(0)
+    expect(v.claims.length).toBeGreaterThan(0)
+    expect(v.claims.flatMap(validateClaim)).toEqual([])
+    expect(v.simplified.length, 'every picture leaves something out: say what').toBeGreaterThan(0)
+    expect(v.caption.length).toBeLessThanOrEqual(170)
+    expect(
+      JSON.stringify([v.title, v.caption, v.notes, v.simplified, v.claims.map((c) => c.text)]),
+    ).not.toMatch(DASHES)
+    if (v.kind === 'process') expect(v.story, 'a process needs a story').toBeTruthy()
+    const place = placeById.get(v.place)!
+    for (const n of v.notes ?? []) expect(Math.hypot(...n.at), n.text).toBeLessThan(place.radius * 1.3)
+    for (const { look } of v.claims) {
+      if (look?.place) expect(placeById.has(look.place)).toBe(true)
+      const at = placeById.get(look?.place ?? v.place)!
+      if (look?.mark) expect(Math.hypot(...look.mark)).toBeLessThan(at.radius * 1.3)
+    }
+  })
+  test('lectures 2, 6 and 11 are complete', () => {
+    for (const n of [2, 6, 11])
+      for (const c of map.lectures.find((l) => l.lecture === n)!.concepts)
+        expect(
+          views.some((v) => v.lecture === n && v.idea === c.text),
+          c.text,
+        ).toBe(true)
+  })
+})
+
+describe('flying', () => {
+  const from = cameraFor('cell'),
+    to = cameraFor('base-pairs')
+  test('starts and ends exactly where it should', () => {
+    const f = makeFlight(from, to),
+      cam = { c: new THREE.Vector3(), h: 0, q: new THREE.Quaternion() }
+    f.at(0, cam)
+    expect(cam.c.distanceTo(from.c)).toBeLessThan(from.h * 1e-6)
+    f.at(1, cam)
+    expect(cam.c.distanceTo(to.c)).toBeLessThan(to.h * 1e-3)
+    expect(cam.h / to.h).toBeCloseTo(1, 6)
+  })
+  test('never takes long, never goes backwards in time, never breaks', () => {
+    for (const a of places)
+      for (const b of places) {
+        const f = makeFlight(cameraFor(a.id), cameraFor(b.id)),
+          cam = { c: new THREE.Vector3(), h: 0, q: new THREE.Quaternion() }
+        expect(f.seconds).toBeGreaterThan(0)
+        expect(f.seconds).toBeLessThan(4)
+        for (const t of [0.2, 0.5, 0.8]) {
+          f.at(t, cam)
+          expect(Number.isFinite(cam.h) && cam.h > 0 && Number.isFinite(cam.c.x), `${a.id} to ${b.id}`).toBe(
+            true,
+          )
+        }
+      }
+  })
+  test('sizes are real: a base pair in a 17 µm cell is ten thousand times smaller', () => {
+    expect(spotOf('cell').r * 2).toBeCloseTo(17.2e-6, 7)
+    expect(pointIn(spotOf('dna'), [0, 10, 0]).distanceTo(spotOf('dna').p)).toBeCloseTo(1e-9, 12)
+    expect(pathTo('base-pairs').map((p) => p.id)).toEqual([
+      'world',
+      'cell',
+      'nucleus',
+      'chromatin',
+      'dna',
+      'base-pairs',
+    ])
+  })
+})
+
+describe('search', () => {
+  const first = (q: string) => {
+    const [f] = find(q)
+    return f?.type === 'view' ? f.view.id : f?.type === 'place' ? f.place.id : f?.idea.text
+  }
+  test.each([
+    ['nucleus', 'nucleus'],
+    ['power', 'mitochondrion'],
+    ['trna', 'transfer-rna'],
+    ['e. coli', 'sizes'],
+    ['1bna', 'dna'],
+    ['trans fat', 'fatty-acids'],
+    ['walks', 'a-motor-that-walks'],
+  ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
+  test('ideas that are not drawn yet can be found too', () => {
+    expect(find('meiosis')[0]?.type).toBe('idea')
+    expect(find('zzz')).toEqual([])
+  })
+})
+
+describe('reviews of the map', () => {
+  const people: Reviewers = {
+      ada: {
+        name: 'Ada',
+        role: 'PhD student',
+        field: ['chemistry'],
+        identity: { method: 'github-orcid', by: 'x', date: '2027-01-01' },
+      },
+    },
+    targets = checks.all.map((c) => [c.target, c.hash] as [string, string]),
+    review = (hash: string): Review => ({
+      reviewer: 'ada',
+      date: '2027-01-02',
+      via: 'email',
+      recordedBy: 'x',
+      items: [{ target: 'place:dna', hash, verdict: 'correct' }],
+    }),
+    now = targets.find(([t]) => t === 'place:dna')![1]
+  test('the record on file is valid', () => {
+    expect(validateReviews(record.reviews as Review[], reviewers as Reviewers)).toEqual([])
+  })
+  test('a check counts for the version that was checked, and only for it', () => {
+    const run = (hash: string) =>
+      statusOf(targets, { authors: [], reviews: [review(hash)] }, people).items['place:dna']
+    expect(run(now).state).toBe('checked')
+    expect(run('00000000000000').state).toBe('changed')
+  })
+  test('a new drawing asks for a new look, and leaves the claims alone', () => {
+    const next = makeChecks({ ...prints, 'pairs-0': 'different' }).all,
+      moved = next.filter((c, i) => c.hash !== checks.all[i].hash).map((c) => c.target)
+    expect(moved.sort()).toEqual(['place:base-pairs', 'view:a-with-t-g-with-c', 'view:strong-and-weak-bonds'])
+  })
+  test('what the page sends can be read back', () => {
+    const lines = checks.all.map((c) => `${c.target} wrong ${c.hash} because`).join('\n'),
+      { scene, items } = parseReview(`Scene: atlas\nName: A\nRole: B\nField: C\nPublic link: D\n\n${lines}`)
+    expect(scene).toBe('atlas')
+    expect(items).toHaveLength(checks.all.length)
+  })
+})

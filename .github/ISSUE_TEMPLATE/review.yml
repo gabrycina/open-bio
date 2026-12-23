@@ -1,11 +1,11 @@
 name: Expert review
-description: Filled in for you by the review page of each lesson
+description: Filled in for you when you press Review on the map
 title: 'Review of '
 labels: ['needs-bio-review']
 body:
   - type: markdown
     attributes:
-      value: It is easier to start from a lesson. Press Sources, then "Check it yourself", and this form fills itself in.
+      value: It is easier to start on the map. Press Review, answer, then Send, and this form fills itself in.
   - type: input
     id: scene
     attributes:

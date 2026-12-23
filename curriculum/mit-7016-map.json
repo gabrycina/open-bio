@@ -7,7 +7,8 @@
   "fields": {
     "at": "where in the lecture video the idea comes up, minutes:seconds, approximate",
     "scenes": "lesson slugs that must teach it",
-    "structures": "PDB entries those lessons use"
+    "structures": "PDB entries those lessons use",
+    "kind": "What the idea needs on screen: place (look at one thing), process (something happens over time), comparison (things side by side), data (a chart, table or experiment result), zoom (the point is how sizes connect)."
   },
   "lectures": [
     {
@@ -20,14 +21,16 @@
           "at": "14:45",
           "scenes": [
             "animal-cell-organelles"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Biology spans sizes from molecules to cells to whole organisms",
           "at": "1:25",
           "scenes": [
             "animal-cell-organelles"
-          ]
+          ],
+          "kind": "zoom"
         },
         {
           "text": "Non-covalent forces hold biological structures together",
@@ -35,7 +38,8 @@
           "scenes": [
             "animal-cell-organelles",
             "cell-membrane-ion-channels"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Genomes can be read, compared and engineered",
@@ -43,7 +47,8 @@
           "scenes": [
             "dna-sequencing-pcr",
             "crispr-gene-editing"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -164,7 +169,8 @@
           "at": "12:28",
           "scenes": [
             "cell-membrane-ion-channels"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Covalent bonds are strong; hydrogen bonds, charge and packing forces are weak but add up",
@@ -172,7 +178,8 @@
           "scenes": [
             "cell-membrane-ion-channels",
             "dna-double-helix-chromatin"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Hydrophobic parts cluster away from water",
@@ -180,21 +187,24 @@
           "scenes": [
             "cell-membrane-ion-channels",
             "collagen-bone"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Phospholipids assemble into bilayers on their own",
           "at": "47:35",
           "scenes": [
             "cell-membrane-ion-channels"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Saturated, cis and trans fatty acids pack differently",
           "at": "42:32",
           "scenes": [
             "cell-membrane-ion-channels"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Cholesterol and lipoproteins carry fats through blood",
@@ -202,7 +212,8 @@
           "scenes": [
             "virus-entry-endocytosis",
             "cell-membrane-ion-channels"
-          ]
+          ],
+          "kind": "place"
         }
       ],
       "scenes": [
@@ -249,7 +260,8 @@
           "scenes": [
             "collagen-bone",
             "ribosome-translation"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "A peptide bond is flat and forms by losing water",
@@ -257,7 +269,8 @@
           "scenes": [
             "collagen-bone",
             "ribosome-translation"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Structure builds from primary to secondary, tertiary and quaternary",
@@ -265,7 +278,8 @@
           "scenes": [
             "collagen-bone",
             "hemoglobin-sickle-cell"
-          ]
+          ],
+          "kind": "zoom"
         },
         {
           "text": "Helices and sheets are held by backbone hydrogen bonds",
@@ -273,28 +287,32 @@
           "scenes": [
             "collagen-bone",
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Collagen is a triple helix that needs a glycine at every third position",
           "at": "49:32",
           "scenes": [
             "collagen-bone"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "One glycine change in collagen makes bones brittle",
           "at": "47:22",
           "scenes": [
             "collagen-bone"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Solved structures are shared in the Protein Data Bank",
           "at": "42:23",
           "scenes": [
             "collagen-bone"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -410,14 +428,16 @@
           "scenes": [
             "liver-enzymes-metabolism",
             "mitochondria-atp-synthase"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Enzymes lower the activation barrier but leave the equilibrium alone",
           "at": "45:02",
           "scenes": [
             "liver-enzymes-metabolism"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "A substrate fits an active site and is held by weak forces",
@@ -425,7 +445,8 @@
           "scenes": [
             "liver-enzymes-metabolism",
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Hemoglobin is a tetramer that carries oxygen in red cells",
@@ -433,21 +454,24 @@
           "scenes": [
             "hemoglobin-sickle-cell",
             "alveolar-gas-exchange"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "A single glutamic acid to valine change makes a sticky patch and sickles cells",
           "at": "15:38",
           "scenes": [
             "hemoglobin-sickle-cell"
-          ]
+          ],
+          "kind": "zoom"
         },
         {
           "text": "Sickle trait persists where malaria is common",
           "at": "25:15",
           "scenes": [
             "hemoglobin-sickle-cell"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -519,7 +543,8 @@
           "at": "30:16",
           "scenes": [
             "liver-enzymes-metabolism"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "The linkage decides the polymer: glycogen stores energy, cellulose builds walls",
@@ -527,21 +552,24 @@
           "scenes": [
             "liver-enzymes-metabolism",
             "photosynthesis-chloroplast"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Blood groups are small sugar differences on red cell surfaces",
           "at": "43:37",
           "scenes": [
             "hemoglobin-sickle-cell"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Phenylalanine hydroxylase turns phenylalanine into tyrosine; losing it causes PKU",
           "at": "7:33",
           "scenes": [
             "liver-enzymes-metabolism"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Pulling product away drives an unfavorable reaction forward",
@@ -549,7 +577,8 @@
           "scenes": [
             "liver-enzymes-metabolism",
             "mitochondria-atp-synthase"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -631,7 +660,8 @@
           "at": "14:23",
           "scenes": [
             "dna-double-helix-chromatin"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Strands run antiparallel, 5' to 3'",
@@ -639,21 +669,24 @@
           "scenes": [
             "dna-double-helix-chromatin",
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "A pairs with T and G pairs with C, which explains Chargaff's ratios",
           "at": "34:43",
           "scenes": [
             "dna-double-helix-chromatin"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "X-ray diffraction data revealed the double helix",
           "at": "29:15",
           "scenes": [
             "dna-double-helix-chromatin"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "RNA uses ribose and uracil and can fold on itself",
@@ -661,7 +694,8 @@
           "scenes": [
             "dna-double-helix-chromatin",
             "ribosome-translation"
-          ]
+          ],
+          "kind": "comparison"
         }
       ],
       "scenes": [
@@ -869,42 +903,48 @@
           "at": "12:02",
           "scenes": [
             "bacteriophage-infection"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Heavy nitrogen labelling showed each new helix keeps one old strand",
           "at": "19:20",
           "scenes": [
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Helicase opens the helix and topoisomerase relieves the twist",
           "at": "46:54",
           "scenes": [
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Primase lays a primer; polymerase extends only 5' to 3'",
           "at": "39:08",
           "scenes": [
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "One strand is copied continuously, the other in fragments",
           "at": "45:08",
           "scenes": [
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Meters of DNA fit in a nucleus by wrapping on proteins",
           "at": "26:54",
           "scenes": [
             "dna-double-helix-chromatin"
-          ]
+          ],
+          "kind": "zoom"
         }
       ],
       "scenes": [
@@ -989,14 +1029,16 @@
           "at": "8:03",
           "scenes": [
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Telomerase extends chromosome ends",
           "at": "6:19",
           "scenes": [
             "dna-replication-fork"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Polymerase proofreads its own mistakes",
@@ -1004,28 +1046,32 @@
           "scenes": [
             "dna-replication-fork",
             "dna-damage-repair"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Sunlight and chemicals damage bases",
           "at": "28:18",
           "scenes": [
             "dna-damage-repair"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Base and nucleotide excision repair cut out damage and fill the gap",
           "at": "21:38",
           "scenes": [
             "dna-damage-repair"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "RNA polymerase copies one DNA strand into RNA",
           "at": "41:06",
           "scenes": [
             "transcription-splicing"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -1180,35 +1226,40 @@
           "scenes": [
             "dna-double-helix-chromatin",
             "transcription-splicing"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Transcription begins at a start site chosen by regulatory proteins",
           "at": "9:52",
           "scenes": [
             "transcription-splicing"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "New RNA gets a 5' cap and a tail that protect it",
           "at": "25:27",
           "scenes": [
             "transcription-splicing"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Splicing removes introns and joins exons",
           "at": "31:10",
           "scenes": [
             "transcription-splicing"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "One gene can give different proteins in different tissues",
           "at": "36:10",
           "scenes": [
             "transcription-splicing"
-          ]
+          ],
+          "kind": "comparison"
         }
       ],
       "scenes": [
@@ -1328,35 +1379,40 @@
           "at": "24:28",
           "scenes": [
             "ribosome-translation"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Transfer RNAs match an anticodon to an amino acid",
           "at": "15:41",
           "scenes": [
             "ribosome-translation"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Synthetases load the right amino acid and check their work",
           "at": "30:19",
           "scenes": [
             "ribosome-translation"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Translation starts at AUG and ends at a stop codon",
           "at": "22:20",
           "scenes": [
             "ribosome-translation"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "The ribosome is two subunits built mostly of RNA",
           "at": "34:14",
           "scenes": [
             "ribosome-translation"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Missense and nonsense mutations change or cut short a protein",
@@ -1364,7 +1420,8 @@
           "scenes": [
             "ribosome-translation",
             "hemoglobin-sickle-cell"
-          ]
+          ],
+          "kind": "comparison"
         }
       ],
       "scenes": [
@@ -1531,21 +1588,24 @@
           "at": "2:56",
           "scenes": [
             "animal-cell-organelles"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Membranes divide a eukaryotic cell into compartments",
           "at": "15:31",
           "scenes": [
             "animal-cell-organelles"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Mitochondria have their own DNA, fuse and divide, and pass from the mother",
           "at": "26:35",
           "scenes": [
             "mitochondria-atp-synthase"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Microtubules grow and shrink and can pull loads",
@@ -1553,14 +1613,16 @@
           "scenes": [
             "mitosis-spindle",
             "animal-cell-organelles"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Endocytosis brings outside material into the cell",
           "at": "18:27",
           "scenes": [
             "virus-entry-endocytosis"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -1702,28 +1764,32 @@
           "at": "24:24",
           "scenes": [
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Mitosis separates sister chromatids into identical daughters",
           "at": "30:28",
           "scenes": [
             "mitosis-spindle"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Chromosomes line up at the metaphase plate",
           "at": "25:20",
           "scenes": [
             "mitosis-spindle"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Meiosis separates homologs first, then sisters",
           "at": "29:25",
           "scenes": [
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -1761,14 +1827,16 @@
           "at": "21:59",
           "scenes": [
             "mendel-pea-genetics"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Dominant alleles hide recessive ones in the 3 to 1 ratio",
           "at": "24:11",
           "scenes": [
             "mendel-pea-genetics"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Independent assortment: probabilities of separate traits multiply",
@@ -1776,7 +1844,8 @@
           "scenes": [
             "mendel-pea-genetics",
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Sex-linked traits such as white eyes follow the X chromosome",
@@ -1784,7 +1853,8 @@
           "scenes": [
             "mendel-pea-genetics",
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Many recessive alleles code for a broken enzyme",
@@ -1792,7 +1862,8 @@
           "scenes": [
             "mendel-pea-genetics",
             "liver-enzymes-metabolism"
-          ]
+          ],
+          "kind": "zoom"
         }
       ],
       "scenes": [
@@ -1828,28 +1899,32 @@
           "at": "12:46",
           "scenes": [
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Homologs swap segments by crossing over",
           "at": "35:13",
           "scenes": [
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Recombination frequency measures map distance in centimorgans",
           "at": "21:52",
           "scenes": [
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "All four products of one meiosis can be read in yeast spores",
           "at": "43:13",
           "scenes": [
             "meiosis-crossing-over"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -1875,35 +1950,40 @@
           "at": "9:03",
           "scenes": [
             "apoptosis-worm"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Worm mutants revealed the genes for programmed cell death",
           "at": "32:19",
           "scenes": [
             "apoptosis-worm"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Neighboring cells engulf the dead cell",
           "at": "31:23",
           "scenes": [
             "apoptosis-worm"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Fly mutants revealed body-pattern genes such as hedgehog and notch",
           "at": "24:38",
           "scenes": [
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Clock genes drive a daily rhythm",
           "at": "40:53",
           "scenes": [
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -1937,14 +2017,16 @@
           "at": "11:31",
           "scenes": [
             "crispr-gene-editing"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Plasmids carry foreign DNA into bacteria; antibiotic resistance selects them",
           "at": "5:34",
           "scenes": [
             "crispr-gene-editing"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "A library of clones finds a gene by rescuing a mutant",
@@ -1952,21 +2034,24 @@
           "scenes": [
             "crispr-gene-editing",
             "cell-cycle-cyclin-cdk"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Cas9 finds its target by pairing a guide RNA with DNA, then cuts both strands",
           "at": "43:53",
           "scenes": [
             "crispr-gene-editing"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Cells mend the cut, and a donor template can rewrite the sequence",
           "at": "44:44",
           "scenes": [
             "crispr-gene-editing"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -2000,21 +2085,24 @@
           "at": "32:20",
           "scenes": [
             "dna-sequencing-pcr"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Dideoxynucleotides stop synthesis, so fragment lengths spell the sequence",
           "at": "40:48",
           "scenes": [
             "dna-sequencing-pcr"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Gels sort DNA fragments by length",
           "at": "23:34",
           "scenes": [
             "dna-sequencing-pcr"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Repeats and single-base differences act as markers along the genome",
@@ -2022,7 +2110,8 @@
           "scenes": [
             "dna-sequencing-pcr",
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Linkage to markers locates disease genes",
@@ -2030,7 +2119,8 @@
           "scenes": [
             "dna-sequencing-pcr",
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -2056,7 +2146,8 @@
           "at": "10:16",
           "scenes": [
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "Reverse transcriptase makes cDNA, a copy of the genes a tissue uses",
@@ -2064,21 +2155,24 @@
           "scenes": [
             "pax6-eye-genetics",
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Losing one copy of PAX6 causes aniridia; its fly relative is eyeless",
           "at": "45:40",
           "scenes": [
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "In situ hybridization shows where a gene is switched on",
           "at": "45:06",
           "scenes": [
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -2115,14 +2209,16 @@
           "at": "45:06",
           "scenes": [
             "protein-trafficking-nuclear-pore"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Proteins with a nuclear localization sequence pass the nuclear pore",
           "at": "29:19",
           "scenes": [
             "protein-trafficking-nuclear-pore"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Secreted and membrane proteins are made at the endoplasmic reticulum",
@@ -2130,7 +2226,8 @@
           "scenes": [
             "protein-trafficking-nuclear-pore",
             "animal-cell-organelles"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Vesicles carry cargo between compartments",
@@ -2138,7 +2235,8 @@
           "scenes": [
             "protein-trafficking-nuclear-pore",
             "synapse-neurotransmitters"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Lipid tags, phosphates and ubiquitin change where a protein goes",
@@ -2146,7 +2244,8 @@
           "scenes": [
             "protein-trafficking-nuclear-pore",
             "proteasome-quality-control"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -2297,21 +2396,24 @@
           "at": "4:34",
           "scenes": [
             "proteasome-quality-control"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Ubiquitin tags misfolded proteins for the proteasome",
           "at": "9:42",
           "scenes": [
             "proteasome-quality-control"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Misfolded proteins that spread cause disease such as prion disorders",
           "at": "16:08",
           "scenes": [
             "proteasome-quality-control"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Signals can act on the same cell, a neighbor or a distant organ",
@@ -2319,14 +2421,16 @@
           "scenes": [
             "insulin-signaling-glut4",
             "gpcr-adrenaline"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Steroids pass the membrane; most signals bind surface receptors",
           "at": "44:43",
           "scenes": [
             "gpcr-adrenaline"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Good signaling is specific, amplified and switched off by feedback",
@@ -2334,7 +2438,8 @@
           "scenes": [
             "gpcr-adrenaline",
             "insulin-signaling-glut4"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -2405,7 +2510,8 @@
           "scenes": [
             "insulin-signaling-glut4",
             "cell-cycle-cyclin-cdk"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "G proteins are switches: on with GTP, off with GDP",
@@ -2413,28 +2519,32 @@
           "scenes": [
             "gpcr-adrenaline",
             "lung-to-kras-g12c"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Seven-helix receptors activate trimeric G proteins",
           "at": "26:41",
           "scenes": [
             "gpcr-adrenaline"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Adenylate cyclase makes cyclic AMP, which spreads the signal",
           "at": "34:14",
           "scenes": [
             "gpcr-adrenaline"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Adrenaline ends in glucose release from glycogen",
           "at": "30:10",
           "scenes": [
             "gpcr-adrenaline"
-          ]
+          ],
+          "kind": "zoom"
         },
         {
           "text": "Receptor tyrosine kinases pair up and phosphorylate each other",
@@ -2442,7 +2552,8 @@
           "scenes": [
             "insulin-signaling-glut4",
             "tumor-invasion-her2"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -2488,7 +2599,8 @@
           "at": "8:42",
           "scenes": [
             "neuron-action-potential"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Voltage-gated sodium channels open at threshold and depolarize the membrane",
@@ -2496,42 +2608,48 @@
           "scenes": [
             "neuron-action-potential",
             "cardiac-action-potential"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "The signal travels one way along the axon",
           "at": "30:18",
           "scenes": [
             "neuron-action-potential"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Myelin speeds the signal; losing it causes multiple sclerosis",
           "at": "31:40",
           "scenes": [
             "neuron-action-potential"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Calcium entry makes vesicles release neurotransmitter",
           "at": "43:47",
           "scenes": [
             "synapse-neurotransmitters"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Reuptake clears the cleft, and some antidepressants block it",
           "at": "47:46",
           "scenes": [
             "synapse-neurotransmitters"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Light-gated channels let researchers trigger neurons",
           "at": "50:14",
           "scenes": [
             "neuron-action-potential"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -2575,21 +2693,24 @@
           "at": "8:00",
           "scenes": [
             "cell-cycle-cyclin-cdk"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Temperature-sensitive yeast mutants uncovered the cycle genes",
           "at": "22:39",
           "scenes": [
             "cell-cycle-cyclin-cdk"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "A kinase is active only while bound to its cyclin",
           "at": "10:54",
           "scenes": [
             "cell-cycle-cyclin-cdk"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Destroying cyclin through ubiquitin drives the cycle forward",
@@ -2597,7 +2718,8 @@
           "scenes": [
             "cell-cycle-cyclin-cdk",
             "proteasome-quality-control"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Checkpoints pause the cycle when DNA is damaged",
@@ -2605,7 +2727,8 @@
           "scenes": [
             "cell-cycle-cyclin-cdk",
             "dna-damage-repair"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -2680,28 +2803,32 @@
           "at": "35:16",
           "scenes": [
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "The gut lining is replaced every few days from the crypts",
           "at": "6:10",
           "scenes": [
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Paneth cells form the niche that supplies Wnt",
           "at": "27:00",
           "scenes": [
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Wnt stops the destruction complex, so beta-catenin builds up",
           "at": "34:12",
           "scenes": [
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Cell death balances cell birth",
@@ -2709,7 +2836,8 @@
           "scenes": [
             "apoptosis-worm",
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -2751,7 +2879,8 @@
           "scenes": [
             "bcr-abl-imatinib",
             "lung-to-kras-g12c"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Tumor suppressors must usually lose both copies",
@@ -2759,28 +2888,32 @@
           "scenes": [
             "cell-cycle-cyclin-cdk",
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Retinoblastoma protein holds back E2F until cyclin-CDK acts",
           "at": "19:49",
           "scenes": [
             "cell-cycle-cyclin-cdk"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Losing APC starts most colon polyps",
           "at": "44:35",
           "scenes": [
             "intestinal-crypt-wnt"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "BCR-ABL is a stuck-on kinase that imatinib blocks",
           "at": "50:17",
           "scenes": [
             "bcr-abl-imatinib"
-          ]
+          ],
+          "kind": "place"
         }
       ],
       "scenes": [
@@ -2817,28 +2950,32 @@
           "at": "20:39",
           "scenes": [
             "tumor-invasion-her2"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Cells loosen E-cadherin contacts and turn migratory",
           "at": "29:46",
           "scenes": [
             "tumor-invasion-her2"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Actin pushes the front edge and integrins grip the matrix",
           "at": "44:47",
           "scenes": [
             "tumor-invasion-her2"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Some tumors depend on HER2, and an antibody can target it",
           "at": "26:12",
           "scenes": [
             "tumor-invasion-her2"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Releasing brakes on immune cells can fight tumors",
@@ -2846,7 +2983,8 @@
           "scenes": [
             "bcr-abl-imatinib",
             "tumor-invasion-her2"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -2877,7 +3015,8 @@
           "at": "9:31",
           "scenes": [
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "data"
         },
         {
           "text": "DAPI and ethidium bind DNA in different ways",
@@ -2885,7 +3024,8 @@
           "scenes": [
             "gfp-fluorescence-imaging",
             "dna-double-helix-chromatin"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Labeled antibodies show where a protein is",
@@ -2893,7 +3033,8 @@
           "scenes": [
             "gfp-fluorescence-imaging",
             "antibody-antigen"
-          ]
+          ],
+          "kind": "place"
         }
       ],
       "scenes": [
@@ -2933,14 +3074,16 @@
           "at": "23:23",
           "scenes": [
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Fusing GFP to a protein shows it in living cells",
           "at": "16:49",
           "scenes": [
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Arrays compare which genes are on in two samples",
@@ -2948,7 +3091,8 @@
           "scenes": [
             "gfp-fluorescence-imaging",
             "pax6-eye-genetics"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -2975,21 +3119,24 @@
           "at": "14:56",
           "scenes": [
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Super-resolution finds single molecules one at a time",
           "at": "40:55",
           "scenes": [
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Electron microscopy sees finer detail in fixed samples",
           "at": "16:10",
           "scenes": [
             "gfp-fluorescence-imaging"
-          ]
+          ],
+          "kind": "comparison"
         }
       ],
       "scenes": [
@@ -3014,28 +3161,32 @@
           "scenes": [
             "complement-attack",
             "antibody-antigen"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "An antibody has two heavy and two light chains with variable tips",
           "at": "21:26",
           "scenes": [
             "antibody-antigen"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Shuffled gene segments make huge antibody diversity",
           "at": "37:07",
           "scenes": [
             "antibody-antigen"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Vaccination began with cowpox against smallpox",
           "at": "1:42",
           "scenes": [
             "antibody-antigen"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -3073,35 +3224,40 @@
           "at": "35:22",
           "scenes": [
             "antibody-antigen"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "MHC molecules display peptides to T cells",
           "at": "11:02",
           "scenes": [
             "lymph-node-tcr"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "CD4 cells help and CD8 cells kill",
           "at": "47:11",
           "scenes": [
             "lymph-node-tcr"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Selection removes T cells that attack the self",
           "at": "42:16",
           "scenes": [
             "lymph-node-tcr"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Tumors can exploit inhibitory receptors",
           "at": "48:45",
           "scenes": [
             "lymph-node-tcr"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -3145,28 +3301,32 @@
           "at": "20:40",
           "scenes": [
             "penicillin-cell-wall"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Gram stain tells thick walls from thin double-membrane ones",
           "at": "21:54",
           "scenes": [
             "penicillin-cell-wall"
-          ]
+          ],
+          "kind": "comparison"
         },
         {
           "text": "Penicillin and vancomycin block wall cross-links in different ways",
           "at": "41:03",
           "scenes": [
             "penicillin-cell-wall"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Resistance evolves quickly under treatment",
           "at": "0:50",
           "scenes": [
             "penicillin-cell-wall"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -3193,7 +3353,8 @@
           "at": "5:52",
           "scenes": [
             "penicillin-cell-wall"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Viruses pack a genome in a symmetric protein shell",
@@ -3201,21 +3362,24 @@
           "scenes": [
             "bacteriophage-infection",
             "virus-entry-endocytosis"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Some viruses steal a membrane envelope from the host",
           "at": "37:45",
           "scenes": [
             "virus-entry-endocytosis"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Influenza swaps genome segments, which can start pandemics",
           "at": "43:04",
           "scenes": [
             "virus-entry-endocytosis"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Viruses use the host's machinery to copy themselves",
@@ -3223,7 +3387,8 @@
           "scenes": [
             "bacteriophage-infection",
             "virus-entry-endocytosis"
-          ]
+          ],
+          "kind": "process"
         }
       ],
       "scenes": [
@@ -3283,35 +3448,40 @@
           "at": "16:53",
           "scenes": [
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Reverse transcriptase copies viral RNA to DNA; chain-ending drugs stop it",
           "at": "34:52",
           "scenes": [
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Integrase puts the viral copy into the genome",
           "at": "20:11",
           "scenes": [
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Protease cuts the polyprotein, and inhibitors fill its active site",
           "at": "39:15",
           "scenes": [
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "place"
         },
         {
           "text": "Combining drugs slows resistance",
           "at": "12:04",
           "scenes": [
             "hiv-drug-targets"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [
@@ -3345,28 +3515,32 @@
           "at": "9:37",
           "scenes": [
             "ips-cell-reprogramming"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Nuclear transfer showed that adult cells keep the full genome",
           "at": "22:09",
           "scenes": [
             "ips-cell-reprogramming"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "A few transcription factors turn an adult cell back into a stem cell",
           "at": "27:09",
           "scenes": [
             "ips-cell-reprogramming"
-          ]
+          ],
+          "kind": "process"
         },
         {
           "text": "Reprogrammed cells can be made from a patient",
           "at": "28:45",
           "scenes": [
             "ips-cell-reprogramming"
-          ]
+          ],
+          "kind": "data"
         }
       ],
       "scenes": [

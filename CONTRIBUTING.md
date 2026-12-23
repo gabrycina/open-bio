@@ -1,10 +1,11 @@
 # Contributing
 
-Thank you for helping. There are three ways in, and two of them need no code.
+> **New lessons are on hold.** Open Bio is moving from separate zooms to one connected map. Please do not start a scene for now: it would have to be redone. How to add to the map will be written down here once it has settled. What is described under "Build a lesson" is the old way, kept for reference.
 
-- **Build a lesson.** One scene, one pull request, your name on it.
-- **Check facts.** If you know the science, start with [BIO_REVIEW.md](BIO_REVIEW.md). It takes about two minutes per scene part.
-- **Report a problem.** Open a lesson, press Sources, and use "Report a problem" next to the fact.
+What helps today, with no code:
+
+- **Check facts.** If you know the science, start with [BIO_REVIEW.md](BIO_REVIEW.md). One answer already helps.
+- **Report a problem.** Open an issue and paste the address of the page you were on.
 
 ## Build a lesson
 
@@ -52,4 +53,3 @@ Small fixes are welcome as they are. For anything larger, open an issue first. K
 
 - Merge scenes by the rubric, not by taste.
 - Record a review with `npm run record-review`; [BIO_REVIEW.md](BIO_REVIEW.md) explains how to confirm who someone is.
-- When a lesson merges, close its issue and run `npm run readme` to update the table.

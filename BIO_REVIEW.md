@@ -1,16 +1,14 @@
 # Checking the biology
 
-Lessons go live as community drafts. Then people who know the field check them, one fact at a time. This page is for those people. You need about two minutes for one scale, and no knowledge of Git.
+Pictures go live first. Then people who know the field check them, one fact at a time. This page is for those people. You need no knowledge of Git, and even one answer helps.
 
-## Check a lesson
+## Check something
 
-1. Open a lesson and press **Sources**, then **Check it yourself**. Or go straight to one of these:
-   - [From a lung tumor to the drug that stops it](https://openbiology.vercel.app/review/lung-to-kras-g12c)
-   - [How a T cell recognizes a threat](https://openbiology.vercel.app/review/lymph-node-tcr)
-2. For each item you can judge, pick **Correct**, **Wrong** or **Not my field**. One item is already useful.
-3. Say who you are and send it, through GitHub or as copied text.
+1. Open [the map](https://openbiology.vercel.app/?review) and press **Review**, wherever you are. The number beside each name is how many things are left to check there.
+2. Each question flies you to the spot it is about, with a numbered pin on it. The claim, its source and the picture are in front of you together. Answer **Correct**, **Wrong** or **Not my field**. The keys 1, 2 and 3 do the same.
+3. Press **Send**, say who you are, and send it through GitHub or as copied text. Your answers stay in your browser until then, so you can stop and come back.
 
-Your name then appears next to every item you checked, with the date.
+Your name then appears next to everything you checked.
 
 ## What to look for
 
@@ -18,9 +16,9 @@ Your name then appears next to every item you checked, with the date.
 - [ ] Is it still what the field thinks?
 - [ ] Is the size right?
 - [ ] Is the caption fair to someone who knows nothing else about it?
-- [ ] Does the picture mislead in a way that is not listed under "Simplified"?
+- [ ] Does the picture mislead in a way that is not listed under "What the picture simplifies"?
 
-Colors, empty space and slowed-down motion are fine if the lesson says so. A wrong shape, order, direction or number is not.
+Colors, empty space and slowed-down motion are fine if the page says so. A wrong shape, order, direction or number is not.
 
 ## Who can check
 
@@ -28,23 +26,17 @@ Colors, empty space and slowed-down motion are fine if the lesson says so. A wro
 - Medical doctors, for medical facts
 - Authors of published work on the topic
 
-You cannot check a scene you worked on, or one made by someone close to you. Judge it yourself, not with an AI.
+You cannot check a picture you worked on, or one made by someone close to you. Judge it yourself, not with an AI.
 
-## What the badge means
+## What happens to your answer
 
-| Badge | Meaning |
-|---|---|
-| Community draft | Every claim has a source. No expert has checked it. |
-| N of M facts checked | Independent experts have checked those items. |
-| Expert checked | Every fact and picture was checked and none is disputed. |
-
-Nobody can type a badge by hand. The site works it out from the reviews, which are stored with a fingerprint of the exact text. If a fact is edited later, only that check is cleared. If the drawing changes, only the checks of the pictures are cleared.
+Nobody can mark something as checked by hand. The site works it out from the reviews, which are stored with a fingerprint of the exact text. If a fact is edited later, only that check is cleared. If the drawing changes, only the checks of the pictures are cleared.
 
 If one expert says "wrong", the item shows as disputed. We then fix it, soften it, describe both views, or remove it.
 
 ## If you like pull requests
 
-You can add your own review directly: your entry in `src/content/reviewers.json` and your answers under `reviews` in the scene's `citations.json`. The review page gives you each fingerprint in the text it copies.
+You can add your own review directly: your entry in `src/content/reviewers.json` and your answers under `reviews` in `src/atlas/reviews.json`. The Send page gives you each fingerprint in the text it copies.
 
 ## For maintainers
 

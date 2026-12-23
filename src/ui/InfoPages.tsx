@@ -1,18 +1,17 @@
-import { chapters, lessons, readyLessons, REPO, reviewers, type WaitingLesson } from '../content/catalog'
+import { REPO, reviewers } from '../content/catalog'
 import { Link } from './Link'
-import { SizeBar } from './SizeBar'
 
 export function ReviewersPage() {
   const people = Object.entries(reviewers)
   return (
     <main className="page">
-      <h1>How lessons get checked</h1>
+      <h1>How checking works</h1>
       <p className="lead">
-        Lessons are published first and checked by experts afterwards, one fact at a time. You always see what
-        has been checked, by whom and when.
+        Pictures are published first and checked by experts afterwards, one fact at a time, right inside the
+        picture. You always see what has been checked, by whom and when.
       </p>
       <dl className="rules">
-        <dt>Community draft</dt>
+        <dt>Not checked yet</dt>
         <dd>Every claim has a source, but no expert has checked it yet.</dd>
         <dt>Some facts checked</dt>
         <dd>An independent expert has checked the items that carry their name.</dd>
@@ -21,7 +20,7 @@ export function ReviewersPage() {
         <dt>Who can check</dt>
         <dd>
           People with a PhD in the field or working toward one, medical doctors for medical facts, and authors
-          of published work on the topic. Nobody can check their own scene.
+          of published work on the topic. Nobody can check their own work.
         </dd>
         <dt>When something changes</dt>
         <dd>
@@ -43,13 +42,7 @@ export function ReviewersPage() {
       ) : (
         <p>
           Nobody yet. If you know one of these topics well, you can be the first:{' '}
-          {readyLessons.map((l, i) => (
-            <span key={l.slug}>
-              {i > 0 && ', '}
-              <Link href={`/review/${l.slug}`}>{l.title}</Link>
-            </span>
-          ))}
-          .
+          <Link href="/?review">start reviewing on the map</Link>.
         </p>
       )}
     </main>
@@ -57,60 +50,21 @@ export function ReviewersPage() {
 }
 
 export function ContributePage() {
-  const open = lessons.filter((l): l is WaitingLesson => !l.ready)
   return (
     <main className="page">
-      <h1>Build a lesson</h1>
+      <h1>Contributing is on hold for a moment</h1>
       <p className="lead">
-        Pick a topic, give its prompt to a strong coding agent, and open one pull request. Your name stays on
-        the scene.
+        Open Bio is moving from separate zooms to one connected map. Until that is steady, please do not start
+        new scenes: they would have to be redone.
       </p>
-      <ol className="steps">
-        <li>
-          <strong>Claim a lesson.</strong> Comment on its issue so nobody builds the same one.
-        </li>
-        <li>
-          <strong>Run the prompt.</strong> It has the story, the measured structures and the facts that are
-          easy to get wrong.
-        </li>
-        <li>
-          <strong>Look hard at the pictures.</strong> Most of the work is making each scale clear and each
-          hand-over invisible.
-        </li>
-        <li>
-          <strong>Open a pull request.</strong> It touches one folder, and checks run on their own.
-        </li>
-      </ol>
-      <div className="actions">
-        <a className="button primary" href={`${REPO}/issues?q=is%3Aopen+label%3A%22good+first+issue%22`}>
-          Browse open lessons on GitHub
-        </a>
-        <a className="button" href={`${REPO}/blob/main/CONTRIBUTING.md`}>
-          Read the guide
-        </a>
-      </div>
       <p>
-        Know the science but not the code? <Link href="/reviewers">Check facts instead.</Link>
+        Checking what is already drawn is open to everyone who knows the field.{' '}
+        <Link href="/?review">Start on the map</Link>, or{' '}
+        <Link href="/reviewers">read how checking works</Link>.
       </p>
-      <h2>{open.length} lessons are waiting</h2>
-      {chapters.map((c) => {
-        const mine = c.lessons.filter((l) => !l.ready)
-        return (
-          !!mine.length && (
-            <section key={c.id}>
-              <h3>{c.title}</h3>
-              <ul className="rows">
-                {mine.map((l) => (
-                  <li key={l.slug}>
-                    <Link href={`/scene/${l.slug}`}>{l.title}</Link>
-                    <SizeBar range={l.range} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        )
-      })}
+      <p>
+        The code is <a href={REPO}>on GitHub</a>.
+      </p>
     </main>
   )
 }

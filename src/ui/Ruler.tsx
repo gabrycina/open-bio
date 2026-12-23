@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { Scale } from '../content/citations'
-import { clamp } from '../engine/geometry'
+import { clamp } from '../engine/math'
 import { formatLength } from '../engine/units'
 import type { Player } from '../viewer/player'
 import type { SceneControls } from '../viewer/useScene'
