@@ -18,14 +18,14 @@ The **simple** map is the default: matte shapes, clear outlines, few things, and
 
 Names are printed straight on the picture, as on a paper map: no cards. `tone` tints a name like the thing it names, or makes it white on something dark. A large thing carries its name, a smaller one has it just below, and one too small to see gets a dot. If the centre of a place is busy, give `label` a calmer point.
 
+Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one color wherever it appears.
+
 ## What keeps it fast
 
 - **At rest it does nothing.** When nothing moves, no frames are drawn. If you add something that changes the picture, call `wake()`, or it will not show.
 - **Fewer pixels in motion, all of them at rest.** `src/atlas/engine/screen.ts` does this. The simple style is one pass; blur exists only in the detailed one.
 - **Nobody waits for what they do not see.** `fine` parts have a file of their own. Lists take their pictures from one shared sheet (`minis.webp`), tiles from `tiles/`, and only an open card loads the large one. All three come from `npm run thumbs`.
 - **Few triangles.** Round things are `balls`, two triangles each. A copy that is 60 pixels wide does not need 10,000. Check a new drawing with `npm run bake`, which prints its size.
-
-Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one color wherever it appears.
 
 ## The page
 
