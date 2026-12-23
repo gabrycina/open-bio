@@ -55,7 +55,7 @@ try {
         if (thumbs)
           await writeFile(
             `src/atlas/thumbs/${id}.webp`,
-            await webp(page, { width: 480, height: 300, crop: [0, 0, 1280] }),
+            await webp(page, { width: 800, height: 500, crop: [0, 0, 1280] }),
           )
         else await page.screenshot({ path: `shots/atlas/${name}.png` })
       }

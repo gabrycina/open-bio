@@ -1,7 +1,17 @@
-import { useEffect, useRef, useState, type Ref } from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode, type Ref } from 'react'
 import { SOURCE_NAME, sourceUrl, type Source } from '../../content/citations'
 import { formatLength } from '../../engine/units'
-import { CloseIcon, LinkIcon, SearchIcon } from '../../ui/icons'
+import {
+  CenterIcon,
+  CloseIcon,
+  LinkIcon,
+  PauseIcon,
+  PlayIcon,
+  ReviewIcon,
+  SearchIcon,
+  ShareIcon,
+  WatchIcon,
+} from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
 import { placeById } from '../places'
@@ -9,6 +19,7 @@ import type { Kind, Place, View } from '../types'
 import { views } from '../views'
 import { BOARDS } from './boards'
 import {
+  REPO,
   checks,
   find,
   inside,
@@ -23,7 +34,6 @@ import {
 import { beside, pathOf } from './route'
 
 type Warm = (place: string) => void
-const REPO = 'https://github.com/gabrycina/open-bio'
 export const KIND: Record<Kind, string> = {
   place: 'A look around',
   process: 'Something that happens',
@@ -37,18 +47,33 @@ const BASIS = { measured: 'Measured', modelled: 'Worked out from data', illustra
 export function SearchField({
   ref,
   value,
+  title,
   onChange,
+  onFocus,
+  onClose,
 }: {
   ref: Ref<HTMLInputElement>
   value: string
+  /** what is open now, shown while nobody is typing */
+  title?: string
   onChange(q: string): void
+  onFocus(on: boolean): void
+  /** there is something open that the cross can close */
+  onClose?(): void
 }) {
+  const [typing, setTyping] = useState(false),
+    focus = (on: boolean) => {
+      setTyping(on)
+      onFocus(on)
+    }
   return (
     <label className="field">
       <SearchIcon />
       <input
         ref={ref}
-        value={value}
+        value={typing ? value : value || title || ''}
+        onFocus={() => focus(true)}
+        onBlur={() => focus(false)}
         placeholder="Search the map"
         aria-label="Search places and ideas"
         autoComplete="off"
@@ -61,8 +86,12 @@ export function SearchField({
           }
         }}
       />
-      {value && (
-        <button type="button" onClick={() => onChange('')} aria-label="Clear the search">
+      {(value || onClose) && (
+        <button
+          type="button"
+          onClick={() => (value ? onChange('') : onClose!())}
+          aria-label={value ? 'Clear the search' : 'Close'}
+        >
           <CloseIcon />
         </button>
       )}
@@ -76,11 +105,36 @@ const hrefOf = (f: Found) =>
       ? pathOf.place(f.place.id)
       : pathOf.lecture(f.lecture.number)
 
-export function Results({ query, onDone, warm }: { query: string; onDone(): void; warm: Warm }) {
-  const found = find(query),
-    [at, setAt] = useState(0),
+/** Somewhere to start for a visitor who has not been anywhere yet. */
+const STARTS: Found[] = ['nucleus', 'membrane', 'mitochondrion', 'dna', 'ribosome'].map((id) => ({
+  type: 'place',
+  place: placeById.get(id)!,
+}))
+
+const suggest = (recent: Found[]) => {
+  const been = new Set(recent.map(hrefOf)),
+    path = location.pathname
+  return [...recent, ...STARTS.filter((f) => !been.has(hrefOf(f)))]
+    .filter((f) => hrefOf(f) !== path)
+    .slice(0, 6)
+}
+
+export function Results({
+  query,
+  recent,
+  onDone,
+  warm,
+}: {
+  query: string
+  recent: Found[]
+  onDone(): void
+  warm: Warm
+}) {
+  const asked = !!query.trim(),
+    found = asked ? find(query) : suggest(recent),
+    [at, setAt] = useState(asked ? 0 : -1),
     list = useRef<HTMLUListElement>(null)
-  useEffect(() => setAt(0), [query])
+  useEffect(() => setAt(asked ? 0 : -1), [query])
   useEffect(() => {
     list.current?.children[at]?.scrollIntoView({ block: 'nearest' })
     const f = found[at]
@@ -91,7 +145,6 @@ export function Results({ query, onDone, warm }: { query: string; onDone(): void
       if (e.key === 'ArrowDown') setAt((i) => Math.min(found.length - 1, i + 1))
       else if (e.key === 'ArrowUp') setAt((i) => Math.max(0, i - 1))
       else if (e.key === 'Enter' && found[at]) {
-        ;(document.activeElement as HTMLElement | null)?.blur()
         go(hrefOf(found[at]))
         onDone()
       } else return
@@ -107,7 +160,8 @@ export function Results({ query, onDone, warm }: { query: string; onDone(): void
       </p>
     )
   return (
-    <ul className="results" ref={list}>
+    // pressing a row must not take the cursor out of the search box before the click lands
+    <ul className="results" ref={list} onMouseDown={(e) => e.preventDefault()}>
       {found.map((f, i) => {
         const id = f.type === 'view' ? f.view.id : f.type === 'place' ? f.place.id : f.idea.text,
           image = thumbOf(id)
@@ -153,15 +207,12 @@ function Cards({ list, warm }: { list: View[]; warm: Warm }) {
   )
 }
 
-export function HomePanel({ missing, warm }: { missing: boolean; warm: Warm }) {
+/** Everything drawn so far, by lecture. On a phone this is also the first thing below the map. */
+export function LecturesPanel({ lead, warm }: { lead?: string; warm: Warm }) {
   const drawn = lectures.filter((l) => l.views.length)
   return (
     <>
-      <p className="lead">
-        {missing
-          ? 'That address does not lead anywhere. Search, or pick one of these.'
-          : 'One connected picture of biology. Search for something, click a name on the map, or start with a lecture.'}
-      </p>
+      {lead ? <p className="lead">{lead}</p> : <h1>Lectures</h1>}
       {drawn.map((l) => (
         <section key={l.number}>
           <h2>
@@ -273,141 +324,294 @@ export function State({ target }: { target: string }) {
     </span>
   )
 }
-function Trust({ targets, review }: { targets: string[]; review(): void }) {
+function Trust({ targets }: { targets: string[] }) {
   const done = targets.filter((t) => status.items[t].state === 'checked').length
   return (
     <p className="trust">
+      <ReviewIcon />
       {done === 0
-        ? 'No expert has checked this yet.'
+        ? 'Not checked by an expert yet'
         : done === targets.length
-          ? 'Experts have checked everything here.'
-          : `Experts have checked ${done} of ${targets.length} things here.`}{' '}
-      <button onClick={review}>Check it yourself</button>
+          ? 'Everything here is checked by experts'
+          : `${done} of ${targets.length} things checked by experts`}
     </p>
+  )
+}
+
+/** What a visitor can do with the thing that is open. */
+export interface Actions {
+  center(): void
+  review(): void
+  /** only for things that move */
+  play?(): void
+  playing: boolean
+}
+function Act({
+  icon,
+  main,
+  ...rest
+}: { icon: ReactNode; main?: boolean } & (
+  ({ href: string } & ComponentProps<'a'>) | ({ href?: undefined } & ComponentProps<'button'>)
+)) {
+  const inner = (
+    <>
+      <i>{icon}</i>
+      {rest.children}
+    </>
+  )
+  return rest.href ? (
+    <a target="_blank" rel="noreferrer" {...(rest as ComponentProps<'a'>)}>
+      {inner}
+    </a>
+  ) : (
+    <button className={main ? 'main' : undefined} {...(rest as ComponentProps<'button'>)}>
+      {inner}
+    </button>
+  )
+}
+function Share() {
+  const [done, setDone] = useState(false)
+  useEffect(() => {
+    if (!done) return
+    const later = setTimeout(() => setDone(false), 1600)
+    return () => clearTimeout(later)
+  }, [done])
+  return (
+    <Act
+      icon={<ShareIcon />}
+      title="Copy the link"
+      onClick={() =>
+        navigator.clipboard.writeText(location.origin + location.pathname).then(() => setDone(true))
+      }
+    >
+      <span aria-live="polite">{done ? 'Copied' : 'Share'}</span>
+    </Act>
+  )
+}
+
+/** One thing on the map: its picture, its name, what can be done with it, and tabs. */
+function Card({
+  id,
+  title,
+  sub,
+  targets,
+  act,
+  watch,
+  tabs,
+}: {
+  id: string
+  title: string
+  sub: ReactNode
+  targets: string[]
+  act: Actions
+  /** the recording this idea comes from */
+  watch?: string
+  tabs: [name: string, body: ReactNode][]
+}) {
+  const [at, setAt] = useState(0)
+  return (
+    <>
+      <img className="hero" src={thumbOf(id)} alt="" />
+      <h1>{title}</h1>
+      <p className="sub">{sub}</p>
+      <Trust targets={targets} />
+      <div className="tabs" role="group" aria-label="Show">
+        {tabs.map(([name], i) => (
+          <button key={name} aria-pressed={i === at} onClick={() => setAt(i)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      {at === 0 && (
+        <div className="acts">
+          {act.play && (
+            <Act main icon={act.playing ? <PauseIcon /> : <PlayIcon />} onClick={act.play}>
+              {act.playing ? 'Pause' : 'Play'}
+            </Act>
+          )}
+          <Act
+            main={!act.play}
+            icon={<CenterIcon />}
+            title="Bring it back to the middle"
+            onClick={act.center}
+          >
+            Center
+          </Act>
+          <Act icon={<ReviewIcon />} title="Say what is right and wrong here" onClick={act.review}>
+            Check
+          </Act>
+          {watch && (
+            <Act icon={<WatchIcon />} title="Watch the lecture at MIT OpenCourseWare" href={watch}>
+              Watch
+            </Act>
+          )}
+          <Share />
+        </div>
+      )}
+      {tabs[at][1]}
+    </>
   )
 }
 
 export function IdeaPanel({
   view,
   show,
-  review,
+  act,
   warm,
 }: {
   view: View
   show(target: string): void
-  review(): void
+  act: Actions
   warm: Warm
 }) {
   const lecture = lectureByNumber.get(view.lecture)!,
     at = lecture.ideas.find((i) => i.text === view.idea)?.at,
     Board = view.board && BOARDS[view.board],
     place = placeById.get(view.place)!,
-    next = beside(view, 1),
-    back = beside(view, -1)
+    next = beside(view, 1)
   return (
-    <>
-      <p className="up">
-        <Link href={pathOf.lecture(lecture.number)}>{lecture.topic}</Link>
-      </p>
-      <h1>{view.title}</h1>
-      <p className="lead">{view.caption}</p>
-      {Board && <Board />}
-      <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} review={review} />
-      <section>
-        <h2>What this says, and where it comes from</h2>
-        <ul className="claims">
-          {view.claims.map((c) => (
-            <li key={c.id}>
-              <button onClick={() => show(`claim:${c.id}`)} title="Show it in the picture">
-                {c.text}
-              </button>
-              {c.sources.map((s) => (
-                <SourceLine key={s.type + s.id + s.locator} source={s} />
-              ))}
-              <p className="fine">
-                {BASIS[c.basis]}. <State target={`claim:${c.id}`} />
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h2>What the picture simplifies</h2>
-        <ul className="plain">
-          {view.simplified.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-      </section>
-      <p className="fine">
-        Drawn at: <Link href={pathOf.place(place.id)}>{place.name}</Link>
-        {at && (
+    <Card
+      id={view.id}
+      title={view.title}
+      sub={
+        <>
+          Idea in <Link href={pathOf.lecture(lecture.number)}>{lower(lecture.topic)}</Link>
+        </>
+      }
+      targets={checks.ofView.get(view.id)!.map((c) => c.target)}
+      act={act}
+      watch={lecture.url}
+      tabs={[
+        [
+          'Overview',
           <>
-            . In the lecture at{' '}
-            <a href={lecture.url} target="_blank" rel="noreferrer">
-              {at}
-            </a>
-          </>
-        )}
-      </p>
-      <nav className="steps">
-        {back ? <Link href={pathOf.view(back)}>{back.title}</Link> : <span />}
-        {next && (
-          <Link className="next" href={pathOf.view(next)} onPointerEnter={() => warm(next.place)}>
-            {next.title}
-          </Link>
-        )}
-      </nav>
-    </>
+            <p className="lead">{view.caption}</p>
+            {Board && <Board />}
+            <section>
+              <h2>What the picture simplifies</h2>
+              <ul className="plain">
+                {view.simplified.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h2>On the map</h2>
+              <Rows list={[place]} warm={warm} />
+              {at && <p className="fine">Comes up at {at} in the recording of the lecture.</p>}
+            </section>
+            {next && (
+              <section>
+                <h2>Next idea</h2>
+                <ul className="results places">
+                  <li>
+                    <Link href={pathOf.view(next)} onPointerEnter={() => warm(next.place)}>
+                      <img src={thumbOf(next.id)} alt="" loading="lazy" />
+                      <span>
+                        <b>{next.title}</b>
+                        <small>{lectureByNumber.get(next.lecture)!.topic}</small>
+                      </span>
+                    </Link>
+                  </li>
+                </ul>
+              </section>
+            )}
+          </>,
+        ],
+        [
+          'Facts',
+          <ul className="claims">
+            {view.claims.map((c) => (
+              <li key={c.id}>
+                <button onClick={() => show(`claim:${c.id}`)} title="Show it in the picture">
+                  {c.text}
+                </button>
+                {c.sources.map((s) => (
+                  <SourceLine key={s.type + s.id + s.locator} source={s} />
+                ))}
+                <p className="fine">
+                  {BASIS[c.basis]}. <State target={`claim:${c.id}`} />
+                </p>
+              </li>
+            ))}
+          </ul>,
+        ],
+      ]}
+    />
   )
 }
 
 // ---- one place ----------------------------------------------------------------
-export function PlacePanel({ place, review, warm }: { place: Place; review(): void; warm: Warm }) {
+const lower = (s: string) => s.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())
+function Rows({ list, warm }: { list: Place[]; warm: Warm }) {
+  return (
+    <ul className="results places">
+      {list.map((p) => (
+        <li key={p.id}>
+          <Link href={pathOf.place(p.id)} onPointerEnter={() => warm(p.id)}>
+            <img src={thumbOf(p.id)} alt="" loading="lazy" />
+            <span>
+              <b>{p.name}</b>
+              <small>{across(p)}</small>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+export function PlacePanel({ place, act, warm }: { place: Place; act: Actions; warm: Warm }) {
   const ideas = views.filter((v) => v.place === place.id),
     within = inside(place.id),
     up = place.in && placeById.get(place.in)
   return (
-    <>
-      {up && !!up.levels.length && (
-        <p className="up">
-          In the{' '}
-          <Link href={pathOf.place(up.id)}>{up.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</Link>
-        </p>
-      )}
-      <h1>{place.name}</h1>
-      <p className="lead">{place.about}</p>
-      <Trust targets={[`place:${place.id}`]} review={review} />
-      {!!ideas.length && (
-        <section>
-          <h2>Ideas shown here</h2>
-          <Cards list={ideas} warm={warm} />
-        </section>
-      )}
-      {!!within.length && (
-        <section>
-          <h2>Go inside</h2>
-          <ul className="results places">
-            {within.map((p) => (
-              <li key={p.id}>
-                <Link href={pathOf.place(p.id)} onPointerEnter={() => warm(p.id)}>
-                  <img src={thumbOf(p.id)} alt="" loading="lazy" />
-                  <span>
-                    <b>{p.name}</b>
-                    <small>{across(p)}</small>
-                  </span>
-                </Link>
-              </li>
+    <Card
+      id={place.id}
+      title={place.name}
+      sub={
+        <>
+          {across(place)}
+          {up && !!up.levels.length && (
+            <>
+              , in the <Link href={pathOf.place(up.id)}>{lower(up.name)}</Link>
+            </>
+          )}
+        </>
+      }
+      targets={[`place:${place.id}`]}
+      act={act}
+      tabs={[
+        [
+          'Overview',
+          <>
+            <p className="lead">{place.about}</p>
+            {!!within.length && (
+              <section>
+                <h2>Go inside</h2>
+                <Rows list={within} warm={warm} />
+              </section>
+            )}
+            {!!ideas.length && (
+              <section>
+                <h2>Ideas shown here</h2>
+                <Cards list={ideas} warm={warm} />
+              </section>
+            )}
+          </>,
+        ],
+        [
+          'Sources',
+          <>
+            <p className="lead">Where the shape comes from.</p>
+            {place.sources.map((s) => (
+              <SourceLine key={s.type + s.id + s.locator} source={s} />
             ))}
-          </ul>
-        </section>
-      )}
-      <section>
-        <h2>Where the shape comes from</h2>
-        {place.sources.map((s) => (
-          <SourceLine key={s.type + s.id + s.locator} source={s} />
-        ))}
-      </section>
-    </>
+            <p className="fine">
+              <State target={`place:${place.id}`} />
+            </p>
+          </>,
+        ],
+      ]}
+    />
   )
 }

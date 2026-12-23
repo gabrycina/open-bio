@@ -20,6 +20,10 @@ Names are printed straight on the picture, as on a paper map: no cards. `tone` t
 
 Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one color wherever it appears.
 
+## The page
+
+It is laid out like an online map, because people already know how to use one: a slim rail (lectures, review, recent places), a floating search box, and a panel that opens only when something is picked. Every place and idea uses the same card in `src/atlas/ui/panels.tsx`. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
+
 ## Where things are
 
 | Path                                    | What it holds                                     |

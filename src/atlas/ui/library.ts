@@ -9,6 +9,7 @@ import record from '../reviews.json'
 import type { Kind, Place, View } from '../types'
 import { views } from '../views'
 
+export const REPO = 'https://github.com/gabrycina/open-bio'
 export const reviewers = people as Reviewers
 export const checks = makeChecks(prints)
 export const status = atlasStatus(
