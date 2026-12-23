@@ -54,6 +54,9 @@ export const StarLineIcon = icon(
   'M8 1.800l1.900 3.900 4.300.6-3.100 3 .7 4.300L8 11.600l-3.800 2 .7-4.300-3.100-3 4.300-.6z',
 )
 export const ShareIcon = icon('M8 10V2M5 4.700L8 1.800l3 2.900M4.500 7.500H3v6.500h10V7.500h-1.500')
+export const FocusIcon = icon(
+  'M8 12.2A4.2 4.2 0 1 0 8 3.8a4.2 4.2 0 0 0 0 8.4zM8 1.6v2.2M8 12.2v2.2M1.6 8h2.2M12.2 8h2.2',
+)
 /** A cell and its nucleus. The same shape is in public/icon.svg, for the browser tab. */
 export const Logo = () => (
   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">

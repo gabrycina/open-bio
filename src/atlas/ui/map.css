@@ -135,12 +135,17 @@
 }
 .tag.place b {
   font-size: 16px;
-  font-weight: 620;
-}
-.tag.place:hover b {
+  font-weight: 640;
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-decoration-thickness: 1.25px;
   text-underline-offset: 3px;
+  transition: text-decoration-color 0.14s;
+}
+.tag.place:hover b,
+.tag.place:focus-visible b {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1.75px;
 }
 .tag.place small:not(:empty) {
   display: inline-block;
@@ -188,12 +193,15 @@
 
 .tag.sign {
   max-width: 130px;
-  font-size: 14px;
+  font-size: 13.5px;
   text-align: center;
   white-space: normal;
 }
+.tag.sign:not(.light) {
+  color: color-mix(in oklab, var(--hue) 32%, var(--soft));
+}
 .tag.sign b {
-  font-weight: 500;
+  font-weight: 480;
 }
 
 /* ---- the panel ---- */
@@ -424,6 +432,8 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: 80px 24px 36px;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 108px;
   scrollbar-width: thin;
 }
 .map .body h1 {
@@ -496,7 +506,11 @@
 }
 /* room between the last line and the foot */
 .map .page > :nth-last-child(2) {
-  margin-bottom: 28px;
+  margin-bottom: 36px;
+}
+.map .page :is(a, button) {
+  scroll-margin-top: 84px;
+  scroll-margin-bottom: 108px;
 }
 .map .back {
   display: flex;
@@ -729,21 +743,103 @@
   color: var(--soft);
   font-size: 13px;
 }
+.map .legend {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.map .body .legend-title {
+  margin: 0 0 7px;
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 580;
+  letter-spacing: 0;
+}
+.map .legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.map .legend-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.map .legend-list .swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.map .legend-list .swatch.light {
+  box-shadow: inset 0 0 0 1px #bbb;
+}
 .map .claims {
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .map .claims li + li {
-  margin-top: 18px;
+  margin-top: 14px;
 }
 .map .claims li > button {
-  padding: 0;
-  border: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 10px;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: none;
   font-size: 15px;
+  line-height: 1.45;
   text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.14s,
+    border-color 0.14s;
+}
+.map .claims li > button .cue {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  border-radius: 50%;
+  color: var(--soft);
+  opacity: 0.72;
+  transition:
+    background 0.14s,
+    color 0.14s,
+    opacity 0.14s;
+}
+.map .claims li > button .cue svg {
+  width: 14px;
+  height: 14px;
 }
 .map .claims li > button:hover {
-  color: var(--accent);
+  background: var(--wash);
+}
+.map .claims li > button:hover .cue {
+  color: var(--ink);
+  opacity: 1;
+}
+.map .claims li.on > button {
+  border-color: var(--line);
+  background: var(--wash);
+}
+.map .claims li.on > button .cue {
+  background: var(--ink);
+  color: #fff;
+  opacity: 1;
+}
+.map .claims li > .fine {
+  margin-top: 2px;
 }
 .map .body .source {
   margin-top: 4px;
@@ -1704,6 +1800,12 @@
 }
 .map.small .body {
   padding: 4px 16px calc(28px + env(safe-area-inset-bottom));
+  scroll-padding-top: 12px;
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.map.small .page :is(a, button) {
+  scroll-margin-top: 12px;
+  scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 .map.small .foot {
   bottom: calc(-28px - env(safe-area-inset-bottom));
@@ -1799,7 +1901,8 @@
     border-color: var(--line);
     background: var(--paper);
   }
-  .map .todo a:hover {
+  .map .todo a:hover,
+  .map .claims li:not(.on) > button:hover {
     background: none;
   }
 }

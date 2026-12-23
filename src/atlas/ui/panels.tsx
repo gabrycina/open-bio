@@ -4,6 +4,7 @@ import { formatLength } from '../../engine/units'
 import {
   BackIcon,
   CloseIcon,
+  FocusIcon,
   LinkIcon,
   MinusIcon,
   NextIcon,
@@ -18,6 +19,7 @@ import { placeById } from '../places'
 import type { Kind, Place, View } from '../types'
 import { views } from '../views'
 import { Board } from './boards'
+import { HUE, legendFor, type ColorKey } from './legend'
 import {
   REPO,
   MINIS,
@@ -437,19 +439,41 @@ function Share() {
   )
 }
 
+function ColorLegend({ legend }: { legend: ColorKey }) {
+  return (
+    <section className="legend" aria-label={legend.title}>
+      <h2 className="legend-title">{legend.title}</h2>
+      <ul className="legend-list">
+        {legend.swatches.map((swatch) => (
+          <li key={swatch.name}>
+            <i
+              className={swatch.tone === 'white' ? 'swatch light' : 'swatch'}
+              style={{ background: HUE[swatch.tone] }}
+            />
+            <span>{swatch.name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export function IdeaPanel({
   view,
+  active,
   show,
   check,
   warm,
 }: {
   view: View
+  active?: string
   show(target: string): void
   check(): void
   warm: Warm
 }) {
   const topic = topicById.get(view.topic)!,
-    [before, next] = [beside(view, -1), beside(view, 1)]
+    [before, next] = [beside(view, -1), beside(view, 1)],
+    legend = legendFor(placeById.get(view.place))
   return (
     <div className="page">
       <Back href={pathOf.topic(topic.id)} to={topic.name}>
@@ -457,35 +481,48 @@ export function IdeaPanel({
       </Back>
       <h1>{view.title}</h1>
       <p className="lead">{view.caption}</p>
+      {legend && <ColorLegend legend={legend} />}
       {view.board && <Board of={view.board} />}
       <section>
         <h2>Facts</h2>
         <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} check={check} />
         <ul className="claims">
-          {view.claims.map((c) => (
-            <li key={c.id}>
-              <button onClick={() => show(`claim:${c.id}`)} title="Show it in the picture">
-                {c.text}
-              </button>
-              <p className="fine">
-                {BASIS[c.basis]}. {c.sources.length > 1 ? 'Sources: ' : 'Source: '}
-                {c.sources.map((s, i) => (
-                  <span key={s.type + s.id + s.locator}>
-                    {i > 0 && ', '}
-                    <a href={sourceUrl(s)} target="_blank" rel="noreferrer" title={s.locator}>
-                      {SOURCE_NAME[s.type]}
-                      {s.type !== 'openstax' && ` ${s.id}`}
-                    </a>
+          {view.claims.map((c) => {
+            const target = `claim:${c.id}`,
+              on = active === target
+            return (
+              <li key={c.id} className={on ? 'on' : undefined}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => show(target)}
+                  title="Show it in the picture"
+                >
+                  <span>{c.text}</span>
+                  <span className="cue" aria-hidden="true">
+                    <FocusIcon />
                   </span>
-                ))}
-                {status.items[`claim:${c.id}`].state !== 'unchecked' && (
-                  <>
-                    . <State target={`claim:${c.id}`} />
-                  </>
-                )}
-              </p>
-            </li>
-          ))}
+                </button>
+                <p className="fine">
+                  {BASIS[c.basis]}. {c.sources.length > 1 ? 'Sources: ' : 'Source: '}
+                  {c.sources.map((s, i) => (
+                    <span key={s.type + s.id + s.locator}>
+                      {i > 0 && ', '}
+                      <a href={sourceUrl(s)} target="_blank" rel="noreferrer" title={s.locator}>
+                        {SOURCE_NAME[s.type]}
+                        {s.type !== 'openstax' && ` ${s.id}`}
+                      </a>
+                    </span>
+                  ))}
+                  {status.items[`claim:${c.id}`].state !== 'unchecked' && (
+                    <>
+                      . <State target={`claim:${c.id}`} />
+                    </>
+                  )}
+                </p>
+              </li>
+            )
+          })}
         </ul>
       </section>
       <section>
@@ -559,7 +596,8 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
       href: up.id === 'cell' ? pathOf.home : pathOf.place(up.id),
       does: 'Zoom out',
       name: up.name,
-    }
+    },
+    legend = legendFor(place)
   return (
     <div className="page">
       <Back href={out?.href ?? pathOf.home} to={up?.name ?? 'All topics'}>
@@ -568,6 +606,7 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
       <h1>{place.name}</h1>
       <p className="sub">{across(place)}</p>
       <p className="lead">{place.about}</p>
+      {legend && <ColorLegend legend={legend} />}
       {!!deeper.length && (
         <section>
           <h2>Inside</h2>

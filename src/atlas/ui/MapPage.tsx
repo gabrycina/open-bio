@@ -263,7 +263,7 @@ export function MapPage({ path }: { path: string }) {
       />
     )
   else if (subject.type === 'view')
-    body = <IdeaPanel view={subject.view} show={select} check={check} warm={warm} />
+    body = <IdeaPanel view={subject.view} active={active} show={select} check={check} warm={warm} />
   else if (subject.type === 'place') body = <PlacePanel place={subject.place} check={check} warm={warm} />
   else if (subject.type === 'topic') body = <TopicPanel topic={subject.topic} warm={warm} />
   else
