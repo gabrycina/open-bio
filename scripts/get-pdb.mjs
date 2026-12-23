@@ -1,7 +1,7 @@
 // node scripts/get-pdb.mjs 1UBQ 2HHB:AB ...
 // Downloads entries from rcsb.org into build/atlas/data, keeping only what a drawing needs:
 // folds, symmetry and the atoms of the first model. ":AB" keeps just those chains.
-// "/2" keeps every second CA atom and nothing else, for giants that are drawn as soft shapes.
+// "/2" keeps every second CA atom (P atom in RNA) and nothing else, for giants that are drawn as soft shapes.
 // Those often exist only as mmCIF; of a chain name like K3, the first letter is kept.
 import { writeFile } from 'node:fs/promises'
 import { gzipSync } from 'node:zlib'
@@ -42,9 +42,10 @@ async function thin(id, chains, every) {
     const v = l.split(/\s+/),
       get = (name) => v[names.indexOf(name)],
       chain = get('auth_asym_id')[0]
-    if (get('label_atom_id') !== 'CA' || (chains && !chains.includes(chain)) || n++ % every) continue
+    if (!['CA', 'P'].includes(get('label_atom_id')) || (chains && !chains.includes(chain)) || n++ % every)
+      continue
     lines.push(
-      `ATOM  ${String(lines.length % 1e5).padStart(5)}  CA  ${get('label_comp_id')} ${chain}${get('auth_seq_id').padStart(4)}    ` +
+      `ATOM  ${String(lines.length % 1e5).padStart(5)}  ${get('label_atom_id').padEnd(4)}${get('label_comp_id').padStart(3)} ${chain}${get('auth_seq_id').padStart(4)}    ` +
         ['Cartn_x', 'Cartn_y', 'Cartn_z'].map((k) => (+get(k)).toFixed(1).padStart(8)).join('') +
         ' '.repeat(22) +
         ' C',

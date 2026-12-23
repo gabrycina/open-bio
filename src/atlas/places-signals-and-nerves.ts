@@ -180,7 +180,7 @@ const ROWS: Row[] = [
     in: 'sizes',
     unit: 1e-6,
     radius: 8,
-    shot: { height: 5.6, wide: 1.5, yaw: 0.1, pitch: 0.12 },
+    shot: { height: 4.4, wide: 1.5, yaw: 0.1, pitch: 0.12 },
     rest: 0.6,
     about: 'A short piece of a nerve fiber, cut open, while a signal passes.',
     sources: [
@@ -197,7 +197,7 @@ const ROWS: Row[] = [
     in: 'sizes',
     unit: 1e-6,
     radius: 26,
-    shot: { height: 21, wide: 1.9, yaw: 0.06, pitch: 0.1 },
+    shot: { height: 18, wide: 1.9, yaw: 0.06, pitch: 0.1 },
     rest: 0.55,
     about: 'Two nerve fibers in their sleeves. The lower one has lost a sleeve.',
     sources: [
@@ -211,7 +211,7 @@ const ROWS: Row[] = [
     in: 'sizes',
     unit: 1e-9,
     radius: 120,
-    shot: { height: 150, wide: 1.35, at: [0, 14, 0], pitch: 0.16, yaw: 0.08 },
+    shot: { height: 140, wide: 1.4, at: [0, 12, 0], pitch: 0.16, yaw: 0.08 },
     rest: 0.6,
     about: 'The narrow gap where one neuron passes its signal to the next.',
     sources: [

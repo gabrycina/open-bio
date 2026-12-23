@@ -1680,7 +1680,7 @@ function impulse() {
     band = (x: number[], color: string) =>
       pipe(new Patches(), x, [0.915, 1.025], BACK, [color, color, color]).done(),
     T = moments(60),
-    [X0, X1] = [-6.1, 4.6],
+    [X0, X1] = [-4.4, 3.1],
     front = (t: number) => X0 + (X1 - X0) * t,
     r = rng(15),
     pores: { p: Vector3; q: THREE.Quaternion }[] = [],
@@ -1718,8 +1718,8 @@ function impulse() {
         { times: T, spec: 0.3 },
       )
   for (const [name, x, color] of [
-    ['signal', [-1.25, 0.25], HUE.honey],
-    ['rest', [-3.6, -1.25], HUE.stone],
+    ['signal', [-1.1, 0.2], HUE.honey],
+    ['rest', [-2.9, -1.1], HUE.stone],
   ] as const)
     pack.swarm(
       name,
@@ -1738,7 +1738,7 @@ function myelin() {
   const L = 8,
     GAP = 0.8,
     STEP = L + GAP,
-    Y = 4.1,
+    Y = 3.4,
     FULL = [0, 2 * Math.PI],
     HOP = 0.042,
     SLOW = 20 * HOP,
@@ -1842,7 +1842,8 @@ function synapse() {
     steps: [open: number, lift: number][] = [
       [Math.PI, 6.4],
       [Math.PI, 6.4],
-      [2.86, 0],
+      [2.8, 0],
+      [2.56, 0],
       [2.5, 0],
       [1.9, 0],
       [1.15, 0],
@@ -1850,7 +1851,7 @@ function synapse() {
       [0.02, 0],
       [0.02, 0],
     ],
-    times = [0, 0.38, 0.45, 0.5, 0.58, 0.68, 0.8, 0.9, 1],
+    times = [0, 0.38, 0.44, 0.49, 0.74, 0.8, 0.86, 0.91, 0.95, 1],
     A = 44,
     B = 40,
     turn = (j: number) => Math.PI + (j / B) * Math.PI,
@@ -1905,26 +1906,17 @@ function synapse() {
     .add(24, 1, (i, j) => base((i / 24) * OUT, 0, j ? W : -W), HUE.sand)
   pack.mesh('receiving membrane', under.done(), { side: 'double', spec: 0.15 })
   // more vesicles waiting: whole ones behind, so nothing needs a cut
-  const waiting = [
-    V(-58, 36, -26),
-    V(56, 40, -30),
-    V(-98, 58, -34),
-    V(100, 34, -30),
-    V(-22, 78, -40),
-    V(38, 86, -44),
-    V(-68, 92, -48),
-    V(84, 88, -50),
-  ]
+  const waiting = [V(-60, 37, -30), V(60, 40, -32), V(-104, 52, -40), V(106, 48, -40), V(0, 82, -44)]
   pack.balls(
     'waiting vesicles',
     waiting.map((p) => ({ p, s: R + W })),
-    HUE.coral,
+    HUE.peach,
     { spec: 0.15 },
   )
   // channels for calcium left and right of the docked one, receptors below
   const stud = (r1: number, h: number) => new THREE.CylinderGeometry(r1, r1 * 0.86, h, 20),
     gates = [V(-34, 0, 1), V(34, 0, 1)],
-    seats = [-66, -44, -22, 0, 22, 44, 66].map((x, i) => V(x, low + 2, i % 2 ? -3 : 2))
+    seats = [-66, -44, -22, 0, 22, 44, 66].map((x) => V(x, low + 2, 2))
   pack
     .swarm(
       'calcium channels',
@@ -1945,7 +1937,7 @@ function synapse() {
     calcium = Array.from({ length: 26 }, (_, i) => {
       const g = gates[i % 2],
         s = i % 2 ? 1 : -1,
-        from = V(g.x + s * (6 + r() * 34) - s * 8, -8 - r() * 9, 6 + r() * 6),
+        from = V(g.x + s * (6 + r() * 34) - s * 8, -6 - r() * 7, 6 + r() * 6),
         // they gather between the channel and the vesicle, never in it
         to = V(s * (24 + r() * 26), 9 + r() * 24, 9 + r() * 10),
         a = 0.08 + (i / 26) * 0.16
@@ -1957,7 +1949,7 @@ function synapse() {
       const home = randomDir(r).multiplyScalar((R - W - 2.6) * Math.cbrt(r() * 0.97 + 0.03))
       home.z = -Math.abs(home.z) * 0.9 + 1
       const lowFirst = (home.y + R) / (2 * R),
-        a = 0.47 + lowFirst * 0.15 + r() * 0.03,
+        a = 0.47 + lowFirst * 0.11 + r() * 0.03,
         seat = seats[Math.floor(r() * seats.length)],
         bound = i < 21,
         goal = bound
@@ -1981,7 +1973,13 @@ function synapse() {
     )
     .balls(
       'messenger',
-      T.map((t) => way.map((f) => ({ p: f(t), s: 1.75 }))),
+      T.map((t) =>
+        way.map((f, i) => ({
+          // the vesicle comes down a little as it opens, and takes its load along
+          p: f(t).add(V(0, -5 * ease(0.38, 0.49, t) * (1 - ease(cargo[i].a, cargo[i].a + 0.1, t)))),
+          s: 1.75,
+        })),
+      ),
       HUE.honey,
       { times: T, spec: 0.3 },
     )
