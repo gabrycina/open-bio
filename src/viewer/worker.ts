@@ -71,7 +71,8 @@ function tick(now: number) {
     return
   }
   requestAnimationFrame(tick)
-  const ms = now - last,
+  // the first frame can be stamped a moment before run() was called; time must never go back
+  const ms = Math.max(0, now - last),
     dt = Math.min(ms / 1000, 0.05)
   last = now
   time += dt

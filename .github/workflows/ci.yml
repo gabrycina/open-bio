@@ -24,6 +24,8 @@ jobs:
       - run: npx prettier --check src test scripts build
       - run: npm test
       - run: npm run build
+      - name: A new scene from the template passes too
+        run: npm run new-scene -- template-check && npm run check
   sources:
     name: Cited entries exist
     runs-on: ubuntu-latest

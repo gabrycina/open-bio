@@ -3,6 +3,7 @@
 // title, chapter, summary and keywords are filled in from the prompt.
 import { cp, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
+import { format, resolveConfig } from 'prettier'
 import { frontMatter } from '../build/catalog-plugin.ts'
 
 const slug = process.argv[2]
@@ -26,5 +27,6 @@ if (existsSync(prompt)) {
       () => `${key}: ${JSON.stringify(lesson[key])},`,
     )
 }
-await writeFile(`${folder}/scene.ts`, code)
+const file = `${folder}/scene.ts`
+await writeFile(file, await format(code, { ...(await resolveConfig(file)), filepath: file }))
 console.log(`Created ${folder}. Next: npm run dev, then open /scene/${slug}`)

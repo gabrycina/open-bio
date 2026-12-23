@@ -23,7 +23,7 @@ export function Labels({
         H = box.current!.clientHeight,
         small = W < 760,
         k = small ? 0.5 : Math.min(1.1, H / 860),
-        ruler = document.body.classList.contains('bare') ? 20 : small ? 40 : 210,
+        ruler = document.body.classList.contains('bare') ? 20 : small ? 40 : 240,
         taken: number[][] = []
       for (let i = 0; i < MAX; i++) {
         const el = items[i],
