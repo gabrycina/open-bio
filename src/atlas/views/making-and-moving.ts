@@ -239,4 +239,177 @@ export const makingAndMoving: View[] = [
       'Cyclin is not yet unfolded as it goes in. The marks are cut off first and used again',
     ],
   },
+  {
+    id: 'adrenaline-frees-glucose',
+    topic: 'signaling-pathways',
+    idea: 'Adrenaline ends in glucose release from glycogen',
+    kind: 'zoom',
+    title: 'From a fright to sugar',
+    caption:
+      'Adrenaline lands outside the cell. Inside, each protein switches on the next one, from gray to color. The last one cuts glucose off glycogen, the store of sugar.',
+    place: 'adrenaline-to-glucose',
+    story: { seconds: 16 },
+    notes: [
+      { text: 'Adrenaline', at: [-344, 236, 16], d: [90, -40], when: [0.08, 2], tone: '#96700a' },
+      {
+        text: 'Cyclic AMP',
+        sub: 'the messenger inside',
+        at: [-300, -90, 30],
+        d: [10, 100],
+        when: [0.36, 0.54],
+        tone: '#96700a',
+      },
+      { text: 'Kinase 1', sub: 'PKA', at: [-300, -56, 20], d: [10, 130], when: [0.54, 2], tone: '#a5432c' },
+      {
+        text: 'Kinase 2',
+        sub: 'phosphorylase kinase',
+        at: [-110, -112, 20],
+        d: [20, 90],
+        when: [0.57, 2],
+        tone: '#7a3f75',
+      },
+      {
+        text: 'Cutter',
+        sub: 'glycogen phosphorylase',
+        at: [180, 80, 10],
+        d: [44, -44],
+        when: [0.7, 2],
+        tone: '#1f6f60',
+      },
+      {
+        text: 'Glycogen',
+        sub: 'a ball of glucose',
+        at: [390, 60, 20],
+        d: [10, -80],
+        when: [-1, 0.68],
+        tone: '#2f6b48',
+      },
+      { text: 'Glucose', at: [280, -150, 30], d: [120, 40], when: [0.95, 2], tone: '#2f6b48' },
+    ],
+    claims: [
+      {
+        id: 'cascade-rebuilt',
+        text: 'Scientists put these proteins into artificial cells. A drug like adrenaline, given outside, made them break down glycogen.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1038/s41467-026-68503-3',
+            'Abstract, on isoproterenol, cAMP, protein kinase A, phosphorylase kinase and glycogen phosphorylase',
+          ),
+        ],
+      },
+      {
+        id: 'cascade-amplifies',
+        text: 'The signal grows on its way. In these artificial cells, cyclic AMP rose up to 22 times.',
+        basis: 'measured',
+        sources: [
+          doi('10.1038/s41467-026-68503-3', 'Abstract: "maximum amplification fold of 22.45 ± 2.14"'),
+        ],
+        look: { story: 0.38, height: 300, at: [-270, 80, 0], mark: [-250, 40, 30] },
+      },
+      {
+        id: 'phk-giant',
+        text: 'The second kinase is a giant: 16 protein chains that weigh as much as 1.3 million hydrogen atoms.',
+        basis: 'measured',
+        sources: [
+          doi('10.1038/s41467-024-47049-2', 'Abstract: "The 1.3-megadalton PhK α4β4γ4δ4 hexadecamer"'),
+        ],
+        look: { story: 0.66, height: 320, at: [-40, -20, 0], mark: [-40, -20, 60] },
+      },
+    ],
+    simplified: [
+      'All proteins are measured and at one scale. Their places are drawn, far closer than in a cell',
+      'Glycogen is drawn by hand, at the size of a large particle in a liver cell. Real ones hold far more glucose',
+      'PKA is shown without the partner that holds it back. The cut piece still has a phosphate, which is removed later',
+    ],
+  },
+  {
+    id: 'wnt-lets-it-build-up',
+    topic: 'stem-cells',
+    idea: 'Wnt stops the destruction complex, so beta-catenin builds up',
+    kind: 'process',
+    title: 'A signal that stops the shredding',
+    caption:
+      'The cell keeps making beta-catenin, and destroys it at once. Then the signal Wnt arrives. The destruction stops, and beta-catenin fills the cell and reaches the DNA.',
+    place: 'wnt-and-beta-catenin',
+    story: { seconds: 16 },
+    notes: [
+      {
+        text: 'Destruction complex',
+        sub: 'at work',
+        at: [170, 60, 0],
+        d: [130, -40],
+        when: [-1, 0.42],
+        tone: '#5b3a7a',
+      },
+      {
+        text: 'Destruction complex',
+        sub: 'full and stopped',
+        at: [170, 60, 0],
+        d: [130, -40],
+        when: [0.46, 2],
+        tone: '#5b6070',
+      },
+      {
+        text: 'Beta-catenin',
+        sub: 'tagged and destroyed',
+        at: [40, -20, 30],
+        d: [-60, 74],
+        when: [0.02, 0.36],
+        tone: '#1f6f60',
+      },
+      { text: 'Wnt', at: [-190, 290, 10], d: [110, 10], when: [0.4, 2], tone: '#96700a' },
+      {
+        text: 'Beta-catenin',
+        sub: 'builds up',
+        at: [300, -54, 20],
+        d: [40, 52],
+        when: [0.85, 2],
+        tone: '#1f6f60',
+      },
+      { text: 'DNA', sub: 'in the nucleus', at: [-250, -262, 0], d: [-60, -50], tone: '#2f3f7a' },
+    ],
+    claims: [
+      {
+        id: 'catenin-destroyed-inside',
+        text: 'Without Wnt, beta-catenin gets phosphates and ubiquitin inside the complex, and is destroyed right there.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1016/j.cell.2012.05.002',
+            'Abstract: phosphorylated, "ubiquinated and degraded via the proteasome, all within an intact Axin1 complex"',
+          ),
+        ],
+        look: { story: 0.13, height: 320, at: [40, 10, 0], mark: [40, -10, 40] },
+      },
+      {
+        id: 'complex-fills-up',
+        text: 'With Wnt, the complex does not fall apart. It stops adding ubiquitin and fills up. New beta-catenin stays free.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1016/j.cell.2012.05.002',
+            'Abstract, on "complex saturation by accumulated phospho-β-catenin"',
+          ),
+        ],
+        look: { story: 0.62, height: 320, at: [40, 30, 0], mark: [90, 112, 40] },
+      },
+      {
+        id: 'catenin-in-the-gut',
+        text: 'The same was seen in the lining of the gut and in cells of bowel cancer.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1016/j.cell.2012.05.002',
+            'Abstract: "primary intestinal epithelium" and "colorectal cancer cell lines"',
+          ),
+        ],
+      },
+    ],
+    simplified: [
+      'Beta-catenin, Wnt, ubiquitin, one kinase and the outer end of the receptor are measured. All else is drawn',
+      'The complex has more proteins than shown, and the cell is far larger: everything is moved close together',
+      'On the DNA, beta-catenin sits on a partner protein, which is left out',
+    ],
+  },
 ]

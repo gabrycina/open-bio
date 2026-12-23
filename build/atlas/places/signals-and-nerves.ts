@@ -287,10 +287,14 @@ function lightGate() {
 }
 
 /** A soft shape that travels as one piece: it is drawn around its own centre. */
-function solid(atoms: Residue[], color: string | ((a: Residue) => string), { h = 1.7, r = 2.2 } = {}) {
+function solid(
+  atoms: Residue[],
+  color: string | ((a: Residue) => string),
+  { h = 1.7, r = 2.2, reach = 5 } = {},
+) {
   const c = centre(atoms),
     own = moved(atoms, shift(-c.x, -c.y, -c.z))
-  return { c, g: new Bench().skin('solid', own, color, { h, r }).shape() }
+  return { c, g: new Bench().skin('solid', own, color, { h, r, reach }).shape() }
 }
 /** Even moments from 0 to 1. Close together, so that easing between them cannot be seen. */
 const moments = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n),
@@ -2390,6 +2394,524 @@ function cyclinEnd() {
   }
 }
 
+/** 3SN6, 6R3Q, 1ATP, 8JFK and 1GPA at one scale: every protein between adrenaline and glycogen.
+ * Their shapes are measured. The glycogen is drawn as a ball of its measured size; the places,
+ * the ways and the switching from gray to color are drawn too. */
+function cascade() {
+  const Y = 190,
+    lite = { h: 3, r: 3.2, reach: 9 },
+    bare = (atoms: Residue[]) => atoms.filter((a) => ['CA', 'CB'].includes(a.name)),
+    // the receptor with its G protein
+    e1 = readEntry('3SN6'),
+    gs = chain(e1.atoms).filter((a) => a.chain !== 'N' && (a.chain !== 'R' || a.i < 1000)),
+    R = of(gs, 'R'),
+    up1 = upright(
+      e1.spans.filter((s) => s.chain === 'R' && s.a < 1000),
+      R,
+      centre(R).add(centre(R).sub(centre(of(gs, 'AB')))),
+    ),
+    m1 = frame(R, {
+      up: up1,
+      front: centre(of(gs, 'B'))
+        .sub(centre(of(gs, 'A')))
+        .cross(up1),
+    }),
+    y1 = membraneOf(
+      e1.spans.filter((s) => s.a < 1000),
+      moved(R, m1),
+      'R',
+    ),
+    g1 = moved(bare(gs), shift(-345, Y - y1).multiply(m1)),
+    // the enzyme that makes cyclic AMP
+    e2 = readEntry('6R3Q'),
+    ac = of(chain(e2.atoms), 'A'),
+    ga = of(chain(e2.atoms), 'B'),
+    up2 = upright(
+      e2.spans.filter((s) => s.chain === 'A'),
+      ac,
+      centre(ac).add(centre(ac).sub(centre(ga))),
+    ),
+    m2 = frame(ac, { up: up2, front: up2.clone().cross(centre(ga).sub(centre(ac))) }),
+    y2 = membraneOf(e2.spans, moved(ac, m2), 'A'),
+    to2 = shift(-190, Y - y2).multiply(m2),
+    g2 = moved(bare(ac), to2),
+    dock = centre(moved(ga, to2)),
+    lay = (atoms: Residue[], at: Vector3, opt?: Parameters<typeof frame>[1]) =>
+      moved(atoms, shift(at.x, at.y, at.z).multiply(frame(atoms, opt))),
+    pka = lay(bare(of(chain(readEntry('1ATP').atoms), 'E')), V(-300, -30, 0)),
+    phk = lay(readEntry('8JFK').atoms, V(-40, -20, 0)),
+    gp = lay(bare(chain(readEntry('1GPA').atoms)), V(168, 38, 0)),
+    T = moments(72),
+    pack = new Pack(),
+    /** gray until time `a`, then in its own color */
+    turnsOn = (name: string, atoms: Residue[], color: string, a: number, look = lite) => {
+      for (const [k, c] of [
+        [0, HUE.stone],
+        [1, color],
+      ] as const) {
+        const s = solid(atoms, c, look)
+        pack.swarm(
+          name + (k ? ', on' : ', off'),
+          s.g,
+          T.map((t) => [
+            { p: s.c, s: Math.max(1e-3, k ? ease(a, a + 0.03, t) : 1 - ease(a + 0.025, a + 0.05, t)) },
+          ]),
+          HUE.white,
+          { times: T, spec: 0.18 },
+        )
+      }
+      return centre(atoms)
+    },
+    drawn = (name: string, atoms: Residue[], color: string) => {
+      const s = solid(atoms, color, lite)
+      pack.swarm(name, s.g, [{ p: s.c }], HUE.white, { spec: 0.18 })
+      return s.c
+    }
+  drawn('receptor', of(g1, 'R'), HUE.blue)
+  drawn('G protein, beta and gamma', of(g1, 'BG'), HUE.sand)
+  const alpha = solid(of(g1, 'A'), HUE.amber, lite),
+    slide = along(
+      [
+        alpha.c,
+        alpha.c
+          .clone()
+          .lerp(dock, 0.5)
+          .add(V(0, -26, 26)),
+        dock,
+      ],
+      0.1,
+      0.2,
+    )
+  pack.swarm(
+    'G protein, alpha',
+    alpha.g,
+    T.map((t) => [{ p: slide(t) }]),
+    HUE.white,
+    { times: T, spec: 0.18 },
+  )
+  turnsOn('cyclase', g2, HUE.iris, 0.19)
+  const kinase = turnsOn('PKA', pka, HUE.coral, 0.4),
+    big = turnsOn('phosphorylase kinase', phk, HUE.mauve, 0.54, { h: 5.2, r: 6, reach: 15 }),
+    cutter = turnsOn('phosphorylase', gp, HUE.sea, 0.68, { h: 3.4, r: 3.4, reach: 9 }),
+    r = rng(77),
+    seat = centre(of(g1, 'R')).add(V(0, 30, 16)),
+    comes = along([seat.clone().add(V(-50, 70, 20)), seat.clone().add(V(-10, 40, 20)), seat], 0, 0.09),
+    camp = Array.from({ length: 16 }, (_, i) => {
+      const from = centre(g2).add(V(0, -62, 24)),
+        a = 0.21 + i * 0.008,
+        near = randomDir(r).multiplyScalar(42 + 26 * r())
+      near.z = Math.abs(near.z) + 14
+      return along(
+        [
+          from,
+          from
+            .clone()
+            .lerp(kinase, 0.5)
+            .add(V(24 * (r() - 0.5), 10, 30)),
+          kinase.clone().add(near),
+        ],
+        a,
+        a + 0.14,
+      )
+    }),
+    marks = (from: Vector3, to: Vector3, a: number, n: number, wide: number) =>
+      Array.from({ length: n }, (_, i) => {
+        const d = V((r() - 0.7) * wide, (i / (n - 1) - 0.5) * 1.5 * wide, 34 + 20 * r()),
+          s = a + i * 0.008
+        return {
+          a: s,
+          go: along(
+            [
+              from.clone().add(V(20, 0, 30)),
+              from
+                .clone()
+                .lerp(to, 0.5)
+                .add(V(0, 40, 50)),
+              to.clone().add(d),
+            ],
+            s,
+            s + 0.09,
+          ),
+        }
+      }),
+    phosphates = [...marks(kinase, big, 0.44, 6, 80), ...marks(big, cutter, 0.58, 6, 40)]
+  // glycogen: chains of glucose that branch as they grow outwards
+  const C = V(368, -34, 0),
+    RAD = 100,
+    beads: Vector3[] = [],
+    grow = (p: Vector3, dir: Vector3, left: number) => {
+      for (let i = 0; i < 9; i++) {
+        dir = dir.clone().addScaledVector(randomDir(r), 0.42).normalize()
+        p = p.clone().addScaledVector(dir, 7.6)
+        if (p.length() > RAD) return
+        beads.push(p)
+        if (left && i === 5) grow(p, dir.clone().addScaledVector(randomDir(r), 1.1).normalize(), left - 1)
+      }
+      if (left) grow(p, dir, left - 1)
+    }
+  for (let k = 0; k < 9; k++) {
+    const d = V(
+      Math.cos(k * 2.4) * Math.sqrt(1 - ((k - 4) / 4.6) ** 2),
+      (k - 4) / 4.6,
+      Math.sin(k * 2.4) * Math.sqrt(1 - ((k - 4) / 4.6) ** 2),
+    )
+    grow(d.clone().multiplyScalar(8), d, 5)
+  }
+  const seen = beads.filter((p) => p.z > -30),
+    rim = seen
+      .map((p, i) => ({ p, i }))
+      .filter(({ p }) => p.length() > 62 && p.z > 0)
+      .sort((a, b) => a.p.x - b.p.x)
+      .filter((_, i) => i % 2 === 0)
+      .slice(0, 100),
+    free = rim.map(({ i, p }, k) => {
+      const home = p.clone().add(C),
+        a = 0.71 + (k / rim.length) * 0.17,
+        goal = V(90 + ((k * 0.618) % 1) * 190 + r() * 20 + (k % 3) * 30, -96 - r() * 84, 30 + r() * 20)
+      return {
+        i,
+        go: along(
+          [
+            home,
+            home.clone().add(V(-16, 6, 26)),
+            home
+              .clone()
+              .lerp(goal, 0.6)
+              .add(V(-10, 0, 30)),
+            goal,
+          ],
+          a,
+          a + 0.13,
+        ),
+      }
+    }),
+    loose = new Set(free.map((f) => f.i))
+  pack
+    .balls(
+      'glycogen',
+      seen.filter((_, i) => !loose.has(i)).map((p) => ({ p: p.clone().add(C), s: 5 })),
+      HUE.leaf,
+      { spec: 0.2 },
+    )
+    .balls(
+      'glucose',
+      T.map((t) => free.map((f) => ({ p: f.go(t), s: 5 }))),
+      HUE.leaf,
+      { times: T, spec: 0.25 },
+    )
+    .balls(
+      'adrenaline',
+      T.map((t) => [V(), V(8, 3, 0), V(-7, 4, 0), V(1, 8, 0)].map((d) => ({ p: comes(t).add(d), s: 5.6 }))),
+      HUE.honey,
+      { times: T, spec: 0.3 },
+    )
+    .balls(
+      'cyclic AMP',
+      T.map((t) =>
+        camp.map((f, i) => ({ p: f(t), s: 1e-3 + 6 * ease(0.21 + i * 0.008, 0.24 + i * 0.008, t) })),
+      ),
+      HUE.honey,
+      { times: T, spec: 0.3 },
+    )
+    .balls(
+      'phosphates',
+      T.map((t) => phosphates.map((p) => ({ p: p.go(t), s: 1e-3 + 7.5 * ease(p.a, p.a + 0.02, t) }))),
+      HUE.brick,
+      { times: T, spec: 0.3 },
+    )
+  return {
+    'cascade-0': bilayer(pack, {
+      x: [-450, 470],
+      z: [-14, 2],
+      y: Y,
+      gap: 10,
+      room: [...of(g1, 'R'), ...g2],
+      near: 12,
+    }),
+    points: {
+      g1: reach(g1),
+      g2: reach(g2),
+      dock,
+      kinase,
+      big,
+      phk: reach(phk),
+      cutter,
+      gp: reach(gp),
+      n: seen.length,
+      rim: rim.length,
+    },
+  }
+}
+
+/** 1JDH, 1O9U, 4F0A and 1UBQ at one scale: beta-catenin, the kinase GSK3, Wnt on its receptor,
+ * and ubiquitin are measured. The rest is drawn: the threads of the destruction complex, the
+ * part of the receptor in the membrane, both membranes, the DNA, and all ways. */
+function wnt() {
+  const TOP = 190,
+    LOW = -150,
+    LINE = -262,
+    slim = (atoms: Residue[]) => atoms.filter((a) => ['CA', 'CB', 'C'].includes(a.name)),
+    big = { h: 3.2, r: 3, reach: 9 },
+    raw = slim(of(chain(readEntry('1JDH').atoms), 'A')).filter((a) => a.i > 149),
+    cat = solid(moved(raw, frame(raw)), HUE.sea, big),
+    g3 = slim(of(chain(readEntry('1O9U').atoms), 'A')),
+    HOME = V(70, 20, 0),
+    gsk = moved(g3, shift(HOME.x + 62, HOME.y + 34, -8).multiply(frame(g3))),
+    ub = solid(slim(chain(readEntry('1UBQ').atoms)), HUE.honey, { h: 2.6, r: 2.8, reach: 9 }),
+    w = readEntry('4F0A').atoms.filter((a) => !a.het),
+    crd0 = of(w, 'A'),
+    wnt0 = of(w, 'B'),
+    FZ = V(-215, TOP + 52, 0),
+    m = shift(FZ.x, FZ.y, 0).multiply(
+      frame(crd0, { up: centre(wnt0).sub(centre(crd0)), front: V(0.2, 0.3, 1) }),
+    ),
+    crd = slim(moved(crd0, m)),
+    sig = solid(slim(moved(wnt0, m)), HUE.honey, big),
+    T = moments(80),
+    r = rng(19),
+    OFF = 0.42,
+    born = (i: number) => (i < 4 ? 0.0 + i * 0.085 : i < 6 ? 0.33 + (i - 4) * 0.06 : 0.44 + (i - 6) * 0.036),
+    // where each copy ends: the first four are destroyed, two get stuck, the others stay free
+    held = V(HOME.x - 22, HOME.y - 26, 26),
+    PORE = 262,
+    rest = [
+      held,
+      held,
+      held,
+      held,
+      held,
+      V(HOME.x + 20, HOME.y + 92, 24),
+      V(150, LINE + 32, 10),
+      V(-20, LINE + 34, 10),
+      V(318, LINE + 33, 10),
+      V(-330, 84, 0),
+      V(-168, 70, 10),
+      V(-372, -8, 14),
+      V(-120, -84, 18),
+      V(-215, 0, 0),
+      V(-310, -92, 6),
+      V(300, -36, 14),
+    ],
+    lean = rest.map((_, i) =>
+      i === 5 ? 0.25 : i < 5 ? -0.2 : i < 9 ? [0.06, -0.05, 0.1][i - 6] : (r() - 0.5) * 2.4,
+    ),
+    ways = rest.map((goal, i) => {
+      const from = V(-560, -40 + ((i * 37) % 90), 10),
+        b = born(i),
+        via =
+          i >= 6 && i < 9
+            ? [V(-200, -20, 30), V(PORE - 60, -90, 40), V(PORE, LOW - 6, 20), V(PORE - 30, LINE + 70, 24)]
+            : i === 15
+              ? [V(-100, -90, 50)]
+              : [
+                  from
+                    .clone()
+                    .lerp(goal, 0.5)
+                    .add(V(0, 20, 10)),
+                ]
+      return along([from, ...via, goal], b, b + (i < 6 ? 0.1 : i < 9 ? 0.32 : 0.16))
+    }),
+    at = (i: number, t: number) =>
+      ways[i](t).add(i > 8 ? V(Math.sin(t * 9 + i) * 5, Math.cos(t * 8 + i * 2) * 5, 0) : V()),
+    dies = (i: number) => (i < 4 ? born(i) + 0.15 : 9),
+    turn = (i: number, t: number) =>
+      new THREE.Quaternion().setFromAxisAngle(
+        V(0, 0, 1),
+        lean[i] + (1 - ease(born(i), born(i) + 0.14, t)) * 0.9,
+      ),
+    bits = Array.from({ length: 4 * 14 }, (_, k) => {
+      const i = Math.floor(k / 14),
+        d = randomDir(r)
+      d.z = Math.abs(d.z)
+      return { i, from: held.clone().add(V((((k % 14) - 6.5) / 6.5) * 46, d.y * 12, 8)), d }
+    }),
+    cx = (t: number) => ease(OFF, OFF + 0.03, t),
+    thread = (color: string) => {
+      const c = HOME.clone(),
+        p = [
+          V(-78, 20, 4),
+          V(-52, 44, 0),
+          V(-10, 30, -6),
+          V(18, 52, 0),
+          V(50, 66, -2),
+          V(96, 60, 6),
+          V(112, 22, 4),
+          V(84, -8, 0),
+          V(44, 0, -4),
+          V(46, -44, 0),
+          V(10, -64, 0),
+          V(-40, -58, 4),
+          V(-86, -40, 4),
+        ]
+      return new Bench()
+        .cord(
+          't',
+          p.map((q) => q.add(c)),
+          color,
+          6,
+          10,
+        )
+        .all()
+    },
+    pack = new Pack()
+  // the complex: at work in color, stopped in gray
+  for (const [name, color, s] of [
+    ['at work', HUE.plum, (t: number) => 1 - ease(OFF + 0.025, OFF + 0.05, t)],
+    ['stopped', HUE.stone, cx],
+  ] as const) {
+    const kin = solid(gsk, color === HUE.plum ? HUE.mauve : HUE.stone, big),
+      own = thread(color).translate(-HOME.x, -HOME.y, 0)
+    pack
+      .swarm(
+        'threads, ' + name,
+        own,
+        T.map((t) => [{ p: HOME, s: Math.max(1e-3, s(t)) }]),
+        HUE.white,
+        { times: T },
+      )
+      .swarm(
+        'kinase, ' + name,
+        kin.g,
+        T.map((t) => [{ p: kin.c, s: Math.max(1e-3, s(t)) }]),
+        HUE.white,
+        {
+          times: T,
+          spec: 0.18,
+        },
+      )
+  }
+  const lands = along(
+    [sig.c.clone().add(V(-150, 130, 40)), sig.c.clone().add(V(-20, 40, 20)), sig.c],
+    0.28,
+    0.4,
+  )
+  pack
+    .swarm(
+      'beta-catenin',
+      cat.g,
+      T.map((t) =>
+        rest.map((_, i) => ({
+          p: at(i, t),
+          q: turn(i, t),
+          s: Math.max(1e-3, 1 - ease(dies(i), dies(i) + 0.02, t)),
+        })),
+      ),
+      HUE.white,
+      { times: T, spec: 0.18 },
+    )
+    .balls(
+      'pieces',
+      T.map((t) =>
+        bits.map((b) => {
+          const a = dies(b.i),
+            g = ease(a, a + 0.1, t)
+          return {
+            p: b.from.clone().addScaledVector(b.d, g * 60),
+            s: 1e-3 + 5 * ease(a, a + 0.015, t) * (1 - ease(a + 0.04, a + 0.11, t)),
+          }
+        }),
+      ),
+      HUE.sea,
+      { times: T, spec: 0.2 },
+    )
+    .swarm(
+      'ubiquitin',
+      ub.g,
+      T.map((t) =>
+        [0, 1, 2, 3].flatMap((i) =>
+          [0, 1].map((k) => {
+            const a = born(i) + 0.1
+            return {
+              p: held
+                .clone()
+                .add(V(-52 - k * 25, -20 - k * 12, 14))
+                .add(
+                  V(-50, -40, 10).multiplyScalar(
+                    1 - ease(a, a + 0.035, t) + ease(dies(i), dies(i) + 0.05, t),
+                  ),
+                ),
+              s: Math.max(1e-3, ease(a, a + 0.02, t) * (1 - ease(dies(i) + 0.01, dies(i) + 0.05, t))),
+            }
+          }),
+        ),
+      ),
+      HUE.white,
+      { times: T, spec: 0.18 },
+    )
+    .swarm(
+      'Wnt',
+      sig.g,
+      T.map((t) => [{ p: lands(t) }]),
+      HUE.white,
+      { times: T, spec: 0.18 },
+    )
+  const head = solid(crd, HUE.blue, big),
+    barrel = new THREE.CapsuleGeometry(20, 34, 8, 24),
+    neck = new THREE.CylinderGeometry(4, 4, 36, 12)
+  pack
+    .swarm('receptor, outer part', head.g, [{ p: head.c }], HUE.white, { spec: 0.18 })
+    .swarm('receptor', barrel, [{ p: V(FZ.x, TOP, 0) }], HUE.blue, { spec: 0.18 })
+    .swarm('receptor, neck', neck, [{ p: V(FZ.x, TOP + 28, 0) }], HUE.blue, { spec: 0.18 })
+  // the wall of the nucleus: two flat sheets that meet at the pore
+  const slab = (x0: number, x1: number) => {
+    const s = new THREE.Shape(),
+      H = 16
+    s.moveTo(x0, LOW - H)
+    s.lineTo(x1, LOW - H)
+    s.absarc(x1, LOW, H, -Math.PI / 2, Math.PI / 2, false)
+    s.lineTo(x0, LOW + H)
+    s.absarc(x0, LOW, H, Math.PI / 2, Math.PI * 1.5, false)
+    const h = new THREE.Path(),
+      K = 9
+    h.moveTo(x0, LOW - K)
+    h.absarc(x0, LOW, K, Math.PI * 1.5, Math.PI / 2, true)
+    h.lineTo(x1, LOW + K)
+    h.absarc(x1, LOW, K, Math.PI / 2, -Math.PI / 2, true)
+    h.lineTo(x0, LOW - K)
+    s.holes.push(h)
+    return new THREE.ExtrudeGeometry(s, { depth: 50, bevelEnabled: false, curveSegments: 10 }).translate(
+      0,
+      0,
+      -50,
+    )
+  }
+  pack
+    .mesh('wall of the nucleus 1', slab(-640, PORE - 62), { color: HUE.lilac, spec: 0.1 })
+    .mesh('wall of the nucleus 2', slab(PORE + 62, 640), { color: HUE.lilac, spec: 0.1 })
+  // DNA, 34 per turn and 20 across
+  const strand = (o: number) =>
+      Array.from({ length: 330 }, (_, i) => {
+        const x = -640 + i * 3.9,
+          a = (x / 34) * Math.PI * 2 + o
+        return V(x, LINE + Math.sin(a) * 9, Math.cos(a) * 9)
+      }),
+    [s1, s2] = [strand(0), strand(2.4)]
+  pack
+    .balls(
+      'DNA',
+      [...s1, ...s2].map((p) => ({ p, s: 3.2 })),
+      HUE.navy,
+      { spec: 0.2 },
+    )
+    .sticks(
+      'letters',
+      s1.map((p, i) => [p, s2[i]] as [Vector3, Vector3]),
+      1.1,
+      HUE.ice,
+    )
+  return {
+    'wnt-0': bilayer(pack, {
+      x: [-640, 640],
+      z: [-10, 2],
+      y: TOP,
+      gap: 11,
+      room: Array.from({ length: 9 }, (_, i) => ({ p: V(FZ.x - 16 + i * 4, TOP + (i % 3) * 14 - 14, -4) })),
+      near: 9,
+    }),
+    points: { crd: reach(crd), wnt: sig.c, gsk: reach(gsk), cat: reach(moved(raw, frame(raw))) },
+  }
+}
+
 export const signalsAndNerves = {
   address,
   prion,
@@ -2410,4 +2932,6 @@ export const signalsAndNerves = {
   factory,
   tags,
   'cyclin-end': cyclinEnd,
+  cascade,
+  wnt,
 }
