@@ -6,6 +6,7 @@ import * as cell from './places/cell'
 import * as cellsThatAct from './places/cells-that-act'
 import * as cellsThatDivide from './places/cells-that-divide'
 import * as lastCells from './places/last-cells'
+import * as finalThree from './places/final-three'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as dnaMachines from './places/machines-of-dna'
@@ -143,6 +144,7 @@ const drawings: Record<string, () => Drawn> = {
   patient: numbers.patient,
   ...signalsAndNerves,
   ...lastCells.drawings,
+  ...finalThree.drawings,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
