@@ -180,6 +180,14 @@ def mesh(p, get, seed=0.0, tint=None):
     me.polygons.foreach_set("loop_start", np.arange(0, f.size, 3, dtype=np.int32))
     me.update(calc_edges=True)
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.astype(np.float32).ravel())
+    if p["look"].get("side") == "back" and len(v):
+        # the near and the far side of a clear wall are two copies in one spot, and light that
+        # goes through the first misses the second: move the far one in by a hair
+        n = np.empty(len(v) * 3, np.float32)
+        me.vertex_normals.foreach_get("vector", n)
+        inward = v - n.reshape(-1, 3) * float(np.ptp(v, axis=0).max()) * 0.0015
+        me.vertices.foreach_set("co", inward.astype(np.float32).ravel())
+        me.update()
     if p["look"].get("alpha") is None and not p["look"].get("side") and p["look"].get("skin") not in PATTERNS:
         # the ends of tubes are open; close every small ring, never a large cut,
         # and never a ring that already has a lid of its own lying on it
