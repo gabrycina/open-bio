@@ -6,6 +6,7 @@ import * as cell from './places/cell'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as nucleic from './places/nucleic'
+import * as proteins from './places/proteins'
 import { Pack } from './pack'
 
 const OUT = 'src/atlas/packs'
@@ -43,7 +44,43 @@ const drawings: Record<string, () => Drawn> = {
   micelle: fats.micelle,
   phospholipid: fats.phospholipid,
   'fatty-acids': fats.fattyAcids,
+  ubiquitin: proteins.ubiquitin,
+  levels: proteins.levels,
+  collagen: proteins.collagen,
+  'collagen-changed': proteins.collagenChanged,
+  lysozyme: proteins.lysozyme,
+  hemoglobin: proteins.hemoglobin,
+  sickle: proteins.sickle,
+  gfp: proteins.gfp,
+  antibody: proteins.antibody,
+  mhc: proteins.mhc,
+  cyclin: proteins.cyclin,
+  abl: proteins.abl,
+  her2: proteins.her2,
+  protease: proteins.protease,
+  virus: proteins.virus,
+  cas9: proteins.cas9,
+  polymerase: proteins.polymerase,
+  transcriptase: proteins.transcriptase,
+  gp120: proteins.gp120,
+  checkpoint: proteins.checkpoint,
+  nivolumab: proteins.nivolumab,
+  ecori: proteins.ecori,
+  ligase: proteins.ligase,
+  receptor: proteins.receptor,
+  transporter: proteins.transporter,
+  chaperone: proteins.chaperone,
+  tata: proteins.tata,
+  retinoblastoma: proteins.retinoblastoma,
+  ras: proteins.ras,
+  'amino-acids': proteins.aminoAcids,
 }
+
+/** Points are printed as [x, y, z] with one decimal. */
+const round = (_: string, v: unknown) =>
+  v && typeof v === 'object' && 'x' in v && 'y' in v && 'z' in v
+    ? [v.x, v.y, v.z].map((n) => Math.round(Number(n) * 10) / 10)
+    : v
 
 export function bake(only: string[]) {
   mkdirSync(OUT, { recursive: true })
@@ -53,6 +90,9 @@ export function bake(only: string[]) {
     if (only.length && !only.includes(name)) continue
     const t = Date.now()
     for (const [file, pack] of Object.entries(draw())) {
+      // where the parts ended up, for writing notes and pins
+      if (only.length && !(pack instanceof Pack) && process.env.POINTS)
+        console.log(name, JSON.stringify(pack, round))
       if (!(pack instanceof Pack)) continue
       for (const fine of pack.fine ? [false, true] : [false]) {
         const bytes = pack.bytes(fine),

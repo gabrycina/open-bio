@@ -1,6 +1,7 @@
 // The map: every place, what it sits in, and how large it really is. Adding a place here
 // and a drawing in build/atlas/places is all it takes to extend the world.
 import { CELL, NUCLEUS, onSurface } from './shape'
+import { molecules } from './molecules'
 import type { Place } from './types'
 
 const UM = 1e-6,
@@ -13,7 +14,7 @@ const book = (id: string, locator: string) => ({ type: 'bionumbers' as const, id
 const patch = onSurface(0.42, 0.75, 0.52),
   pit = onSurface(-0.5, 0.68, 0.54)
 
-export const places: Place[] = [
+const mapped: Place[] = [
   {
     id: 'world',
     name: 'Everything',
@@ -424,6 +425,7 @@ export const places: Place[] = [
     sources: [book('100509', 'Red blood cell diameter'), book('101788', 'E. coli size and volume')],
   },
 ]
+export const places: Place[] = [...mapped, ...molecules(mapped)]
 export const placeById = new Map(places.map((p) => [p.id, p]))
 /** From the world down to this place. */
 export function pathTo(id: string): Place[] {
