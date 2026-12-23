@@ -20,7 +20,7 @@ const GLASS = { alpha: 0.1, alphaRim: 0.5, alphaPow: 1.6, order: 4, spec: 0.1 }
 
 /** The direction from which `target` is hidden least by the chain around it. With `around`,
  * only directions square to that axis count, so an upright thing stays upright. */
-function facing(atoms: Residue[], target: { p: Vector3 }[], around?: Vector3) {
+export function facing(atoms: Residue[], target: { p: Vector3 }[], around?: Vector3) {
   const ca = atoms.filter((a) => a.name === 'CA').map((a) => a.p),
     axis = around?.clone().normalize(),
     side = axis && V(0.31, 0.57, 0.76).cross(axis).normalize(),
@@ -1319,7 +1319,7 @@ export function ras() {
   }
 }
 /** The turn and shift that lays `from` on `to`, by small steps downhill. */
-function fit(from: Residue[], to: Residue[]) {
+export function fit(from: Residue[], to: Residue[]) {
   const pairs = from.flatMap((a) => {
       const b = to.find((x) => x.i === a.i)
       return b ? [[a.p, b.p] as const] : []
@@ -1467,4 +1467,4 @@ export function histoneCharge() {
   }
 }
 
-export { at, facing, named, of, opened, polymer, seen, spine }
+export { at, named, of, opened, polymer, seen, spine }

@@ -19,6 +19,9 @@ import { innateAndAdaptiveImmunity } from './innate-and-adaptive-immunity.ts'
 import { invasionAndNewTherapies } from './invasion-and-new-therapies.ts'
 import { lifeAtAGlance } from './life-at-a-glance.ts'
 import { machinesOfDna } from './machines-of-dna.ts'
+import { cellWalls } from './cell-walls.ts'
+import { makingAndMoving } from './making-and-moving.ts'
+import { nerves } from './nerves.ts'
 import { neurons } from './neurons.ts'
 import { numbersOfLifeViews } from './numbers-of-life.ts'
 import { nucleicAcids } from './nucleic-acids.ts'
@@ -26,7 +29,9 @@ import { proteinQuality } from './protein-quality.ts'
 import { seeingAndSignals } from './seeing-and-signals.ts'
 import { signaling } from './signaling.ts'
 import { sugarsGenesImmunityViews } from './sugars-genes-immunity.ts'
+import { signalsAndNerves } from './signals-and-nerves.ts'
 import { tCellsAndAntibodies } from './t-cells-and-antibodies.ts'
+import { trafficAndWalls } from './traffic-and-walls.ts'
 import { translation } from './translation.ts'
 import { virusesAndEffluxPumps } from './viruses-and-efflux-pumps.ts'
 import { chartsCells } from './charts-cells.ts'
@@ -56,6 +61,9 @@ export const views: View[] = [
   ...invasionAndNewTherapies,
   ...lifeAtAGlance,
   ...machinesOfDna,
+  ...cellWalls,
+  ...makingAndMoving,
+  ...nerves,
   ...neurons,
   ...nucleicAcids,
   ...numbersOfLifeViews,
@@ -63,7 +71,9 @@ export const views: View[] = [
   ...seeingAndSignals,
   ...signaling,
   ...sugarsGenesImmunityViews,
+  ...signalsAndNerves,
   ...tCellsAndAntibodies,
+  ...trafficAndWalls,
   ...translation,
   ...virusesAndEffluxPumps,
   ...chartsCells,

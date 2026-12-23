@@ -16,6 +16,7 @@ import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import * as seeing from './places/seeing-and-signals'
 import * as sugars from './places/sugars-genes-immunity'
+import { signalsAndNerves } from './places/signals-and-nerves'
 import { Pack } from './pack'
 
 /** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
@@ -139,6 +140,7 @@ const drawings: Record<string, () => Drawn> = {
   family: numbers.family,
   array: numbers.array,
   patient: numbers.patient,
+  ...signalsAndNerves,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
