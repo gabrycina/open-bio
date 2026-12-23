@@ -254,11 +254,12 @@ def light(at, size, power, color=(1, 1, 1)):
     o.rotation_euler = (-o.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def paint(job, on):
+def paint(job):
     t = time.time()
     scene = json.load(open(job["scene"]))
     get, tall = Numbers(scene["data"]), scene["tall"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    on = device()  # an empty scene also forgets which graphics card to use
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     c = sc.cycles
@@ -336,6 +337,5 @@ def paint(job, on):
     print("PAINTED", job["id"], round(time.time() - t, 1), "s", flush=True)
 
 
-on = device()
 for job in json.load(open(jobs)):
-    paint(job, on)
+    paint(job)

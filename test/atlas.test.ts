@@ -255,7 +255,7 @@ describe('search', () => {
     ['walks', 'a-motor-that-walks'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
-    expect(find('meiosis')[0]?.type).toBe('idea')
+    expect(find('penicillin')[0]?.type).toBe('idea')
     expect(find('zzz')).toEqual([])
   })
 })

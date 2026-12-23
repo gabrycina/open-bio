@@ -4,6 +4,8 @@ import { aminoAcids } from './amino-acids.ts'
 import { cancerGenes } from './cancer-genes.ts'
 import { cellCycle } from './cell-cycle.ts'
 import { cells } from './cells.ts'
+import { cellsThatAct } from './cells-that-act.ts'
+import { cellsThatDivide } from './cells-that-divide.ts'
 import { chemicalBonds } from './chemical-bonds.ts'
 import { chromatinAndRnaProcessing } from './chromatin-and-rna-processing.ts'
 import { chromatin } from './chromatin.ts'
@@ -36,6 +38,8 @@ export const views: View[] = [
   ...cancerGenes,
   ...cellCycle,
   ...cells,
+  ...cellsThatAct,
+  ...cellsThatDivide,
   ...chemicalBonds,
   ...chromatinAndRnaProcessing,
   ...chromatin,

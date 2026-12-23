@@ -4,6 +4,7 @@ import { CELL, NUCLEUS, onSurface } from './shape.ts'
 import { molecules } from './molecules.ts'
 import { machinesOfDna } from './places-machines-of-dna.ts'
 import { sugarsGenesImmunity } from './places-sugars-genes-immunity.ts'
+import { cellsThatDivide } from './places-cells-that-divide.ts'
 import type { Place } from './types.ts'
 
 const UM = 1e-6,
@@ -432,6 +433,7 @@ export const places: Place[] = [
   ...molecules(mapped),
   ...machinesOfDna(mapped),
   ...sugarsGenesImmunity(mapped),
+  ...cellsThatDivide,
 ]
 export const placeById = new Map(places.map((p) => [p.id, p]))
 /** From the world down to this place. */

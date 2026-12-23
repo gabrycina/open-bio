@@ -3,6 +3,8 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { HUE } from '../../src/atlas/palette'
 import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
+import * as cellsThatAct from './places/cells-that-act'
+import * as cellsThatDivide from './places/cells-that-divide'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as dnaMachines from './places/machines-of-dna'
@@ -109,6 +111,8 @@ const drawings: Record<string, () => Drawn> = {
   labels: seeing.labels,
   reach: seeing.reach,
   shuffle: seeing.shuffle,
+  ...cellsThatDivide.drawings,
+  ...cellsThatAct.drawings,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
