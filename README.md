@@ -17,7 +17,7 @@ Like an online map, but of living things. Search for a cell, a molecule or an id
 
 ## What is on it
 
-68 ideas are drawn so far, from chemical bonds to antibodies, HIV drugs and CRISPR. About 100 are open, most of them things that move: the site shows what is checked, what is drawn and what nobody has drawn yet.
+All 173 ideas of the first list are drawn, from chemical bonds to antibodies, HIV drugs and CRISPR. None has been checked by an expert yet, and that is the help we need most: the site shows what is checked and what is waiting.
 
 - **One world, true sizes.** The base pair sits in the helix, the helix in the chromatin, the chromatin in the nucleus. A bar in the corner always shows the scale.
 - **Each idea in the form it needs.** Some are places to look around, some play like a short film you can drag through, some put things side by side, some are data.

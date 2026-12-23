@@ -235,13 +235,14 @@ function Cards({ list, warm, row }: { list: View[]; warm: Warm; row?: boolean })
 }
 
 const WORD = { checked: 'Checked by an expert', drawn: 'On the map', open: 'Open to draw' }
+const STAGES = ['checked', 'drawn', 'open'] as const
 /** What the three marks mean, and how much there is of each. */
 function Legend() {
   const count = { checked: 0, drawn: 0, open: 0 }
   for (const t of topics) for (const i of t.ideas) count[stageOf(i.views)]++
   return (
     <ul className="legend">
-      {(['checked', 'drawn', 'open'] as const).map((s) => (
+      {(count.open ? STAGES : STAGES.slice(0, 2)).map((s) => (
         <li key={s} title={WORD[s]}>
           <StageIcon stage={s} />
           <b>{count[s]}</b> {{ checked: 'checked', drawn: 'on the map', open: 'to draw' }[s]}
