@@ -101,7 +101,11 @@ export class Pipeline {
   inkMat: THREE.ShaderMaterial
   comp: THREE.ShaderMaterial
 
-  constructor(private r: THREE.WebGLRenderer) {
+  constructor(
+    private r: THREE.WebGLRenderer,
+    /** 2 to dissolve one picture into another, 1 when there is only one world to draw */
+    private count: 1 | 2 = 2,
+  ) {
     this.quad.frustumCulled = false
     this.inkMat = pass(INK_FRAG, {
       tC: null,
@@ -144,7 +148,7 @@ export class Pipeline {
       s.raw.dispose()
       s.ink.dispose()
     })
-    this.slots = [0, 1].map(() => ({
+    this.slots = Array.from({ length: this.count }, () => ({
       raw: new THREE.WebGLRenderTarget(w, h, {
         type: THREE.HalfFloatType,
         samples: 4,
@@ -159,7 +163,7 @@ export class Pipeline {
     }))
     for (const [k, s] of [
       ['A', this.slots[0]],
-      ['B', this.slots[1]],
+      ['B', this.slots[this.count - 1]],
     ] as const) {
       this.comp.uniforms['t' + k].value = s.ink.texture
       this.comp.uniforms['tD' + k].value = s.raw.depthTexture

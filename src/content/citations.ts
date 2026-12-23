@@ -1,7 +1,7 @@
 // The shape of every scene's citations.json, and the rules that turn expert reviews
 // into a status. Nobody writes the status by hand: it is always worked out from here.
 
-export type SourceType = 'pdb' | 'uniprot' | 'doi' | 'pubmed' | 'openstax'
+export type SourceType = 'pdb' | 'ligand' | 'uniprot' | 'doi' | 'pubmed' | 'bionumbers' | 'openstax'
 export interface Source {
   type: SourceType
   /** 6OIM, P01116, 10.1038/..., 31666701, or an OpenStax page slug such as 5-1-components-and-structure */
@@ -89,6 +89,8 @@ export type Reviewers = Record<string, Reviewer>
 // ---- links ------------------------------------------------------------------
 export const SOURCE_NAME: Record<SourceType, string> = {
   pdb: 'PDB',
+  ligand: 'PDB molecule',
+  bionumbers: 'BioNumbers',
   uniprot: 'UniProt',
   doi: 'DOI',
   pubmed: 'PubMed',
@@ -97,6 +99,8 @@ export const SOURCE_NAME: Record<SourceType, string> = {
 export function sourceUrl({ type, id }: Pick<Source, 'type' | 'id'>) {
   return {
     pdb: `https://www.rcsb.org/structure/${id}`,
+    ligand: `https://www.rcsb.org/ligand/${id}`,
+    bionumbers: `https://bionumbers.hms.harvard.edu/bionumber.aspx?id=${id}`,
     uniprot: `https://www.uniprot.org/uniprotkb/${id}/entry`,
     doi: `https://doi.org/${id}`,
     pubmed: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
@@ -207,6 +211,8 @@ export function sceneStatus(c: Citations, picture: string, reviewers: Reviewers)
 // ---- validation -------------------------------------------------------------
 const ID: Record<SourceType, RegExp> = {
   pdb: /^[0-9][A-Z0-9]{3}$/,
+  ligand: /^[A-Z0-9]{1,5}$/,
+  bionumbers: /^\d{6}$/,
   uniprot: /^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})$/,
   doi: /^10\.\d{4,9}\/\S+$/,
   pubmed: /^\d{1,8}$/,

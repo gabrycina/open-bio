@@ -1,0 +1,69 @@
+import type { Shot } from '../types'
+
+export interface Pin {
+  id: string
+  place: string
+  at: readonly number[]
+  text: string
+}
+export type Command =
+  | { type: 'open'; canvas: OffscreenCanvas; size: Size; quality: number; calm: boolean; go: Goal }
+  | { type: 'size'; size: Size }
+  | { type: 'visible'; on: boolean }
+  | ({ type: 'fly'; quick?: boolean } & Goal)
+  | { type: 'orbit'; x: number; y: number }
+  | { type: 'pan'; x: number; y: number }
+  /** amount is in ln units; x and y are the pointer, 0 to 1 */
+  | { type: 'zoom'; amount: number; x: number; y: number }
+  | { type: 'point'; x: number; y: number }
+  | { type: 'play' }
+  | { type: 'pause' }
+  | { type: 'story'; at: number }
+  | { type: 'pins'; pins: Pin[] }
+export interface Goal {
+  place: string
+  view?: string
+  shot?: Shot
+  /** hold the story at this moment instead of playing it */
+  story?: number
+}
+export interface Size {
+  width: number
+  height: number
+  ratio: number
+  /** pixels at the left and bottom covered by panels */
+  left: number
+  bottom: number
+}
+
+export interface Tag {
+  key: string
+  kind: 'place' | 'note' | 'pin'
+  text: string
+  sub?: string
+  tone?: string
+  x: number
+  y: number
+  dx: number
+  dy: number
+  opacity: number
+}
+export type Update =
+  | { type: 'ready' }
+  | { type: 'failed'; message: string }
+  | {
+      type: 'frame'
+      tags: Tag[]
+      /** height of the frame in metres */
+      height: number
+      /** the innermost place the camera is in */
+      here: string
+      flying: boolean
+      story: number
+      playing: boolean
+      /** place under the pointer */
+      over?: string
+      /** share of the wanted detail that has loaded */
+      loaded: number
+      ms: number
+    }
