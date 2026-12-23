@@ -5,6 +5,7 @@ import math
 import sys
 import time
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
@@ -179,6 +180,13 @@ def mesh(p, get, seed=0.0, tint=None):
     me.polygons.foreach_set("loop_start", np.arange(0, f.size, 3, dtype=np.int32))
     me.update(calc_edges=True)
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.astype(np.float32).ravel())
+    if p["look"].get("alpha") is None and not p["look"].get("side") and p["look"].get("skin") not in PATTERNS:
+        # the ends of tubes are open; close every small ring, never a large cut
+        b = bmesh.new()
+        b.from_mesh(me)
+        bmesh.ops.holes_fill(b, edges=[e for e in b.edges if e.is_boundary], sides=32)
+        b.to_mesh(me)
+        b.free()
     me.shade_smooth()
     return me
 
@@ -225,8 +233,13 @@ def sticks(p, a, b, c1, c2, matrix, sides=20):
     n, k = len(a) * sides, np.arange(len(a) * sides)
     nxt = np.where(k % sides == sides - 1, k - sides + 1, k + 1)
     quads = np.concatenate([np.stack([k + o, nxt + o, nxt + o + n, k + o + n], 1) for o in (0, 2 * n)])
+    # flat lids with corners of their own, so their edge stays crisp
+    lids = np.arange(n).reshape(-1, sides)
+    faces = quads.tolist() + (lids + 4 * n)[:, ::-1].tolist() + (lids + 5 * n).tolist()
+    v = np.concatenate([v, v[:n], v[3 * n :]])
+    col = np.concatenate([col, col[:n], col[3 * n :]])
     me = bpy.data.meshes.new(p["name"])
-    me.from_pydata(v.tolist(), [], quads.tolist())
+    me.from_pydata(v.tolist(), [], faces)
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.ravel())
     me.shade_smooth()
     me.materials.append(material(p, False))

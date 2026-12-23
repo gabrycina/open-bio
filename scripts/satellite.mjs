@@ -3,7 +3,8 @@
 // soft shadows, true spheres. The map fades these in when it comes to rest in satellite style.
 // Needs `blender` on the path, or BLENDER=/path/to/it. Uses the graphics chip if it can.
 //   --samples=96  light rays per pixel     --pixels=1800  height of the frame
-//   --shard=0/4   every fourth one, to split the work over several machines
+//   --shard=0/4   every fourth one, to split the work over several graphics cards; give each
+//                 its own --out=folder, since every run keeps one index.json
 import { spawn } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
@@ -13,7 +14,7 @@ import { createServer } from 'vite'
 
 const args = process.argv.slice(2),
   option = (name, or) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? or,
-  OUT = 'src/atlas/satellite',
+  OUT = option('out', 'src/atlas/satellite'),
   vite = await createServer({
     server: { middlewareMode: true, ws: false },
     appType: 'custom',
