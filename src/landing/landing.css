@@ -790,13 +790,29 @@
   height: calc(var(--nm) * 30);
   background-size: auto 100%;
 }
-.landing .motor {
+/* every part starts at the middle of the track, at the left edge, and is put in its place 60
+   times a second */
+.landing .motor > * {
   position: absolute;
-  bottom: calc(var(--nm) * 26);
+  bottom: calc(var(--nm) * 15);
   left: 0;
-  width: calc(var(--nm) * 60);
-  height: calc(var(--nm) * 75);
-  background-size: calc(var(--across) * 100%) calc(var(--down) * 100%);
+  will-change: transform;
+}
+.landing .motor i {
+  width: calc(var(--nm) * 1.5);
+  height: calc(var(--nm) * 1);
+  margin-left: calc(var(--nm) * -0.75);
+  background: linear-gradient(90deg, #6d5490, #4d3a6b);
+  transform-origin: 50% 100%;
+}
+.landing .motor img {
+  --size: calc(var(--nm) * 8);
+  width: var(--size);
+  height: var(--size);
+  margin: 0 0 calc(var(--size) / -2) calc(var(--size) / -2);
+}
+.landing .motor .load {
+  --size: calc(var(--nm) * 43);
 }
 .landing footer {
   display: flex;

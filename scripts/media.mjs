@@ -15,7 +15,7 @@ const run = promisify(execFile),
   server = await createServer({ server: { port: 0 }, logLevel: 'error' })
 await server.listen()
 const { viewById } = await server.ssrLoadModule('/src/atlas/views/index.ts'),
-  { LOOPS, CUTS, WALK } = await server.ssrLoadModule('/src/landing/media.ts'),
+  { LOOPS, CUTS } = await server.ssrLoadModule('/src/landing/media.ts'),
   { HUE } = await server.ssrLoadModule('/src/atlas/palette.ts'),
   url = `http://localhost:${server.httpServer.address().port}/film.html?clear`
 
@@ -62,8 +62,11 @@ const flat = (page, png, radius, high) =>
     },
     [`data:image/png;base64,${png.toString('base64')}`, radius, high],
   )
-async function cut(page, name, { place, only, shot, box, solid, tube }) {
-  await page.evaluate(([g, only]) => window.open(g).then(() => window.only(only)), [{ place, shot }, only])
+async function cut(page, name, { place, only, shot, story, box, solid, tube }) {
+  await page.evaluate(
+    ([g, only]) => window.open(g).then(() => window.only(only)),
+    [{ place, shot, story }, only],
+  )
   await page.evaluate(() => window.step(0))
   const dir = await mkdtemp(join(tmpdir(), 'cut-')),
     png = join(dir, 'a.png')
@@ -77,35 +80,6 @@ async function cut(page, name, { place, only, shot, box, solid, tube }) {
   const { width, height } = page.viewportSize(),
     part = box ? ['-crop', ...box.map((v, i) => String(Math.round(v * (i % 2 ? height : width))))] : []
   await run('cwebp', ['-q', '84', '-alpha_q', '90', '-m', '6', ...part, png, '-o', `${OUT}/${name}.webp`])
-  await rm(dir, { recursive: true })
-}
-/** Two steps of the motor, as a sheet of frames that can follow each other forever. */
-async function walk(page, name, { sheet: [across, down], size: [w] }) {
-  const n = across * down,
-    dir = await mkdtemp(join(tmpdir(), 'walk-'))
-  await page.evaluate(() =>
-    window
-      .open({ place: 'motor' })
-      .then(() => window.only(['motor/kinesin', 'motor/stalk', 'motor/vesicle'])),
-  )
-  for (let k = 0; k < n; k++) {
-    // the camera goes along at an even pace, 16 nm for two steps of the fourteen
-    await page.evaluate(
-      ([x, story]) => {
-        window.atlas.jump({
-          place: 'motor',
-          story,
-          shot: { height: 75, at: [x, 48.5, 0], yaw: 0, pitch: 0, wide: 0.1 },
-        })
-        return window.step(0.001)
-      },
-      [-12 + (16 * k) / n - 4, (6 + (2 * k) / n) / 14],
-    )
-    await page.screenshot({ path: join(dir, `${String(k).padStart(3, '0')}.png`), omitBackground: true })
-  }
-  const png = join(dir, 'sheet.png')
-  await run('ffmpeg', ['-y', '-v', 'error', '-i', join(dir, '%03d.png'), '-vf', `scale=${w * 0.8}:-1:flags=lanczos,tile=${across}x${down}`, '-frames:v', '1', '-pix_fmt', 'rgba', png]) // prettier-ignore
-  await run('cwebp', ['-q', '80', '-alpha_q', '85', '-m', '6', png, '-o', `${OUT}/${name}.webp`])
   await rm(dir, { recursive: true })
 }
 async function loop(page, name, { place, view, seconds = 5, color, spin, zoom = 1 }) {
@@ -143,7 +117,6 @@ async function loop(page, name, { place, view, seconds = 5, color, spin, zoom = 
 
 const wanted = process.argv.slice(2),
   queue = [
-    [walk, 'walk', WALK],
     ...Object.entries(CUTS).map((e) => [cut, ...e]),
     ...Object.entries(LOOPS).map((e) => [loop, ...e]),
   ].filter(([, name]) => !wanted.length || wanted.includes(name)),
