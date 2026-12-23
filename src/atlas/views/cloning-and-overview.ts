@@ -1,0 +1,475 @@
+import type { View } from '../types'
+
+const doi = (id: string, locator: string) => ({ type: 'doi' as const, id, locator }),
+  pdb = (id: string, locator: string) => ({ type: 'pdb' as const, id, locator })
+const HAND = 'The path and the timing are drawn by hand'
+
+/** Cloning, copying, mutants and the daily clock. */
+export const cloningAndOverview: View[] = [
+  {
+    id: 'mending-with-a-template',
+    topic: 'cloning-and-gene-editing',
+    idea: 'Cells mend the cut, and a donor template can rewrite the sequence',
+    kind: 'process',
+    title: 'Mend the cut, or rewrite it',
+    caption:
+      'A cell can join the two ends, and may lose a few letters. Or it copies the missing part from a donor. Then the new letters of the donor stay.',
+    place: 'mended-cut',
+    story: { seconds: 16 },
+    notes: [
+      {
+        text: 'Ends joined',
+        sub: 'a few letters are gone',
+        at: [0, 10.8, 1],
+        d: [150, -34],
+        when: [0.56, 2],
+        tone: '#98322f',
+      },
+      { text: 'The cut', at: [0, 9.5, 1], d: [0, 66], when: [0.12, 0.34] },
+      { text: 'Donor DNA', at: [-14, -12.4, 1], d: [-50, 46], when: [0.36, 0.48], tone: '#2f6e49' },
+      { text: 'Copied from the donor', at: [0, -12, 1], d: [250, 60], when: [0.53, 0.64], tone: '#2f6e49' },
+      {
+        text: 'Rewritten',
+        sub: 'now reads like the donor',
+        at: [0, -0.8, 1],
+        d: [150, -40],
+        when: [0.86, 2],
+        tone: '#2f6e49',
+      },
+    ],
+    claims: [
+      {
+        id: 'mend-two-ways',
+        text: 'Cells mend broken DNA in two main ways: they join the ends, or they copy from a matching sequence.',
+        basis: 'measured',
+        sources: [doi('10.1016/j.dnarep.2016.05.001', 'Abstract, second sentence')],
+        look: { story: 1, mark: [0, 9.5, 1] },
+      },
+      {
+        id: 'mend-errors',
+        text: 'Joining the ends is prone to errors. It can add letters or lose some, and so break a gene.',
+        basis: 'measured',
+        sources: [doi('10.1139/bcb-2016-0137', 'Abstract, third sentence')],
+        look: { story: 0.6, height: 18, at: [0, 9, 0], mark: [0, 9.5, 1] },
+      },
+      {
+        id: 'mend-donor',
+        text: 'With a cut at the right place and a donor, over 18% of human cells took up the change, without picking out the good ones.',
+        basis: 'measured',
+        sources: [doi('10.1038/nature03556', 'Abstract: more than 18% gene-modified human cells')],
+        look: { story: 1, height: 20, at: [0, -5, 0], mark: [0, -2, 1] },
+      },
+    ],
+    simplified: [
+      HAND,
+      'The proteins that trim, copy and join the DNA are left out',
+      'Real donors and trimmed ends are much longer',
+      'Joining the ends can also add letters, or leave no trace',
+    ],
+  },
+  {
+    id: 'a-ring-that-saves-its-host',
+    topic: 'cloning-and-gene-editing',
+    idea: 'Plasmids carry foreign DNA into bacteria; antibiotic resistance selects them',
+    kind: 'process',
+    title: 'Only those with the ring survive',
+    caption:
+      'A foreign piece of DNA is put into a small ring, a plasmid. The ring also protects against an antibiotic. So only a bacterium that took it up lives on.',
+    place: 'plasmid',
+    story: { seconds: 16 },
+    notes: [
+      { text: 'Plasmid', at: [-3.3, 0.5, 0], d: [0, -46], when: [-1, 0.07], tone: '#2c3f86' },
+      { text: 'Foreign DNA', at: [-3.9, 0, 0], d: [-10, 100], when: [0.24, 0.31], tone: '#2f6e49' },
+      { text: 'Bacteria', at: [1.2, 1.9, 0], d: [0, 78], when: [-1, 0.3], tone: '#b0452b' },
+      { text: 'Antibiotic', at: [-2.7, 0.35, 0.8], d: [-110, -20], when: [0.53, 0.6] },
+      { text: 'No ring: they die', at: [-1.7, 1.4, 0], d: [-150, 30], when: [0.6, 0.74], tone: '#98322f' },
+      { text: 'All carry the ring', at: [1.6, 1.1, 0], d: [170, -60], when: [0.94, 2], tone: '#2c3f86' },
+    ],
+    claims: [
+      {
+        id: 'plasmid-joined',
+        text: 'Rings joined from cut pieces of different plasmids still worked inside bacteria.',
+        basis: 'measured',
+        sources: [doi('10.1073/pnas.70.11.3240', 'Abstract, first two sentences')],
+        look: { story: 0.29, height: 3.4, at: [-3, 0, 0], mark: [-3.8, 0, 0.1] },
+      },
+      {
+        id: 'plasmid-few',
+        text: 'Only a small share of the bacteria that were given such DNA became resistant to the antibiotics.',
+        basis: 'measured',
+        sources: [doi('10.1073/pnas.69.8.2110', 'Abstract: a small fraction of the recipient population')],
+        look: { story: 0.55, mark: [0.9, 0, 0.6] },
+      },
+      {
+        id: 'plasmid-inherited',
+        text: 'The bacteria that were changed held closed rings of DNA like the ones they had been given.',
+        basis: 'measured',
+        sources: [doi('10.1073/pnas.69.8.2110', 'Abstract: closed circular, transferable DNA species')],
+        look: { story: 1, mark: [0.3, 1.1, 0.6] },
+      },
+    ],
+    simplified: [
+      `${HAND}`,
+      'The DNA thread is drawn far too thick. The bacteria’s own DNA is left out',
+      'Bacteria hold several copies of a plasmid. One is shown',
+      'Some antibiotics only stop bacteria from growing and do not kill them',
+    ],
+  },
+  {
+    id: 'one-clone-saves-its-cell',
+    topic: 'cloning-and-gene-editing',
+    idea: 'A library of clones finds a gene by rescuing a mutant',
+    kind: 'comparison',
+    title: 'Find the gene by whom it saves',
+    caption:
+      'These yeast cells have a broken gene and cannot divide. Each got a different human gene on a ring. One cell divides again, so its ring holds the gene.',
+    place: 'clone-library',
+    notes: [
+      {
+        text: 'Dividing again',
+        sub: 'every cell has the same human gene',
+        at: [2, 10, 1],
+        d: [20, -30],
+        tone: '#2f6e49',
+      },
+      {
+        text: 'Still stuck',
+        sub: 'cells grow long but do not divide',
+        at: [-27, 19.7, 1],
+        d: [10, -46],
+        tone: '#a85c1c',
+      },
+      { text: 'Another human gene', at: [-37, 2.8, 1], d: [30, 116], tone: '#8a6410' },
+    ],
+    claims: [
+      {
+        id: 'library-cdc2',
+        text: 'A human copy of the yeast gene cdc2 was found this way: human genes were put into yeast, and one of them made up for a broken cdc2.',
+        basis: 'measured',
+        sources: [doi('10.1038/327031a0', 'Abstract, first sentence')],
+        look: { height: 32, at: [4, 0, 0], mark: [3, 2, 2] },
+      },
+      {
+        id: 'library-same-tools',
+        text: 'The human protein is very similar to the one of yeast. The two likely control cell division in a similar way.',
+        basis: 'measured',
+        sources: [doi('10.1038/327031a0', 'Abstract, last two sentences')],
+      },
+      {
+        id: 'library-stuck',
+        text: 'Fission yeast that is stuck before division keeps getting longer and mostly has one nucleus.',
+        basis: 'measured',
+        sources: [
+          doi('10.1242/jcs.02729', 'Abstract: elongated cells with a single nucleus, in a related mutant'),
+        ],
+        look: { height: 34, at: [-27, 8, 0], mark: [-27, 17.5, 2] },
+      },
+    ],
+    simplified: [
+      'Cells are drawn by hand. The rings are drawn far too large',
+      'A real library has many thousands of clones',
+      'The library in the study was made from messages, so it held copies without the parts that are cut out',
+    ],
+  },
+  {
+    id: 'a-message-becomes-dna',
+    topic: 'finding-human-genes',
+    idea: 'Reverse transcriptase makes cDNA, a copy of the genes a tissue uses',
+    kind: 'process',
+    title: 'From message back to DNA',
+    caption:
+      'A short primer sticks to the tail of a message. From there, reverse transcriptase writes the message as DNA. It shows which genes a tissue uses.',
+    place: 'copying-a-message',
+    story: { seconds: 14 },
+    notes: [
+      { text: 'Message', sub: 'RNA', at: [-12, 1, 0], d: [0, -60], when: [-1, 0.5], tone: '#a85c1c' },
+      { text: 'Tail', sub: 'a row of A', at: [15.5, -1, 0], d: [0, 60], when: [-1, 0.24], tone: '#2f6e49' },
+      { text: 'Primer', at: [18.5, 1, 0], d: [30, -60], when: [0.16, 0.21], tone: '#8a6410' },
+      {
+        text: 'Reverse transcriptase',
+        at: [31.7, 4.5, 0],
+        to: [-40, 4.5, 0],
+        d: [0, -40],
+        when: [0.3, 0.7],
+        tone: '#5b4f8f',
+      },
+      { text: 'DNA copy', at: [11, -1, 0], d: [0, 70], when: [0.45, 0.78], tone: '#2c3f86' },
+      {
+        text: 'cDNA',
+        sub: 'the message is gone, the copy stays',
+        at: [0, 0.6, 0],
+        d: [0, -70],
+        when: [0.95, 2],
+        tone: '#2c3f86',
+      },
+    ],
+    claims: [
+      {
+        id: 'cdna-brain',
+        text: 'Reading over 600 such copies from a human brain turned up 337 new genes.',
+        basis: 'measured',
+        sources: [doi('10.1126/science.2047873', 'Abstract, first and third sentences')],
+      },
+      {
+        id: 'cdna-tail',
+        text: 'Many messages of mammals end in a row of A. They can be fished out with a row of T.',
+        basis: 'measured',
+        sources: [
+          doi('10.1073/pnas.69.6.1408', 'Abstract: poly(adenylic acid) and oligothymidylic acid-cellulose'),
+        ],
+        look: { story: 0.2, height: 16, at: [13, 0, 0], mark: [17, 0, 1] },
+      },
+      {
+        id: 'cdna-enzyme',
+        text: 'This reverse transcriptase is the one of HIV. It is made of two protein chains.',
+        basis: 'measured',
+        sources: [pdb('1RTD', 'Chains A and B')],
+        look: { story: 0.5, height: 18, at: [-3, 0, 0], mark: [-2, 2.5, 3] },
+      },
+    ],
+    simplified: [
+      `${HAND}. The shape of the enzyme is measured`,
+      'Real messages are far longer, and the tail too',
+      'The second strand of DNA, which is made next, is not shown',
+    ],
+  },
+  {
+    id: 'stripes-of-a-gene',
+    topic: 'finding-human-genes',
+    idea: 'In situ hybridization shows where a gene is switched on',
+    kind: 'place',
+    title: 'Color where a gene is on',
+    caption:
+      'A piece of DNA or RNA that pairs with the message of one gene is made visible. It sticks only in cells that read the gene. In this fly embryo they form seven bands.',
+    place: 'fly-embryo',
+    notes: [
+      {
+        text: 'Gene is on',
+        sub: 'its message is there, and so is the color',
+        at: [32, 88, 20],
+        d: [30, -44],
+        tone: '#2c3f86',
+      },
+      { text: 'Gene is off', at: [-150, -58, 40], d: [-20, 74], tone: '#8a6410' },
+    ],
+    claims: [
+      {
+        id: 'ftz-seven',
+        text: 'Messages of the gene fushi tarazu lie in seven evenly spaced bands of cells.',
+        basis: 'measured',
+        sources: [doi('10.1016/0092-8674(84)90418-5', 'Abstract, fifth sentence')],
+        look: { height: 230, at: [45, 0, 0], mark: [32, 0, 92] },
+      },
+      {
+        id: 'ftz-half',
+        text: 'Without this gene, the embryo has only half the usual number of segments.',
+        basis: 'measured',
+        sources: [doi('10.1016/0092-8674(84)90418-5', 'Abstract, second sentence')],
+      },
+      {
+        id: 'in-situ-dye',
+        text: 'A probe can carry a small tag, which an antibody finds and colors. No radioactivity is needed.',
+        basis: 'measured',
+        sources: [doi('10.1007/BF00291041', 'Abstract: digoxygenin and a phosphatase-coupled antibody')],
+      },
+    ],
+    simplified: [
+      'Drawn by hand. The number, size and place of the cells are not measured',
+      'Real bands have soft edges, and they appear and fade within hours',
+    ],
+  },
+  {
+    id: 'broken-genes-in-flies',
+    topic: 'genetic-screens-and-development',
+    idea: 'Fly mutants revealed body-pattern genes such as hedgehog and notch',
+    kind: 'comparison',
+    title: 'Break a gene, see what it does',
+    caption:
+      'Without the gene hedgehog, a fly larva has bristles all over and no belts. When the signal of the gene Notch is weak, wings get nicks. So both genes set the pattern.',
+    place: 'fly-mutants',
+    notes: [
+      { text: 'Usual larva', sub: 'bristles in neat belts', at: [-1090, 850, 0], d: [0, -40] },
+      {
+        text: 'Without hedgehog',
+        sub: 'bristles everywhere',
+        at: [1090, 850, 0],
+        d: [0, -40],
+        tone: '#98322f',
+      },
+      { text: 'Usual wing', at: [-1090, -1080, 0], d: [0, 34] },
+      {
+        text: 'Weak Notch signal',
+        sub: 'nicks in the edge',
+        at: [1500, -1090, 0],
+        d: [0, 44],
+        tone: '#98322f',
+      },
+    ],
+    claims: [
+      {
+        id: 'hedgehog-lawn',
+        text: 'Without a working hedgehog gene, the belly of the larva is a lawn of small hooks. In strong cases no segments can be seen.',
+        basis: 'measured',
+        sources: [doi('10.1093/genetics/120.4.1061', 'Abstract, first two sentences')],
+        look: { height: 1100, at: [1090, 600, 0], mark: [1090, 600, 255] },
+      },
+      {
+        id: 'notch-nicks',
+        text: 'Blocking the Notch pathway in the wing gives thick veins and nicks in the edge.',
+        basis: 'measured',
+        sources: [
+          doi('10.1006/dbio.1999.9477', 'Abstract: vein thickening and margin defects, including nicking'),
+        ],
+        look: { height: 1300, at: [1300, -600, 0], mark: [1880, -650, 10] },
+      },
+      {
+        id: 'fifteen-genes',
+        text: 'A systematic search for such mutants found 15 genes that set the pattern of segments in the larva.',
+        basis: 'measured',
+        sources: [doi('10.1038/287795a0', 'Abstract, first sentence')],
+      },
+    ],
+    simplified: [
+      'Drawn by hand. The number and place of the hooks and nicks are a guess',
+      'The larvae are enlarged more than the wings. The scale bar is for the wings',
+      'The wing shows a blocked Notch pathway, not a broken Notch gene',
+    ],
+  },
+  {
+    id: 'a-protein-that-tells-time',
+    topic: 'genetic-screens-and-development',
+    idea: 'Clock genes drive a daily rhythm',
+    kind: 'process',
+    title: 'A protein that tells the time',
+    caption:
+      'The cell reads a clock gene and its protein piles up. Hours later the protein enters the nucleus and stops its own gene. It is broken down, and a new day starts.',
+    place: 'clock-cell',
+    story: { seconds: 15 },
+    notes: [
+      {
+        text: 'Clock gene',
+        sub: 'being read',
+        at: [-0.3, 0.4, 0.5],
+        d: [-320, -300],
+        when: [-1, 0.3],
+        tone: '#2c3f86',
+      },
+      {
+        text: 'Clock protein piles up',
+        at: [-2.5, 2.9, 0.5],
+        d: [-190, -160],
+        when: [0.32, 0.5],
+        tone: '#98322f',
+      },
+      {
+        text: 'It enters the nucleus',
+        sub: 'and stops its own gene',
+        at: [-0.7, 0.9, 0.5],
+        d: [-300, -270],
+        when: [0.6, 0.78],
+        tone: '#98322f',
+      },
+      {
+        text: 'Protein is broken down',
+        at: [-0.7, 0.9, 0.5],
+        d: [-300, -270],
+        when: [0.8, 0.93],
+        tone: '#98322f',
+      },
+      { text: 'Day', at: [4.6, 4.3, 0], d: [70, -26], tone: '#8a6410' },
+      { text: 'Night', at: [4.6, -4.3, 0], d: [70, 26] },
+    ],
+    board: {
+      form: 'bars',
+      title: 'Length of a day for flies, in hours',
+      rows: [
+        { name: 'Short-day mutant', value: 19 },
+        { name: 'Usual flies', value: 24 },
+        { name: 'Long-day mutant', value: 28 },
+      ],
+      foot: 'Ronald Konopka and Seymour Benzer, 1971. A third mutant had no rhythm at all.',
+    },
+    claims: [
+      {
+        id: 'clock-mutants',
+        text: 'Changes in one gene gave flies a day of 19 hours, a day of 28 hours, or no rhythm.',
+        basis: 'measured',
+        sources: [doi('10.1073/pnas.68.9.2112', 'Abstract')],
+      },
+      {
+        id: 'clock-loop',
+        text: 'The messages of this gene, called period, rise and fall each day. Its own protein takes part in that.',
+        basis: 'measured',
+        sources: [doi('10.1038/343536a0', 'Abstract, last two sentences')],
+        look: { story: 0.3, mark: [0.6, 0.2, 0.6] },
+      },
+      {
+        id: 'clock-delay',
+        text: 'The protein stays outside the nucleus for several hours, then goes in within a short window of time.',
+        basis: 'measured',
+        sources: [doi('10.1016/0896-6273(95)90292-9', 'Abstract, fourth sentence')],
+        look: { story: 0.58, mark: [-0.7, 0.8, 0.5] },
+      },
+    ],
+    simplified: [
+      'Drawn by hand. The exact hours in the picture are a guess',
+      'The protein works with partners, such as the one of the gene timeless. They are left out',
+      'Light resets the clock every day. This is not shown',
+    ],
+  },
+  {
+    id: 'old-strand-new-strand',
+    topic: 'dna-replication',
+    idea: 'Heavy nitrogen labelling showed each new helix keeps one old strand',
+    kind: 'comparison',
+    title: 'Half old, half new',
+    caption:
+      'Bacteria first grew on heavy nitrogen, then on light. In a spinning tube, DNA floats at a depth that shows its weight. One copy later, all of it is half heavy.',
+    place: 'three-generations',
+    notes: [
+      { text: 'Before', sub: 'all strands heavy', at: [-21, 14.4, 0], d: [0, -36], tone: '#2c3f86' },
+      {
+        text: 'After one copy',
+        sub: 'one old strand, one new',
+        at: [0, 18, 0],
+        d: [0, -36],
+        tone: '#4d4790',
+      },
+      { text: 'After two', at: [21, 23.6, 0], d: [0, -18], tone: '#b0452b' },
+      { text: 'Light', at: [-15.8, -10.1, 0], d: [0, -14], tone: '#b0452b' },
+      { text: 'Half and half', at: [-15.8, -14.8, 0], d: [0, -14], tone: '#4d4790' },
+      { text: 'Heavy', at: [-15.8, -19.5, 0], d: [0, -14], tone: '#2c3f86' },
+    ],
+    claims: [
+      {
+        id: 'density-label',
+        text: 'Matthew Meselson and Franklin Stahl showed in 1958, by weighing labelled DNA, how DNA is copied: each new helix keeps one old strand.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1073/pnas.0407539101',
+            'Abstract, first sentence: the semiconservative mode of DNA replication',
+          ),
+        ],
+        look: { height: 26, at: [0, 13, 0], mark: [0, 16.6, 1] },
+      },
+      {
+        id: 'density-half',
+        text: 'DNA that floats halfway is made of one old strand and one new strand.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1128/JVI.70.2.1132-1136.1996',
+            'Abstract, point (ii), seen with another label on virus DNA',
+          ),
+        ],
+        look: { height: 30, at: [0, -14, 0], mark: [0, -14.8, 3.7] },
+      },
+    ],
+    simplified: [
+      'The depth of the bands is a sketch, not measured',
+      'The tubes are not to scale. The scale bar is for the DNA',
+      'Real DNA of bacteria is far longer than these pieces',
+    ],
+  },
+]

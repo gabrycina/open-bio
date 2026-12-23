@@ -2,6 +2,7 @@
 // and a drawing in build/atlas/places is all it takes to extend the world.
 import { CELL, NUCLEUS, onSurface } from './shape.ts'
 import { molecules } from './molecules.ts'
+import { cloningAndOverview } from './places-cloning-and-overview.ts'
 import { machinesOfDna } from './places-machines-of-dna.ts'
 import { sugarsGenesImmunity } from './places-sugars-genes-immunity.ts'
 import { cellsThatDivide } from './places-cells-that-divide.ts'
@@ -434,6 +435,7 @@ export const places: Place[] = [
   ...machinesOfDna(mapped),
   ...sugarsGenesImmunity(mapped),
   ...cellsThatDivide,
+  ...cloningAndOverview(mapped),
 ]
 export const placeById = new Map(places.map((p) => [p.id, p]))
 /** From the world down to this place. */

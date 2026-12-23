@@ -9,6 +9,8 @@ import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as dnaMachines from './places/machines-of-dna'
 import * as dnaStories from './places/machines-of-dna-stories'
+import * as laid from './places/cloning-and-overview'
+import * as cloning from './places/cloning-and-overview-stories'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import * as seeing from './places/seeing-and-signals'
@@ -113,6 +115,18 @@ const drawings: Record<string, () => Drawn> = {
   shuffle: seeing.shuffle,
   ...cellsThatDivide.drawings,
   ...cellsThatAct.drawings,
+  mending: cloning.mending,
+  plasmid: cloning.plasmid,
+  cdna: cloning.cdna,
+  clock: cloning.clock,
+  library: laid.library,
+  generations: laid.generations,
+  'fly-embryo': laid.embryo,
+  mutants: laid.mutants,
+  cousins: laid.cousins,
+  embrace: laid.embrace,
+  ladder: laid.ladder,
+  genomes: laid.genomes,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

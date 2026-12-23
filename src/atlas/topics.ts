@@ -7,6 +7,7 @@ export const slug = (name: string) =>
     .replace(/^-|-$/g, '')
 
 export const AREAS: [name: string, topics: string[]][] = [
+  ['The big picture', ['Life at a glance']],
   [
     'Molecules',
     [

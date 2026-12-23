@@ -210,7 +210,8 @@ export function Results({
 }
 
 // ---- lists --------------------------------------------------------------------
-const across = (p: Place) => `${formatLength(tidySize((p.across ?? 2 * p.radius) * p.unit))} across`
+const across = (p: Place) =>
+  p.mixed ? 'Not to scale' : `${formatLength(tidySize((p.across ?? 2 * p.radius) * p.unit))} across`
 /** Two digits are all a drawing can promise. */
 const tidySize = (m: number) => Number(m.toPrecision(2))
 

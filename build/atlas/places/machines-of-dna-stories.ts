@@ -17,12 +17,12 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t,
 
 // ---- the double helix ---------------------------------------------------------
 /** Beads per turn, and how far apart they are: 10.5 letters and 3.4 nm for a turn. */
-const PER_TURN = 7,
+export const PER_TURN = 7,
   STEP = 3.4 / PER_TURN,
   GROOVE = 2.5
 /** Bead `i` of strand `k` of a helix along x, wound around `axis`. `open`: 1 in a helix, 0 for a
  * lone strand, which runs along the axis itself. */
-function wound(axis: Vector3, i: number, k: 0 | 1, open = 1, extra = 0): Bead {
+export function wound(axis: Vector3, i: number, k: 0 | 1, open = 1, extra = 0): Bead {
   const a = (i / PER_TURN) * Math.PI * 2 + extra,
     b = a + k * GROOVE,
     mid = Math.cos(GROOVE / 2),
@@ -38,7 +38,7 @@ function wound(axis: Vector3, i: number, k: 0 | 1, open = 1, extra = 0): Bead {
 
 // ---- measured shapes ----------------------------------------------------------
 /** A smooth skin around part of an entry, centred, in nanometres. */
-function solid(atoms: Residue[], m: THREE.Matrix4, h = 3.2, r = 3.2) {
+export function solid(atoms: Residue[], m: THREE.Matrix4, h = 3.2, r = 3.2) {
   const placed = moved(spine(atoms), m).map((a) => ({ ...a, p: a.p.multiplyScalar(0.1) }))
   return paint(
     skin(
