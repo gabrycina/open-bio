@@ -62,6 +62,7 @@ export const ELEMENT: Record<string, string> = {
   O: HUE.brick,
   P: HUE.amber,
   S: HUE.honey,
+  FE: HUE.amber,
   H: HUE.white,
 }
 /** The four letters keep the same colour everywhere in the atlas. */

@@ -3,7 +3,7 @@
 import { HUE } from '../../../src/atlas/palette'
 import * as THREE from 'three'
 import type { Vector3 } from 'three'
-import { V, centre, readSDF, ELEMENT } from '../molecules'
+import { V, centre, radius, readPDB, readSDF } from '../molecules'
 import { Bench, NUCLEIC, frame, moved, readEntry, type Residue } from '../molecule'
 import { Pack } from '../pack'
 
@@ -18,91 +18,134 @@ const of = (atoms: Residue[], chains: string) => atoms.filter((a) => chains.incl
 /** A pale, see-through skin that shows the outline and leaves the ribbon in view. */
 const GLASS = { alpha: 0.1, alphaRim: 0.5, alphaPow: 1.6, order: 4, spec: 0.1 }
 
-/** 1UBQ with its backbone bonds: rows of dashes along the helix and between the strands. */
+/** The direction from which `target` is hidden least by the chain around it. With `around`,
+ * only directions square to that axis count, so an upright thing stays upright. */
+function facing(atoms: Residue[], target: { p: Vector3 }[], around?: Vector3) {
+  const ca = atoms.filter((a) => a.name === 'CA').map((a) => a.p),
+    axis = around?.clone().normalize(),
+    side = axis && V(0.31, 0.57, 0.76).cross(axis).normalize(),
+    N = axis ? 90 : 500
+  let best = V(0, 0, 1),
+    least = Infinity
+  for (let k = 0; k < N; k++) {
+    const y = 1 - (2 * k + 1) / N,
+      r = Math.sqrt(1 - y * y),
+      d = side
+        ? side.clone().applyAxisAngle(axis!, (k / N) * Math.PI * 2)
+        : V(r * Math.cos(k * 2.39996), y, r * Math.sin(k * 2.39996))
+    let hidden = 0
+    for (const { p } of target)
+      for (const q of ca) {
+        const far = (q.x - p.x) * d.x + (q.y - p.y) * d.y + (q.z - p.z) * d.z
+        if (far < 1) continue
+        const off = q.distanceToSquared(p) - far * far
+        if (off < 36) hidden += Math.exp(-off / 9)
+      }
+    if (hidden < least) [best, least] = [d, hidden]
+  }
+  return best
+}
+/** Two pieces of ubiquitin, 1UBQ, laid side by side: its long helix and its sheet, each
+ * turned to face the viewer. The dashes are the bonds between N and O of the backbone. */
 export function ubiquitin() {
   const e = readEntry('1UBQ'),
-    all = polymer(e.atoms).filter((a) => a.i < 73),
-    sheet = all.filter((a) => a.name === 'CA' && (a.i < 18 || (a.i > 39 && a.i < 46) || a.i > 64)),
-    helix = all.filter((a) => a.name === 'CA' && a.i > 22 && a.i < 35),
-    front = at(all, 'A', 34)
-      .clone()
-      .sub(at(all, 'A', 23)),
-    out = centre(helix).sub(centre(sheet)),
-    side = out.clone().cross(front),
-    atoms = moved(all, frame(all, { front: side, up: front })),
-    main = atoms.filter((a) => ['N', 'CA', 'C', 'O'].includes(a.name)),
-    N = main.filter((a) => a.name === 'N'),
-    O = main.filter((a) => a.name === 'O'),
-    holds: [Vector3, Vector3][] = []
-  for (const n of N)
-    for (const o of O) {
-      const c = main.find((a) => a.i === o.i && a.name === 'C')!
-      if (Math.abs(n.i - o.i) < 3 || n.res === 'PRO' || n.p.distanceTo(o.p) > 3.3) continue
-      if (o.p.clone().sub(c.p).angleTo(n.p.clone().sub(o.p)) < 1.1) holds.push([n.p, o.p])
-    }
-  const kind = (a: Residue) =>
-    e.spans.find((s) => a.i >= s.a && a.i <= s.b)?.type === 'H'
-      ? HUE.coral
-      : e.spans.some((s) => s.type === 'E' && a.i >= s.a && a.i <= s.b)
-        ? HUE.blue
-        : HUE.stone
+    main = polymer(e.atoms).filter((a) => ['N', 'CA', 'C', 'O'].includes(a.name)),
+    ca = (a: number, b: number) => main.filter((x) => x.name === 'CA' && x.i >= a && x.i <= b),
+    along = (a: number, b: number) =>
+      at(main, 'A', b)
+        .clone()
+        .sub(at(main, 'A', a)),
+    coil = main.filter((a) => a.i > 22 && a.i < 36),
+    strands = [
+      [1, 7],
+      [11, 17],
+      [40, 45],
+      [66, 71],
+    ],
+    inSheet = (a: Residue) => strands.some(([x, y]) => a.i >= x && a.i <= y),
+    flat = strands.flatMap(([x, y]) => ca(x, y)),
+    up = along(1, 7).sub(along(11, 17)).add(along(66, 71)).sub(along(40, 45)),
+    // across the sheet, from its first edge strand to the last
+    wide = centre(ca(40, 45)).sub(centre(ca(11, 17))),
+    left = moved(coil, shift(-13.5, 0).multiply(frame(coil, { up: along(23, 34), front: V(1, 0.4, 0.2) }))),
+    right = moved(
+      main.filter(inSheet),
+      shift(8.5, 0).multiply(frame(flat, { front: wide.clone().cross(up), up })),
+    ),
+    holds = (atoms: Residue[]) => {
+      const out: [Vector3, Vector3][] = []
+      for (const n of atoms.filter((a) => a.name === 'N'))
+        for (const o of atoms.filter((a) => a.name === 'O')) {
+          const c = atoms.find((a) => a.i === o.i && a.name === 'C')!
+          if (Math.abs(n.i - o.i) < 3 || n.p.distanceTo(o.p) > 3.35) continue
+          if (o.p.clone().sub(c.p).angleTo(n.p.clone().sub(o.p)) < 1.15) out.push([n.p, o.p])
+        }
+      return out
+    },
+    [inHelix, between] = [holds(left), holds(right)],
+    GHOST = { alpha: 0.32, alphaRim: 0.6, alphaPow: 1.4, order: 4, spec: 0.1 }
   return {
     'ubiquitin-0': new Bench()
-      .ribbons('chain', e, atoms, kind, { fine: 8 })
-      .sticks('backbone', main, HUE.slate, { ball: 0.24, rod: 0.12 })
-      .dashes('hydrogen bonds', holds, HUE.ink, 0.11, 0.55)
+      .sticks('helix', left, HUE.coral, { ball: 0.42, rod: 0.24 })
+      .sticks('sheet', right, HUE.sky, { ball: 0.42, rod: 0.24 })
+      .dashes('hydrogen bonds', [...inHelix, ...between], HUE.ink, 0.17, 0.62)
+      .ribbons('helix ribbon', e, left, HUE.coral, { fine: 7, look: GHOST })
+      .ribbons('sheet ribbon', e, right, HUE.sky, { fine: 7, look: GHOST })
       .done(),
     points: {
-      helix: at(atoms, 'A', 28),
-      strand1: at(atoms, 'A', 4),
-      strand3: at(atoms, 'A', 43),
-      strand5: at(atoms, 'A', 69),
-      holds: V(holds.length),
+      helix: centre(left),
+      bond: centre(inHelix[4].map((p) => ({ p }))),
+      sheet: centre(right),
+      hold: centre(between[4].map((p) => ({ p }))),
+      s1: at(right, 'A', 4),
+      s2: at(right, 'A', 13),
+      s3: at(right, 'A', 43),
+      s5: at(right, 'A', 68),
+      count: V(inHelix.length, between.length),
     } as Points,
   }
 }
 
-/** One globin four ways: a string, a helix, a folded chain, four chains together. In this
+/** One globin four ways. The helix is the same stretch everywhere, and so is the chain. In this
  * entry the second chain is numbered from 144, so 201 to 219 is helix E, residues 58 to 76. */
 export function levels() {
   const e = readEntry('1GZX'),
-    raw = e.atoms,
-    protein = polymer(raw),
-    whole = frame(protein, { turn: [0, 0, 0] }),
-    tint: Record<string, string> = { A: HUE.coral, C: HUE.peach, B: HUE.blue, D: HUE.sky },
-    b = new Bench(),
-    four = moved(protein, shift(66).multiply(whole)),
-    hemes = moved(named(raw, 'HEM'), shift(66).multiply(whole)),
-    one = polymer(of(raw, 'B')),
-    fit = frame(one, { turn: [0, 0, 0.5] }),
-    single = moved(one, shift(-5).multiply(fit)),
-    helix = one.filter((a) => a.i >= 201 && a.i <= 219),
-    axis = at(helix, 'B', 217)
-      .clone()
-      .sub(at(helix, 'B', 203)),
-    up = moved(helix, shift(-52).multiply(frame(helix, { up: axis }))),
-    beads = one.filter((a) => a.i >= 201 && a.i <= 219 && a.name === 'CA'),
-    string = beads.map((a, i): Residue => ({ ...a, p: V(-84 + (i % 2 ? 1.1 : -1.1), (i - 9) * 3.45, 0) }))
-  const charge = (a: Residue) =>
-    ['LYS', 'ARG', 'HIS'].includes(a.res)
-      ? HUE.navy
-      : ['ASP', 'GLU'].includes(a.res)
-        ? HUE.brick
-        : ['SER', 'THR', 'ASN', 'GLN', 'TYR'].includes(a.res)
-          ? HUE.mint
-          : HUE.honey
-  b.sticks('string', string, charge, { ball: 0.01, rod: 0.01 })
-  const pack = b
-    .balls('beads', string, charge, 1.95)
-    .ribbons('helix', e, up, HUE.blue, { fine: 8 })
-    .ribbons('chain', e, single, HUE.blue)
-    .sticks('heme one', moved(named(of(raw, 'B'), 'HEM'), shift(-5).multiply(fit)), HUE.brick)
-    .ribbons('tetramer', e, four, (a) => tint[a.chain])
-    .sticks('hemes', hemes, HUE.brick)
-    .done()
+    protein = polymer(e.atoms),
+    one = of(protein, 'B'),
+    inE = (a: Residue) => a.chain === 'B' && a.i >= 201 && a.i <= 219,
+    helix = one.filter(inE),
+    turn = (a: number, b: number) => centre(helix.filter((x) => x.name === 'CA' && x.i >= a && x.i <= b)),
+    axis = turn(215, 218).sub(turn(202, 205)),
+    coil = moved(
+      helix,
+      // drawn 1.7 times larger than the rest
+      shift(36 / 1.7, 33 / 1.7)
+        .multiply(new THREE.Matrix4().makeRotationZ(-Math.PI / 2))
+        .multiply(frame(helix, { up: axis })),
+    ),
+    string = helix
+      .filter((a) => a.name === 'CA')
+      .map((a, i): Residue => ({ ...a, p: V(-34 + (i - 9) * 3.5, 33 + (i % 2 ? 1.5 : -1.5), 0) })),
+    front = facing(one, helix),
+    chain = moved(one, shift(-34, -16).multiply(frame(one, { front, up: axis }))),
+    team = facing(protein, helix),
+    four = moved(protein, shift(35, -16).multiply(frame(protein, { front: team, up: axis }))),
+    pale: Record<string, string> = { A: HUE.sand, C: HUE.stone, D: HUE.ice, B: HUE.blue }
   return {
-    'levels-0': pack,
-    points: { string: V(-84, 31, 0), helix: V(-52, 16, 0), chain: V(-5, 22, 0), four: V(66, 28, 0) },
+    'levels-0': new Bench()
+      .balls('string', string, HUE.coral, 2.3)
+      .ribbons('helix', e, coil, HUE.coral, { fine: 7, grow: 1.7 })
+      .ribbons('chain', e, chain, (a) => (inE(a) ? HUE.coral : HUE.blue), { fine: 5 })
+      .ribbons('team', e, four, (a) => (inE(a) ? HUE.coral : pale[a.chain]), { fine: 4 })
+      .done(),
+    points: {
+      string: string[9].p,
+      helix: centre(coil).multiplyScalar(1.7),
+      chain: centre(chain),
+      inChain: centre(chain.filter(inE)),
+      four: centre(four),
+      inFour: centre(four.filter(inE)),
+    } as Points,
   }
 }
 
@@ -115,53 +158,69 @@ const triple = (e: ReturnType<typeof readEntry>, m?: THREE.Matrix4) => {
   const f = frame(raw)
   return moved(raw, m ? m.multiply(f) : f).map((a) => ({ ...a, up }))
 }
+/** Atoms at their full size, so it shows how little room there is. */
+const filled = (b: Bench, name: string, atoms: Residue[], tint: (a: Residue) => string, grow: number) => {
+  for (const el of new Set(atoms.map((a) => a.el)))
+    b.balls(
+      `${name} ${el}`,
+      atoms.filter((a) => a.el === el),
+      tint,
+      // carbon a little larger, because its hydrogens are not drawn
+      (el === 'C' ? 1.9 : radius(el)) * grow,
+    )
+  return b
+}
 /** 1K6F: three chains wound around each other, glycine on the inside. */
 export function collagen() {
   const e = readEntry('1K6F'),
-    atoms = triple(e),
-    color = (a: Residue) => STRANDS3['ABC'.indexOf(a.chain)],
-    gly = atoms.filter((a) => a.res === 'GLY' && a.name === 'CA'),
-    b = new Bench()
+    all = triple(e),
+    side = moved(
+      all.filter((a) => Math.abs(a.p.x) < 31),
+      shift(0, 13),
+    ),
+    end = slice(all, 15, shift(0, -9), 1.75),
+    tint = (a: Residue) => (a.res === 'GLY' ? HUE.ink : STRANDS3['ABC'.indexOf(a.chain)]),
+    b = rope(new Bench(), 'rope', side)
   return {
-    'collagen-0': b
-      .skin(
-        'chains',
-        atoms.filter((a) => a.res !== 'GLY' || a.name !== 'CA'),
-        color,
-        { h: 0.42, r: 1.05, reach: 2.2 },
-      )
-      .balls('glycine', gly, HUE.ink, 1.25)
-      .done(),
-    points: { gly: gly[14].p, mid: V(), end: atoms[0].p, count: V(gly.length) } as Points,
+    'collagen-0': filled(b, 'slice', end, tint, 1.75).done(),
+    points: {
+      gly: side.filter((a) => a.res === 'GLY' && a.name === 'CA' && a.p.x > 0)[2].p,
+      end: centre(end),
+      ring: end.filter((a) => a.name === 'CG' && a.chain === 'B')[0].p,
+      wide: V(Math.max(...end.map((a) => a.p.x)), Math.max(...end.map((a) => a.p.y))),
+    } as Points,
   }
 }
-/** 1K6F next to 1CAG, where one glycine of every chain is an alanine. */
+/** 1K6F above 1CAG, where one glycine of every chain is an alanine: rope and slice of each. */
 export function collagenChanged() {
   const b = new Bench(),
     points: Points = {}
   for (const [id, y] of [
-    ['1K6F', 11],
-    ['1CAG', -11],
+    ['1K6F', 12],
+    ['1CAG', -12],
   ] as const) {
-    const e = readEntry(id),
-      atoms = triple(e, shift(0, y)).filter((a) => Math.abs(a.p.x) < 24),
-      color = (a: Residue) => STRANDS3['ABC'.indexOf(a.chain)],
-      odd = atoms.filter((a) => a.res === 'ALA' && ['CA', 'CB'].includes(a.name))
-    b.skin(
-      id,
-      atoms.filter((a) => a.res !== 'GLY' || a.name !== 'CA'),
-      color,
-      { h: 0.4, r: 1.05, reach: 2.2 },
-    ).balls(
-      id + ' glycine',
-      atoms.filter((a) => a.res === 'GLY' && a.name === 'CA'),
-      HUE.ink,
-      1.2,
+    const all = triple(readEntry(id)),
+      ala = (a: Residue) => a.res === 'ALA',
+      mid = centre(all.filter((a) => ((a.i - 1) % 30) + 1 === 15)).x,
+      side = moved(all, shift(-13 - mid, y)).filter((a) => Math.abs(a.p.x + 13) < 21),
+      end = slice(all, 15, shift(24, y), 1.3),
+      tint = (a: Residue) =>
+        ((a.i - 1) % 30) + 1 !== 15 ? STRANDS3['ABC'.indexOf(a.chain)] : a.name === 'CB' ? HUE.brick : HUE.ink
+    rope(b, id, side, side.filter(ala)).balls(
+      id + ' alanine',
+      side.filter((a) => ala(a) && a.name === 'CA'),
+      HUE.brick,
+      1.9,
     )
-    if (odd.length) {
-      b.balls('alanine', odd, HUE.brick, 1.5)
-      points.alanine = centre(odd)
-    } else points.normal = V(0, y, 0)
+    filled(b, id + ' slice', end, tint, 1.3)
+    // how far apart the three chains are where the change sits
+    const [p, q, r] = 'ABC'
+      .split('')
+      .map((c) => all.find((a) => a.chain === c && a.name === 'CA' && ((a.i - 1) % 30) + 1 === 15)!.p)
+    points[id + ' gaps'] = V(p.distanceTo(q), q.distanceTo(r), p.distanceTo(r))
+    points[id + ' rope'] = V(-13, y)
+    points[id + ' slice'] = centre(end)
+    if (id === '1CAG') points.extra = end.find((a) => ala(a) && a.name === 'CB' && a.chain === 'A')!.p
   }
   return { 'collagen-changed-0': b.done(), points }
 }
@@ -171,7 +230,7 @@ export function lysozyme() {
   const e = readEntry('1HEW'),
     sugar = named(e.atoms, 'NAG'),
     protein = polymer(e.atoms),
-    out = centre(sugar).sub(centre(protein)),
+    out = facing(protein, sugar),
     m = frame([...protein, ...sugar], { front: out, up: sugar[0].p.clone().sub(sugar.at(-1)!.p) }),
     atoms = moved(protein, m),
     lig = moved(sugar, m),
@@ -183,148 +242,173 @@ export function lysozyme() {
   return {
     'lysozyme-0': new Bench()
       .cast(lig)
-      .skin('enzyme', atoms, (a) => (near.has(a.i) ? HUE.lilac : HUE.iris), { h: 0.75, r: 1.75, reach: 3.4 })
-      .sticks('sugar', lig, HUE.honey, { ball: 0.62, rod: 0.36 })
+      .skin('enzyme', atoms, (a) => (near.has(a.i) ? HUE.lilac : HUE.iris), { h: 0.8, r: 1.75, reach: 3.2 })
+      .sticks('sugar', lig, HUE.honey, { ball: 0.72, rod: 0.42 })
       .done(),
     points: {
       sugar: centre(lig),
       top: lig[0].p,
       low: lig.at(-1)!.p,
-      e35: at(atoms, 'A', 35, 'CD'),
-      d52: at(atoms, 'A', 52, 'CG'),
-      holds: V(holds.length),
+      holds: V(holds.length, new Set(holds.map((h) => atoms.find((a) => a.p === h[1])!.i)).size, near.size),
     } as Points,
   }
 }
 
-/** 1GZX: four chains, four hemes, four oxygens. */
+/** 1GZX: four chains, four hemes, four oxygens, seen from where the hemes are least hidden. */
 export function hemoglobin() {
   const e = readEntry('1GZX'),
-    m = frame(polymer(e.atoms)),
+    protein = polymer(e.atoms),
+    m = frame(protein, { front: facing(protein, named(e.atoms, 'HEM')), up: V(0.2, 1, 0.1) }),
     atoms = moved(e.atoms, m),
-    tint: Record<string, string> = { A: HUE.coral, C: HUE.peach, B: HUE.blue, D: HUE.sky },
+    tint: Record<string, string> = { A: HUE.peach, C: HUE.sand, B: HUE.sky, D: HUE.ice },
     heme = named(atoms, 'HEM'),
     oxy = named(atoms, 'OXY')
   return {
     'hemoglobin-0': new Bench()
-      .ribbons('chains', e, polymer(atoms), (a) => tint[a.chain])
-      .skin('outline', polymer(atoms), (a) => tint[a.chain], { h: 1.7, r: 2.3, look: GLASS })
-      .sticks('heme', heme, HUE.brick, { ball: 0.5, rod: 0.3 })
-      .balls('oxygen', oxy, HUE.berry, 1.35)
+      .cast(heme)
+      .ribbons('chains', e, polymer(atoms), (a) => tint[a.chain], { fine: 5 })
+      .sticks('heme', heme, HUE.brick, { ball: 0.85, rod: 0.5, whole: true })
+      .balls(
+        'iron',
+        heme.filter((a) => a.el === 'FE'),
+        HUE.amber,
+        1.7,
+      )
+      .balls('oxygen', oxy, HUE.ink, 1.2)
       .done(),
     points: Object.fromEntries(
       'ABCD'.split('').flatMap((c) => [
         ['heme' + c, centre(heme.filter((a) => a.chain === c))],
+        ['oxy' + c, centre(oxy.filter((a) => a.chain === c))],
         ['chain' + c, centre(polymer(atoms).filter((a) => a.chain === c))],
       ]),
     ) as Points,
   }
 }
 
-/** 2HBS: two deoxygenated molecules held together by valine 6. */
+/** 2HBS: two deoxygenated molecules held together by valine 6, seen from the side of the contact. */
 export function sickle() {
   const e = readEntry('2HBS'),
     all = polymer(e.atoms),
-    V6 = all.filter((a) => a.i === 6 && 'BDFH'.includes(a.chain) && a.res === 'VAL')
-  // the valine that sits in a pocket of the other molecule
-  const first = 'ABCD',
-    touch = V6.map((v) => ({
-      v,
-      d: Math.min(
-        ...all
-          .filter((a) => first.includes(a.chain) !== first.includes(v.chain))
-          .map((a) => a.p.distanceTo(v.p)),
-      ),
-    })).sort((a, b) => a.d - b.d)[0].v,
-    donor = first.includes(touch.chain) ? 'ABCD' : 'EFGH',
-    A = of(all, donor),
-    B = all.filter((a) => !donor.includes(a.chain)),
-    between = centre(B).sub(centre(A)),
-    m = frame(all, {
-      up: V(...between.toArray()).cross(V(0.3, 0.8, 0.2)),
-      front: between.clone().cross(between.clone().cross(V(0.3, 0.8, 0.2))),
-    }),
-    atoms = moved(all, m),
+    left = (a: Residue) => 'ABCD'.includes(a.chain),
+    // the valine that sits in a pocket of the other molecule
+    touch = all
+      .filter((a) => a.i === 6 && a.res === 'VAL' && a.name === 'CB')
+      .map((v) => ({
+        v,
+        d: Math.min(...all.filter((a) => left(a) !== left(v)).map((a) => a.p.distanceTo(v.p))),
+      }))
+      .sort((a, b) => a.d - b.d)[0].v,
+    giver = (a: Residue) => left(a) === left(touch),
+    val = all.filter((a) => a.chain === touch.chain && a.i === 6),
+    between = centre(all.filter((a) => !giver(a))).sub(centre(all.filter(giver))),
+    front = facing(all, val, between),
+    atoms = moved(all, frame(all, { front, up: front.clone().cross(between) })),
     patch = atoms.filter((a) => a.chain === touch.chain && a.i === 6),
     pocket = new Set(
       atoms
-        .filter((a) => !donor.includes(a.chain) && patch.some((v) => v.p.distanceTo(a.p) < 5.5))
+        .filter((a) => !giver(a) && patch.some((v) => v.p.distanceTo(a.p) < 5.5))
         .map((a) => a.chain + a.i),
     ),
-    beta = (a: Residue) => 'BDFH'.includes(a.chain)
+    beta = (a: Residue) => 'BDFH'.includes(a.chain),
+    side = (a: Residue) => !['N', 'C', 'O'].includes(a.name),
+    hold = atoms.filter((a) => pocket.has(a.chain + a.i) && side(a))
   return {
     'sickle-0': new Bench()
       .ribbons(
         'chains',
         e,
         atoms,
-        (a) => (donor.includes(a.chain) ? (beta(a) ? HUE.blue : HUE.sky) : beta(a) ? HUE.coral : HUE.peach),
+        (a) => (giver(a) ? (beta(a) ? HUE.sky : HUE.ice) : beta(a) ? HUE.peach : HUE.sand),
         { fine: 4 },
       )
-      .skin('outline', atoms, (a) => (donor.includes(a.chain) ? HUE.sky : HUE.peach), {
-        h: 2,
-        r: 2.4,
-        look: GLASS,
-      })
-      .balls(
-        'valine',
-        patch.filter((a) => !['N', 'C', 'O'].includes(a.name)),
-        HUE.ink,
-        1.8,
-      )
-      .balls(
-        'pocket',
-        atoms.filter((a) => pocket.has(a.chain + a.i) && !['N', 'C', 'O', 'CA'].includes(a.name)),
-        HUE.brick,
-        1.5,
-      )
+      .balls('valine', patch.filter(side), HUE.ink, 2.1)
+      .balls('pocket', hold, HUE.brick, 1.7)
       .done(),
     points: {
-      valine: centre(patch),
-      pocket: centre(atoms.filter((a) => pocket.has(a.chain + a.i))),
-      A: centre(moved(A, m)),
-      B: centre(moved(B, m)),
-      names: V(pocket.size),
+      valine: centre(patch.filter(side)),
+      pocket: centre(hold),
+      A: centre(atoms.filter(giver)),
+      B: centre(atoms.filter((a) => !giver(a))),
+      near: V(Math.min(...hold.flatMap((a) => patch.map((v) => v.p.distanceTo(a.p)))), pocket.size),
     } as Points,
-    info: [...pocket].join(' ') + ' donor ' + touch.chain,
+    info: [...pocket].join(' ') + ' giver ' + touch.chain,
   }
 }
 
-/** 1EMA: a barrel of eleven strands around three amino acids that glow. */
+/** 1EMA: a barrel of eleven strands around three amino acids that glow. The strands in front
+ * are drawn like glass. */
 export function gfp() {
   const e = readEntry('1EMA'),
     protein = polymer(e.atoms),
     dye = named(e.atoms, 'CRO'),
     strands = e.spans.filter((s) => s.type === 'E'),
-    first = strands[0],
-    up = at(protein, 'A', first.b)
-      .clone()
-      .sub(at(protein, 'A', first.a)),
+    wall = protein
+      .filter((a) => a.name === 'CA' && strands.some((s) => a.i >= s.a && a.i <= s.b))
+      .map((a) => a.p),
+    mid = centre(wall.map((p) => ({ p }))),
+    // the axis of a barrel is the line from which its wall is equally far everywhere
+    uneven = (d: Vector3) => {
+      const far = wall.map((p) => p.clone().sub(mid).cross(d).length()),
+        mean = far.reduce((x, y) => x + y) / far.length
+      return far.reduce((x, y) => x + (y - mean) ** 2, 0)
+    },
+    up = Array.from({ length: 1500 }, (_, k) => {
+      const y = 1 - (k + 0.5) / 1500,
+        r = Math.sqrt(1 - y * y)
+      return V(r * Math.cos(k * 2.39996), y, r * Math.sin(k * 2.39996))
+    }).reduce((x, y) => (uneven(y) < uneven(x) ? y : x)),
     flat = centre(dye.filter((a) => ['OH', 'CZ'].includes(a.name))).sub(
-      centre(dye.filter((a) => a.name === 'C2')),
+      centre(dye.filter((a) => a.name === 'CA3')),
     ),
     m = frame(protein, { front: flat.clone().cross(up), up }),
     atoms = moved(protein, m),
-    glow = moved(dye, m)
+    glow = moved(dye, m),
+    ca = atoms.filter((a) => a.name === 'CA'),
+    // whole strands, so that none ends in mid air
+    clear = strands.filter((s) => {
+      const c = centre(ca.filter((a) => a.i >= s.a && a.i <= s.b))
+      return c.z > 5 && Math.abs(c.x) < 9
+    }),
+    glass = (a: Residue) =>
+      clear.some((s) => a.i >= s.a && a.i <= s.b) ||
+      // the loop that joins two clear strands goes with them
+      clear.some((s) => clear.some((t) => t.a > s.b && t.a - s.b < 12 && a.i > s.b && a.i < t.a)),
+    // which of the three amino acids an atom came from
+    from = (a: Residue) =>
+      ['N1', 'CA1', 'CB1', 'CG1', 'OG1', 'C1'].includes(a.name)
+        ? HUE.coral
+        : ['N3', 'CA3', 'C3', 'O3'].includes(a.name)
+          ? HUE.brick
+          : HUE.honey,
+    part = (tint: string) => centre(glow.filter((a) => from(a) === tint))
   return {
     'gfp-0': new Bench()
       .ribbons(
         'barrel',
         e,
-        atoms.filter((a) => a.p.z < 4 || Math.abs(a.p.x) > 7 || Math.abs(a.p.y) > 19),
+        atoms.filter((a) => !glass(a)),
         HUE.leaf,
-        { fine: 7 },
+        { fine: 6 },
       )
-      .ribbons(
-        'front',
-        e,
-        atoms.filter((a) => !(a.p.z < 4 || Math.abs(a.p.x) > 7 || Math.abs(a.p.y) > 19)),
-        HUE.mint,
-        { fine: 7 },
-      )
-      .sticks('center', glow, HUE.honey, { ball: 0.75, rod: 0.45 })
+      .ribbons('front', e, atoms.filter(glass), HUE.leaf, {
+        fine: 6,
+        look: { alpha: 0.24, alphaRim: 0.6, alphaPow: 1.2, order: 4, spec: 0.1 },
+      })
+      .sticks('center', glow, from, { ball: 0.95, rod: 0.6, whole: true })
       .done(),
-    points: { glow: centre(glow), strand: at(atoms, 'A', 15), low: V(0, -20, 0) } as Points,
+    points: {
+      glow: centre(glow),
+      first: part(HUE.coral),
+      second: part(HUE.honey),
+      third: part(HUE.brick),
+      strands: V(strands.length, clear.length),
+      box: V(
+        Math.max(...atoms.map((a) => Math.abs(a.p.x))),
+        Math.max(...atoms.map((a) => a.p.y)),
+        Math.min(...atoms.map((a) => a.p.y)),
+      ),
+    } as Points,
   }
 }
 
@@ -404,30 +488,25 @@ export function mhc() {
   }
 }
 
-/** 1FIN: the kinase CDK2 with cyclin A at its side and ATP between its lobes. */
+/** 1FIN: the kinase CDK2 as a ribbon, with cyclin A at its side and ATP between its lobes. */
 export function cyclin() {
   const e = readEntry('1FIN'),
-    all = polymer(e.atoms),
+    all = polymer(e.atoms).filter((a) => 'AB'.includes(a.chain)),
     atp = named(of(e.atoms, 'A'), 'ATP'),
     cdk = of(all, 'A'),
     side = centre(of(all, 'B')).sub(centre(cdk)),
     lobes = centre(cdk.filter((a) => a.i < 82)).sub(centre(cdk.filter((a) => a.i > 90))),
-    m = frame(all, { front: side.clone().cross(lobes), up: lobes }),
+    m = frame(all, { front: side.clone().cross(lobes), up: lobes, turn: [0.05, 0.12, 0] }),
     atoms = moved(all, m),
     lig = moved(atp, m),
     tint = (a: Residue) =>
-      a.chain === 'B'
-        ? HUE.sea
-        : a.i >= 45 && a.i <= 56
-          ? HUE.brick
-          : a.i >= 145 && a.i <= 172
-            ? HUE.plum
-            : HUE.amber
+      a.i >= 45 && a.i <= 56 ? HUE.brick : a.i >= 145 && a.i <= 172 ? HUE.plum : HUE.peach
   return {
     'cyclin-0': new Bench()
-      .ribbons('pair', e, atoms, tint, { fine: 6 })
-      .skin('outline', atoms, (a) => (a.chain === 'B' ? HUE.sea : HUE.amber), { h: 1.8, r: 2.3, look: GLASS })
-      .sticks('ATP', lig, HUE.ink, { ball: 0.7, rod: 0.42 })
+      .cast(lig)
+      .ribbons('CDK2', e, of(atoms, 'A'), tint, { fine: 6 })
+      .skin('cyclin', of(atoms, 'B'), HUE.sea, { h: 1.35, r: 1.95 })
+      .sticks('ATP', lig, HUE.navy, { ball: 1.15, rod: 0.7, whole: true })
       .done(),
     points: {
       atp: centre(lig),
@@ -435,6 +514,12 @@ export function cyclin() {
       cdk: centre(of(atoms, 'A')),
       pstaire: at(atoms, 'A', 50),
       loop: at(atoms, 'A', 160),
+      touch: V(
+        of(atoms, 'A')
+          .filter((a) => a.i >= 45 && a.i <= 56)
+          .flatMap((a) => of(atoms, 'B').map((b) => a.p.distanceTo(b.p)))
+          .reduce((x, y) => Math.min(x, y)),
+      ),
     } as Points,
   }
 }
@@ -442,30 +527,30 @@ export function cyclin() {
 /** 2HYY: the kinase ABL with imatinib deep inside. */
 export function abl() {
   const e = readEntry('2HYY'),
-    protein = polymer(e.atoms),
-    drug = named(e.atoms, 'STI'),
+    protein = polymer(e.atoms).filter((a) => a.chain === 'A'),
+    drug = named(of(e.atoms, 'A'), 'STI'),
     lobes = centre(protein.filter((a) => a.i < 315)).sub(centre(protein.filter((a) => a.i > 325))),
-    ends = drug.map((a) => a.p).sort((a, b) => b.distanceTo(centre(drug)) - a.distanceTo(centre(drug)))[0],
-    m = frame(protein, { front: ends.clone().sub(centre(drug)).cross(lobes), up: lobes }),
+    m = frame(protein, { front: facing(protein, drug, lobes), up: lobes }),
     atoms = moved(protein, m),
     lig = moved(drug, m)
   return {
     'abl-0': new Bench()
+      .cast(lig)
       .ribbons(
         'kinase',
         e,
         atoms,
-        (a) => (a.i >= 381 && a.i <= 402 ? HUE.plum : a.i < 315 ? HUE.sky : HUE.blue),
-        { fine: 7 },
+        (a) => (a.i >= 381 && a.i <= 402 ? HUE.plum : a.i < 315 ? HUE.ice : HUE.sky),
+        { fine: 6 },
       )
-      .skin('outline', atoms, HUE.blue, { h: 1.5, r: 2.2, look: GLASS })
-      .sticks('imatinib', lig, HUE.coral, { ball: 0.72, rod: 0.44 })
+      .sticks('imatinib', lig, HUE.coral, { ball: 1.2, rod: 0.75, whole: true })
       .done(),
     points: {
       drug: centre(lig),
       top: centre(atoms.filter((a) => a.i < 315)),
       low: centre(atoms.filter((a) => a.i > 402)),
       dfg: at(atoms, 'A', 382),
+      loop: at(atoms, 'A', 393),
       gate: at(atoms, 'A', 315),
     } as Points,
   }
@@ -836,22 +921,43 @@ export function ligase() {
   }
 }
 
-/** 3SN6: a receptor in the membrane passes the signal to its G protein. */
+/** 3SN6: a receptor with seven helices, active, holding the three parts of its G protein. The
+ * two gray lines stand for the faces of the membrane; they are drawn, not measured. */
 export function receptor() {
   const e = readEntry('3SN6'),
     all = polymer(e.atoms).filter((a) => a.chain !== 'N' && !(a.chain === 'R' && a.i > 1000)),
     r = of(all, 'R'),
-    up = centre(r).sub(centre(of(all, 'ABG'))),
-    m = frame(all, { up, front: V(...up.toArray()).cross(centre(of(all, 'B')).sub(centre(of(all, 'A')))) }),
+    // the helices themselves say which way is up
+    up = V(),
+    down = centre(of(all, 'ABG')).sub(centre(r))
+  for (const s of e.spans.filter((s) => s.chain === 'R' && s.type === 'H' && s.b - s.a > 18)) {
+    const [a, b] = [s.a, s.b].map((i) => r.find((x) => x.i === i && x.name === 'CA')?.p)
+    if (!a || !b) continue
+    const d = b.clone().sub(a).normalize()
+    up.addScaledVector(d, d.dot(down) > 0 ? -1 : 1)
+  }
+  const m = frame(all, {
+      up,
+      front: V(...up.toArray()).cross(centre(of(all, 'B')).sub(centre(of(all, 'A')))),
+    }),
     atoms = moved(all, m),
     drug = moved(named(e.atoms, 'P0G'), m),
-    tint: Record<string, string> = { R: HUE.blue, A: HUE.amber, B: HUE.sea, G: HUE.brick },
-    c = centre(of(atoms, 'R'))
+    tint: Record<string, string> = { A: HUE.amber, B: HUE.sea, G: HUE.brick },
+    c = centre(of(atoms, 'R')),
+    b = new Bench()
+  for (const y of [-15, 15])
+    b.cord(
+      `membrane ${y}`,
+      [V(c.x - 38, c.y + y, c.z - 22), V(c.x, c.y + y, c.z - 22), V(c.x + 38, c.y + y, c.z - 22)],
+      HUE.stone,
+      0.5,
+    )
   return {
-    'receptor-0': new Bench()
-      .ribbons('complex', e, atoms, (a) => tint[a.chain], { fine: 5 })
-      .skin('outline', atoms, (a) => tint[a.chain], { h: 1.9, r: 2.3, look: GLASS })
-      .balls('signal', drug, HUE.ink, 1.5)
+    'receptor-0': b
+      .cast(drug)
+      .ribbons('receptor', e, of(atoms, 'R'), HUE.blue, { fine: 5 })
+      .skin('G protein', of(atoms, 'ABG'), (a) => tint[a.chain], { h: 1.75, r: 2 })
+      .sticks('signal', drug, HUE.honey, { ball: 1.5, rod: 1, whole: true })
       .done(),
     points: {
       r: c,
@@ -859,17 +965,32 @@ export function receptor() {
       b: centre(of(atoms, 'B')),
       g: centre(of(atoms, 'G')),
       signal: centre(drug),
+      box: V(Math.max(...atoms.map((a) => a.p.y)), Math.min(...atoms.map((a) => a.p.y))),
     } as Points,
   }
 }
 
-/** 5I6X: the pump that clears serotonin, jammed by paroxetine. */
+/** The largest piece that hangs together, without the crumbs a cut leaves behind. */
+function largest(atoms: Residue[]) {
+  let best: Residue[] = []
+  const left = new Set(atoms)
+  while (left.size > best.length) {
+    const [first] = left,
+      piece = [first]
+    left.delete(first)
+    for (const a of piece)
+      for (const b of left) if (a.p.distanceToSquared(b.p) < 18) (left.delete(b), piece.push(b))
+    if (piece.length > best.length) best = piece
+  }
+  return best
+}
+/** 5I6X, cut open: a funnel from the outside of the cell with paroxetine stuck at its bottom. */
 export function transporter() {
   const e = readEntry('5I6X'),
-    protein = polymer(e.atoms),
-    drug = named(e.atoms, '8PR').filter((a) => a.i === named(e.atoms, '8PR')[0].i),
-    // helices that cross the membrane set the upright direction
+    protein = polymer(e.atoms).filter((a) => a.chain === 'A'),
+    drug = named(e.atoms, '8PR'),
     up = V()
+  // helices that cross the membrane set the upright direction
   for (const s of e.spans.filter((s) => s.type === 'H' && s.b - s.a > 18)) {
     const [a, b] = [s.a, s.b].map((i) => protein.find((x) => x.i === i && x.name === 'CA')?.p)
     if (!a || !b) continue
@@ -879,41 +1000,109 @@ export function transporter() {
   // the large outer loop marks the outside
   const loop = centre(protein.filter((a) => a.i > 190 && a.i < 225))
   if (loop.sub(centre(protein)).dot(up) < 0) up.negate()
-  const m = frame(protein, { up }),
+  const m = frame(protein, { up, front: facing(protein, drug, up) }),
     atoms = moved(protein, m),
     lig = moved(drug, m),
-    c = centre(lig)
+    c = centre(lig),
+    b = new Bench(),
+    back = Math.min(...atoms.map((a) => a.p.z)),
+    // the free space that leads from the drug to the outside, found by filling it step by step
+    free = (p: Vector3) => atoms.every((a) => a.p.distanceToSquared(p) > 10.5),
+    seen = new Set<string>(),
+    room: Vector3[] = [],
+    todo = lig.map((a) => V(...a.p.toArray().map((x) => Math.round(x / 1.5) * 1.5)))
+  for (let p; (p = todo.pop());) {
+    const k = p.toArray().join()
+    if (seen.has(k) || p.y < c.y - 4 || p.y > c.y + 24 || Math.hypot(p.x - c.x, p.z - c.z) > 13) continue
+    seen.add(k)
+    if (!free(p)) continue
+    room.push(p)
+    for (const [x, y, z] of [
+      [1.5, 0, 0],
+      [-1.5, 0, 0],
+      [0, 1.5, 0],
+      [0, -1.5, 0],
+      [0, 0, 1.5],
+      [0, 0, -1.5],
+    ])
+      todo.push(p.clone().add(V(x, y, z)))
+  }
+  const lines = new Set(atoms.filter((a) => room.some((p) => p.distanceToSquared(a.p) < 22)))
+  for (const y of [-15, 15])
+    b.cord(
+      `membrane ${y}`,
+      [V(-42, c.y + y, back), V(0, c.y + y, back), V(42, c.y + y, back)],
+      HUE.stone,
+      0.5,
+    )
   return {
-    'transporter-0': new Bench()
-      .ribbons('back', e, atoms, (a) => (a.p.z > c.z + 6 ? HUE.mint : HUE.sea), { fine: 6 })
-      .skin('outline', atoms, HUE.sea, { h: 1.7, r: 2.2, look: GLASS })
-      .sticks('paroxetine', lig, HUE.coral, { ball: 0.95, rod: 0.6 })
-      .balls('sodium', moved(named(e.atoms, 'NA'), m), HUE.iris, 1.4)
+    'transporter-0': b
+      .cast(lig)
+      .skin(
+        'back half',
+        largest(atoms.filter((a) => a.p.z < c.z + 0.5)),
+        (a) => (lines.has(a) ? HUE.mint : HUE.sea),
+        { h: 1.1, r: 1.85, shade: 1.2, reach: 3 },
+      )
+      .sticks('paroxetine', lig, HUE.coral, { ball: 1.25, rod: 0.8, whole: true })
+      .balls('sodium', moved(named(e.atoms, 'NA'), m), HUE.iris, 1.5)
       .done(),
-    points: { drug: c, na: centre(moved(named(e.atoms, 'NA'), m)), out: V(0, 38, 0) } as Points,
+    points: {
+      drug: c,
+      room: centre(room.filter((p) => p.y > c.y + 6).map((p) => ({ p }))),
+      size: V(room.length, Math.max(...room.map((p) => p.y))),
+      na: centre(moved(named(e.atoms, 'NA'), m)),
+      box: V(
+        Math.max(...atoms.map((a) => a.p.y)),
+        Math.min(...atoms.map((a) => a.p.y)),
+        Math.max(...atoms.map((a) => Math.abs(a.p.x))),
+      ),
+    } as Points,
   }
 }
 
-/** 1AON: a barrel with a lid, cut open to show the room inside. */
+/** 1AON cut down the middle: a lid on a ring, a room below the lid, and a second ring. */
 export function chaperone() {
   const e = readEntry('1AON'),
     all = polymer(e.atoms).filter((a) => ['CA', 'C', 'N', 'CB'].includes(a.name)),
     lid = centre(of(all, 'OPQRSTU')),
     c = centre(all),
-    m = frame(all, { up: lid.clone().sub(c), c }),
-    atoms = moved(all, m),
-    axis = centre(of(atoms, 'OPQRSTU')),
-    // the front third of every ring is left out
-    keep = atoms.filter((a) => {
-      const x = a.p.x - axis.x * (a.p.y / (axis.y || 1)),
-        z = a.p.z - axis.z * (a.p.y / (axis.y || 1))
-      return !(z > 0 && Math.abs(Math.atan2(x, z)) < 0.95)
-    }),
+    atoms = moved(all, frame(all, { up: lid.clone().sub(c), c })),
     ring = (a: Residue) =>
-      'OPQRSTU'.includes(a.chain) ? HUE.amber : 'ABCDEFG'.includes(a.chain) ? HUE.sea : HUE.iris
+      'OPQRSTU'.includes(a.chain) ? HUE.amber : 'ABCDEFG'.includes(a.chain) ? HUE.sea : HUE.iris,
+    y = (chains: string) => centre(of(atoms, chains)).y,
+    // the wall of the rooms inside is lighter: what lies closest to the axis at each height and side
+    cell = (a: Residue) => `${Math.round(a.p.y / 7)},${Math.round(Math.atan2(a.p.x, a.p.z) * 4)}`,
+    inner = new Map<string, number>(),
+    PALE: Record<string, string> = { [HUE.amber]: HUE.peach, [HUE.sea]: HUE.mint, [HUE.iris]: HUE.lilac },
+    // free height and width of the room under the lid, on the axis
+    wall = Math.min(
+      ...of(atoms, 'ABCDEFG')
+        .filter((a) => Math.abs(a.p.y - 40) < 12)
+        .map((a) => Math.hypot(a.p.x, a.p.z)),
+    ),
+    core = atoms.filter((a) => Math.hypot(a.p.x, a.p.z) < 12).map((a) => a.p.y)
+  for (const a of atoms) inner.set(cell(a), Math.min(inner.get(cell(a)) ?? 99, Math.hypot(a.p.x, a.p.z)))
   return {
-    'chaperone-0': new Bench().skin('rings', keep, ring, { h: 2.6, r: 3, shade: 1.1 }).done(),
-    points: { lid: axis, top: centre(of(atoms, 'ABCDEFG')), low: centre(of(atoms, 'HIJKLMN')) } as Points,
+    'chaperone-0': new Bench()
+      .skin(
+        'rings',
+        atoms.filter((a) => a.p.z < 1),
+        (a) => (Math.hypot(a.p.x, a.p.z) < inner.get(cell(a))! + 7 ? PALE[ring(a)] : ring(a)),
+        { h: 3, r: 3.2, shade: 1.25, reach: 5 },
+      )
+      .done(),
+    points: {
+      lid: V(0, y('OPQRSTU')),
+      top: V(0, y('ABCDEFG')),
+      low: V(0, y('HIJKLMN')),
+      box: V(
+        Math.max(...atoms.map((a) => a.p.y)),
+        Math.min(...atoms.map((a) => a.p.y)),
+        Math.max(...atoms.map((a) => a.p.x)),
+      ),
+      room: V(wall * 2, Math.max(...core), Math.min(...core)),
+    } as Points,
   }
 }
 
@@ -948,33 +1137,38 @@ export function tata() {
   }
 }
 
-/** 1N4M: the retinoblastoma protein covers the business end of E2F. */
+/** 1N4M: a piece of E2F lying in the groove of the retinoblastoma protein. */
 export function retinoblastoma() {
   const e = readEntry('1N4M'),
     all = polymer(e.atoms),
     pep = of(all, 'C'),
     rb = of(all, 'A'),
-    m = frame(all, { front: centre(pep).sub(centre(rb)), up: V(0.3, 1, 0.1) }),
-    atoms = moved(all, m),
-    fix = frame(of(atoms, 'A').map((a) => ({ p: V(a.p.x, a.p.y, 0) }))),
-    flat = moved(atoms, fix)
+    turned = moved(all, frame(all, { front: facing(rb, pep), up: V(0.3, 1, 0.1) })),
+    // long side level
+    flat = moved(turned, frame(of(turned, 'A').map((a) => ({ p: V(a.p.x, a.p.y, 0) })))),
+    ends = [410, 427].map((i) => at(flat, 'C', i))
   return {
     'retinoblastoma-0': new Bench()
       .cast(of(flat, 'C').filter((a) => a.name === 'CA'))
-      .skin('Rb', of(flat, 'A'), (a) => (a.i < 640 ? HUE.sky : HUE.blue), { h: 1.1, r: 1.95 })
-      .sticks('E2F', of(flat, 'C'), HUE.coral, { ball: 0.75, rod: 0.46 })
+      .skin('Rb', of(flat, 'A'), (a) => (a.i < 640 ? HUE.ice : HUE.sky), { h: 1.25, r: 1.95 })
+      .sticks('E2F', of(flat, 'C'), HUE.brick, { ball: 1.15, rod: 0.75, whole: true })
       .done(),
     points: {
       pep: centre(of(flat, 'C')),
       a: centre(flat.filter((a) => a.chain === 'A' && a.i < 640)),
       b: centre(flat.filter((a) => a.chain === 'A' && a.i >= 640)),
-      n: of(flat, 'C')[0].p,
-      c: of(flat, 'C').at(-1)!.p,
+      n: ends[0],
+      c: ends[1],
+      count: V(
+        new Set(pep.map((a) => a.i)).size,
+        new Set(rb.filter((a) => pep.some((q) => q.p.distanceTo(a.p) < 4)).map((a) => a.i)).size,
+      ),
     } as Points,
   }
 }
 
-/** 4Q21 turns into 5P21: Ras with GDP, then with a stand-in for GTP. */
+/** 4Q21 with GDP turns into 5P21 with a stand-in for GTP. The old molecule leaves first, then
+ * the new one comes, and only then do the two loops move. */
 export function ras() {
   const off = readEntry('4Q21'),
     on = readEntry('5P21'),
@@ -985,77 +1179,52 @@ export function ras() {
     pick = (l: Residue[]) => l.filter((a) => a.name === 'CA' && still(a.i)),
     m = fit(pick(A), pick(B)),
     lig = named(on.atoms, 'GNP'),
-    front = centre(lig).sub(centre(B)),
-    f = frame(B, {
-      front: front.clone().add(
-        centre(B.filter((a) => a.i > 59 && a.i < 77))
-          .sub(centre(B))
-          .multiplyScalar(0.9),
-      ),
-      up: V(0.2, 1, 0),
-    }),
+    f = frame(B, { front: facing(B, lig), up: V(0.2, 1, 0) }),
     on2 = moved(B, f),
     off2 = moved(A, f.clone().multiply(m)),
-    tint = (a: Residue) =>
-      a.i >= 30 && a.i <= 38 ? HUE.amber : a.i >= 60 && a.i <= 76 ? HUE.coral : HUE.sea,
+    tint = (a: Residue) => ((a.i >= 30 && a.i <= 38) || (a.i >= 60 && a.i <= 76) ? HUE.plum : HUE.mint),
     // the same residues, folds and points in both, so one can turn into the other
-    shape = (atoms: Residue[]) => new Bench().sheet(on, atoms, tint)
-  const gdp = moved(named(off.atoms, 'GDP'), f.clone().multiply(m)),
+    shape = (atoms: Residue[]) => new Bench().sheet(on, atoms, tint),
+    gdp = moved(named(off.atoms, 'GDP'), f.clone().multiply(m)),
     gtp = moved(lig, f),
-    pack = new Pack(),
-    third = gtp.filter((a) => ['PG', 'O1G', 'O2G', 'O3G', 'N3B'].includes(a.name)),
-    away = V(...centre(third).sub(centre(gdp)).normalize().toArray()).multiplyScalar(26),
-    core = gdp.map((a) => ({ a, b: gtp.find((x) => x.name === a.name) ?? a }))
+    third = (a: Residue) => ['PG', 'O1G', 'O2G', 'O3G', 'N3B'].includes(a.name),
+    color = (a: Residue) =>
+      third(a) ? HUE.brick : a.name.includes('P') || /^O\d[AB]$|^O3A$/.test(a.name) ? HUE.honey : HUE.navy,
+    // in from one side and out to the other, in the plane of the page
+    out = V(46, 30, 4),
+    inn = V(-14, 44, 4),
+    go = (atoms: Residue[], by?: Vector3) =>
+      atoms.map((a) => ({ p: by ? a.p.clone().add(by) : a.p, s: third(a) ? 1.5 : 1.25 })),
+    pack = new Pack()
   pack.mesh('ras', [shape(off2), shape(off2), shape(on2), shape(on2)], {
-    times: [0, 0.3, 0.7, 1],
+    times: [0, 0.62, 0.9, 1],
     spec: 0.18,
   })
-  const color = (a: Residue) => (a.el === 'C' ? HUE.navy : (ELEMENT[a.el] ?? HUE.sea))
-  const S = [0, 0, 1, 1].map((k) => core.map(({ a, b }) => ({ p: k ? b.p : a.p, s: 0.62 })))
-  pack.balls(
-    'nucleotide',
-    S,
-    core.map(({ a }) => color(a)),
-    { times: [0, 0.3, 0.7, 1] },
-  )
-  const bonds = core.flatMap(({ a }, i) =>
-    core
-      .slice(i + 1)
-      .flatMap(({ a: b }, j) =>
-        a.p.distanceTo(b.p) < 1.95 && (a.el === 'P' || b.el === 'P' || a.p.distanceTo(b.p) < 1.68)
-          ? [[i, i + 1 + j]]
-          : [],
-      ),
-  )
-  pack.sticks(
-    'nucleotide bonds',
-    S.map((s) => bonds.map(([i, j]) => [s[i].p, s[j].p] as [Vector3, Vector3])),
-    0.34,
-    bonds.map(([i, j]) => [color(core[i].a), color(core[j].a)] as [string, string]),
-    { times: [0, 0.3, 0.7, 1] },
-  )
-  pack.balls(
-    'third phosphate',
-    [
-      third.map((a) => ({ p: a.p.clone().add(away), s: 0.9 })),
-      third.map((a) => ({ p: a.p, s: 0.9 })),
-      third.map((a) => ({ p: a.p, s: 0.9 })),
-    ],
-    third.map((a) => (a.el === 'P' ? HUE.amber : HUE.brick)),
-    { times: [0, 0.4, 1] },
-  )
-  const far = (n: number) => at(off2, 'A', n).distanceTo(at(on2, 'A', n))
+  pack.balls('GDP', [go(gdp), go(gdp), go(gdp, out), go(gdp, out)], gdp.map(color), {
+    times: [0, 0.06, 0.32, 1],
+  })
+  pack.balls('GTP', [go(gtp, inn), go(gtp, inn), go(gtp), go(gtp)], gtp.map(color), {
+    times: [0, 0.26, 0.56, 1],
+  })
+  const far = (n: number) => at(off2, 'A', n).distanceTo(at(on2, 'A', n)),
+    still2 = pick(off2).map((a) => far(a.i))
   return {
     'ras-0': pack,
     points: {
-      third: centre(third),
+      third: centre(gtp.filter(third)),
+      gdp: centre(gdp),
+      base: centre(gtp.filter((a) => color(a) === HUE.navy)),
       s1off: at(off2, 'A', 35),
       s1on: at(on2, 'A', 35),
-      s2off: at(off2, 'A', 63),
-      s2on: at(on2, 'A', 63),
-      base: centre(gtp.filter((a) => !a.name.includes("'") && !a.name.includes('P') && a.name.length < 3)),
+      s2off: at(off2, 'A', 65),
+      s2on: at(on2, 'A', 65),
       moved: V(far(32), far(35), far(63)),
       moved2: V(far(60), far(61), far(68)),
+      rest: V(still2.reduce((s, x) => s + x, 0) / still2.length),
+      far: V(
+        Math.max(...Array.from({ length: 9 }, (_, i) => far(30 + i))),
+        Math.max(...Array.from({ length: 17 }, (_, i) => far(60 + i))),
+      ),
     } as Points,
   }
 }
@@ -1081,27 +1250,33 @@ function fit(from: Residue[], to: Residue[]) {
     .multiply(new THREE.Matrix4().makeTranslation(-ca.x, -ca.y, -ca.z))
 }
 
+/** Grouped by what the side chain does: avoids water, mixes with it, carries plus or minus. */
 export const TWENTY = [
-  ['ALA', 'VAL', 'LEU', 'ILE', 'PRO'],
-  ['MET', 'PHE', 'TRP', 'GLY', 'CYS'],
-  ['SER', 'THR', 'ASN', 'GLN', 'TYR'],
-  ['LYS', 'ARG', 'HIS', 'ASP', 'GLU'],
+  ['GLY', 'ALA', 'VAL', 'LEU', 'ILE', 'PRO', 'MET'],
+  ['PHE', 'TRP', 'CYS', 'SER', 'THR', 'ASN', 'GLN'],
+  ['TYR', 'HIS', 'LYS', 'ARG', 'ASP', 'GLU'],
 ]
-/** All twenty, standing on the same backbone. */
+const GROUP: Record<string, string> = Object.fromEntries(
+  [
+    [HUE.honey, 'GLY ALA VAL LEU ILE PRO MET PHE TRP'],
+    [HUE.leaf, 'CYS SER THR ASN GLN TYR'],
+    [HUE.navy, 'HIS LYS ARG'],
+    [HUE.brick, 'ASP GLU'],
+  ].flatMap(([tint, ids]) => ids.split(' ').map((id) => [id, tint])),
+)
+/** All twenty, standing on the same gray backbone. The side chain has the color of its group. */
 export function aminoAcids() {
   const b = new Bench(),
     points: Points = {}
   TWENTY.forEach((row, r) =>
     row.forEach((id, k) => {
-      const all = readSDF('aa/' + id),
-        keep = all.atoms.map((a, i) => ({ ...a, i })).filter((a) => a.el !== 'H'),
+      const keep = readSDF('aa/' + id).atoms.filter((a) => a.el !== 'H'),
         // written by the dictionary in this order: N, CA, C, O, side chain, last oxygen
         [n, ca, c] = keep,
         rest = keep.slice(4).filter((a) => a !== keep.at(-1)),
         up = rest.length ? centre(rest).sub(ca.p) : ca.p.clone().multiplyScalar(2).sub(n.p).sub(c.p),
         m = frame(keep, { c: ca.p, up, front: c.p.clone().sub(n.p).cross(up).negate() }),
-        tone = r < 2 ? HUE.honey : r === 2 ? HUE.leaf : k < 3 ? HUE.navy : HUE.brick,
-        spot = shift((k - 2) * 13, (1.5 - r) * 12.4 - 3.4),
+        spot = shift((k - (row.length - 1) / 2) * 7.6, (1 - r) * 11.6 - 3),
         atoms: Residue[] = keep.map((a, j) => ({
           name: j < 4 || a === keep.at(-1) ? 'main' : 'side',
           res: id,
@@ -1111,9 +1286,93 @@ export function aminoAcids() {
           het: false,
           p: a.p.clone().applyMatrix4(m).applyMatrix4(spot),
         }))
-      b.sticks(id, atoms, (a) => (a.name === 'main' ? HUE.stone : tone), { ball: 0.62, rod: 0.34 })
-      points[id] = V(0, -2.6, 0).applyMatrix4(spot)
+      b.sticks(id, atoms, (a) => (a.name === 'main' ? HUE.stone : GROUP[id]), {
+        ball: 0.78,
+        rod: 0.48,
+        whole: true,
+      })
+      points[id] = V(0, -3, 0).applyMatrix4(spot)
     }),
   )
   return { 'amino-acids-0': b.done(), points }
+}
+
+/** Collagen as three strings of beads, one bead for each amino acid, with every glycine in black. */
+function rope(b: Bench, name: string, atoms: Residue[], odd: Residue[] = []) {
+  const ca = atoms.filter((a) => a.name === 'CA')
+  STRANDS3.forEach((tint, k) => {
+    const mine = ca.filter((a) => a.chain === 'ABC'[k])
+    b.cord(
+      `${name} ${k}`,
+      mine.map((a) => a.p),
+      tint,
+      0.8,
+    ).balls(
+      `${name} beads ${k}`,
+      mine.filter((a) => a.res !== 'GLY' && !odd.includes(a)),
+      tint,
+      1.45,
+    )
+  })
+  return b.balls(
+    `${name} glycine`,
+    ca.filter((a) => a.res === 'GLY'),
+    HUE.ink,
+    1.45,
+  )
+}
+
+/** Looking down the rope at the amino acid with this number in each chain, with the two behind it. */
+function slice(atoms: Residue[], number: number, to: THREE.Matrix4, grow: number) {
+  const nth = (a: Residue) => ((a.i - 1) % 30) + 1,
+    x = (chain: string, i: number) =>
+      atoms.find((a) => a.chain === chain && a.name === 'CA' && nth(a) === i)!.p.x,
+    step = x('A', number) > x('A', number - 1) ? -1 : 1,
+    cut = atoms.filter((a) => [0, step, 2 * step].includes(nth(a) - number)),
+    c = centre(cut.filter((a) => a.name === 'CA'))
+  return moved(
+    cut,
+    to
+      .clone()
+      .multiply(new THREE.Matrix4().makeScale(grow, grow, grow))
+      .multiply(new THREE.Matrix4().makeRotationY(-Math.PI / 2 + 0.2))
+      .multiply(shift(-c.x, -c.y, -c.z)),
+  )
+}
+
+/** 1KX5 by charge: the phosphates of the DNA are negative, and the histones carry many
+ * positive amino acids, above all on their loose tails. */
+export function histoneCharge() {
+  const raw = readPDB('1KX5')
+      .filter((a) => a.res !== 'MN' && a.res !== 'CL' && a.el !== 'H')
+      .map((a): Residue => ({ ...a, het: false })),
+    dna = raw.filter((a) => 'IJ'.includes(a.chain)),
+    m = frame(dna, { turn: [0, 0, 0] }),
+    D = moved(dna, m),
+    H = moved(
+      raw.filter((a) => !'IJ'.includes(a.chain)),
+      m,
+    ),
+    tint = (a: Residue) =>
+      ['LYS', 'ARG'].includes(a.res) ? HUE.navy : ['ASP', 'GLU'].includes(a.res) ? HUE.brick : HUE.ice,
+    ends = H.filter((a) => a.name === 'CA'),
+    count = (l: string[]) => ends.filter((a) => l.includes(a.res)).length,
+    k16 = ['B', 'F'].map((c) => at(H, c, 16, 'NZ'))
+  return {
+    'histone-charge-0': new Bench()
+      .strands('DNA', D, HUE.brick, { r: 2.3, rung: 0, letters: false })
+      .skin('histones', H, tint, { h: 2, r: 2, reach: 3 })
+      .done(),
+    points: {
+      k16a: k16[0],
+      k16b: k16[1],
+      plus: V(count(['LYS', 'ARG'])),
+      minus: V(count(['ASP', 'GLU'])),
+      all: V(ends.length, D.filter((a) => a.name === 'P').length),
+      tail: at(H, 'A', 10),
+      tail2: at(H, 'E', 10),
+      tail3: at(H, 'D', 10),
+      tail4: at(H, 'H', 10),
+    } as Points,
+  }
 }
