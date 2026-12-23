@@ -173,7 +173,7 @@ export function ScenePage({ lesson, start }: { lesson: ReadyLesson; start: numbe
               </button>
               <button onClick={() => setBare(true)}>Hide controls</button>
               {current === scales.length - 1 && next !== lesson && (
-                <button onClick={() => go(`/scene/${next.slug}`)}>Next lesson</button>
+                <button onClick={() => go(`/scene/${next.slug}`)}>Next zoom</button>
               )}
             </div>
           </div>

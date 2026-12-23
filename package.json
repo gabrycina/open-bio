@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "One connected, interactive 3D picture of biology.",
+  "description": "An open atlas of biology in 3D.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

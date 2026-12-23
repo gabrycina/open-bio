@@ -1,31 +1,12 @@
 # Contributing
 
-> **New lessons are on hold.** Open Bio is moving from separate zooms to one connected map. Please do not start a scene for now: it would have to be redone. How to add to the map will be written down here once it has settled. What is described under "Build a lesson" is the old way, kept for reference.
+> **New drawings are on hold.** The way to add to the map is still settling, and work started today might have to be redone. It will be written down here once it holds.
 
 What helps today, with no code:
 
 - **Check facts.** If you know the science, start with [BIO_REVIEW.md](BIO_REVIEW.md). One answer already helps.
 - **Report a problem.** Open an issue and paste the address of the page you were on.
-
-## Build a lesson
-
-1. **Claim it.** Pick an [open lesson](https://github.com/gabrycina/open-bio/issues?q=is%3Aopen+label%3Aprompt-ready) and comment "I'm taking this". The first comment gets it. If there is no draft pull request after 14 days, it opens up again.
-2. **Set up.** You need Node 24 or newer and Chrome.
-
-   ```bash
-   git clone https://github.com/gabrycina/open-bio && cd open-bio
-   npm install
-   npm run new-scene -- <slug>
-   npm run dev
-   ```
-
-3. **Run the prompt.** Give your coding agent the whole file `prompts/intro-to-bio/open/<slug>.md`. [MODEL_GUIDE.md](prompts/intro-to-bio/MODEL_GUIDE.md) says which models are up to it. Building by hand is just as welcome.
-4. **Look at it.** Run `npm run shots -- <slug>` and open every picture. This is where good scenes are made.
-5. **Open a pull request.** A draft early is great. Run `npm run check` first and fill in the template.
-
-A scene is merged when it meets the [rubric](prompts/intro-to-bio/RUBRIC.md). It goes live as a community draft. Experts check it afterwards, one fact at a time, so you never wait for a reviewer.
-
-Want a lesson that is not on the list? Open an issue with the "New lesson" template first.
+- **Suggest an idea.** Tell us what you wish you could see. The [topics](https://openbiology.vercel.app/topics) list what we already want to draw.
 
 ## Sources
 

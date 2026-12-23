@@ -18,18 +18,11 @@ import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
 import { pathTo, placeById } from '../places'
 import { checks, thumbOf } from './library'
-import {
-  IdeaPanel,
-  LecturePanel,
-  LecturesPanel,
-  PlacePanel,
-  Results,
-  SearchField,
-  type Actions,
-} from './panels'
+import { IdeaPanel, PlacePanel, Results, SearchField, TopicPanel, TopicsPanel, type Actions } from './panels'
 import { Rail, useRecent } from './Rail'
 import { checksHere, goalOfCheck, pinsOf, ReviewPanel, useAnswers } from './review'
 import { beside, goalOf, pathOf, subjectOf, visitPlace } from './route'
+import { StarCard } from './StarCard'
 import { Tags } from './Tags'
 import { useMap, type MapControls } from './useMap'
 
@@ -190,10 +183,10 @@ export function MapPage({ path }: { path: string }) {
       ? subject.view.title
       : subject.type === 'place'
         ? subject.place.name
-        : subject.type === 'lecture'
-          ? subject.lecture.topic
-          : subject.type === 'lectures'
-            ? 'Lectures'
+        : subject.type === 'topic'
+          ? subject.topic.name
+          : subject.type === 'topics'
+            ? 'Topics'
             : undefined
   useEffect(() => {
     document.title = title ? `${title} | Open Bio` : 'Open Bio: one connected picture of biology'
@@ -230,15 +223,15 @@ export function MapPage({ path }: { path: string }) {
   else if (subject.type === 'view')
     body = <IdeaPanel view={subject.view} show={(target) => select(target)} act={act} warm={warm} />
   else if (subject.type === 'place') body = <PlacePanel place={subject.place} act={act} warm={warm} />
-  else if (subject.type === 'lecture') body = <LecturePanel lecture={subject.lecture} warm={warm} />
+  else if (subject.type === 'topic') body = <TopicPanel topic={subject.topic} warm={warm} />
   else
     body = (
-      <LecturesPanel
+      <TopicsPanel
         lead={
           subject.type === 'missing'
             ? 'That address does not lead anywhere. Search, or pick one of these.'
             : subject.type === 'home'
-              ? 'One connected picture of biology. Search for something, tap a name on the map, or start with a lecture.'
+              ? 'One connected picture of biology. Search for something, tap a name on the map, or start with a topic.'
               : undefined
         }
         warm={warm}
@@ -397,6 +390,10 @@ export function MapPage({ path }: { path: string }) {
           </button>
         </div>
       </div>
+      <StarCard
+        seen={recent.length}
+        busy={reviewing || searching || state.playing || state.phase !== 'ready'}
+      />
       <p className="sr" aria-live="polite">
         {placeById.get(state.here)?.name}
       </p>

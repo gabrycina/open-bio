@@ -9,7 +9,7 @@ import type { Goal, Pin } from '../engine/messages'
 import { placeById } from '../places'
 import type { Shot, Vec3 } from '../types'
 import { views } from '../views'
-import { checks, lectures } from './library'
+import { checks, topics } from './library'
 import { SourceLine, State } from './panels'
 import { pathOf, type Subject } from './route'
 
@@ -317,17 +317,17 @@ function Item({
   )
 }
 
-/** Everything that can be checked, lecture by lecture. */
+/** Everything that can be checked, topic by topic. */
 function Everything({ now }: { now: Record<string, Answer> }) {
   return (
     <>
-      {lectures
-        .filter((l) => l.views.length)
-        .map((l) => (
-          <section key={l.number}>
-            <h2>{l.topic}</h2>
+      {topics
+        .filter((t) => t.views.length)
+        .map((t) => (
+          <section key={t.id}>
+            <h2>{t.name}</h2>
             <ul className="todo">
-              {l.views.map((v) => {
+              {t.views.map((v) => {
                 const all = checks.ofView.get(v.id)!,
                   left = all.filter((c) => !now[c.target]).length
                 return (

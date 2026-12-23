@@ -1,16 +1,16 @@
 # For coding agents
 
-Open Bio is one connected 3D map of biology. React, Vite, TypeScript and three.js.
+Open Bio is an open atlas of biology: one connected 3D map. React, Vite, TypeScript and three.js.
 
 ## The idea
 
 An online map does not hold one giant picture. It holds places with exact positions, and small tiles that are fetched when you come close. This works the same way.
 
 - A **place** is somewhere you can go: a cell, a ribosome, a base pair. It has a position inside its parent, a true size, and one or more drawings, from rough to fine. Which one is on screen depends only on how large it looks.
-- A **view** is one idea from the course, shown at a place: a camera position, notes, claims with sources, and what the picture simplifies. Something that happens over time has a story from 0 to 1 that can be played or dragged.
+- A **view** is one idea, shown at a place: a camera position, notes, claims with sources, and what the picture simplifies. Something that happens over time has a story from 0 to 1 that can be played or dragged.
 - A **pack** is a drawing, worked out ahead of time and stored as a small binary file that goes to the graphics chip almost unchanged. Nothing is modelled in the browser, so opening a place is a download and nothing else.
 
-Not every idea is a zoom. Of the 173 in the course, 78 are processes, 36 are data, 27 are comparisons, 26 are places to look at, and 6 are about how sizes connect. The `kind` of a view says which.
+Not every idea is a zoom. Of the 173 on our list, 78 are processes, 36 are data, 27 are comparisons, 26 are places to look at, and 6 are about how sizes connect. The `kind` of a view says which.
 
 ## Two styles
 
@@ -22,7 +22,7 @@ Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one co
 
 ## The page
 
-It is laid out like an online map, because people already know how to use one: a slim rail (lectures, review, recent places), a floating search box, and a panel that opens only when something is picked. Every place and idea uses the same card in `src/atlas/ui/panels.tsx`. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
+It is laid out like an online map, because people already know how to use one: a slim rail (topics, review, recent places), a floating search box, and a panel that opens only when something is picked. Every place and idea uses the same card in `src/atlas/ui/panels.tsx`. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
 
 The page itself is black on white. The map holds all the color, its backdrop is pure white, and gray is only for thin lines and quiet text. Everything lies flat, like the ChatGPT app: one thin line around a control, a solid black circle or pill for the main action, and no shadows.
 
@@ -32,7 +32,8 @@ The page itself is black on white. The map holds all the color, its backdrop is 
 | --------------------------------------- | ------------------------------------------------- |
 | `src/atlas/places.ts`                   | every place                                       |
 | `src/atlas/palette.ts`                  | every color                                       |
-| `src/atlas/views/lecture-*.ts`          | the ideas of each lecture                         |
+| `src/atlas/topics.ts`                   | every topic, grouped into areas                   |
+| `src/atlas/views/*.ts`                  | the ideas, one file for each topic                |
 | `build/atlas/places/*.ts`               | the code that draws the packs                     |
 | `build/atlas/data/`                     | measured structures, slimmed down                 |
 | `src/atlas/packs/`, `src/atlas/thumbs/` | made by the commands below; commit them           |
@@ -56,12 +57,12 @@ npm run check-sources -- atlas          # do the cited entries exist?
 ## Adding an idea
 
 1. If it needs a new place, add it to `places.ts` after its parent, draw it in `build/atlas/places/`, and register the pack in `build/atlas/bake.ts`.
-2. Add the view to its lecture's file. `idea` must match the wording in `curriculum/mit-7016-map.json`.
+2. Add the view to its topic's file. `idea` must match the wording in `curriculum/mit-7016-map.json`.
 3. `npm run bake`, `npm run look`, open every picture, and fix what is wrong. Repeat. Code that runs is the start, not the end.
 4. Give each claim a `look`, so a reviewer is taken to the right spot. `mark` is where its pin goes.
 5. `npm run thumbs -- <id>` and `npm run check`.
 
-A place marked `quiet` is a bench: it is shown alone, off to the side of its parent. Use it for things laid side by side.
+A place marked `quiet` is a bench: it is shown alone, off to the side of its parent. Use it for things laid side by side. Zooming out of a bench leads back to its parent.
 
 ## Rules
 
@@ -70,6 +71,7 @@ A place marked `quiet` is a bench: it is shown alone, off to the side of its par
 - **The story decides, time decorates.** What happens depends on the story value alone, so dragging back undoes it.
 - **Never write review records.** Only people with the right background check facts.
 - **Copy nothing** from textbooks, lectures or websites. OpenStax does not allow its book to be fed to AI models: link its pages, but do not load them.
+- **It is an atlas, not a course.** Say topic and idea, never lecture or lesson, and do not name the course on the site.
 - **Plain words on screen.** Short sentences, no jargon that the picture does not explain.
 - Keep three.js out of what `src/atlas/ui/` imports. It belongs to the worker, so the page itself opens at once.
 

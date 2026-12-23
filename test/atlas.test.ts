@@ -1,6 +1,7 @@
 // Guards the map: what these check is what is easy to break when adding a place or an idea.
 import { describe, expect, test } from 'vitest'
 import * as THREE from 'three'
+import { AREAS, slug } from '../src/atlas/topics'
 import map from '../curriculum/mit-7016-map.json'
 import { packPrints } from '../build/catalog-plugin'
 import { makeChecks } from '../src/atlas/content'
@@ -45,6 +46,13 @@ describe('places', () => {
       expect(s.r, p.id).toBeLessThan(up.r)
     }
   })
+  test('zooming out of a bench leads somewhere that can be seen', () => {
+    for (const p of places.filter((p) => p.quiet)) {
+      const up = spotOf(p.in!).place
+      expect(up.quiet, p.id).toBeFalsy()
+      expect(up.levels.length, p.id).toBeGreaterThan(0)
+    }
+  })
   test('every drawing is used', () => {
     const used = new Set(places.flatMap((p) => p.levels.map((l) => l.pack)))
     expect(Object.keys(prints).filter((k) => !used.has(k))).toEqual([])
@@ -77,8 +85,11 @@ describe('ideas', () => {
     expect(new Set(views.map((v) => v.id)).size).toBe(views.length)
   })
   test.each(views.map((v) => [v.id, v] as const))('%s', (_, v) => {
-    const idea = map.lectures.find((l) => l.lecture === v.lecture)?.concepts.find((c) => c.text === v.idea)
-    expect(idea, `"${v.idea}" is not an idea of lecture ${v.lecture} in the course map`).toBeTruthy()
+    const ideas = map.lectures.find((l) => slug(l.topic) === v.topic)?.concepts
+    expect(
+      ideas?.some((c) => c.text === v.idea),
+      `"${v.idea}" is not an idea of ${v.topic}`,
+    ).toBe(true)
     expect(placeById.get(v.place)?.levels.length).toBeGreaterThan(0)
     expect(v.claims.length).toBeGreaterThan(0)
     expect(v.claims.flatMap(validateClaim)).toEqual([])
@@ -96,11 +107,21 @@ describe('ideas', () => {
       if (look?.mark) expect(Math.hypot(...look.mark)).toBeLessThan(at.radius * 1.3)
     }
   })
-  test('lectures 2, 6 and 11 are complete', () => {
-    for (const n of [2, 6, 11])
-      for (const c of map.lectures.find((l) => l.lecture === n)!.concepts)
+  test('every topic but the welcome is in one area, once', () => {
+    const names = AREAS.flatMap(([, topics]) => topics)
+    expect([...names].sort()).toEqual(
+      map.lectures
+        .slice(1)
+        .map((l) => l.topic)
+        .sort(),
+    )
+    expect(new Set(names.map(slug)).size).toBe(names.length)
+  })
+  test('a topic that is on the map is complete', () => {
+    for (const id of new Set(views.map((v) => v.topic)))
+      for (const c of map.lectures.find((l) => slug(l.topic) === id)!.concepts)
         expect(
-          views.some((v) => v.lecture === n && v.idea === c.text),
+          views.some((v) => v.topic === id && v.idea === c.text),
           c.text,
         ).toBe(true)
   })

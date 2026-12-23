@@ -88,7 +88,8 @@ export interface ViewClaim extends Claim {
 }
 export interface View {
   id: string
-  lecture: number
+  /** the topic it belongs to, as in the address: /topic/nucleic-acids */
+  topic: string
   /** the idea in curriculum/mit-7016-map.json this view teaches, word for word */
   idea: string
   kind: Kind

@@ -62,7 +62,7 @@ export function Sources({
         </button>
         <p>
           {status.badge === 'draft'
-            ? 'No expert has checked this lesson yet. Every claim still links to where it comes from.'
+            ? 'No expert has checked this zoom yet. Every claim still links to where it comes from.'
             : `Experts have checked ${status.checked} of ${status.total} facts and pictures.`}
         </p>
       </header>

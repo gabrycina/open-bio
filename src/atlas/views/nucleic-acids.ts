@@ -1,9 +1,9 @@
 import type { View } from '../types'
 
-export const lecture06: View[] = [
+export const nucleicAcids: View[] = [
   {
     id: 'one-link-of-dna',
-    lecture: 6,
+    topic: 'nucleic-acids',
     idea: 'A nucleotide is a sugar, a phosphate and a base',
     kind: 'place',
     title: 'One link of the chain',
@@ -27,7 +27,7 @@ export const lecture06: View[] = [
   },
   {
     id: 'two-strands-two-directions',
-    lecture: 6,
+    topic: 'nucleic-acids',
     idea: "Strands run antiparallel, 5' to 3'",
     kind: 'place',
     title: 'Two strands, two directions',
@@ -67,7 +67,7 @@ export const lecture06: View[] = [
   },
   {
     id: 'a-with-t-g-with-c',
-    lecture: 6,
+    topic: 'nucleic-acids',
     idea: "A pairs with T and G pairs with C, which explains Chargaff's ratios",
     kind: 'comparison',
     title: 'A with T, G with C',
@@ -115,7 +115,7 @@ export const lecture06: View[] = [
   },
   {
     id: 'how-x-rays-showed-the-helix',
-    lecture: 6,
+    topic: 'nucleic-acids',
     idea: 'X-ray diffraction data revealed the double helix',
     kind: 'data',
     title: 'How X-rays showed the helix',
@@ -164,7 +164,7 @@ export const lecture06: View[] = [
   },
   {
     id: 'dna-next-to-rna',
-    lecture: 6,
+    topic: 'nucleic-acids',
     idea: 'RNA uses ribose and uracil and can fold on itself',
     kind: 'comparison',
     title: 'RNA differs in two small places',
@@ -201,7 +201,7 @@ export const lecture06: View[] = [
   },
   {
     id: 'rna-folds',
-    lecture: 6,
+    topic: 'nucleic-acids',
     idea: 'RNA uses ribose and uracil and can fold on itself',
     kind: 'process',
     title: 'RNA folds on itself',

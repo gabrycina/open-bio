@@ -635,37 +635,41 @@
 .map .cards a:hover b {
   color: var(--accent);
 }
-.map .lectures {
-  margin-top: 8px;
+.map .area {
+  margin-top: 18px;
 }
-.map .lectures a {
+.map .area h3 {
+  color: var(--soft);
+  font-size: 14px;
+  font-stretch: 100%;
+  font-weight: 540;
+  letter-spacing: 0;
+}
+.map .topics {
+  margin-top: 4px;
+}
+.map .topics a {
   display: flex;
   gap: 10px;
   align-items: baseline;
+  justify-content: space-between;
   margin: 0 -10px;
   padding: 7px 10px;
-  border-radius: 6px;
-  color: var(--soft);
-  font-size: 14.5px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 15px;
   text-decoration: none;
 }
-.map .lectures a:hover {
+.map .topics a:hover {
   background: var(--wash);
-  color: var(--ink);
 }
-.map .lectures span {
-  min-width: 20px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.map .topics .drawn a {
+  font-weight: 600;
 }
-.map .lectures .drawn a {
-  color: var(--ink);
-  font-weight: 560;
-}
-.map .lectures small {
-  margin-left: auto;
-  color: var(--green);
-  font-weight: 560;
+.map .topics small {
+  flex: none;
+  color: var(--soft);
+  font-weight: 460;
 }
 .map .ideas li {
   padding: 9px 0;
@@ -1279,6 +1283,62 @@
   }
 }
 
+/* ---- a word of support, asked once ---- */
+.map .star {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 6;
+  width: 320px;
+  padding: 18px 20px 16px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--edge);
+  animation: star 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes star {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.map .star b {
+  font-size: 17px;
+  font-weight: 640;
+}
+.map .star p {
+  margin: 4px 0 14px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.map .star .later {
+  margin-left: 4px;
+  vertical-align: top;
+  padding: 0 12px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  font-size: 15px;
+  font-weight: 540;
+}
+.map .star .later:hover,
+.map .star .shut:hover {
+  background: var(--wash);
+}
+.map .star .shut {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
 /* ---- phones: the panel becomes a sheet ---- */
 .map.small .panel {
   inset: auto 0 0;
@@ -1299,6 +1359,13 @@
   margin: 0 auto;
   border-radius: 2px;
   background: #d4d4d4;
+}
+.map.small .star {
+  top: auto;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 12px;
+  width: auto;
 }
 .map.small .panel::before,
 .map.small .hero {

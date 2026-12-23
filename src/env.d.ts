@@ -11,12 +11,12 @@ declare module 'virtual:packs' {
   const prints: Record<string, string>
   export default prints
 }
-declare module 'virtual:course' {
-  const lectures: {
-    number: number
-    topic: string
-    url: string
-    ideas: { text: string; kind: import('./atlas/types').Kind; at: string }[]
+declare module 'virtual:topics' {
+  const topics: {
+    id: string
+    name: string
+    area: string
+    ideas: { text: string; kind: import('./atlas/types').Kind }[]
   }[]
-  export default lectures
+  export default topics
 }

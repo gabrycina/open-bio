@@ -64,6 +64,8 @@ export class Atlas {
   private goal: Goal = { place: 'cell' }
   /** the place the view is about; its parts follow the story */
   private stage = 'cell'
+  /** the bench somebody zoomed out of: play brings it back */
+  private left: Goal | null = null
   private pins: Pin[] = []
   private pointer: [number, number] | null = null
   private loading = 0
@@ -151,6 +153,7 @@ export class Atlas {
     const changed = this.stage !== goal.place || this.goal.view !== goal.view
     this.goal = goal
     this.stage = goal.place
+    this.left = null
     const view = goal.view ? viewById.get(goal.view) : undefined
     if (goal.story !== undefined) {
       this.playing = this.rewinding = false
@@ -164,7 +167,24 @@ export class Atlas {
       this.story = this.sites.get(goal.place)!.place.rest ?? 0
     }
   }
+  /** A quiet place is shown alone, but only from close by. From further away it is just a
+   *  speck, so the world around it comes back. */
+  private get alone() {
+    const s = this.sites.get(this.stage)!
+    return s.place.quiet && (s.r * this.fit) / this.cam.h > 0.2 ? this.stage : null
+  }
+  /** Zooming out of a bench dissolves into the middle of the place it belongs to. */
+  private leave() {
+    const goal = this.goal,
+      place = this.sites.get(this.stage)!.place.in!,
+      { c } = cameraFor(place)
+    this.enter({ place })
+    this.left = goal
+    this.cam.c.copy(c)
+    this.aim?.c.copy(c)
+  }
   play() {
+    if (this.left) return this.fly(this.left)
     this.rewinding = this.story > 0.995
     this.playing = !this.rewinding
   }
@@ -347,6 +367,7 @@ export class Atlas {
       )
         this.aim = null
     }
+    if (!this.flight && !this.alone && this.sites.get(this.stage)!.place.quiet) this.leave()
     if (this.rewinding) {
       this.story -= dt / 0.7
       if (this.story <= 0) {
@@ -366,7 +387,7 @@ export class Atlas {
       D = h / (2 * TAN),
       back = q.clone().invert(),
       H = this.size.height,
-      alone = this.sites.get(this.stage)!.place.quiet ? this.stage : null,
+      alone = this.alone,
       rate = dt / FADE
     let wanted = 0,
       have = 0
