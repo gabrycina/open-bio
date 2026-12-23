@@ -1986,6 +1986,256 @@ function synapse() {
   return { 'synapse-0': pack, points: { centreAt, low, seats, gates, waiting } }
 }
 
+/** 3J7R, cut open along its tunnel: a ribosome on the channel Sec61. Both are measured, and so is
+ * the way through the tunnel. The new chain, the membrane and the way there are drawn. */
+function factory() {
+  const raw = readEntry('3J7R').atoms,
+    SEC = '123',
+    sec0 = raw.filter((a) => SEC.includes(a.chain)),
+    ribo0 = raw.filter((a) => !SEC.includes(a.chain)),
+    // from where amino acids are joined to the channel, by the widest way
+    tunnel = [
+      [300, 278, 272],
+      [308, 276, 278],
+      [315, 274, 285],
+      [319, 268, 297],
+      [329, 264, 301],
+      [340, 264, 302],
+      [351, 264, 304],
+      [359, 264, 310],
+      [370, 266, 312],
+      [378, 270, 318],
+      [385, 274, 325],
+      [391, 276, 334],
+      [399, 278, 339],
+    ].map(([x, y, z]) => V(x, y, z)),
+    c = centre(sec0),
+    out = centre(ribo0).sub(c),
+    // the helices of the channel stand upright in the membrane
+    up = V()
+  for (const a of sec0) {
+    const b = sec0.find((b) => b.chain === a.chain && b.i === a.i + 15)
+    if (!b) continue
+    const d = b.p.clone().sub(a.p),
+      long = d.length()
+    if (long > 20 && long < 26 && Math.abs(d.dot(out)) > 0.6 * long * out.length())
+      up.addScaledVector(d, Math.sign(d.dot(out)))
+  }
+  up.normalize()
+  const lean = tunnel[0].clone().sub(tunnel.at(-1)!),
+    m = frame(sec0, { c, up, front: lean.clone().cross(up) }),
+    sec = moved(sec0, m),
+    ribo = moved(ribo0, m),
+    way = tunnel.map((p) => p.clone().applyMatrix4(m)),
+    zAt = (y: number) => {
+      const k = way.findIndex((p) => p.y < y)
+      return k < 0 ? way.at(-1)!.z : way[Math.max(0, k)].z
+    },
+    clear = (p: Vector3, r: number) =>
+      !way.some((w) => Math.hypot(w.x - p.x, w.y - p.y) < r && p.z > w.z - r),
+    // one protein of the large part shares its letter with the small part, but not its place
+    minor = new Set(ribo.filter((a, i) => a.chain === 'S' && !(ribo0[i].p.x > 285 && ribo0[i].p.y < 243))),
+    cut = ribo.filter((a) => a.p.z < zAt(a.p.y) + 1 && clear(a.p, 10)),
+    body = new Bench()
+      .skin(
+        'ribosome',
+        cut,
+        (a) =>
+          minor.has(a) ? (a.name === 'P' ? HUE.amber : HUE.brick) : a.name === 'P' ? HUE.blue : HUE.navy,
+        { h: 4.6, r: 5.8, shade: 1.2, reach: 10 },
+      )
+      .shape(),
+    gate = sec.filter((a) => a.p.z < 2 && clear(a.p, 7)),
+    T = moments(72),
+    // the ribosome comes from above and lands on the channel
+    lift = (t: number) => 46 * (1 - ease(0.02, 0.18, t)),
+    door = way.at(-1)!,
+    below = V(door.x, -34, door.z + 3),
+    knot = V(36, -84, 10),
+    line = new THREE.CatmullRomCurve3(
+      [...way, V(door.x, -14, door.z + 2), below, V(24, -56, 10), knot],
+      false,
+      'centripetal',
+    ),
+    LONG = line.getLength(),
+    SIGNAL = 14,
+    N = 104,
+    STEP = 3.9,
+    // how much of the chain has been made; it starts with the signal just outside the tunnel
+    made = (t: number) => 118 + (LONG + N * STEP + 30 - 118) * Math.max(0, (t - 0.2) / 0.68),
+    side = V(-31, 0, 8),
+    ball = Array.from({ length: N }, (_, i) => {
+      const q = 18.5 * Math.cbrt(0.04 + (0.96 * ((i * 37) % N)) / N),
+        a = i * 0.72,
+        b = i * 0.31
+      return knot
+        .clone()
+        .add(V(Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)).multiplyScalar(q))
+    }),
+    DOOR = LONG - 112,
+    beads = T.map((t) =>
+      ball.map((home, i) => {
+        const s = made(t) - i * STEP,
+          up = V(0, lift(t), 0)
+        if (s <= 0) return { p: way[0].clone().add(up), s: 1e-3 }
+        const on = line.getPointAt(Math.min(1, s / LONG)),
+          y = on.y > -10 ? lift(t) : 0,
+          p = on.add(V(0, y, 0)),
+          size = 3.4 * ease(0, 6, s)
+        if (i < SIGNAL) {
+          // the signal steps out of the channel sideways and stays in the membrane
+          const a = (i * 100 * Math.PI) / 180,
+            seat = side.clone().add(V(Math.cos(a) * 3.4, 17 - i * 2.7, Math.sin(a) * 3.4))
+          return { p: p.lerp(seat, ease(DOOR - 6, DOOR + 62, s)), s: size }
+        }
+        return { p: p.lerp(home, ease(LONG - 22, LONG + 14, s)), s: size }
+      }),
+    ),
+    pack = new Bench()
+      .skin('channel', gate, HUE.sea, { h: 2.6, r: 4.6, shade: 1.2 })
+      .done()
+      .swarm(
+        'ribosome',
+        body,
+        T.map((t) => [{ p: V(0, lift(t), 0) }]),
+        HUE.white,
+        { times: T, spec: 0.16 },
+      )
+      .balls(
+        'new protein',
+        beads,
+        ball.map((_, i) => (i < SIGNAL ? HUE.honey : HUE.berry)),
+        { times: T, spec: 0.25 },
+      )
+  return {
+    'factory-0': bilayer(pack, {
+      near: 15,
+      x: [-190, 190],
+      z: [-22, 2],
+      room: [
+        ...sec,
+        ...line.getPoints(30).map((p) => ({ p })),
+        ...[-18, -6, 6, 18].map((x) => ({ p: V(x, -15, 0) })),
+      ],
+    }),
+    points: { sec: reach(sec), ribo: reach(ribo), way, LONG, up },
+  }
+}
+
+/** 2MSC: K-Ras lying on a membrane, three copies of it. The body and how it lies are measured.
+ * The tags, the membrane and the ways are drawn; the ubiquitin is 1UBQ. */
+function tags() {
+  const raw = readEntry('2MSC').atoms,
+    ras = of(raw, 'B').filter((a) => !a.het),
+    disc = of(raw, 'AC').filter((a) => a.name === 'CA'),
+    // the disc is flat: its thin direction is the way through the membrane
+    e = frame(disc).elements,
+    flat = V(e[2], e[6], e[10]),
+    up = flat.multiplyScalar(Math.sign(flat.dot(centre(disc).sub(centre(ras))))),
+    m = frame(ras, {
+      up,
+      front: facing(
+        ras,
+        of(ras, 'B').filter((a) => a.i === 170 || a.i === 181),
+        up,
+      ),
+    }),
+    one = moved(ras, m),
+    mid = centre(moved(disc, m)).y,
+    end = at(one, 'B', 185),
+    body = new Bench()
+      .skin(
+        'K-Ras',
+        one.filter((a) => a.i < 172),
+        HUE.sea,
+        { h: 1.5, r: 2 },
+      )
+      .shape(),
+    tail = one.filter((a) => a.name === 'CA' && a.i > 168).map((a) => a.p),
+    X = [-82, 0, 82],
+    LOW = -78,
+    T = moments(60),
+    // each copy: when it goes up, and when it lets go again
+    go = [
+      [0.2, 2],
+      [0.24, 0.54],
+      [0.28, 0.78],
+    ],
+    high = (k: number, t: number) =>
+      ease(go[k][0], go[k][0] + 0.18, t) * (1 - ease(go[k][1], go[k][1] + 0.18, t)),
+    place = (k: number, t: number) => {
+      const h = high(k, t),
+        left = ease(go[k][1], go[k][1] + 0.18, t),
+        q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, (1 - h) * [0.5, -0.4, 0.45][k]))
+      return { p: V(X[k] + left * [0, -6, 6][k], (1 - h) * LOW, (1 - h) * 6), q }
+    },
+    on = (k: number, t: number, p: Vector3) => {
+      const w = place(k, t)
+      return p.clone().applyQuaternion(w.q).add(w.p)
+    },
+    // the lipid: fifteen carbons in a zigzag, straight into the membrane
+    lipid = Array.from({ length: 13 }, (_, i) => end.clone().add(V(i % 2 ? 1.1 : -1.1, 2 + i * 1.55, 0))),
+    seatP = at(one, 'B', 181)
+      .clone()
+      .add(V(0, -2, 5)),
+    ub = solid(chain(readEntry('1UBQ').atoms), HUE.honey, { h: 1.7, r: 2.1 }),
+    seatU = at(one, 'B', 170)
+      .clone()
+      .add(V(27, 4, 8)),
+    arrive = (seat: Vector3, k: number, from: Vector3, a: number) => (t: number) =>
+      on(k, t, seat).add(from.clone().multiplyScalar(1 - ease(a, a + 0.12, t))),
+    P = arrive(seatP, 1, V(60, -120, 10), 0.41),
+    U = arrive(seatU, 2, V(130, -70, 10), 0.63),
+    each = <A>(f: (k: number, t: number) => A) => T.map((t) => X.map((_, k) => f(k, t))),
+    lip = (i: number, k: number, t: number) =>
+      on(k, t, lipid[i]).add(
+        V(-30 + 8 * k, -34, 0).multiplyScalar(1 - ease(0.03 + k * 0.02, 0.15 + k * 0.02, t)),
+      ),
+    pack = new Pack()
+      .swarm('K-Ras', body, each(place), HUE.white, { times: T, spec: 0.18 })
+      .balls(
+        'tail',
+        T.map((t) => X.flatMap((_, k) => tail.map((p) => ({ p: on(k, t, p), s: 2.6 })))),
+        HUE.sea,
+        { times: T, spec: 0.2 },
+      )
+      .balls(
+        'lipid tag',
+        T.map((t) => X.flatMap((_, k) => lipid.map((_, i) => ({ p: lip(i, k, t), s: 1.7 })))),
+        HUE.coral,
+        { times: T, spec: 0.25 },
+      )
+      .balls(
+        'phosphate',
+        T.map((t) =>
+          [V(), V(3, 0, 0), V(-1.5, 2.6, 0), V(-1.5, -2.6, 0), V(0, 0, 3)].map((d, i) => ({
+            p: P(t).add(d),
+            s: i ? 2.5 : 3,
+          })),
+        ),
+        HUE.brick,
+        { times: T, spec: 0.3 },
+      )
+      .swarm(
+        'ubiquitin',
+        ub.g,
+        T.map((t) => [{ p: U(t) }]),
+        HUE.white,
+        { times: T, spec: 0.18 },
+      ),
+    y = Math.min(mid, end.y + 20)
+  return {
+    'tags-0': bilayer(pack, {
+      x: [-150, 150],
+      z: [-22, 2],
+      y,
+      near: 6,
+      room: X.flatMap((x) => [...lipid, ...one.map((a) => a.p)].map((p) => ({ p: p.clone().add(V(x)) }))),
+    }),
+    points: { one: reach(one), mid, y, end, seatP, seatU, k170: at(one, 'B', 170), s181: at(one, 'B', 181) },
+  }
+}
+
 export const signalsAndNerves = {
   address,
   prion,
@@ -2003,4 +2253,6 @@ export const signalsAndNerves = {
   impulse,
   myelin,
   synapse,
+  factory,
+  tags,
 }

@@ -219,6 +219,30 @@ const ROWS: Row[] = [
       { type: 'bionumbers', id: '108451', locator: 'Size of the synaptic cleft: 20 to 40 nm' },
     ],
   },
+  {
+    id: 'ribosome-on-the-er',
+    pack: 'factory',
+    name: 'Ribosome on the endoplasmic reticulum',
+    also: ['ER', 'Sec61', 'translocon', 'secreted protein', 'signal sequence', 'rough ER'],
+    in: 'cell',
+    radius: 300,
+    shot: { height: 440, wide: 1.25, at: [0, 66, 0] },
+    rest: 0.6,
+    about: 'A ribosome, cut open, that pushes a new protein through a membrane while making it.',
+    sources: [pdb('3J7R', 'Coordinates of a ribosome on its channel, with a chain being made')],
+  },
+  {
+    id: 'three-tags',
+    pack: 'tags',
+    name: 'K-Ras with three tags',
+    also: ['farnesyl', 'lipid anchor', 'phosphorylation', 'ubiquitin', 'membrane anchor', 'KRAS'],
+    in: 'membrane',
+    radius: 160,
+    shot: { height: 210, wide: 1.5, at: [0, -26, 0] },
+    rest: 1,
+    about: 'Three copies of one protein. Small tags decide whether it sits on the membrane.',
+    sources: [pdb('2MSC', 'Coordinates of K-Ras tethered to a small disc of membrane'), pdb('1UBQ')],
+  },
 ]
 /** Benches of one parent stand in a column beside it, on the other side from the older ones. */
 export const signalsAndNerves = (parents: Place[]): Place[] => {

@@ -14,6 +14,7 @@ import { fluorescentProteins } from './fluorescent-proteins.ts'
 import { hivAndItsDrugs } from './hiv-and-its-drugs.ts'
 import { innateAndAdaptiveImmunity } from './innate-and-adaptive-immunity.ts'
 import { invasionAndNewTherapies } from './invasion-and-new-therapies.ts'
+import { makingAndMoving } from './making-and-moving.ts'
 import { nerves } from './nerves.ts'
 import { neurons } from './neurons.ts'
 import { nucleicAcids } from './nucleic-acids.ts'
@@ -46,6 +47,7 @@ export const views: View[] = [
   ...hivAndItsDrugs,
   ...innateAndAdaptiveImmunity,
   ...invasionAndNewTherapies,
+  ...makingAndMoving,
   ...nerves,
   ...neurons,
   ...nucleicAcids,
