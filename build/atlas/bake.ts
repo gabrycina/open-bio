@@ -3,10 +3,22 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { HUE } from '../../src/atlas/palette'
 import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
+import * as cellsThatAct from './places/cells-that-act'
+import * as cellsThatDivide from './places/cells-that-divide'
+import * as lastCells from './places/last-cells'
+import * as finalThree from './places/final-three'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
+import * as dnaMachines from './places/machines-of-dna'
+import * as dnaStories from './places/machines-of-dna-stories'
+import * as laid from './places/cloning-and-overview'
+import * as cloning from './places/cloning-and-overview-stories'
+import * as numbers from './places/numbers-of-life'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
+import * as seeing from './places/seeing-and-signals'
+import * as sugars from './places/sugars-genes-immunity'
+import { signalsAndNerves } from './places/signals-and-nerves'
 import { Pack } from './pack'
 
 /** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
@@ -77,6 +89,62 @@ const drawings: Record<string, () => Drawn> = {
   ras: proteins.ras,
   'amino-acids': proteins.aminoAcids,
   'histone-charge': proteins.histoneCharge,
+  dimer: dnaMachines.dimer,
+  repair: dnaMachines.repair,
+  proofreading: dnaMachines.proofreading,
+  telomerase: dnaMachines.telomerase,
+  'cap-and-tail': dnaMachines.capAndTail,
+  synthetase: dnaMachines.synthetase,
+  integrase: dnaMachines.integrase,
+  fork: dnaStories.fork,
+  pcr: dnaStories.pcr,
+  splicing: dnaStories.splicing,
+  'two-messages': dnaStories.twoMessages,
+  reading: dnaStories.reading,
+  mutations: dnaStories.mutations,
+  'peptide-bond': sugars.peptide,
+  'sugar-ring': sugars.ring,
+  'glucose-chains': sugars.polymers,
+  'blood-groups': sugars.blood,
+  hydroxylase: sugars.hydroxylase,
+  'dna-dyes': sugars.dyes,
+  helpers: sugars.helpers,
+  pax6: sugars.eyes,
+  matured: sugars.matured,
+  limit: seeing.limit,
+  closer: seeing.closer,
+  blinking: seeing.blinking,
+  labels: seeing.labels,
+  reach: seeing.reach,
+  shuffle: seeing.shuffle,
+  ...cellsThatDivide.drawings,
+  ...cellsThatAct.drawings,
+  mending: cloning.mending,
+  plasmid: cloning.plasmid,
+  cdna: cloning.cdna,
+  clock: cloning.clock,
+  library: laid.library,
+  generations: laid.generations,
+  'fly-embryo': laid.embryo,
+  mutants: laid.mutants,
+  cousins: laid.cousins,
+  embrace: laid.embrace,
+  ladder: laid.ladder,
+  genomes: laid.genomes,
+  stopper: numbers.stopper,
+  polyps: numbers.polyps,
+  escape: numbers.escape,
+  pox: numbers.pox,
+  pull: numbers.pull,
+  plug: numbers.plug,
+  guards: numbers.guards,
+  spores: numbers.spores,
+  family: numbers.family,
+  array: numbers.array,
+  patient: numbers.patient,
+  ...signalsAndNerves,
+  ...lastCells.drawings,
+  ...finalThree.drawings,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

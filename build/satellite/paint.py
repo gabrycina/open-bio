@@ -5,6 +5,7 @@ import math
 import sys
 import time
 
+import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
@@ -179,6 +180,26 @@ def mesh(p, get, seed=0.0, tint=None):
     me.polygons.foreach_set("loop_start", np.arange(0, f.size, 3, dtype=np.int32))
     me.update(calc_edges=True)
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.astype(np.float32).ravel())
+    if p["look"].get("side") == "back" and len(v):
+        # the near and the far side of a clear wall are two copies in one spot, and light that
+        # goes through the first misses the second: move the far one in by a hair
+        n = np.empty(len(v) * 3, np.float32)
+        me.vertex_normals.foreach_get("vector", n)
+        inward = v - n.reshape(-1, 3) * float(np.ptp(v, axis=0).max()) * 0.0015
+        me.vertices.foreach_set("co", inward.astype(np.float32).ravel())
+        me.update()
+    if p["look"].get("alpha") is None and not p["look"].get("side") and p["look"].get("skin") not in PATTERNS:
+        # the ends of tubes are open; close every small ring, never a large cut,
+        # and never a ring that already has a lid of its own lying on it
+        b = bmesh.new()
+        b.from_mesh(me)
+        rims = {}
+        for e in b.edges:
+            if e.is_boundary:
+                rims.setdefault(frozenset(tuple(round(x, 4) for x in w.co) for w in e.verts), []).append(e)
+        bmesh.ops.holes_fill(b, edges=[e[0] for e in rims.values() if len(e) == 1], sides=32)
+        b.to_mesh(me)
+        b.free()
     me.shade_smooth()
     return me
 
@@ -191,6 +212,8 @@ def put(name, data, matrix):
 
 
 def balls(p, spot, size, tint, matrix):
+    if not len(spot):
+        return
     cloud = bpy.data.pointclouds.new(p["name"])
     cloud.resize(len(spot))
     cloud.attributes["position"].data.foreach_set("vector", spot.ravel())
@@ -202,6 +225,8 @@ def balls(p, spot, size, tint, matrix):
 
 
 def sticks(p, a, b, c1, c2, matrix, sides=20):
+    if not len(a):
+        return
     if p["look"].get("dash"):
         # a row of short rods
         rows = []
@@ -225,8 +250,13 @@ def sticks(p, a, b, c1, c2, matrix, sides=20):
     n, k = len(a) * sides, np.arange(len(a) * sides)
     nxt = np.where(k % sides == sides - 1, k - sides + 1, k + 1)
     quads = np.concatenate([np.stack([k + o, nxt + o, nxt + o + n, k + o + n], 1) for o in (0, 2 * n)])
+    # flat lids with corners of their own, so their edge stays crisp
+    lids = np.arange(n).reshape(-1, sides)
+    faces = quads.tolist() + (lids + 4 * n)[:, ::-1].tolist() + (lids + 5 * n).tolist()
+    v = np.concatenate([v, v[:n], v[3 * n :]])
+    col = np.concatenate([col, col[:n], col[3 * n :]])
     me = bpy.data.meshes.new(p["name"])
-    me.from_pydata(v.tolist(), [], quads.tolist())
+    me.from_pydata(v.tolist(), [], faces)
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.ravel())
     me.shade_smooth()
     me.materials.append(material(p, False))
@@ -241,11 +271,12 @@ def light(at, size, power, color=(1, 1, 1)):
     o.rotation_euler = (-o.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def paint(job, on):
+def paint(job):
     t = time.time()
     scene = json.load(open(job["scene"]))
     get, tall = Numbers(scene["data"]), scene["tall"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    on = device()  # an empty scene also forgets which graphics card to use
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     c = sc.cycles
@@ -323,6 +354,8 @@ def paint(job, on):
     print("PAINTED", job["id"], round(time.time() - t, 1), "s", flush=True)
 
 
-on = device()
 for job in json.load(open(jobs)):
-    paint(job, on)
+    try:
+        paint(job)
+    except Exception as e:  # one bad scene must not cost the others
+        print("FAILED", job["id"], repr(e), flush=True)

@@ -15,7 +15,7 @@ import satellite from '../src/atlas/satellite/index.json'
 import { viewById, views } from '../src/atlas/views'
 import { codons } from '../src/atlas/ui/boards'
 import { spread } from '../src/atlas/ui/charts'
-import { find } from '../src/atlas/ui/library'
+import { find, topics } from '../src/atlas/ui/library'
 import {
   statusOf,
   validateClaim,
@@ -143,14 +143,9 @@ describe('ideas', () => {
       if (look?.mark) expect(Math.hypot(...look.mark)).toBeLessThan(at.radius * 1.3)
     }
   })
-  test('every topic but the welcome is in one area, once', () => {
+  test('every topic is in one area, once', () => {
     const names = AREAS.flatMap(([, topics]) => topics)
-    expect([...names].sort()).toEqual(
-      map.lectures
-        .slice(1)
-        .map((l) => l.topic)
-        .sort(),
-    )
+    expect([...names].sort()).toEqual(map.lectures.map((l) => l.topic).sort())
     expect(new Set(names.map(slug)).size).toBe(names.length)
   })
   test('every idea on the map is one of its topic', () => {
@@ -255,7 +250,9 @@ describe('search', () => {
     ['walks', 'a-motor-that-walks'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
-    expect(find('meiosis')[0]?.type).toBe('idea')
+    // whichever is open today: ideas are drawn all the time
+    const open = topics.flatMap((t) => t.ideas).find((i) => !i.views.length)
+    if (open) expect(find(open.text)[0]).toMatchObject({ type: 'idea', idea: { text: open.text } })
     expect(find('zzz')).toEqual([])
   })
 })

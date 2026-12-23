@@ -168,6 +168,14 @@ export class Bench {
     this.ribbons('sheet', e, atoms, color, { fine: 7 })
     return this.shaded()[0].g
   }
+  /** The first shape on its own, shaded, for drawings in which it travels. */
+  shape() {
+    return this.shaded()[0].g
+  }
+  /** All shapes so far as one, shaded. */
+  all() {
+    return mergeGeometries(this.shaded().map((m) => m.g))!
+  }
   /** One smooth surface. Give an alpha to see through it. */
   skin(
     name: string,

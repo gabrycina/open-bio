@@ -35,6 +35,8 @@ export interface Place {
   quiet?: boolean
   /** its size in its own units, when that is not twice the radius: what moves needs more room */
   across?: number
+  /** true: its parts are drawn at different scales, so no scale bar and no size are shown */
+  mixed?: boolean
   /** where the name is printed, in the place's units, if not at the centre; false: no name */
   label?: Vec3 | false
   /** the color its name is tinted with: that of the thing itself, or white on something dark */
@@ -156,7 +158,10 @@ export interface Ladder extends Drawn {
   scale: [top: number, bottom: number]
   /** true: equal steps are equal factors */
   log?: boolean
-  rows: { at: number; show: string; name?: string }[]
+  /** names of the lanes of a gel that has several, each with its color */
+  lanes?: Key[]
+  /** `lane` counts from 0 */
+  rows: { at: number; show: string; name?: string; lane?: number }[]
 }
 /** One dot for each thing counted. */
 export interface Dots extends Drawn {
@@ -208,7 +213,7 @@ export interface Look {
   drift?: number
   /** dash length along a stick, in units of the place */
   dash?: number
-  /** how far apart in time the first and last instance move, 0 to 1 */
+  /** how far apart in time the first and last instance move, 0 to 1; -1: an even pace from step to step */
   spread?: number
 }
 export type ArrayName = 'Int16' | 'Int8' | 'Uint8' | 'Uint16' | 'Uint32'

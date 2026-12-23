@@ -29,7 +29,8 @@ export type Dress = Record<string, THREE.IUniform>
 
 const MOVE = /* glsl */ `
 uniform float uMix,uSpread;
-float ease(float d){ float t=clamp(uMix*(1.+uSpread)-d*uSpread,0.,1.); return t*t*(3.-2.*t); }
+// a negative spread keeps an even pace, for films cut into many short steps
+float ease(float d){ if(uSpread<0.) return uMix; float t=clamp(uMix*(1.+uSpread)-d*uSpread,0.,1.); return t*t*(3.-2.*t); }
 `
 const COMMON = /* glsl */ `
 uniform float uTime,uBig,uDrift; uniform vec4 uBox; uniform vec2 uNear;
