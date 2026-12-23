@@ -5,8 +5,8 @@ Lessons go live as community drafts. Then people who know the field check them, 
 ## Check a lesson
 
 1. Open a lesson and press **Sources**, then **Check it yourself**. Or go straight to one of these:
-   - [From a lung tumor to the drug that stops it](https://open-bio.vercel.app/review/lung-to-kras-g12c)
-   - [How a T cell recognizes a threat](https://open-bio.vercel.app/review/lymph-node-tcr)
+   - [From a lung tumor to the drug that stops it](https://openbiology.vercel.app/review/lung-to-kras-g12c)
+   - [How a T cell recognizes a threat](https://openbiology.vercel.app/review/lymph-node-tcr)
 2. For each item you can judge, pick **Correct**, **Wrong** or **Not my field**. One item is already useful.
 3. Say who you are and send it, through GitHub or as copied text.
 

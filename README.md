@@ -6,7 +6,7 @@
 
 An open introduction to biology in 3D. Every lesson is one unbroken zoom: you start at something you can see, and fall until you reach the molecule that explains it.
 
-[**Open the site**](https://open-bio.vercel.app) &nbsp;&nbsp; [Build a lesson](CONTRIBUTING.md) &nbsp;&nbsp; [Check the biology](BIO_REVIEW.md)
+[**Open the site**](https://openbiology.vercel.app) &nbsp;&nbsp; [Build a lesson](CONTRIBUTING.md) &nbsp;&nbsp; [Check the biology](BIO_REVIEW.md)
 
 [![Star Open Bio on GitHub](https://img.shields.io/github/stars/gabrycina/open-bio?style=social)](https://github.com/gabrycina/open-bio)
 [![CI](https://github.com/gabrycina/open-bio/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrycina/open-bio/actions/workflows/ci.yml)
@@ -14,11 +14,11 @@ An open introduction to biology in 3D. Every lesson is one unbroken zoom: you st
 
 </div>
 
-[![Zoom from a human lung to a cancer drug in its protein](docs/lung-to-kras-g12c.webp)](https://open-bio.vercel.app/scene/lung-to-kras-g12c)
+[![Zoom from a human lung to a cancer drug in its protein](docs/lung-to-kras-g12c.webp)](https://openbiology.vercel.app/scene/lung-to-kras-g12c)
 
 *From a lung tumor to the drug that stops it: 10 cm to 5 Å. The protein is the real structure, [6OIM](https://www.rcsb.org/structure/6OIM).*
 
-[![Zoom from a lymph node to a T cell receptor](docs/lymph-node-tcr.webp)](https://open-bio.vercel.app/scene/lymph-node-tcr)
+[![Zoom from a lymph node to a T cell receptor](docs/lymph-node-tcr.webp)](https://openbiology.vercel.app/scene/lymph-node-tcr)
 
 *How a T cell recognizes a threat: 1 cm to 10 nm, ending on [7PHR](https://www.rcsb.org/structure/7PHR).*
 

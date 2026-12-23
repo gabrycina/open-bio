@@ -41,5 +41,5 @@
   "engines": {
     "node": ">=24"
   },
-  "homepage": "https://github.com/gabrycina/open-bio"
+  "homepage": "https://openbiology.vercel.app"
 }
