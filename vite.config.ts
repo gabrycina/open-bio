@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import { catalog, headStart } from './build/catalog-plugin.ts'
+import { catalog } from './build/catalog-plugin.ts'
+import { headStart } from './build/head-start.ts'
 
 export default defineConfig({
   plugins: [react(), catalog(), headStart()],
