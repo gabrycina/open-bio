@@ -3,6 +3,8 @@ import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { HUE } from '../../src/atlas/palette'
 import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
+import * as cellsThatAct from './places/cells-that-act'
+import * as cellsThatDivide from './places/cells-that-divide'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as nucleic from './places/nucleic'
@@ -77,6 +79,8 @@ const drawings: Record<string, () => Drawn> = {
   ras: proteins.ras,
   'amino-acids': proteins.aminoAcids,
   'histone-charge': proteins.histoneCharge,
+  ...cellsThatDivide.drawings,
+  ...cellsThatAct.drawings,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
