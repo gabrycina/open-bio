@@ -15,6 +15,8 @@ export interface MapState {
   message?: string
   here: string
   playing: boolean
+  /** the camera is not where it started from */
+  touched: boolean
   over?: string
 }
 
@@ -24,7 +26,12 @@ export function useMap(
   cover: { left: number; bottom: number },
   onPick: (place: string) => void,
 ) {
-  const [state, setState] = useState<MapState>({ phase: 'loading', here: first.place, playing: false }),
+  const [state, setState] = useState<MapState>({
+      phase: 'loading',
+      here: first.place,
+      playing: false,
+      touched: false,
+    }),
     worker = useRef<Worker | null>(null),
     listeners = useRef(new Set<(f: Frame) => void>()),
     last = useRef<Frame | null>(null),
@@ -101,9 +108,12 @@ export function useMap(
         last.current = data
         listeners.current.forEach((f) => f(data))
         setState((s) =>
-          s.here === data.here && s.playing === data.playing && s.over === data.over
+          s.here === data.here &&
+          s.playing === data.playing &&
+          s.touched === data.touched &&
+          s.over === data.over
             ? s
-            : { ...s, here: data.here, playing: data.playing, over: data.over },
+            : { ...s, here: data.here, playing: data.playing, touched: data.touched, over: data.over },
         )
       }
     }
@@ -163,6 +173,12 @@ function useHands(box: RefObject<HTMLDivElement | null>, map: MapControls) {
       then = 0,
       glide = 0
     const TURN = 5.2
+    // a flight ends any spin that is still running down
+    const still = map.onFrame(({ flying }) => {
+      if (!flying || !glide) return
+      cancelAnimationFrame(glide)
+      glide = 0
+    })
     const coast = () => {
       speed = [speed[0] * 0.93, speed[1] * 0.93]
       if (Math.hypot(...speed) < 0.0004) return void (glide = 0)
@@ -246,6 +262,7 @@ function useHands(box: RefObject<HTMLDivElement | null>, map: MapControls) {
     el.addEventListener('dblclick', double)
     el.addEventListener('contextmenu', menu)
     return () => {
+      still()
       cancelAnimationFrame(glide)
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointermove', move)

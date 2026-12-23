@@ -68,7 +68,8 @@ function act(atlas: Atlas, c: Command) {
   else if (c.type === 'fly') c.quick ? atlas.jump(c) : atlas.fly(c)
   else if (c.type === 'orbit') atlas.orbit(c.x, c.y)
   else if (c.type === 'pan') atlas.pan(c.x, c.y)
-  else if (c.type === 'zoom') atlas.zoom(c.amount, c.x, c.y)
+  else if (c.type === 'zoom') atlas.zoom(c.amount, c.x, c.y, c.into)
+  else if (c.type === 'back') atlas.back()
   else if (c.type === 'click') {
     const place = atlas.at(c.x, c.y)
     if (place) send({ type: 'picked', place })

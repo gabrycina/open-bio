@@ -5,7 +5,7 @@ import type { Place, View } from '../types'
 import { viewById, views } from '../views'
 import { topicById, type Topic } from './library'
 
-/** What the address names. The camera stays where it is for a topic. */
+/** What the address names. */
 export type Subject =
   | { type: 'home' }
   | { type: 'view'; view: View }
@@ -32,9 +32,11 @@ export const goalOf = (s: Subject): Goal | undefined =>
     ? { place: s.view.place, view: s.view.id, shot: s.view.shot }
     : s.type === 'place'
       ? { place: s.place.id }
-      : s.type === 'home'
-        ? { place: 'cell' }
-        : undefined
+      : s.type === 'topic' && s.topic.views[0]
+        ? { place: s.topic.views[0].place, shot: s.topic.views[0].shot }
+        : s.type === 'home'
+          ? { place: 'cell' }
+          : undefined
 export const pathOf = {
   view: (v: View) => `/idea/${v.id}`,
   place: (id: string) => `/place/${id}`,

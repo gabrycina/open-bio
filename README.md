@@ -23,7 +23,8 @@ All 173 ideas of the first list are drawn, from chemical bonds to antibodies, HI
 - **Each idea in the form it needs.** Some are places to look around, some play like a short film you can drag through, some put things side by side, some are data.
 - **Real molecules.** Proteins, DNA and RNA come from the Protein Data Bank.
 - **Honest about itself.** Each idea lists its sources, what was measured, and what the picture simplifies.
-- **Map and satellite.** The map opens with clear shapes and names. Press Satellite in the corner for the same place in film quality, with real light and shadow.
+- **Sharp when it rests.** Stop moving, and a picture painted with real light and shadow fades in over the live drawing.
+- **One way around.** Topics, then ideas. Back is always at the top, what comes next is always the black button at the bottom.
 - **Checked in the open.** Press Review anywhere. Nothing on the map has been checked by an expert yet: [be the first](BIO_REVIEW.md).
 
 Two longer zooms made before the map are still here: [lung to KRAS G12C](https://openbiology.vercel.app/scene/lung-to-kras-g12c) and [lymph node to T cell receptor](https://openbiology.vercel.app/scene/lymph-node-tcr).
@@ -32,7 +33,7 @@ If you like where this is going, a star helps other people find it.
 
 ## Contributing
 
-Most of the map is still empty. Pick any idea marked "Draw it" in [the topics](https://openbiology.vercel.app/topics), check a fact you know well, or report what looks wrong. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Check a fact you know well, make a drawing better, or report what looks wrong. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Run it
 

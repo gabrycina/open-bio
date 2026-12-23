@@ -18,6 +18,8 @@ export interface Place {
   also?: string[]
   /** the place this one sits in; left out for the world itself */
   in?: string
+  /** the next stop on the way in, where that is not simply the first place inside */
+  deeper?: string
   /** centre, in the parent's units */
   at: Vec3
   /** turn against the parent, as Euler angles x, y, z in radians */

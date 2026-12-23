@@ -71,11 +71,19 @@ export const drawUrl = (topic: Topic, idea: Idea) =>
   })}`
 
 export type Found =
-  { type: 'view'; view: View } | { type: 'place'; place: Place } | { type: 'idea'; topic: Topic; idea: Idea }
+  | { type: 'view'; view: View }
+  | { type: 'place'; place: Place }
+  | { type: 'topic'; topic: Topic }
+  | { type: 'idea'; topic: Topic; idea: Idea }
+/** A result, and the words in it that match when its name does not say why it is here. */
+export type Hit = Found & { why?: string }
 interface Entry {
   found: Found
   title: string
-  rest: string
+  /** its other names */
+  called?: string[]
+  /** everything else worth searching, one phrase each */
+  rest: string[]
   weight: number
 }
 const plain = (s: string) =>
@@ -84,25 +92,36 @@ const plain = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
 const index: Entry[] = [
-  ...visible.map((place) => ({
-    found: { type: 'place' as const, place },
-    title: plain(place.name),
-    rest: plain([...(place.also ?? []), place.about, ...place.sources.map((s) => s.id)].join(' ')),
-    weight: 9,
+  ...topics.map((topic) => ({
+    found: { type: 'topic' as const, topic },
+    title: topic.name,
+    rest: topic.ideas.map((i) => i.text),
+    weight: 10,
   })),
-  ...views.map((view) => ({
-    found: { type: 'view' as const, view },
-    title: plain(view.title),
-    rest: plain(
-      [
+  ...views.map((view) => {
+    const place = placeById.get(view.place)!
+    return {
+      found: { type: 'view' as const, view },
+      title: view.title,
+      // a bench has no result of its own, so its names lead to what was drawn there
+      called: place.quiet ? place.also : undefined,
+      rest: [
         view.idea,
         view.caption,
-        topicById.get(view.topic)!.name,
-        placeById.get(view.place)!.name,
-        ...(placeById.get(view.place)!.also ?? []),
+        ...view.claims.map((c) => c.text),
+        place.name,
+        place.about,
+        ...(place.also ?? []),
         ...view.claims.flatMap((c) => c.sources.map((s) => s.id)),
-      ].join(' '),
-    ),
+      ],
+      weight: 9,
+    }
+  }),
+  ...visible.map((place) => ({
+    found: { type: 'place' as const, place },
+    title: place.name,
+    called: place.also,
+    rest: [place.about, ...place.sources.map((s) => s.id)],
     weight: 8,
   })),
   ...topics.flatMap((topic) =>
@@ -110,27 +129,51 @@ const index: Entry[] = [
       .filter((i) => !i.views.length)
       .map((idea) => ({
         found: { type: 'idea' as const, topic, idea },
-        title: plain(idea.text),
-        rest: plain(`${topic.name} ${topic.area}`),
+        title: idea.text,
+        rest: [topic.name],
         weight: 0,
       })),
   ),
 ]
+/** Everyday words, and what the map calls them. */
+const CALLED: Record<string, string> = {
+  nerve: 'neuron',
+  sugar: 'carbohydrate',
+  fat: 'lipid',
+  virus: 'viral',
+}
 /** Every word must match the start of a word somewhere. Names count most. */
-export function find(query: string, most = 24): Found[] {
-  const words = plain(query).split(/\s+/).filter(Boolean)
+export function find(query: string, most = 24): Hit[] {
+  const words = plain(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => (w.length > 3 ? w.replace(/s$/, '') : w))
   if (!words.length) return []
-  const starts = (text: string, w: string) => (' ' + text.replace(/[^a-z0-9.]+/g, ' ')).includes(' ' + w)
-  return index
-    .filter((e) => words.every((w) => starts(e.title, w) || starts(e.rest, w)))
-    .map((e) => ({
-      e,
-      score:
-        e.weight +
-        words.filter((w) => starts(e.title, w)).length * 4 +
-        (e.title.startsWith(words[0]) ? 2 : 0),
-    }))
-    .sort((a, b) => b.score - a.score)
+  const starts = (text: string, w: string) => {
+      const t = ' ' + plain(text).replace(/[^a-z0-9.]+/g, ' ')
+      return t.includes(' ' + w) || (w in CALLED && t.includes(' ' + CALLED[w]))
+    },
+    hits = index
+      .map((e) => ({ ...e, names: [e.title, ...(e.called ?? [])].join(' ') }))
+      .filter((e) => words.every((w) => starts(e.names, w) || e.rest.some((r) => starts(r, w))))
+      .map((e) => {
+        const named = words.filter((w) => starts(e.names, w)).length,
+          first = words.find((w) => !starts(e.names, w))
+        return {
+          found: e.found,
+          why: first && e.rest.flatMap((r) => r.split(/(?<=\.) /)).find((r) => starts(r, first)),
+          // a topic that only touches on the word comes after what is about it
+          score:
+            (e.found.type === 'topic' && !named ? 5 : e.weight) +
+            named * 4 +
+            (plain(e.title).startsWith(words[0]) ? 2 : 0),
+        }
+      })
+      .sort((a, b) => b.score - a.score),
+    // a bench and the idea it was drawn for are the same picture: one of them is enough
+    shown = new Set(hits.map((h) => h.found.type === 'view' && h.found.view.place))
+  return hits
+    .filter(({ found: f }) => !(f.type === 'place' && f.place.quiet && shown.has(f.place.id)))
     .slice(0, most)
-    .map(({ e }) => e.found)
+    .map(({ found, why }) => ({ ...found, why }))
 }

@@ -238,16 +238,24 @@ describe('flying', () => {
 describe('search', () => {
   const first = (q: string) => {
     const [f] = find(q)
-    return f?.type === 'view' ? f.view.id : f?.type === 'place' ? f.place.id : f?.idea.text
+    return f?.type === 'view'
+      ? f.view.id
+      : f?.type === 'place'
+        ? f.place.id
+        : f?.type === 'topic'
+          ? f.topic.id
+          : f?.idea.text
   }
   test.each([
     ['nucleus', 'nucleus'],
     ['power', 'mitochondrion'],
-    ['trna', 'transfer-rna'],
-    ['e. coli', 'sizes'],
+    ['trna', 'rna-folds'],
+    ['crispr', 'guide-finds-cas9-cuts'],
     ['1bna', 'dna'],
-    ['trans fat', 'fatty-acids'],
+    ['trans fat', 'straight-and-bent-fats'],
     ['walks', 'a-motor-that-walks'],
+    ['nerves', 'neurons-and-action-potentials'],
+    ['hemoglobin', 'enzymes-and-hemoglobin'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
     // whichever is open today: ideas are drawn all the time

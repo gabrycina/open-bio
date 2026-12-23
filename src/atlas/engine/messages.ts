@@ -16,7 +16,9 @@ export type Command =
   | { type: 'orbit'; x: number; y: number }
   | { type: 'pan'; x: number; y: number }
   /** amount is in ln units; x and y are the pointer, 0 to 1 */
-  | { type: 'zoom'; amount: number; x: number; y: number }
+  | { type: 'zoom'; amount: number; x: number; y: number; into?: string }
+  /** to where the camera started from */
+  | { type: 'back' }
   | { type: 'point'; x: number; y: number }
   | { type: 'click'; x: number; y: number }
   /** fetch a place before anyone asks for it */

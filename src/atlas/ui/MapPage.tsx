@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './map.css'
 import { formatLength, niceBar } from '../../engine/units'
 import {
+  BackIcon,
   CloseIcon,
   HomeIcon,
   Logo,
@@ -18,8 +19,8 @@ import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
 import { pathTo, placeById } from '../places'
-import { checks, fetchMinis, thumbOf } from './library'
-import { HomePanel, IdeaPanel, PlacePanel, Results, SearchField, TopicPanel } from './panels'
+import { checks, fetchMinis, inside, thumbOf } from './library'
+import { deeperThan, HomePanel, IdeaPanel, PlacePanel, Results, SearchField, TopicPanel } from './panels'
 import { Rail, useRecent } from './Rail'
 import { checksHere, goalOfCheck, pinsOf, ReviewPanel, useAnswers } from './review'
 import { beside, goalOf, pathOf, subjectOf, visitPlace } from './route'
@@ -57,7 +58,9 @@ export function MapPage({ path }: { path: string }) {
     box = useRef<HTMLDivElement>(null),
     input = useRef<HTMLInputElement>(null),
     first = useRef<Goal>(goalOf(subject) ?? { place: 'cell' }),
-    sheetHeight = sheet === 'low' ? 132 : Math.round(tall * (sheet === 'half' ? 0.46 : 0.9)),
+    // where each list was left, for the way back to it
+    scrolls = useRef(new Map<string, number>()),
+    sheetHeight = sheet === 'low' ? 86 : Math.round(tall * (sheet === 'half' ? 0.46 : 0.9)),
     cover = useMemo(
       () =>
         small
@@ -83,6 +86,9 @@ export function MapPage({ path }: { path: string }) {
     // while reviewing, the first open question decides where to look
     if (reviewing && checksHere(subject).length) return
     setActive(undefined)
+    // back at the list from one of its ideas: what is on the map belongs to it already
+    if (subject.type === 'topic' && subject.topic.views.some((v) => v.place === state.here))
+      return map.send({ type: 'pause' })
     const goal = goalOf(subject)
     if (goal) map.send({ type: 'fly', ...goal })
     if (subject.type === 'missing') document.title = 'Open Bio'
@@ -106,7 +112,7 @@ export function MapPage({ path }: { path: string }) {
       },
       [map, small],
     ),
-    again = () => map.send({ type: 'fly', ...(goalOf(subject) ?? { place: state.here }) })
+    again = () => map.send({ type: 'back' })
 
   /** one step towards the start */
   const up = () => {
@@ -185,7 +191,7 @@ export function MapPage({ path }: { path: string }) {
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
         input.current?.focus()
       } else if (typing || e.metaKey || e.ctrlKey || e.altKey) return
-      else if (e.key === '+' || e.key === '=') map.send({ type: 'zoom', amount: 0.5, x: 0.5, y: 0.5 })
+      else if (e.key === '+' || e.key === '=') closer(0.5)
       else if (e.key === '-') map.send({ type: 'zoom', amount: -0.5, x: 0.5, y: 0.5 })
       else if (e.key === 'r') review(!reviewing)
       else if (e.key === 'Escape') up()
@@ -226,6 +232,21 @@ export function MapPage({ path }: { path: string }) {
     story = subject.type === 'view' && !!subject.view.story
   const results = <Results query={query} recent={recent} onDone={done} warm={warm} />,
     check = () => review(true),
+    // an idea whose picture somebody zoomed away from
+    strayed = subject.type === 'view' && state.touched && state.here !== subject.view.place,
+    into =
+      subject.type === 'home'
+        ? 'nucleus'
+        : subject.type === 'place'
+          ? deeperThan(subject.place)?.id
+          : undefined,
+    /** The + does what the black button does, in smaller steps. What lies beside this place
+     *  and not inside it cannot be zoomed into, so there it goes in one. */
+    closer = (amount: number) => {
+      const next = subject.type === 'place' ? deeperThan(subject.place) : undefined
+      if (next && (next.quiet || !inside(state.here).includes(next))) go(pathOf.place(next.id))
+      else map.send({ type: 'zoom', amount, x: 0.5, y: 0.5, into })
+    },
     finding = small && (searching || !!query.trim())
   let body: React.ReactNode
   if (finding) body = results
@@ -321,7 +342,14 @@ export function MapPage({ path }: { path: string }) {
             {field}
           </header>
         )}
-        <div className="body" key={key}>
+        <div
+          className="body"
+          key={key}
+          ref={(el) => {
+            if (el && subject.type !== 'view') el.scrollTop = scrolls.current.get(key) ?? 0
+          }}
+          onScroll={(e) => scrolls.current.set(key, e.currentTarget.scrollTop)}
+        >
           {body}
         </div>
       </aside>
@@ -368,16 +396,23 @@ export function MapPage({ path }: { path: string }) {
         </button>
       )}
 
-      {story && state.phase === 'ready' && (
+      {strayed && (
+        <button
+          className="return"
+          style={{ bottom: cover.bottom + 18, left: `calc(50% + ${cover.left / 2}px)` }}
+          onClick={again}
+        >
+          <BackIcon />
+          Back to this idea
+        </button>
+      )}
+      {story && !strayed && state.phase === 'ready' && (
         <Story map={map} playing={state.playing} name={title ?? ''} bottom={cover.bottom} left={cover.left} />
       )}
-      <div className="tools" style={{ bottom: cover.bottom + 16 }}>
+      <div className={`tools${state.touched ? ' moved' : ''}`} style={{ bottom: cover.bottom + 16 }}>
         {!placeById.get(state.here)?.mixed && <Scale map={map} />}
         <div>
-          <button
-            onClick={() => map.send({ type: 'zoom', amount: 0.7, x: 0.5, y: 0.5 })}
-            aria-label="Zoom in"
-          >
+          <button onClick={() => closer(0.7)} aria-label="Zoom in">
             <PlusIcon />
           </button>
           <button
@@ -393,7 +428,8 @@ export function MapPage({ path }: { path: string }) {
       </div>
       <StarCard
         seen={recent.length}
-        busy={reviewing || searching || state.playing || state.phase !== 'ready'}
+        // never over a picture somebody is looking at
+        busy={!['home', 'topic'].includes(subject.type) || reviewing || searching || state.phase !== 'ready'}
       />
       <p className="sr" aria-live="polite">
         {placeById.get(state.here)?.name}

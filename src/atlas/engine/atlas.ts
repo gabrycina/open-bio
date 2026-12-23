@@ -64,7 +64,15 @@ export class Atlas {
   private cam: Camera = cameraFor('cell')
   /** where the hands are steering to; the camera follows smoothly */
   private aim: { c: Vector3; h: number } | null = null
-  private flight: { path: Flight; t: number; to: Goal } | null = null
+  private flight: {
+    path: Flight
+    t: number
+    to: Goal
+    /** seconds it may still wait for the destination to load */
+    wait: number
+    /** somebody grabbed the map meanwhile: get there sooner */
+    hurry: boolean
+  } | null = null
   private goal: Goal = { place: 'cell' }
   /** the place the view is about; its parts follow the story */
   private stage = 'cell'
@@ -140,16 +148,29 @@ export class Atlas {
     this.goal = goal
     this.enter(goal)
   }
-  fly(goal: Goal) {
-    if (this.calm) return this.jump(goal)
+  private route(goal: Goal) {
     const to = this.wide(cameraFor(goal.place, goal.shot))
     this.flight = {
       path: makeFlight({ c: this.cam.c.clone(), h: this.cam.h, q: this.cam.q.clone() }, to),
       t: 0,
       to: goal,
+      wait: 1.5,
+      hurry: false,
     }
     this.aim = null
+    this.inward = false
     this.untouched = true
+    return to
+  }
+  /** To where the camera started from. What plays goes on, what stands still stays so. */
+  back() {
+    if (this.left) this.fly(this.left)
+    else if (this.calm) this.jump({ ...this.goal, story: this.story })
+    else this.route(this.goal)
+  }
+  fly(goal: Goal) {
+    if (this.calm) return this.jump(goal)
+    const to = this.route(goal)
     // fetch the destination first, so it is there on arrival
     const s = this.sites.get(goal.place)!
     for (const t of s.tiles) if (t.level.from <= (s.r / to.h) * this.size.height * 1.2) this.load(t, true)
@@ -206,18 +227,19 @@ export class Atlas {
   setPins(pins: Pin[]) {
     this.pins = pins
   }
+  /** The hands take over, but never in the middle of a flight: that would strand them nowhere. */
   private hands() {
-    this.inward = false
     if (this.flight) {
-      if (this.stage !== this.flight.to.place) this.enter(this.flight.to)
-      this.flight = null
+      this.flight.hurry = true
+      return
     }
+    this.inward = false
     this.untouched = false
     this.aim ??= { c: this.cam.c.clone(), h: this.cam.h }
     return this.aim
   }
   orbit(x: number, y: number) {
-    this.hands()
+    if (!this.hands()) return
     const up = V(0, 1, 0).applyQuaternion(this.sites.get(this.stage)!.q),
       tilt = Math.asin(clamp(V(0, 0, 1).applyQuaternion(this.cam.q).dot(up), -1, 1)),
       dy = clamp(tilt + y, -1.45, 1.45) - tilt
@@ -228,11 +250,15 @@ export class Atlas {
   }
   pan(x: number, y: number) {
     const aim = this.hands()
+    if (!aim) return
     aim.c.add(V(-x, y, 0).applyQuaternion(this.cam.q).multiplyScalar(this.cam.h))
   }
-  zoom(amount: number, x: number, y: number) {
-    const aim = this.hands(),
-      hit = amount > 0 ? this.pick(x, y, 26) : undefined,
+  /** `into`: a place inside this one to head for, instead of what is under the pointer */
+  zoom(amount: number, x: number, y: number, into?: string) {
+    const aim = this.hands()
+    if (!aim) return
+    const asked = into === undefined ? undefined : this.sites.get(into),
+      hit = amount > 0 ? (asked?.seen ? asked : this.pick(x, y, 26)) : undefined,
       room = this.sites.get(this.around(aim.c))!,
       [px, py] = this.screen(x, y)
     let h = clamp(aim.h * Math.exp(-amount), MIN_HEIGHT, MAX_HEIGHT),
@@ -253,8 +279,18 @@ export class Atlas {
       const out = room.place.in && !next ? p.distanceTo(room.p) / (room.r * 0.7) : 0
       if (out > 1) p.sub(room.p).divideScalar(out).add(room.p)
       const near = next && next.p.distanceTo(aim.c) < next.r * 1.5
-      h = Math.max(h, Math.min(aim.h, near ? next.r * 0.12 : room.r * (next ? 0.05 : 0.12)))
+      // stay outside of solid things; a bench holds several, so there it may go closer
+      const least = room.place.quiet ? 0.22 : 0.8
+      // the button stops where the place is seen whole, a hand may go closer
+      const stop = asked && next === asked ? cameraFor(asked.place.id).h * this.fit : 0
+      h = Math.max(h, Math.min(aim.h, stop || (near ? next.r * 0.42 : room.r * (next ? 0.05 : least))))
       aim.c.lerp(p, 1 - (h / aim.h) ** (1 + 3 * pull))
+    } else if (pathTo(this.goal.place).some((q) => q.id === 'cell')) {
+      // Out ends at the whole cell, in the middle of the window.
+      const all = cameraFor('cell'),
+        most = all.h * this.fit * 1.25
+      h = Math.max(aim.h, Math.min(h, most))
+      aim.c.lerp(all.c, smooth(most * 0.25, most * 0.9, h))
     }
     aim.h = h
     this.inward = amount > 0
@@ -267,7 +303,7 @@ export class Atlas {
     const room = this.sites.get(this.around(this.cam.c, this.cam.h / this.fit))!,
       next = this.nearestInside(room, 0, 0),
       H = this.size.height
-    if (room.size > H * 2 && next?.seen && next.size > H * 0.03) return next.place.id
+    if (room.size > H * 3 && next?.seen && next.size > H * 0.012 && next.size < H * 0.3) return next.place.id
   }
   private nearestInside(room: Site, px: number, py: number) {
     let best: Site | undefined,
@@ -403,7 +439,10 @@ export class Atlas {
   private move(dt: number) {
     if (this.flight) {
       const f = this.flight
-      f.t = Math.min(1, f.t + dt / f.path.seconds)
+      // the picture on screen stays until the next one is there
+      const next = this.sites.get(f.to.place)!.tiles[0]
+      if (f.t === 0 && f.wait > 0 && (next.state === 'asked' || next.state === 'none')) f.wait -= dt
+      else f.t = Math.min(1, f.t + (dt / f.path.seconds) * (f.hurry ? 2.5 : 1))
       f.path.at(f.t, this.cam)
       if (f.t > 0.42 && this.stage !== f.to.place) this.enter(f.to)
       if (f.t === 1) {

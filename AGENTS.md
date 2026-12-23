@@ -12,11 +12,11 @@ An online map does not hold one giant picture. It holds places with exact positi
 
 Not every idea is a zoom. Of the 173 on our list, 78 are processes, 36 are data, 27 are comparisons, 26 are places to look at, and 6 are about how sizes connect. The `kind` of a view says which.
 
-## Two styles
+## One look
 
-The **map** is the default: matte shapes, clear outlines, few things, and names on top. **Satellite** adds light, texture and crowding. The switch is in the corner, as on any online map. Both draw the same packs. In the code they are called simple and detailed.
+There is one look: detailed, with matte colors, thin outlines and names on top. There is no switch. When the map comes to rest where a place or idea starts, a picture painted ahead of time in Blender, with real light and soft shadows, fades in exactly over the live drawing (`src/atlas/ui/Still.tsx`). It is gone the moment anything moves. Crowded cell scenes have no painted picture, because there the live drawing reads better (`LIVE` in `build/paint/scene.ts`). An idea without a camera position of its own (`shot`) shares the picture of its place.
 
-When the satellite style comes to rest, a picture painted ahead of time in Blender, with real light and soft shadows, fades in exactly over the live drawing (`src/atlas/ui/Still.tsx`). It is gone the moment anything moves. Where there is no painted picture, the live drawing stays. An idea without a camera position of its own (`shot`) shares the picture of its place. A part marked `fine: true` is left out of the simple style, so mark whatever is atmosphere and keep whatever carries the idea. `signs` on a place are the printed names of its parts.
+A part marked `fine: true` gets a file of its own that loads after the rest, so mark whatever is atmosphere and keep whatever carries the idea. A part marked `crowd: true` fades away as its place fills the window, so it never stands in front of what somebody came to see. `signs` on a place are the printed names of its parts.
 
 Names are printed straight on the picture, as on a paper map: no cards. `tone` tints a name like the thing it names, or makes it white on something dark. A large thing carries its name, a smaller one has it just below, and one too small to see gets a dot. If the centre of a place is busy, give `label` a calmer point.
 
@@ -25,13 +25,21 @@ Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one co
 ## What keeps it fast
 
 - **At rest it does nothing.** When nothing moves, no frames are drawn. If you add something that changes the picture, call `wake()`, or it will not show.
-- **Fewer pixels in motion, all of them at rest.** `src/atlas/engine/screen.ts` does this. The simple style is one pass; blur exists only in the detailed one.
+- **Fewer pixels in motion, all of them at rest.** `src/atlas/engine/screen.ts` does this.
 - **Nobody waits for what they do not see.** `fine` parts have a file of their own. Lists take their pictures from one shared sheet (`minis.webp`), tiles from `tiles/`, and only an open card loads the large one. All three come from `npm run thumbs`.
 - **Few triangles.** Round things are `balls`, two triangles each. A copy that is 60 pixels wide does not need 10,000. Check a new drawing with `npm run bake`, which prints its size.
 
 ## The page
 
-It is laid out like an online map, because people already know how to use one: a slim rail (topics, review, recent places), a floating search box, and a panel that opens only when something is picked. Every place and idea uses the same card in `src/atlas/ui/panels.tsx`. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
+It is laid out like an online map, because people already know how to use one: a slim rail, a search box, a panel and the map. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
+
+Finding the way follows five rules. Keep them when you add something:
+
+- **One path:** all topics, a topic, an idea. The same path leads back.
+- **Back is always at the top left of the panel**, and names where it goes.
+- **On is always the black button at the bottom**, and names what comes next: the next idea, or the next smaller place.
+- **Each control appears once.** Before adding a button, look for the one that does it already.
+- **The panel and the map agree.** Zooming by hand moves the panel along, `+` goes where the black button goes, and an idea somebody has zoomed away from offers the way back.
 
 The page itself is black on white. The map holds all the color, its backdrop is pure white, and gray is only for thin lines and quiet text. Everything lies flat, like the ChatGPT app: one thin line around a control, a solid black circle or pill for the main action, and no shadows.
 
@@ -46,8 +54,8 @@ The page itself is black on white. The map holds all the color, its backdrop is 
 | `build/atlas/places/*.ts`                           | the code that draws the packs                               |
 | `build/atlas/data/`                                 | measured structures, slimmed down                           |
 | `src/atlas/molecules.ts`, `build/atlas/molecule.ts` | places that show one molecule, and the tools that draw them |
-| `build/paint/`                                  | turns a place into a Blender scene and paints it            |
-| `src/atlas/packs/`, `thumbs/`, `satellite/`         | made by the commands below; commit them                     |
+| `build/paint/`                                      | turns a place into a Blender scene and paints it            |
+| `src/atlas/packs/`, `thumbs/`, `painted/`           | made by the commands below; commit them                     |
 | `src/atlas/engine/`                                 | the camera, loading and drawing; runs in a worker           |
 | `src/atlas/ui/`                                     | the page: panel, search, review                             |
 | `src/atlas/reviews.json`                            | what experts have checked                                   |
@@ -59,9 +67,8 @@ npm install
 npm run dev                             # the site
 npm run bake [-- name]                  # draw the packs again
 npm run look -- dna the-cell-swallows@0.5   # pictures of places, or of moments in a view, in shots/atlas
-npm run look -- --detail cell           # the same, in the detailed style
 npm run thumbs [-- name]                # the small pictures in the panel
-npm run paint -- <id>               # paint the satellite picture again (needs Blender, free)
+npm run paint -- <id>                   # paint the picture at rest again (needs Blender, free)
 node scripts/get-pdb.mjs 1abc           # fetch a structure from the Protein Data Bank, slimmed down
 npm run check                           # types, formatting, tests, build
 npm run check-sources -- atlas          # do the cited entries exist?

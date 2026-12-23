@@ -33,6 +33,7 @@ import {
   status,
   tileOf,
   type Found,
+  type Hit,
   type Topic,
 } from './library'
 import { beside, pathOf } from './route'
@@ -112,7 +113,7 @@ const STARTS: Found[] = ['nucleus', 'membrane', 'mitochondrion', 'dna', 'ribosom
   place: placeById.get(id)!,
 }))
 
-const suggest = (recent: Found[]) => {
+const suggest = (recent: Found[]): Hit[] => {
   const been = new Set(recent.map(hrefOf)),
     path = location.pathname
   return [...recent, ...STARTS.filter((f) => !been.has(hrefOf(f)))]
@@ -139,7 +140,8 @@ export function Results({
   useEffect(() => {
     list.current?.children[at]?.scrollIntoView({ block: 'nearest' })
     const f = found[at]
-    if (f && f.type !== 'idea') f.type === 'view' ? warm(f.view.place, f.view.id) : warm(f.place.id)
+    if (f?.type === 'view') warm(f.view.place, f.view.id)
+    else if (f?.type === 'place') warm(f.place.id)
   }, [at, query])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -164,9 +166,16 @@ export function Results({
     // pressing a row must not take the cursor out of the search box before the click lands
     <ul className="results" ref={list} onMouseDown={(e) => e.preventDefault()}>
       {found.map((f, i) => {
-        const id = f.type === 'view' ? f.view.id : f.type === 'place' ? f.place.id : f.idea.text
+        const [id, name, kind] =
+          f.type === 'view'
+            ? [f.view.id, f.view.title, f.view.idea]
+            : f.type === 'place'
+              ? [f.place.id, f.place.name, `Place, ${across(f.place)}`]
+              : f.type === 'topic'
+                ? [f.topic.views[0]?.id ?? '', f.topic.name, `Topic, ${count(f.topic.ideas.length, 'idea')}`]
+                : ['', f.idea.text, `${f.topic.name}, not drawn yet`]
         return (
-          <li key={f.type + id} aria-selected={i === at}>
+          <li key={f.type + id + name} aria-selected={i === at}>
             <Link href={hrefOf(f)} onClick={onDone} onPointerEnter={() => setAt(i)}>
               {f.type === 'idea' ? (
                 <i className="mini none">
@@ -176,14 +185,8 @@ export function Results({
                 <Mini id={id} />
               )}
               <span>
-                <b>{f.type === 'view' ? f.view.title : f.type === 'place' ? f.place.name : f.idea.text}</b>
-                <small>
-                  {f.type === 'view'
-                    ? `Idea in ${lower(topicById.get(f.view.topic)!.name)}`
-                    : f.type === 'place'
-                      ? `Place, ${across(f.place)}`
-                      : `${f.topic.name}, not drawn yet`}
-                </small>
+                <b>{name}</b>
+                <small>{f.type === 'topic' ? kind : (f.why ?? kind)}</small>
               </span>
             </Link>
           </li>
@@ -453,11 +456,11 @@ export function IdeaPanel({
         <Share />
       </Back>
       <h1>{view.title}</h1>
-      <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} check={check} />
       <p className="lead">{view.caption}</p>
       {view.board && <Board of={view.board} />}
       <section>
         <h2>Facts</h2>
+        <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} check={check} />
         <ul className="claims">
           {view.claims.map((c) => (
             <li key={c.id}>
@@ -540,11 +543,16 @@ function Rows({ list, warm }: { list: Place[]; warm: Warm }) {
     </>
   )
 }
+/** The next stop on the way in. */
+export const deeperThan = (p: Place) =>
+  p.deeper ? placeById.get(p.deeper) : inside(p.id).find((q) => !q.quiet)
+
 export function PlacePanel({ place, check, warm }: { place: Place; check(): void; warm: Warm }) {
   const ideas = views.filter((v) => v.place === place.id),
     within = inside(place.id),
     // places that sit right there on the map, and things kept on a bench of their own
     [deeper, benches] = [within.filter((p) => !p.quiet), within.filter((p) => p.quiet)],
+    next = deeperThan(place),
     parent = place.in ? placeById.get(place.in) : undefined,
     up = parent?.levels.length ? parent : undefined,
     out: Step | undefined = up && {
@@ -559,7 +567,6 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
       </Back>
       <h1>{place.name}</h1>
       <p className="sub">{across(place)}</p>
-      <Trust targets={[`place:${place.id}`]} check={check} />
       <p className="lead">{place.about}</p>
       {!!deeper.length && (
         <section>
@@ -581,21 +588,17 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
       )}
       <section>
         <h2>Where the shape comes from</h2>
+        <Trust targets={[`place:${place.id}`]} check={check} />
         {place.sources.map((s) => (
           <SourceLine key={s.type + s.id + s.locator} source={s} />
         ))}
       </section>
       <Steps
-        zoom={!!deeper.length}
+        zoom={!!next}
         back={out}
         on={
-          deeper[0]
-            ? {
-                href: pathOf.place(deeper[0].id),
-                does: 'Zoom in',
-                name: deeper[0].name,
-                warm: () => warm(deeper[0].id),
-              }
+          next
+            ? { href: pathOf.place(next.id), does: 'Zoom in', name: next.name, warm: () => warm(next.id) }
             : ideas[0] && { href: pathOf.view(ideas[0]), does: 'See an idea', name: ideas[0].title }
         }
       />
