@@ -3,7 +3,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './map.css'
 import { formatLength, niceBar } from '../../engine/units'
-import { CloseIcon, HomeIcon, MinusIcon, PauseIcon, PlayIcon, PlusIcon, ReviewIcon } from '../../ui/icons'
+import {
+  CloseIcon,
+  HomeIcon,
+  Logo,
+  MinusIcon,
+  PauseIcon,
+  PlayIcon,
+  PlusIcon,
+  ReviewIcon,
+} from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
@@ -281,8 +290,8 @@ export function MapPage({ path }: { path: string }) {
         {small && <Grip sheet={sheet} set={setSheet} />}
         {small && (
           <header>
-            <Link href="/" className="wordmark" onClick={() => setQuery('')}>
-              Open Bio
+            <Link href="/" className="logo" aria-label="Open Bio" onClick={() => setQuery('')}>
+              <Logo />
             </Link>
             {field}
           </header>
