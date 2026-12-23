@@ -7,6 +7,7 @@ import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
+import * as seeing from './places/seeing-and-signals'
 import * as sugars from './places/sugars-genes-immunity'
 import { Pack } from './pack'
 
@@ -87,6 +88,12 @@ const drawings: Record<string, () => Drawn> = {
   helpers: sugars.helpers,
   pax6: sugars.eyes,
   matured: sugars.matured,
+  limit: seeing.limit,
+  closer: seeing.closer,
+  blinking: seeing.blinking,
+  labels: seeing.labels,
+  reach: seeing.reach,
+  shuffle: seeing.shuffle,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
