@@ -18,6 +18,26 @@ const of = (atoms: Residue[], chains: string) => atoms.filter((a) => chains.incl
 /** A pale, see-through skin that shows the outline and leaves the ribbon in view. */
 const GLASS = { alpha: 0.1, alphaRim: 0.5, alphaPow: 1.6, order: 4, spec: 0.1 }
 
+const SPINE = ['CA', 'C', 'N', 'CB'],
+  /** only what a coarse skin needs, which draws faster */
+  spine = (atoms: Residue[]) => atoms.filter((a) => SPINE.includes(a.name)),
+  /** cuts away whatever stands in front of a strand, or nearer than z */
+  opened = (atoms: Residue[], strands: Residue[], z: number, wide = 10, deep = 7) => {
+    const line = strands.filter((a) => a.name === "C1'" || a.name === 'P')
+    const left = atoms.filter(
+      ({ p }) =>
+        p.z < z && !line.some((q) => Math.hypot(p.x - q.p.x, p.y - q.p.y) < wide && p.z > q.p.z - deep),
+    )
+    // crumbs that the cut leaves floating go too
+    return left.filter((a) => left.filter((b) => a.p.distanceToSquared(b.p) < 81).length > 24)
+  },
+  /** turns a drawing as the camera would by this much, so a good view becomes the front */
+  seen = (yaw: number, pitch: number, roll = 0) =>
+    new THREE.Matrix4()
+      .makeRotationFromEuler(new THREE.Euler(-pitch, yaw, 0, 'YXZ'))
+      .transpose()
+      .premultiply(new THREE.Matrix4().makeRotationZ(roll))
+
 /** 1UBQ with its backbone bonds: rows of dashes along the helix and between the strands. */
 export function ubiquitin() {
   const e = readEntry('1UBQ'),
@@ -328,7 +348,7 @@ export function gfp() {
   }
 }
 
-/** 1IGT: a whole antibody. */
+/** 1IGT: a whole antibody. Dark tips are the variable parts. */
 export function antibody() {
   const e = readEntry('1IGT'),
     protein = polymer(e.atoms),
@@ -337,19 +357,11 @@ export function antibody() {
     arms = centre(of(protein, 'A')).sub(centre(of(protein, 'C'))),
     m = frame(protein, { front: arms.clone().cross(up), up }),
     atoms = moved(protein, m),
-    sugar = moved(
-      e.atoms.filter((a) => a.het && !['HYP'].includes(a.res)),
-      m,
-    ),
     tint = (a: Residue) =>
-      'AC'.includes(a.chain) ? (a.i < 108 ? HUE.brick : HUE.coral) : a.i < 114 ? HUE.navy : HUE.sky
-  const tips = (c: string) => centre(atoms.filter((a) => a.chain === c && a.i < 108))
+      'AC'.includes(a.chain) ? (a.i < 108 ? HUE.brick : HUE.peach) : a.i < 114 ? HUE.navy : HUE.sky,
+    tips = (c: string) => centre(atoms.filter((a) => a.chain === c && a.i < 108))
   return {
-    'antibody-0': new Bench()
-      .ribbons('chains', e, atoms, tint)
-      .skin('outline', atoms, tint, { h: 2, r: 2.5, look: GLASS })
-      .sticks('sugar', sugar, HUE.honey, { ball: 0.5, rod: 0.3 })
-      .done(),
+    'antibody-0': new Bench().skin('antibody', spine(atoms), tint, { h: 1.6, r: 2.4 }).done(),
     points: {
       A: tips('A'),
       B: tips('B'),
@@ -358,6 +370,7 @@ export function antibody() {
       fc: centre(moved(fc, m)),
       lightC: centre(atoms.filter((a) => a.chain === 'A' && a.i > 112)),
       heavyC: centre(atoms.filter((a) => a.chain === 'B' && a.i > 120 && a.i < 220)),
+      lightC2: centre(atoms.filter((a) => a.chain === 'C' && a.i > 112)),
     } as Points,
   }
 }
@@ -374,28 +387,25 @@ export function mhc() {
       .clone()
       .sub(at(pep, 'C', 1)),
     front = along.clone().cross(up).normalize(),
-    m = new THREE.Matrix4().makeRotationX(0.62).multiply(frame(all, { front, up })),
+    m = seen(0, 1.15).multiply(frame(all, { front, up })),
     atoms = moved(all, m),
+    peptide = of(atoms, 'C'),
     tint = (a: Residue) => (a.chain === 'B' ? HUE.lilac : a.i < 181 ? HUE.blue : HUE.sky)
   return {
     'mhc-0': new Bench()
-      .ribbons(
-        'MHC',
-        e,
-        atoms.filter((a) => a.chain !== 'C'),
-        tint,
-        { fine: 6 },
-      )
+      .cast(peptide)
       .skin(
-        'outline',
+        'MHC',
         atoms.filter((a) => a.chain !== 'C'),
         tint,
-        { h: 1.6, r: 2.2, look: GLASS },
+        { h: 1.05, r: 1.8, reach: 4 },
       )
-      .sticks('peptide', of(atoms, 'C'), HUE.coral, { ball: 0.6, rod: 0.36 })
+      .sticks('peptide', peptide, HUE.coral, { ball: 1.05, rod: 0.75, whole: true })
       .done(),
     points: {
-      peptide: centre(of(atoms, 'C')),
+      peptide: centre(peptide),
+      first: at(peptide, 'C', 1),
+      last: at(peptide, 'C', 9),
       wall1: centre(atoms.filter((a) => a.chain === 'A' && a.i > 57 && a.i < 85)),
       wall2: centre(atoms.filter((a) => a.chain === 'A' && a.i > 138 && a.i < 176)),
       stem: centre(atoms.filter((a) => a.chain === 'A' && a.i > 184)),
@@ -484,14 +494,14 @@ export function her2() {
       a.chain === 'C' ? (a.i > 488 ? HUE.berry : HUE.rose) : a.chain === 'A' ? HUE.mint : HUE.sea
   return {
     'her2-0': new Bench()
-      .ribbons('pair', e, atoms, tint)
-      .skin('outline', atoms, tint, { h: 2.1, r: 2.5, look: GLASS })
+      .skin('HER2', spine(of(atoms, 'C')), tint, { h: 1.6, r: 2.4 })
+      .skin('trastuzumab', spine(of(atoms, 'AB')), tint, { h: 1.6, r: 2.4 })
       .done(),
     points: {
       her2: centre(moved(of(all, 'C'), m)),
       foot: centre(atoms.filter((a) => a.chain === 'C' && a.i > 560)),
       fab: centre(of(atoms, 'AB')),
-      end: at(atoms, 'C', 600),
+      end: atoms.filter((a) => a.chain === 'C' && a.name === 'CA').at(-1)!.p,
       top: moved([{ p: top }], m)[0].p,
     } as Points,
   }
@@ -516,14 +526,14 @@ export function protease() {
     tint = (a: Residue) => (a.i > 45 && a.i < 56 ? HUE.amber : a.chain === 'A' ? HUE.iris : HUE.lilac)
   return {
     'protease-0': new Bench()
-      .ribbons('protease', e, atoms, tint, { fine: 8 })
+      .ribbons('protease', e, atoms, tint, { fine: 6 })
       .skin('outline', atoms, HUE.iris, { h: 1.4, r: 2.1, look: GLASS })
-      .sticks('indinavir', lig, HUE.leaf, { ball: 0.7, rod: 0.42 })
+      .sticks('indinavir', lig, HUE.leaf, { ball: 1.05, rod: 0.65, whole: true })
       .sticks(
         'aspartates',
         atoms.filter((a) => a.i === 25 && !['N', 'C', 'O'].includes(a.name)),
         HUE.brick,
-        { ball: 0.55, rod: 0.34, whole: true },
+        { ball: 0.75, rod: 0.45, whole: true },
       )
       .done(),
     points: {
@@ -537,37 +547,55 @@ export function protease() {
   }
 }
 
-/** 4RHV: one corner of a common cold virus, sixty times. */
+/** 4RHV: one block of a common cold virus, sixty times, in twelve groups of five. */
 export function virus() {
   const e = readEntry('4RHV'),
-    all = polymer(e.atoms).filter((a) => a.chain !== '4'),
-    tint: Record<string, string> = { '1': HUE.blue, '2': HUE.sea, '3': HUE.brick },
-    // a 5-fold corner faces the viewer, a little to the side
-    view = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0.12, -0.3, 0)),
-    atoms = all.filter((a) => ['CA', 'C', 'N'].includes(a.name)),
-    one = new Bench().skin('unit', atoms, (a) => tint[a.chain], { h: 3.1, r: 3.6, reach: 7, shade: 0 }),
-    far = Math.max(...atoms.map((a) => a.p.length()))
-  void one
-  const whole = new Bench(),
-    turned = e.copies.flatMap((c, k) => {
-      const m = view.clone().multiply(c)
-      return moved(atoms, m).map((a) => ({ ...a, copy: k }))
-    })
-  whole.skin(
-    'shell',
-    turned.filter((a) => a.name === 'CA' && a.p.z > -20),
-    (a) => tint[a.chain],
-    { h: 3.4, r: 4.3, reach: 7, shade: 1.1 },
-  )
-  const near = (c: string) => turned.filter((a) => a.chain === c && a.p.z > 0.8 * far * 0.9)
+    atoms = polymer(e.atoms).filter((a) => a.name === 'CA' && a.chain !== '4'),
+    big = centre(of(atoms, '1')),
+    // the axis of a fifth of a turn that passes closest to the first block
+    corner = e.copies
+      .map((c) => new THREE.Quaternion().setFromRotationMatrix(c))
+      .filter((q) => Math.abs(2 * Math.acos(Math.min(1, Math.abs(q.w))) - (2 * Math.PI) / 5) < 0.01)
+      .map((q) => V(q.x, q.y, q.z).normalize())
+      .map((v) => (v.dot(big) < 0 ? v.negate() : v))
+      .sort((a, b) => b.dot(big) - a.dot(big))[0],
+    view = seen(0.2, 0.22).multiply(frame([], { c: V(), front: corner })),
+    corners: Vector3[] = [],
+    group = e.copies.map((c) => {
+      const v = corner.clone().transformDirection(c),
+        k = corners.findIndex((x) => x.distanceTo(v) < 0.1)
+      return k < 0 ? corners.push(v) - 1 : k
+    }),
+    // neighbors never share a tone
+    tones: number[] = []
+  corners.forEach((v, k) => {
+    const taken = tones.filter((_, j) => corners[j].dot(v) > 0.4)
+    tones[k] = [0, 1, 2, 3].find((t) => !taken.includes(t)) ?? 3
+  })
+  const PALE = [HUE.stone, HUE.ice, HUE.sky, HUE.lilac],
+    FIVE = [HUE.coral, HUE.honey, HUE.leaf, HUE.blue, HUE.plum],
+    front = group.flatMap((g, k) => (g === group[0] ? [k] : [])),
+    whole = e.copies.flatMap((c, copy) =>
+      moved(atoms, view.clone().multiply(c)).map((a) => ({
+        ...a,
+        copy,
+        tint: front.includes(copy) ? FIVE[front.indexOf(copy)] : PALE[tones[group[copy]]],
+      })),
+    )
   return {
-    'virus-0': whole.done(),
+    'virus-0': new Bench()
+      .skin(
+        'shell',
+        whole.filter((a) => a.p.z > -20),
+        (a) => (a as (typeof whole)[number]).tint,
+        { h: 4, r: 4.6, reach: 8, shade: 1.1 },
+      )
+      .done(),
     points: {
-      far: V(far),
-      vp1: centre(near('1')),
-      vp2: near('2')[0].p,
-      vp3: near('3')[0].p,
-      copies: V(e.copies.length),
+      far: V(Math.max(...atoms.map((a) => a.p.length()))),
+      copies: V(e.copies.length, corners.length, front.length),
+      corner: corner.clone().multiplyScalar(158).applyMatrix4(view),
+      ...Object.fromEntries(front.map((k) => ['block' + k, centre(whole.filter((a) => a.copy === k))])),
     } as Points,
   }
 }
@@ -577,99 +605,117 @@ export function cas9() {
   const e = readEntry('5F9R'),
     protein = polymer(of(e.atoms, 'B')),
     nucleic = e.atoms.filter((a) => 'ACD'.includes(a.chain) && NUCLEIC.test(a.res)),
-    m = frame([...protein, ...nucleic]),
+    m = seen(0, -1.5).multiply(frame([...protein, ...nucleic])),
     atoms = moved(protein, m),
     na = moved(nucleic, m),
-    tint = (a: Residue) => (a.chain === 'A' ? HUE.coral : a.chain === 'C' ? HUE.navy : HUE.sky)
+    // the two cutting domains, by their borders in UniProt Q99ZW2
+    hnh = atoms.filter((a) => a.i >= 770 && a.i <= 924),
+    ruvc = atoms.filter((a) => a.i <= 62 || (a.i >= 718 && a.i <= 765) || (a.i >= 925 && a.i <= 1102)),
+    rest = atoms.filter((a) => !hnh.includes(a) && !ruvc.includes(a)),
+    guide = na.filter((a) => a.chain === 'A' && a.i < 22),
+    // where the matched strand gets cut: a mark, a little in front of the strand
+    cut = moved(
+      na.filter((a) => a.name === 'P' && a.chain === 'C' && a.i === 14),
+      shift(0, 0, 7),
+    )
   return {
     'cas9-0': new Bench()
-      .strands('guide and DNA', na, tint, { r: 1.7, rung: 1, letters: false })
-      .skin('Cas9', atoms, (a) => (a.i > 774 && a.i < 909 ? HUE.honey : HUE.sand), {
-        h: 2,
-        r: 2.5,
-        look: { alpha: 0.22, alphaRim: 0.75, alphaPow: 1.6, order: 4 },
-      })
-      .ribbons('Cas9 chain', e, atoms, (a) => (a.i > 774 && a.i < 909 ? HUE.honey : HUE.stone), { fine: 4 })
-      .done(),
-    points: {
-      guide: centre(na.filter((a) => a.chain === 'A' && a.i > 0 && a.i < 21)),
-      dna: centre(of(na, 'CD')),
-      other: centre(of(na, 'D')),
-      hnh: centre(atoms.filter((a) => a.i > 774 && a.i < 909)),
-      tail: centre(na.filter((a) => a.chain === 'A' && a.i > 60)),
-      ends: V(...[Math.min(...of(na, 'C').map((a) => a.i)), Math.max(...of(na, 'C').map((a) => a.i))]),
-    } as Points,
-  }
-}
-
-/** 2E2I: RNA polymerase II, cut open so the DNA and the new RNA show. */
-export function polymerase() {
-  const e = readEntry('2E2I'),
-    protein = polymer(e.atoms).filter((a) => !'RTN'.includes(a.chain)),
-    nucleic = e.atoms.filter((a) => 'RTN'.includes(a.chain) && NUCLEIC.test(a.res)),
-    hybrid = centre(of(nucleic, 'R')),
-    dna = of(nucleic, 'T').filter((a) => a.name === "C1'"),
-    along = dna.at(-1)!.p.clone().sub(dna[0].p),
-    out = hybrid.clone().sub(centre(protein)),
-    m = frame([...protein, ...nucleic], { front: out, up: along.clone().cross(out) }),
-    atoms = moved(protein, m),
-    na = moved(nucleic, m),
-    mid = centre(of(na, 'R')),
-    keep = atoms.filter((a) => a.p.z < mid.z - 4 || Math.hypot(a.p.x - mid.x, a.p.y - mid.y) > 46),
-    tint = (a: Residue) => (a.chain === 'R' ? HUE.coral : a.chain === 'T' ? HUE.navy : HUE.sky)
-  return {
-    'polymerase-0': new Bench()
-      .strands('strands', na, tint, { r: 1.9, rung: 1.1, letters: false })
+      .strands('guide', guide, HUE.coral, { r: 2.3, rung: 1.2, letters: false })
+      .strands(
+        'guide handle',
+        na.filter((a) => a.chain === 'A' && a.i > 20),
+        HUE.peach,
+        { r: 1.7, rung: 1, letters: false },
+      )
+      .strands('matched strand', of(na, 'C'), HUE.navy, { r: 2.3, rung: 1.2, letters: false })
+      .strands('other strand', of(na, 'D'), HUE.sky, { r: 2.3, rung: 1.2, letters: false })
+      .skin('HNH', spine(hnh), HUE.honey, { h: 1.7, r: 2.4 })
+      .skin('RuvC', spine(ruvc), HUE.leaf, { h: 1.7, r: 2.4 })
       .skin(
-        'enzyme',
-        keep.filter((a) => ['CA', 'C', 'N', 'CB'].includes(a.name)),
-        (a) => (a.chain === 'A' ? HUE.lilac : a.chain === 'B' ? HUE.stone : HUE.mint),
+        'Cas9',
+        opened(
+          spine(rest),
+          na.filter((a) => a.chain !== 'A' || a.i < 22),
+          22,
+          9,
+          4,
+        ),
+        HUE.sand,
         { h: 2.4, r: 2.9 },
       )
+      .balls('cut', cut, HUE.ink, 2.6)
       .done(),
     points: {
-      rna: mid,
-      template: centre(of(na, 'T')),
-      other: centre(of(na, 'N')),
-      enzyme: V(),
-      tip: at(na, 'R', Math.max(...of(na, 'R').map((a) => a.i)), "C1'"),
-      start: at(na, 'R', Math.min(...of(na, 'R').map((a) => a.i)), "C1'"),
+      guide: centre(guide),
+      dna: centre(of(na, 'CD')),
+      hnh: centre(hnh),
+      ruvc: centre(ruvc),
+      tail: centre(na.filter((a) => a.chain === 'A' && a.i > 60)),
+      cut: cut[0].p,
+      other: at(na, 'D', 17, 'P'),
     } as Points,
   }
 }
 
-/** 1RTD: reverse transcriptase with a primer, a template and the next building block. */
+/** 2E2I: RNA polymerase II, cut open so the DNA and the new RNA are seen from the side. */
+export function polymerase() {
+  const e = readEntry('2E2I'),
+    protein = spine(polymer(e.atoms).filter((a) => !'RTN'.includes(a.chain))),
+    nucleic = e.atoms.filter((a) => 'RTN'.includes(a.chain) && NUCLEIC.test(a.res)),
+    // the middle of a stretch of paired letters, given by the one strand of each pair
+    mid = (c: string, a: number, b: number) =>
+      centre(nucleic.filter((x) => x.chain === c && x.i >= a && x.i <= b)),
+    hybrid = mid('R', 1, 3).sub(mid('R', 8, 10)),
+    ahead = mid('N', 1, 4).sub(mid('N', 7, 10)),
+    flat = hybrid.clone().cross(ahead),
+    c = centre(of(nucleic, 'R')),
+    m = frame([], { c, front: flat, up: hybrid }),
+    atoms = moved(protein, m),
+    na = moved(nucleic, m),
+    keep = opened(atoms, na, 4)
+  return {
+    'polymerase-0': new Bench()
+      .strands('RNA', of(na, 'R'), HUE.coral, { r: 1.9, rung: 1.1, letters: false })
+      .strands('template', of(na, 'T'), HUE.navy, { r: 1.9, rung: 1.1, letters: false })
+      .strands('other strand', of(na, 'N'), HUE.sky, { r: 1.9, rung: 1.1, letters: false })
+      .skin('enzyme', keep, HUE.lilac, { h: 2.4, r: 2.9 })
+      .done(),
+    points: {
+      rna: centre(of(na, 'R')),
+      template: centre(of(na, 'T')),
+      ahead: centre(of(na, 'N')),
+      enzyme: centre(atoms),
+      tip: at(na, 'R', 10, "C1'"),
+      start: at(na, 'R', 1, "C1'"),
+    } as Points,
+  }
+}
+
+/** 1RTD: reverse transcriptase with a template, a new strand and the next building block. */
 export function transcriptase() {
   const e = readEntry('1RTD'),
-    protein = polymer(of(e.atoms, 'AB')).filter((a) => !NUCLEIC.test(a.res)),
+    protein = spine(polymer(of(e.atoms, 'AB')).filter((a) => !NUCLEIC.test(a.res))),
     next = named(e.atoms, 'TTP').filter((a) => a.chain === 'A'),
-    chainsNA = 'EF',
-    nucleic = of(e.atoms, chainsNA).filter((a) => NUCLEIC.test(a.res)),
+    nucleic = of(e.atoms, 'EF').filter((a) => NUCLEIC.test(a.res)),
     line = nucleic.filter((a) => a.name === "C1'"),
     out = centre(nucleic).sub(centre(protein)),
     along = line.at(-1)!.p.clone().sub(line[0].p),
-    m = frame([...protein, ...nucleic], {
-      front: out.clone().addScaledVector(along.clone().normalize(), -out.dot(along.clone().normalize())),
-      up: along.clone().cross(out),
-    }),
+    m = frame([...protein, ...nucleic], { front: out, up: along.clone().cross(out) }),
     atoms = moved(protein, m),
     na = moved(nucleic, m),
     lig = moved(next, m)
   return {
     'transcriptase-0': new Bench()
-      .ribbons('enzyme', e, atoms, (a) => (a.chain === 'A' ? HUE.sea : HUE.stone), { fine: 4 })
-      .skin('outline', atoms, (a) => (a.chain === 'A' ? HUE.mint : HUE.stone), { h: 2, r: 2.4, look: GLASS })
-      .strands('strands', na, (a) => (a.chain === 'E' ? HUE.coral : HUE.navy), {
-        r: 1.6,
-        rung: 0.95,
-        letters: false,
-      })
-      .balls('next piece', lig, HUE.honey, 1.5)
+      .skin('enzyme', atoms, (a) => (a.chain === 'A' ? HUE.lilac : HUE.stone), { h: 1.9, r: 2.5 })
+      .strands('template', of(na, 'E'), HUE.amber, { r: 1.8, rung: 1, letters: false })
+      .strands('new strand', of(na, 'F'), HUE.navy, { r: 1.8, rung: 1, letters: false })
+      .balls('next piece', lig, HUE.brick, 2.1)
       .done(),
     points: {
-      next: lig.length ? centre(lig) : V(),
+      next: centre(lig),
       template: centre(of(na, 'E')),
       primer: centre(of(na, 'F')),
+      end: at(na, 'F', 22, "C1'"),
       enzyme: centre(of(atoms, 'A')),
       partner: centre(of(atoms, 'B')),
     } as Points,
@@ -680,34 +726,29 @@ export function transcriptase() {
 export function gp120() {
   const e = readEntry('1GC1'),
     all = polymer(e.atoms),
-    a1 = centre(of(all, 'G')),
-    b1 = centre(of(all, 'C')),
     m = frame(all),
     atoms = moved(all, m),
-    sugar = moved(
-      named(e.atoms, 'NAG', 'FUC').filter((a) => a.chain !== 'C'),
-      m,
-    ),
-    tint = (a: Residue) => (a.chain === 'G' ? HUE.coral : HUE.blue)
-  void a1
-  void b1
+    phe = atoms.filter((a) => a.chain === 'C' && a.i === 43 && !['N', 'C', 'O'].includes(a.name))
   return {
     'gp120-0': new Bench()
-      .ribbons('pair', e, atoms, tint, { fine: 6 })
-      .skin('outline', atoms, tint, { h: 1.6, r: 2.2, look: GLASS })
-      .sticks('sugar', sugar, HUE.honey, { ball: 0.45, rod: 0.28 })
-      .balls(
-        'phenylalanine 43',
-        atoms.filter((a) => a.chain === 'C' && a.i === 43 && !['N', 'C', 'O'].includes(a.name)),
-        HUE.ink,
-        1.4,
+      .skin(
+        'CD4',
+        of(atoms, 'C').filter((a) => !phe.includes(a)),
+        HUE.blue,
+        { h: 1.2, r: 1.9 },
       )
+      .skin('gp120', spine(of(atoms, 'G')), HUE.coral, {
+        h: 2,
+        r: 3,
+        look: { side: 'front', alpha: 0.4, alphaRim: 0.85, alphaPow: 1.6, order: 4, spec: 0.1 },
+      })
+      .balls('phenylalanine 43', phe, HUE.ink, 2)
       .done(),
     points: {
       gp: centre(of(atoms, 'G')),
       cd4: centre(of(atoms, 'C')),
-      phe: at(atoms, 'C', 43, 'CZ'),
-      sugar: centre(sugar),
+      phe: centre(phe),
+      end: at(atoms, 'C', 181),
     } as Points,
   }
 }
@@ -718,12 +759,11 @@ export function checkpoint() {
     all = polymer(e.atoms),
     up = centre(of(all, 'B')).sub(centre(of(all, 'A'))),
     m = frame(all, { up }),
-    atoms = moved(all, m),
-    tint = (a: Residue) => (a.chain === 'A' ? HUE.berry : HUE.sea)
+    atoms = moved(all, m)
   return {
     'checkpoint-0': new Bench()
-      .ribbons('pair', e, atoms, tint, { fine: 7 })
-      .skin('outline', atoms, tint, { h: 1.5, r: 2.2, look: GLASS })
+      .skin('PD-1', of(atoms, 'B'), HUE.sea, { h: 1, r: 1.8 })
+      .skin('PD-L1', of(atoms, 'A'), HUE.berry, { h: 1, r: 1.8 })
       .done(),
     points: {
       pdl1: centre(of(atoms, 'A')),
@@ -732,36 +772,60 @@ export function checkpoint() {
     } as Points,
   }
 }
-/** 5GGR: the antibody nivolumab sitting where PD-L1 would. */
+/** 5GGR: the antibody nivolumab on PD-1, with a ghost of PD-L1 where it would sit (4ZQK). */
 export function nivolumab() {
   const e = readEntry('5GGR'),
-    all = polymer(e.atoms),
-    pd = of(all, 'Z'),
-    touch = (c: string) => {
-      const mine = of(all, c)
-      return pd.filter((p) => mine.some((a) => a.p.distanceTo(p.p) < 4.5)).length
-    },
-    heavy = ['A', 'H'].sort((a, b) => touch(b) - touch(a))[0],
-    hc = of(all, heavy),
-    near = (c: string) =>
-      of(all, c).filter((a) => a.name === 'CA' && hc.some((h) => h.p.distanceTo(a.p) < 7)).length,
-    light = ['B', 'L'].sort((a, b) => near(b) - near(a))[0],
-    set = of(all, heavy + light + 'Z'),
-    up = centre(pd).sub(centre(of(all, heavy + light))),
-    m = frame(set, { up }),
-    atoms = moved(set, m),
-    tint = (a: Residue) => (a.chain === 'Z' ? HUE.sea : a.chain === heavy ? HUE.navy : HUE.sky)
+    pair = readEntry('4ZQK'),
+    all = polymer(e.atoms).filter((a) => 'HLZ'.includes(a.chain)),
+    other = polymer(pair.atoms),
+    // the steady core of PD-1 in both entries
+    core = (atoms: Residue[], c: string) =>
+      atoms.filter(
+        (a) =>
+          a.chain === c &&
+          a.name === 'CA' &&
+          ((a.i > 34 && a.i < 57) ||
+            (a.i > 63 && a.i < 71) ||
+            (a.i > 77 && a.i < 84) ||
+            (a.i > 93 && a.i < 126)),
+      ),
+    lay = fit(core(other, 'B'), core(all, 'Z')),
+    ghost = moved(of(other, 'A'), lay),
+    up = centre(of(all, 'Z')).sub(centre(of(all, 'HL'))),
+    aside = centre(ghost).sub(centre(of(all, 'HL'))),
+    m = frame(all, { up, front: aside.clone().cross(up) }),
+    atoms = moved(all, m),
+    gone = moved(ghost, m),
+    clash = gone.filter((g) => atoms.some((a) => a.chain !== 'Z' && a.p.distanceTo(g.p) < 3))
   return {
     'nivolumab-0': new Bench()
-      .ribbons('pair', e, atoms, tint, { fine: 5 })
-      .skin('outline', atoms, tint, { h: 1.8, r: 2.3, look: GLASS })
+      .skin('PD-1', spine(of(atoms, 'Z')), HUE.sea, { h: 1.4, r: 2.3 })
+      .skin('nivolumab', spine(of(atoms, 'HL')), (a) => (a.chain === 'H' ? HUE.blue : HUE.peach), {
+        h: 1.4,
+        r: 2.3,
+      })
+      .skin('ghost', spine(gone), HUE.berry, {
+        h: 1.6,
+        r: 2.3,
+        look: { ...GLASS, alpha: 0.45, alphaRim: 0.85 },
+      })
       .done(),
     points: {
       pd1: centre(of(atoms, 'Z')),
-      heavy: centre(of(atoms, heavy)),
-      light: centre(of(atoms, light)),
+      heavy: centre(of(atoms, 'H')),
+      light: centre(of(atoms, 'L')),
+      ghost: centre(gone),
+      clash: V(clash.length, new Set(clash.map((a) => a.i)).size, gone.length),
+      off: V(
+        Math.sqrt(
+          core(moved(of(other, 'B'), lay), 'B').reduce(
+            (s, a) => s + a.p.distanceToSquared(at(all, 'Z', a.i)),
+            0,
+          ) / core(other, 'B').length,
+        ),
+        core(other, 'B').length,
+      ),
     } as Points,
-    info: heavy + light,
   }
 }
 
@@ -771,24 +835,38 @@ export function ecori() {
     both = e.copies.flatMap((c, k) =>
       moved(e.atoms, c).map((a) => ({ ...a, chain: k ? a.chain.toLowerCase() : a.chain })),
     ),
-    spans = [...e.spans, ...e.spans.map((s) => ({ ...s, chain: s.chain.toLowerCase() }))],
     protein = polymer(both).filter((a) => 'Aa'.includes(a.chain)),
     nucleic = both.filter((a) => 'Bb'.includes(a.chain) && NUCLEIC.test(a.res)),
     line = nucleic.filter((a) => a.chain === 'B' && a.name === "C1'"),
     along = line.at(-1)!.p.clone().sub(line[0].p),
     out = centre(nucleic).sub(centre(protein)),
-    m = frame([...protein, ...nucleic], { front: along.clone().cross(out), up: out.clone().negate() }),
+    m = seen(0, -1.57).multiply(
+      frame([...protein, ...nucleic], { front: along.clone().cross(out), up: out.clone().negate() }),
+    ),
     atoms = moved(protein, m),
-    na = moved(nucleic, m)
+    na = moved(nucleic, m),
+    // the link between G and A, in both strands
+    cuts = moved(
+      na.filter((a) => a.i === 6 && a.name === 'P'),
+      shift(0, 0, 3),
+    )
   return {
     'ecori-0': new Bench()
-      .ribbons('enzyme', { spans }, atoms, (a) => (a.chain === 'A' ? HUE.iris : HUE.lilac), { fine: 5 })
-      .skin('outline', atoms, (a) => (a.chain === 'A' ? HUE.iris : HUE.lilac), {
-        h: 1.8,
-        r: 2.3,
-        look: GLASS,
-      })
-      .strands('DNA', na, (a) => (a.chain === 'B' ? HUE.navy : HUE.amber), { r: 1.4, rung: 1 })
+      .skin(
+        'enzyme',
+        opened(
+          atoms,
+          na.filter((a) => a.i > 4 && a.i < 8),
+          99,
+          7,
+          3,
+        ),
+        (a) => (a.chain === 'A' ? HUE.iris : HUE.lilac),
+        { h: 1.5, r: 2 },
+      )
+      .strands('one strand', of(na, 'B'), HUE.navy, { r: 1.4, rung: 1 })
+      .strands('other strand', of(na, 'b'), HUE.sky, { r: 1.4, rung: 1 })
+      .balls('cuts', cuts, HUE.ink, 2.5)
       .done(),
     points: {
       ...Object.fromEntries(
@@ -798,6 +876,8 @@ export function ecori() {
             .map((a) => [c + a.i + a.res, a.p]),
         ),
       ),
+      cut1: cuts[0].p,
+      cut2: cuts[1].p,
       left: centre(of(atoms, 'A')),
       right: centre(of(atoms, 'a')),
     } as Points,
@@ -811,27 +891,39 @@ export function ligase() {
     nucleic = of(e.atoms, 'BCD').filter((a) => NUCLEIC.test(a.res)),
     line = of(nucleic, 'D').filter((a) => a.name === "C1'"),
     axis = line.at(-1)!.p.clone().sub(line[0].p),
-    m = frame([...protein, ...nucleic], { front: axis.clone().addScaledVector(V(0.3, 0.5, 0.8), 10) }),
+    m = seen(-0.85, 0).multiply(frame([...protein, ...nucleic], { front: axis })),
     atoms = moved(protein, m),
     na = moved(nucleic, m),
     part = (a: Residue) => (a.i < 535 ? HUE.sea : a.i < 748 ? HUE.amber : HUE.iris),
-    amp = moved(named(e.atoms, 'AMP'), m)
+    // the letters around the nick, which the enzyme would hide
+    window = na.filter(
+      (a) =>
+        (a.chain === 'B' && a.i > 10) ||
+        (a.chain === 'C' && a.i < 4) ||
+        (a.chain === 'D' && a.i > 13 && a.i < 18),
+    ),
+    gap = [at(na, 'B', 13, "C3'"), at(na, 'C', 1, 'P')]
   return {
     'ligase-0': new Bench()
-      .skin('ligase', atoms, part, { h: 1.7, r: 2.1 })
-      .strands('DNA', na, (a) => (a.chain === 'D' ? HUE.navy : a.chain === 'C' ? HUE.coral : HUE.brick), {
-        r: 1.6,
-        rung: 1,
-        letters: false,
+      .skin('back', spine(atoms.filter((a) => a.i < 535)), HUE.sea, { h: 1.7, r: 2.4 })
+      .skin('front', opened(spine(atoms.filter((a) => a.i >= 535)), window, 99, 7.5, 2), part, {
+        h: 1.7,
+        r: 2.4,
       })
-      .balls('AMP', amp, HUE.honey, 1.4)
+      .strands('whole strand', of(na, 'D'), HUE.navy, { r: 1.7, rung: 1, letters: false })
+      .strands('fragment 1', of(na, 'B'), HUE.coral, { r: 1.7, rung: 1, letters: false })
+      .strands('fragment 2', of(na, 'C'), HUE.rose, { r: 1.7, rung: 1, letters: false })
+      .balls('nick', [{ ...na[0], p: gap[0].clone().lerp(gap[1], 0.5) }], HUE.ink, 2.6)
       .done(),
     points: {
-      amp: amp.length ? centre(amp) : V(),
+      nick: gap[0].clone().lerp(gap[1], 0.5),
+      gap: V(gap[0].distanceTo(gap[1])),
       dbd: centre(atoms.filter((a) => a.i < 535)),
       cat: centre(atoms.filter((a) => a.i >= 535 && a.i < 748)),
       ob: centre(atoms.filter((a) => a.i >= 748)),
       dna: centre(na),
+      f1: centre(of(na, 'B')),
+      f2: centre(of(na, 'C')),
     } as Points,
   }
 }
@@ -930,20 +1022,18 @@ export function tata() {
     na = moved(nucleic, m)
   return {
     'tata-0': new Bench()
-      .ribbons('protein', e, atoms, HUE.sea, { fine: 8 })
-      .skin('outline', atoms, HUE.sea, { h: 1.5, r: 2.2, look: GLASS })
-      .strands('DNA', na, (a) => (a.chain === 'B' ? HUE.navy : HUE.amber), { r: 1.3, rung: 0.95 })
+      .skin('protein', atoms, HUE.sea, {
+        h: 1.3,
+        r: 2,
+        look: { side: 'front', alpha: 0.42, alphaRim: 0.75, alphaPow: 1.6, order: 4, spec: 0.1 },
+      })
+      .strands('one strand', of(na, 'B'), HUE.navy, { r: 1.4, rung: 1 })
+      .strands('other strand', of(na, 'C'), HUE.sky, { r: 1.4, rung: 1 })
       .done(),
     points: {
       protein: centre(atoms),
       dna: centre(na),
-      left: na[0].p,
-      right: na.at(-1)!.p,
-      ...Object.fromEntries(
-        of(na, 'B')
-          .filter((a) => a.name === "C1'")
-          .map((a) => ['B' + a.i + a.res, a.p]),
-      ),
+      ...Object.fromEntries(na.filter((a) => a.name === "C1'").map((a) => [a.chain + a.i + a.res, a.p])),
     } as Points,
   }
 }
