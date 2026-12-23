@@ -148,7 +148,7 @@ export const cellsThatDivide: View[] = [
       { text: 'From the father', at: [1.4, 5, 0], d: [190, -90], tone: BLUE, when: [0.31, 0.42] },
       { text: 'First, pairs part', at: [0, 0, 0], d: [30, -260], when: [0.45, 0.55] },
       { text: 'Then, copies part', at: [6.85, 0, 0], d: [230, -20], when: [0.79, 0.9] },
-      { text: 'Four cells', sub: 'no two are the same', at: [5.3, 5.3, 0], d: [240, -40], when: [0.97, 2] },
+      { text: 'Four cells', sub: 'no two are the same', at: [9.4, 8.2, 0], d: [60, -50], when: [0.97, 2] },
     ],
     claims: [
       {
@@ -191,7 +191,7 @@ export const cellsThatDivide: View[] = [
     notes: [
       { text: 'Body cell', sub: '23 pairs, 46 in all', at: [-15.5, 7.6, 0], d: [-60, -80] },
       { text: 'Egg or sperm', sub: '23, one of each', at: [16.8, 6, 0], d: [40, -90] },
-      { text: 'A mix of both parents', at: [14.3, 4.2, 0.4], d: [150, 60], tone: RED },
+      { text: 'Each is a mix of both parents', at: [10.2, -5.7, 0.4], d: [30, 170], tone: RED },
     ],
     claims: [
       {
@@ -229,22 +229,22 @@ export const cellsThatDivide: View[] = [
       {
         text: 'From the mother',
         sub: 'already copied',
-        at: [-3.7, -2.2, 0.4],
-        d: [-120, 70],
+        at: [-3.6, 3.4, 0.4],
+        d: [-10, -90],
         tone: RED,
         when: [-1, 0.22],
       },
       {
         text: 'From the father',
         sub: 'already copied',
-        at: [3.7, -2.2, 0.4],
-        d: [120, 70],
+        at: [3.6, 3.4, 0.4],
+        d: [10, -90],
         tone: BLUE,
         when: [-1, 0.22],
       },
       { text: 'Both break here', at: [0.45, 1.5, 0.3], d: [260, 40], when: [0.34, 0.62] },
-      { text: 'New mix', at: [-2, 2.6, 0.4], d: [-240, -60], when: [0.9, 2] },
-      { text: 'New mix', at: [2, 2.6, 0.4], d: [240, -60], when: [0.9, 2] },
+
+      { text: 'Two new mixes', at: [-1.75, 2.9, 0.4], d: [70, -120], when: [0.9, 2] },
     ],
     claims: [
       {
@@ -287,10 +287,10 @@ export const cellsThatDivide: View[] = [
     place: 'cell-cycle',
     story: { seconds: 18 },
     notes: [
-      { text: 'G1', sub: 'the cell grows, about 7 hours', at: [11.5, 6.2, 0], d: [70, -50], tone: '#2c7396' },
-      { text: 'S', sub: 'copies its DNA, about 9 hours', at: [-1, -13, 0], d: [-190, 10], tone: '#8a6508' },
-      { text: 'G2', sub: 'gets ready, about 3 hours', at: [-11.9, 5.4, 0], d: [-60, -50], tone: '#2f6a45' },
-      { text: 'M', sub: 'divides, 50 minutes', at: [-1.75, 13, 0], d: [-120, -30], tone: '#a33c3a' },
+      { text: 'G1', sub: 'grows, 7 hours', at: [12.6, 5.2, 0], d: [70, -40], tone: '#2c7396' },
+      { text: 'S', sub: 'copies its DNA, 9 hours', at: [-4.9, -11.6, 0], d: [70, -60], tone: '#8a6508' },
+      { text: 'G2', sub: 'gets ready, 3 hours', at: [-11.4, 7.2, 0], d: [-60, -50], tone: '#2f6a45' },
+      { text: 'M', sub: 'divides, 50 minutes', at: [-1.75, 13.4, 0], d: [-130, -30], tone: '#a33c3a' },
     ],
     claims: [
       {

@@ -21,9 +21,9 @@ export const cellsThatAct: View[] = [
     place: 'gut-lining',
     story: { seconds: 14 },
     notes: [
-      { text: 'Finger', sub: 'called a villus', at: [0, 120, 18], d: [0, 0], when: [-1, 0.2] },
+      { text: 'Finger', sub: 'called a villus', at: [0, 208, 0], d: [70, -50], when: [-1, 0.2] },
       { text: 'Pit', sub: 'called a crypt', at: [66, -60, 0], d: [60, 190], when: [-1, 0.2] },
-      { text: 'New cells move up', at: [170, 60, 0], d: [120, -20], tone: GREEN, when: [0.4, 0.95] },
+      { text: 'New cells rise', at: [174, 70, 0], d: [40, -40], tone: GREEN, when: [0.45, 0.95] },
       { text: 'Old cells let go', at: [138, 205, 0], d: [160, -10], tone: RED, when: [0.4, 2] },
     ],
     claims: [
@@ -63,17 +63,11 @@ export const cellsThatAct: View[] = [
     caption:
       'At the bottom of the pit, slim stem cells sit between broad Paneth cells. Paneth cells make Wnt and other signals that keep them stem cells.',
     place: 'gut-lining',
-    shot: { height: 62, at: [66, -84, 0], wide: 0.95, pitch: 0.08 },
+    shot: { height: 62, at: [66, -84, 0], wide: 1.3, pitch: 0.08 },
     notes: [
-      { text: 'Stem cell', sub: 'slim, divides every day', at: [51.5, -101, 3], d: [-230, 70], tone: GREEN },
-      { text: 'Paneth cell', sub: 'sends the signal Wnt', at: [84, -92, 4], d: [230, 60], tone: GOLD },
-      {
-        text: 'Grains',
-        sub: 'they hold proteins that kill bacteria',
-        at: [78, -87, 5],
-        d: [250, -90],
-        tone: CORAL,
-      },
+      { text: 'Stem cell', sub: 'slim, divides every day', at: [51.5, -101, 3], d: [-170, -10], tone: GREEN },
+      { text: 'Paneth cell', sub: 'sends the signal Wnt', at: [84, -94, 4], d: [150, 60], tone: GOLD },
+      { text: 'Grains', sub: 'proteins that kill bacteria', at: [78.5, -87, 5], d: [210, -70], tone: CORAL },
     ],
     claims: [
       {
@@ -99,7 +93,7 @@ export const cellsThatAct: View[] = [
     ],
     simplified: [
       'One moment and one slice, drawn by hand',
-      'The signals themselves are not drawn. Cells below the lining send Wnt as well',
+      'The signals themselves are not drawn',
       'In the large intestine there are no Paneth cells, and other cells do this job',
     ],
   },
@@ -112,10 +106,10 @@ export const cellsThatAct: View[] = [
     caption:
       'Stem cells, in dark green, divide and stay at the bottom. Daughters that end up outside move up and take on a job, such as making slime (blue).',
     place: 'gut-lining',
-    shot: { height: 108, at: [66, -60, 0], wide: 0.95, pitch: 0.08 },
+    shot: { height: 112, at: [66, -66, 0], wide: 1.1, pitch: 0.08 },
     story: { seconds: 14 },
     notes: [
-      { text: 'Stem cells', sub: 'they stay', at: [51.5, -101, 3], d: [-210, 60], tone: GREEN },
+      { text: 'Stem cells', sub: 'they stay', at: [51.5, -101, 3], d: [-170, -10], tone: GREEN },
       {
         text: 'New cells',
         sub: 'they move up',
@@ -171,14 +165,14 @@ export const cellsThatAct: View[] = [
         sub: 'can form every tissue',
         at: [-32, 24, 18],
         d: [-290, -90],
-        tone: RED,
+        tone: '#a33c3a',
         when: [0.95, 2],
       },
       {
         text: 'Outer cells',
         sub: 'help to form the placenta',
-        at: [62, -22, 8],
-        d: [170, 90],
+        at: [56, -40, 8],
+        d: [130, 150],
         tone: CORAL,
         when: [0.95, 2],
       },
@@ -256,7 +250,7 @@ export const cellsThatAct: View[] = [
       },
       {
         id: 'transfer-frogs',
-        text: 'It was first done in frogs. A nucleus moved into an egg starts to use a new set of genes.',
+        text: 'The method began with frogs and their relatives in 1952. A nucleus moved into an egg starts to use a new set of genes.',
         basis: 'measured',
         sources: [
           doi('10.1385/1-59745-005-7:1', 'Abstract: began in amphibia in 1952, nuclei are reprogrammed'),
@@ -267,7 +261,7 @@ export const cellsThatAct: View[] = [
     simplified: [
       'There are several ways to do this. Often the whole grown cell is joined with the egg',
       'The egg has the size of a human egg. At this stage its DNA is not in a round nucleus',
-      'Drawn by hand. Very few such eggs grow into an animal',
+      'Drawn by hand, and the grown cells and tubes are only roughly to size',
     ],
   },
   {
@@ -343,7 +337,7 @@ export const cellsThatAct: View[] = [
         when: [-1, 0.1],
       },
       { text: 'Skin of the cell', at: [-170, 6, -60], d: [-20, -120], tone: CORAL, when: [-1, 0.55] },
-      { text: 'Genes of the virus', at: [30, 36, -10], d: [330, 60], tone: RED, when: [0.42, 0.64] },
+      { text: 'Genes of the virus', at: [26, 52, -10], d: [250, -150], tone: RED, when: [0.42, 0.64] },
       { text: 'Stolen membrane', at: [-68, 170, 0], d: [-190, -40], tone: CORAL, when: [0.95, 2] },
       {
         text: 'Proteins of the cell',
@@ -379,7 +373,7 @@ export const cellsThatAct: View[] = [
     ],
     simplified: [
       'Cut in half, and drawn by hand',
-      'A real virus holds about ten times more Gag. The proteins that pinch it off are left out',
+      'A real virus holds far more of these parts. The proteins that pinch it off are left out',
       'After it leaves, the inside of the virus is rebuilt into a cone, which is not shown',
     ],
   },
@@ -410,7 +404,7 @@ export const cellsThatAct: View[] = [
         tone: BLUE,
         when: [-1, 0.2],
       },
-      { text: 'All pieces in one cell', at: [150, -60, 40], d: [150, 20], when: [0.44, 0.64] },
+      { text: 'All pieces in one cell', at: [60, -30, 40], d: [170, -210], when: [0.44, 0.64] },
       {
         text: 'A new kind of flu',
         sub: 'pieces from both',
@@ -469,8 +463,8 @@ export const cellsThatAct: View[] = [
       {
         text: 'Floor',
         sub: 'a thin mesh of proteins',
-        at: [-30, -1.6, 6],
-        d: [-60, 120],
+        at: [-47, -2.2, 6],
+        d: [10, 60],
         tone: GOLD,
         when: [-1, 0.3],
       },
@@ -500,7 +494,7 @@ export const cellsThatAct: View[] = [
       },
     ],
     simplified: [
-      'Drawn by hand. The ties are drawn hundreds of times too large',
+      'Drawn by hand. The ties are drawn far too large',
       'Many tumor cells leave in groups, and some keep their E-cadherin',
       'Actin, which pushes the cell forward, is not shown',
     ],

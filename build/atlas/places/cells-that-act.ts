@@ -254,6 +254,8 @@ export function embryo() {
     const n = groups.length,
       size = (EGG / Math.cbrt(n)) * (k ? 0.97 : 1),
       room = EGG + 1.5 - size,
+      // cells that will be inside go inside as soon as there is an inside
+      deep = groups.map((g) => n > 8 && g.every(isInner)),
       ps = groups.map((g) =>
         g
           .reduce((s, i) => s.add(last[i]), V())
@@ -263,14 +265,17 @@ export function embryo() {
     if (n > 1)
       for (let t = 0; t < 500; t++)
         ps.forEach((p, i) => {
-          p.multiplyScalar(0.985)
+          if (deep[i]) p.multiplyScalar(0.9)
+          else if (n > 8) p.setLength(room)
+          else p.multiplyScalar(0.985)
           ps.forEach((q, j) => {
             const d = p.clone().sub(q),
               l = d.length(),
               want = size * (n < 8 ? 1.75 : 1.62)
-            if (i !== j && l < want) p.addScaledVector(d.normalize(), (want - l) * 0.3)
+            if (i !== j && l < want && deep[i] === deep[j]) p.addScaledVector(d.normalize(), (want - l) * 0.3)
           })
-          if (p.length() > room) p.setLength(room)
+          const most = deep[i] ? room * 0.5 : room
+          if (p.length() > most) p.setLength(most)
         })
     else ps[0].set(0, 0, 0)
     return { ps, size }
@@ -283,7 +288,7 @@ export function embryo() {
       if (s === 7) {
         last.forEach((p, i) => {
           const front = !isInner(i) && k === 11 && p.z > 14
-          at[i] = { p: p.clone(), s: front ? 0 : isInner(i) ? 9.6 : 13.2 }
+          at[i] = { p: p.clone(), s: front ? 0 : isInner(i) ? 9.6 : 14.4 }
         })
         return at
       }
@@ -297,7 +302,7 @@ export function embryo() {
   pack.balls(
     'cells',
     states,
-    last.map((_, i) => (isInner(i) ? HUE.berry : HUE.peach)),
+    last.map((_, i) => (isInner(i) ? HUE.brick : HUE.peach)),
     { times, spec: 0.2 },
   )
   // the clear coat of the egg
@@ -788,7 +793,7 @@ export function budding() {
           return [bud(k, s, a, -from).p, bud(k, s, a, -to).p]
         }),
       )
-  pack.sticks('blocks', blocks(5, 21), 2.6, HUE.sea, { times, spread: 0.5 })
+  pack.sticks('blocks', blocks(5, 21), 2.6, HUE.sea, { times })
   for (const [name, d, size] of [
     ['heads', 6.5, 4],
     ['feet', 20, 3.6],
@@ -797,7 +802,7 @@ export function budding() {
       name,
       blocks(d, d).map((l) => l.map(([p]): Item => ({ p, s: size }))),
       HUE.sea,
-      { times, spread: 0.5, spec: 0.2 },
+      { times, spec: 0.2 },
     )
   // its genome, a thread that ends up inside
   const N = 260,

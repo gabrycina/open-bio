@@ -459,10 +459,12 @@ export function meiosis() {
               { waist, splay: 0.24 },
             )
           // now the sisters part, up and down
-          const along = c.y,
+          // each cell turns its row the way that keeps the sisters side by side
+          const along = side * c.y,
+            row = V(side, 0, 0),
             home = V(side * [c1, c1, ce][k - 7] + along * [1, 0.9, 0.55][k - 7], 0, 0)
           if (k === 7)
-            return rod(N, c.long, T, home.add(V(0, sister * 0.4, 0)), X, V(0, sister, 0), {
+            return rod(N, c.long, T, home.add(V(0, sister * 0.4, 0)), row, V(0, sister, 0), {
               waist,
               splay: 0.22,
             })
@@ -473,12 +475,12 @@ export function meiosis() {
               c.long * 0.88,
               T * 0.95,
               home.add(V(0, sister * (r2 + 0.3) + [0.7, -0.6, 0.6][i], 0)),
-              V(Math.sin(tip), Math.cos(tip), 0),
-              V(Math.cos(tip), -Math.sin(tip), 0),
+              V(side * Math.sin(tip), Math.cos(tip), 0),
+              V(Math.cos(tip), -side * Math.sin(tip), 0),
               { waist, fold: 0.25 },
             )
           }
-          return rod(N, c.long * 0.95, T, home.add(V(0, sister * 4.4, 0)), X, V(0, -sister, 0), {
+          return rod(N, c.long * 0.95, T, home.add(V(0, sister * 4.4, 0)), row, V(0, -sister, 0), {
             waist,
             fold: 0.6,
           })
