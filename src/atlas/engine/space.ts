@@ -95,7 +95,6 @@ export function makeFlight(from: Camera, to: Camera) {
     seconds = clamp(0.42 + length * 0.17 + turn * 0.16, 0.45, 2.4)
   return {
     seconds,
-    /** t runs from 0 to 1 */
     at(t: number, out: Camera) {
       const e = t * t * t * (t * (t * 6 - 15) + 10)
       if (t >= 1) {
@@ -122,6 +121,7 @@ export function makeCut(from: Camera, to: Camera): Flight {
     ease = (t: number) => 1 - (1 - t) ** 3
   return {
     seconds: 0.62,
+    cut: true,
     at(t, out) {
       const [cam, by] =
         t <= CUT ? [from, (t / CUT) ** 2 * 0.3] : [to, -(1 - ease((t - CUT) / (1 - CUT))) * 0.3]
@@ -133,4 +133,10 @@ export function makeCut(from: Camera, to: Camera): Flight {
 }
 /** share of a flight after which the destination is the subject */
 export const CUT = 0.42
-export type Flight = ReturnType<typeof makeFlight>
+export interface Flight {
+  seconds: number
+  /** the picture changes at once: the last one should fade out over the next */
+  cut?: boolean
+  /** t runs from 0 to 1 */
+  at(t: number, out: Camera): void
+}
