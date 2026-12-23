@@ -466,8 +466,7 @@ function Rows({ list }: { list: [icon: ReactNode, name: string, text: string][] 
 /** Most visitors are not experts, and there is something for them to do too. */
 const WayOut = () => (
   <p className="out">
-    Not an expert? {/* a plain link: a fresh page leaves the review behind */}
-    <a href="/topics">Draw an idea</a> or{' '}
+    Not an expert? You can still{' '}
     <button onClick={openStar} aria-haspopup="dialog">
       star the project
     </button>

@@ -7,7 +7,7 @@ import { REPO } from './library'
 const KEY = 'open-bio-star',
   OPEN = 'open-bio-star',
   /** how many different places and ideas somebody opened before we ask */
-  ENOUGH = 4,
+  ENOUGH = 6,
   QUIET = 4000
 export const openStar = () => void dispatchEvent(new Event(OPEN))
 

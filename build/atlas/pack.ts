@@ -273,7 +273,7 @@ export class Pack {
   get fine() {
     return this.parts.some((p) => p.look.fine)
   }
-  /** What only the detailed style shows goes in a file of its own, so the simple map never waits for it. */
+  /** The many small parts go in a file of their own, so the first picture never waits for them. */
   bytes(fine = false) {
     const chunks = new Map<string, { at: number; bytes: Uint8Array }>()
     let size = 0

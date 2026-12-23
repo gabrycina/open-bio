@@ -23,7 +23,7 @@ import { Pack } from './pack'
 
 /** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
 const HD = !!process.env.HD,
-  OUT = HD ? '.satellite' : 'src/atlas/packs'
+  OUT = HD ? '.fine' : 'src/atlas/packs'
 type Drawn = Record<string, unknown>
 
 /** The name says which packs a function makes, so one place can be redrawn alone. */

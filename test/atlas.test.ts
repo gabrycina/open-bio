@@ -11,7 +11,7 @@ import { makeChecks } from '../src/atlas/content'
 import { cameraFor, makeFlight, pointIn, spotOf } from '../src/atlas/engine/space'
 import { pathTo, placeById, places } from '../src/atlas/places'
 import record from '../src/atlas/reviews.json'
-import satellite from '../src/atlas/satellite/index.json'
+import painted from '../src/atlas/painted/index.json'
 import { viewById, views } from '../src/atlas/views'
 import { codons } from '../src/atlas/ui/boards'
 import { spread } from '../src/atlas/ui/charts'
@@ -75,9 +75,9 @@ test('every picture is there in all three sizes', () => {
 })
 
 test('every painted picture shows something on the map, and we know where it goes', () => {
-  const files = readdirSync('src/atlas/satellite').filter((f) => f.endsWith('.webp'))
-  expect(files.map((f) => f.replace('.webp', '')).sort()).toEqual(Object.keys(satellite).sort())
-  for (const id of Object.keys(satellite)) expect(viewById.has(id) || placeById.has(id), id).toBe(true)
+  const files = readdirSync('src/atlas/painted').filter((f) => f.endsWith('.webp'))
+  expect(files.map((f) => f.replace('.webp', '')).sort()).toEqual(Object.keys(painted).sort())
+  for (const id of Object.keys(painted)) expect(viewById.has(id) || placeById.has(id), id).toBe(true)
 })
 
 test('numbers come back as they went in', () => {
@@ -238,16 +238,24 @@ describe('flying', () => {
 describe('search', () => {
   const first = (q: string) => {
     const [f] = find(q)
-    return f?.type === 'view' ? f.view.id : f?.type === 'place' ? f.place.id : f?.idea.text
+    return f?.type === 'view'
+      ? f.view.id
+      : f?.type === 'place'
+        ? f.place.id
+        : f?.type === 'topic'
+          ? f.topic.id
+          : f?.idea.text
   }
   test.each([
     ['nucleus', 'nucleus'],
     ['power', 'mitochondrion'],
-    ['trna', 'transfer-rna'],
-    ['e. coli', 'sizes'],
+    ['trna', 'rna-folds'],
+    ['crispr', 'guide-finds-cas9-cuts'],
     ['1bna', 'dna'],
-    ['trans fat', 'fatty-acids'],
+    ['trans fat', 'straight-and-bent-fats'],
     ['walks', 'a-motor-that-walks'],
+    ['nerves', 'neurons-and-action-potentials'],
+    ['hemoglobin', 'enzymes-and-hemoglobin'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
     // whichever is open today: ideas are drawn all the time

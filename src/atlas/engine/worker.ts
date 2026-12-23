@@ -23,6 +23,8 @@ function tick(now: number) {
   last = now
   shown = { type: 'frame', ...atlas!.frame(Math.min(0.05, ms / 1000)), ms }
   send(shown)
+  const place = atlas!.bound()
+  if (place) send({ type: 'picked', place })
   // A map that nobody touches costs nothing.
   running = visible && !shown.rest
   if (!running) return
@@ -66,12 +68,12 @@ function act(atlas: Atlas, c: Command) {
   else if (c.type === 'fly') c.quick ? atlas.jump(c) : atlas.fly(c)
   else if (c.type === 'orbit') atlas.orbit(c.x, c.y)
   else if (c.type === 'pan') atlas.pan(c.x, c.y)
-  else if (c.type === 'zoom') atlas.zoom(c.amount, c.x, c.y)
+  else if (c.type === 'zoom') atlas.zoom(c.amount, c.x, c.y, c.into)
+  else if (c.type === 'back') atlas.back()
   else if (c.type === 'click') {
     const place = atlas.at(c.x, c.y)
     if (place) send({ type: 'picked', place })
   } else if (c.type === 'warm') atlas.warm(c.place)
-  else if (c.type === 'style') atlas.setDetail(c.detail)
   else if (c.type === 'play') atlas.play()
   else if (c.type === 'pause') atlas.pause()
   else if (c.type === 'story') atlas.tell(c.at)
@@ -85,7 +87,7 @@ async function open(c: Extract<Command, { type: 'open' }>) {
       stencil: false,
       powerPreference: 'high-performance',
     }),
-    a = new Atlas(renderer, c.calm, c.detail, run)
+    a = new Atlas(renderer, c.calm, run)
   size = c.size
   // dense screens have pixels to spare
   share = size.ratio > 1.5 ? 0.75 : 1

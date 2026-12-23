@@ -38,6 +38,7 @@ export const LinkIcon = icon(
   'M9.500 2.500h4v4M13.500 2.500L7.500 8.500M11.500 9.500v3.500h-8.500V4.500H6.500',
 )
 export const BackIcon = icon('M10 3L5 8l5 5')
+export const NextIcon = icon('M6 3l5 5-5 5')
 export const ListIcon = icon('M6 4h7.500M6 8h7.500M6 12h7.500M2.600 4h.01M2.600 8h.01M2.600 12h.01')
 export const PinIcon = icon(
   'M8 14.500S3 10.200 3 6.500a5 5 0 0 1 10 0c0 3.700-5 8-5 8zM8 8.300a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z',
@@ -53,9 +54,6 @@ export const StarLineIcon = icon(
   'M8 1.800l1.900 3.900 4.300.6-3.100 3 .7 4.300L8 11.600l-3.800 2 .7-4.300-3.100-3 4.300-.6z',
 )
 export const ShareIcon = icon('M8 10V2M5 4.700L8 1.800l3 2.900M4.500 7.500H3v6.500h10V7.500h-1.500')
-export const CenterIcon = icon(
-  'M8 1.500v3M8 11.500v3M1.500 8h3M11.500 8h3M8 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',
-)
 /** A cell and its nucleus. The same shape is in public/icon.svg, for the browser tab. */
 export const Logo = () => (
   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">

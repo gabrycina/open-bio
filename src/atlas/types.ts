@@ -18,6 +18,8 @@ export interface Place {
   also?: string[]
   /** the place this one sits in; left out for the world itself */
   in?: string
+  /** the next stop on the way in, where that is not simply the first place inside */
+  deeper?: string
   /** centre, in the parent's units */
   at: Vec3
   /** turn against the parent, as Euler angles x, y, z in radians */
@@ -207,8 +209,10 @@ export interface Look {
   /** name of a pattern in engine/skins.ts */
   skin?: string
   order?: number
-  /** true: left out of the simple map */
+  /** true: many small parts, in a file of their own that arrives after the rest */
   fine?: boolean
+  /** true: fades out from close by, where it would only stand in the way */
+  crowd?: boolean
   /** thermal drift, in units of the place */
   drift?: number
   /** dash length along a stick, in units of the place */

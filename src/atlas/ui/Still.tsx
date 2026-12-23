@@ -1,32 +1,23 @@
-// The satellite style: a picture painted ahead of time lies exactly over the live drawing. It
-// fades in when the map comes to rest and is gone the moment anything moves.
+// The live drawing sharpens when the map comes to rest: a picture painted ahead of time, with
+// real light, fades in exactly over it. It is gone the moment anything moves.
 import { useEffect, useRef } from 'react'
-import index from '../satellite/index.json'
+import index from '../painted/index.json'
 import type { MapControls } from './useMap'
 
-const files = import.meta.glob<string>('../satellite/*.webp', {
+const files = import.meta.glob<string>('../painted/*.webp', {
     eager: true,
     query: '?url',
     import: 'default',
   }),
   boxes = index as Record<string, number[]>
-export const stillOf = (id: string): string | undefined => files[`../satellite/${id}.webp`]
+export const stillOf = (id: string): string | undefined => files[`../painted/${id}.webp`]
 
-export function Still({
-  map,
-  on,
-  cover,
-}: {
-  map: MapControls
-  on: boolean
-  cover: { left: number; bottom: number }
-}) {
+export function Still({ map, cover }: { map: MapControls; cover: { left: number; bottom: number } }) {
   const root = useRef<HTMLImageElement>(null)
   useEffect(() => {
     const el = root.current!
     let ready = ''
     const hide = () => el.classList.remove('on')
-    if (!on) return hide()
     return map.onFrame(({ still, rest, flying }) => {
       const url = still && stillOf(still.id)
       if (!url || flying) return hide()
@@ -52,6 +43,6 @@ export function Still({
       el.dataset.waits = rest ? still.id : ''
       el.classList.toggle('on', rest && ready === still.id)
     })
-  }, [map, on, cover])
+  }, [map, cover])
   return <img className="still" ref={root} alt="" />
 }

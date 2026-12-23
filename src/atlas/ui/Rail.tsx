@@ -1,10 +1,9 @@
-// The slim column on the left: the ways in, and the places visited lately.
+// The slim column on the left: everything the site does, in three buttons.
 import { useEffect, useState } from 'react'
 import { Logo, ReviewIcon, StarLineIcon, TopicsIcon } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import type { Found } from './library'
-import { Mini } from './panels'
-import { pathOf, subjectOf } from './route'
+import { subjectOf } from './route'
 import { openStar } from './StarCard'
 
 const KEY = 'open-bio-recent'
@@ -31,59 +30,30 @@ export function useRecent(path: string): Found[] {
 
 export function Rail({
   path,
-  recent,
   reviewing,
   onReview,
-  warm,
 }: {
   path: string
-  recent: Found[]
   reviewing: boolean
-  onReview(): void
-  warm(place: string): void
+  onReview(on: boolean): void
 }) {
   return (
     <nav className="rail" aria-label="Main">
       <Link href="/" className="home" aria-label="Open Bio, the whole cell" title="Open Bio">
         <Logo />
       </Link>
-      <Link href="/topics" aria-current={/^\/topic/.test(path) || undefined}>
+      <Link href="/" onClick={() => onReview(false)} aria-current={(!reviewing && path === '/') || undefined}>
         <i>
           <TopicsIcon />
         </i>
-        Topics
+        Explore
       </Link>
-      <button className="check" onClick={onReview} aria-pressed={reviewing}>
+      <button className="check" onClick={() => onReview(!reviewing)} aria-pressed={reviewing}>
         <i>
           <ReviewIcon />
         </i>
         Review
       </button>
-      {!!recent.length && (
-        <ul aria-label="Recent">
-          {recent.map((f) => {
-            const [id, name, place, href] =
-              f.type === 'view'
-                ? [f.view.id, f.view.title, f.view.place, pathOf.view(f.view)]
-                : f.type === 'place'
-                  ? [f.place.id, f.place.name, f.place.id, pathOf.place(f.place.id)]
-                  : ['', '', '', '/']
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  title={name}
-                  aria-current={href === path || undefined}
-                  onPointerEnter={() => warm(place)}
-                >
-                  <Mini id={id} />
-                  <span>{name}</span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      )}
       <button className="last" onClick={openStar} aria-haspopup="dialog" title="Star Open Bio on GitHub">
         <i>
           <StarLineIcon />
