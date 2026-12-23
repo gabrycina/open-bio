@@ -554,11 +554,6 @@
   font-size: 16.5px;
   text-wrap: pretty;
 }
-.map .body .up {
-  margin-bottom: 6px;
-  color: var(--soft);
-  font-size: 14px;
-}
 .map .body .fine {
   color: var(--soft);
   font-size: 13.5px;
@@ -911,122 +906,347 @@
   background: #fff;
   color: var(--ink);
 }
-.map .review-head p {
+/* one step at a time: what it is about on top, what to do at the bottom, always in one spot */
+.map .review {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.map .review h1:focus {
+  outline: 0;
+}
+.map .body .soft {
+  color: var(--soft);
+}
+.map .body .review h1 + .soft {
   margin-top: 8px;
 }
-.map .body .moved {
-  display: block;
-  margin-top: 12px;
-  padding: 9px 14px;
-  border-radius: 8px;
-  background: var(--tint);
-  color: var(--accent);
+.map .review > section > h2 {
+  margin-top: 26px;
+}
+.map .review-bar {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  margin: -8px -12px 10px;
+  text-align: center;
+}
+.map .review-bar .quiet {
+  border-radius: 50%;
+}
+.map .body .review-bar p {
   font-size: 14px;
   font-weight: 560;
-  text-decoration: none;
 }
-.map .checks {
-  margin: 14px -12px 0;
+.map .dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 26px;
 }
-.map .checks li {
-  border-radius: 18px;
+.map .dots i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
 }
-.map .checks li.on {
-  margin: 4px 0;
-  box-shadow: 0 0 0 1.5px var(--ink);
+.map .dots .on {
+  background: #a3a3a3;
 }
-.map .checks .what {
+.map .dots .done {
+  background: var(--ink);
+}
+.map .foot {
+  position: sticky;
+  bottom: -36px;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  margin: auto -24px -36px;
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.map .foot.pair {
+  grid-template-columns: 1fr 1fr;
+}
+/* room between the last line and the foot, also when the page is long */
+.map .review > :nth-last-child(2) {
+  margin-bottom: 24px;
+}
+.map .review .wide {
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 24px;
+  font-size: 16px;
+}
+.map .review .wide > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map .foot .fine {
+  text-align: center;
+  text-wrap: balance;
+}
+.map .body .out {
+  color: var(--soft);
+  font-size: 14px;
+  text-align: center;
+}
+.map .review section + .out {
+  margin-top: 28px;
+}
+.map .out button,
+.map .inline {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.18em;
+}
+.map .out button:hover,
+.map .inline:hover {
+  text-decoration-color: currentColor;
+}
+
+/* the mark of the site, or of a step, as an app icon */
+.map .mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  background: var(--ink);
+  color: #fff;
+}
+.map .mark svg {
+  width: 34px;
+  height: 34px;
+}
+.map .review > .mark {
+  margin: 20px 0 22px;
+}
+.map .rows {
+  display: grid;
+  gap: 22px;
+  margin-top: 28px;
+}
+.map .rows li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 16px;
+}
+.map .rows svg {
+  width: 28px;
+  height: 28px;
+}
+.map .rows path {
+  stroke-width: 1.2;
+}
+.map .rows b {
+  display: block;
+  font-size: 16px;
+  font-weight: 620;
+  line-height: 1.35;
+}
+.map .body .rows p {
+  color: var(--soft);
+}
+
+/* ---- one question ---- */
+.map .card {
+  animation: card 0.18s ease-out;
+}
+@keyframes card {
+  from {
+    opacity: 0;
+  }
+}
+.map .body .about {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--soft);
+  font-weight: 540;
+}
+.map .card h1 {
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+.map .body .card h1 ~ p {
+  margin-top: 14px;
+}
+.map .body .card h1 ~ .source {
+  font-size: 15px;
+}
+.map .answers {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.map .answers legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.map .review kbd {
+  color: var(--soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 460;
+}
+.map .answers kbd {
+  position: absolute;
+  right: 20px;
+}
+.map .answers button:hover {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+.map .answers [aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.map .answers [aria-pressed='true']:hover {
+  background: var(--hover);
+}
+.map .answers [aria-pressed='true'] kbd {
+  color: inherit;
+}
+.map .foot .moved {
+  font-size: 14px;
+}
+
+/* ---- what is wrong ---- */
+.map .explain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.map .reasons {
+  margin: 18px 0 20px;
+  border-top: 1px solid var(--line);
+}
+.map .reasons button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   width: 100%;
-  padding: 11px 12px;
+  min-height: 48px;
+  padding: 0;
   border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-size: 15px;
+  text-align: left;
+}
+.map .reasons button:hover {
+  border-color: var(--ink);
+}
+.map .reasons [aria-pressed='true'] {
+  font-weight: 620;
+}
+.map .more,
+.map .who label {
+  display: block;
+  font-size: 14px;
+  font-weight: 560;
+}
+.map .more + .more {
+  margin-top: 16px;
+}
+.map .review textarea,
+.map .who input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid #8a8a8a;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 400;
+  resize: vertical;
+}
+.map .review :is(textarea, .who input):focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+.map .explain .more {
+  margin-bottom: 24px;
+}
+
+/* ---- the answers given ---- */
+.map .said {
+  margin-top: 18px;
+}
+.map .said button {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
   background: none;
   font-size: 15px;
   line-height: 1.4;
   text-align: left;
 }
-.map .checks li:not(.on) .what:hover {
-  color: var(--accent);
+.map .said button:hover {
+  border-color: var(--ink);
 }
-.map .checks .what i {
+.map .said small {
+  display: block;
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.map .said-mark {
   display: grid;
   place-items: center;
   width: 26px;
   height: 26px;
-  margin-top: -2px;
+  border: 1.5px solid var(--ink);
   border-radius: 50%;
-  background: var(--tint);
-  color: var(--accent);
-  font-size: 13px;
-  font-style: normal;
-  font-weight: 640;
 }
-.map .checks .on .what i {
-  background: var(--accent);
-  color: #fff;
+.map .said-mark svg {
+  width: 13px;
+  height: 13px;
 }
-.map .checks .correct .what i {
-  background: var(--green);
-  color: #fff;
-}
-.map .checks .wrong .what i {
-  background: #b3252a;
-  color: #fff;
-}
-.map .checks .how {
-  padding: 0 14px 14px 50px;
-}
-.map .checks .how p {
-  font-size: 14px;
-}
-.map .checks .how p + p {
-  margin-top: 6px;
-}
-.map .checks fieldset {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.3fr;
-  gap: 8px;
-  margin-top: 12px;
-}
-.map .checks fieldset button {
-  height: 40px;
-  padding: 0;
-  border: 1px solid #d4d4d4;
-  border-radius: 20px;
-  background: #fff;
-  font-size: 14px;
-  font-weight: 560;
-  white-space: nowrap;
-}
-.map .checks fieldset button:hover {
-  border-color: var(--ink);
-}
-.map .checks fieldset [aria-pressed='true'] {
-  border-color: var(--ink);
+.map .said-mark.correct {
   background: var(--ink);
   color: #fff;
 }
-.map .checks fieldset .correct[aria-pressed='true'] {
-  border-color: var(--green);
-  background: var(--green);
+.map .said-mark.not_my_field {
+  border-color: var(--line);
+  color: var(--soft);
 }
-.map .checks fieldset .wrong[aria-pressed='true'] {
-  border-color: #b3252a;
-  background: #b3252a;
+.map .sum {
+  margin-top: 18px;
 }
-.map .review textarea,
-.map .who input {
-  width: 100%;
-  margin-top: 8px;
-  padding: 9px 12px;
-  border: 1px solid #d4d4d4;
-  border-radius: 8px;
-  background: #fff;
+.map .sum li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
-  resize: vertical;
 }
+.map .sum b {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- everything ---- */
 .map .todo a {
   display: flex;
   gap: 12px;
@@ -1041,81 +1261,51 @@
 .map .todo a:hover {
   background: var(--wash);
 }
+.map .todo [aria-current] {
+  font-weight: 620;
+}
 .map .todo small {
   color: var(--soft);
+  font-weight: 400;
   white-space: nowrap;
-}
-.map .review .button {
-  white-space: normal;
-}
-.map .checks + p {
-  margin-top: 14px;
-}
-.map .review .send {
-  position: sticky;
-  bottom: -36px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 24px -24px -36px;
-  padding: 12px 24px;
-  border-top: 1px solid var(--line);
-  background: #fff;
-}
-.map .review .send p {
-  color: var(--soft);
-  font-size: 13.5px;
 }
 .map .review progress {
   display: block;
-  width: 130px;
-  height: 5px;
-  margin-bottom: 5px;
+  width: 100%;
+  height: 4px;
+  margin: 14px 0 20px;
   overflow: hidden;
   appearance: none;
   border: 0;
-  border-radius: 3px;
+  border-radius: 2px;
   background: var(--line);
 }
 .map .review progress::-webkit-progress-bar {
   background: var(--line);
 }
 .map .review progress::-webkit-progress-value {
-  background: var(--green);
+  background: var(--ink);
 }
 .map .review progress::-moz-progress-bar {
-  background: var(--green);
+  background: var(--ink);
 }
 .map .who {
   display: grid;
-  gap: 12px;
-  margin: 18px 0;
-}
-.map .who label {
-  font-size: 14px;
-  font-weight: 560;
-}
-.map .who input {
-  margin-top: 4px;
-  font-weight: 400;
+  gap: 14px;
 }
 .map .promise {
   display: grid;
-  grid-template-columns: 20px 1fr;
-  gap: 10px;
-  margin-top: 10px;
-  font-size: 14.5px;
+  grid-template-columns: 22px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 15px;
+  line-height: 1.4;
 }
 .map .promise input {
-  width: 18px;
-  height: 18px;
-  margin: 2px 0 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
   accent-color: var(--accent);
-}
-.map .review .actions,
-.map .promise + .fine {
-  margin: 18px 0;
 }
 .map .checked {
   color: var(--green);
@@ -1316,60 +1506,69 @@
   }
 }
 
-/* ---- a word of support, asked once ---- */
+/* ---- a word of support, asked once, like a phone asks to rate an app ---- */
 .map .star {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 6;
-  width: 320px;
-  padding: 18px 20px 16px;
-  border-radius: 20px;
+  width: 300px;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
   background: #fff;
-  box-shadow: var(--edge);
-  animation: star 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--ink);
+  text-align: center;
+}
+.map .star[open] {
+  animation: star 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.map .star::backdrop {
+  background: rgb(0 0 0 / 0.28);
+  animation: card 0.22s ease-out;
 }
 @keyframes star {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: scale(0.95);
   }
 }
-.map .star b {
-  font-size: 17px;
-  font-weight: 640;
+.map .star > div {
+  display: grid;
+  justify-items: center;
+  padding: 26px 22px 12px;
+}
+.map .star h2 {
+  margin-top: 16px;
+  font-size: 19px;
+}
+.map .star h2:focus {
+  outline: 0;
 }
 .map .star p {
-  margin: 4px 0 14px;
-  color: var(--soft);
+  margin: 6px 0 20px;
   font-size: 15px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.map .star .button {
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 23px;
+  font-size: 16px;
+}
+.map .star .button:last-child {
+  margin-bottom: 10px;
 }
 .map .star .later {
-  margin-left: 4px;
-  vertical-align: top;
-  padding: 0 12px;
-  height: 40px;
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 23px;
   background: none;
-  font-size: 15px;
-  font-weight: 540;
+  font-size: 16px;
 }
-.map .star .later:hover,
-.map .star .shut:hover {
+.map .star .later:hover {
   background: var(--wash);
-}
-.map .star .shut {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: none;
 }
 
 /* ---- phones: the panel becomes a sheet ---- */
@@ -1394,11 +1593,20 @@
   background: #d4d4d4;
 }
 .map.small .star {
-  top: auto;
-  right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom));
-  left: 12px;
-  width: auto;
+  width: 100%;
+  margin: auto 0 0;
+  border-radius: 20px 20px 0 0;
+}
+.map.small .star[open] {
+  animation: sheet 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+.map.small .star > div {
+  padding: 28px 20px calc(12px + env(safe-area-inset-bottom));
 }
 .map.small .panel::before,
 .map.small .hero {
@@ -1421,12 +1629,10 @@
 .map.small .body {
   padding: 4px 16px calc(28px + env(safe-area-inset-bottom));
 }
-.map.small .review .send {
-  margin: 20px -16px -28px;
-  padding: 10px 16px;
-}
-.map.small .checks fieldset button {
-  height: 44px;
+.map.small .foot {
+  bottom: calc(-28px - env(safe-area-inset-bottom));
+  margin: auto -16px calc(-28px - env(safe-area-inset-bottom));
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
 }
 .map.small .review textarea,
 .map.small .who input {
@@ -1467,23 +1673,53 @@
 .map.small .reviewing > header {
   display: none;
 }
-.map.small .reviewing h1 {
-  font-size: 20px;
+/* a step that is read or filled in gets nearly the whole screen, at a fixed height */
+.map.small .panel:has(.review.tall) {
+  height: calc(100% - 72px) !important;
 }
-.map.small .reviewing .review-head p {
+.map.small .panel:has(.explain, .said) {
+  height: min(610px, calc(100% - 72px)) !important;
+}
+.map.small .panel:has(.review.tall, .explain, .said) .grip {
+  visibility: hidden;
+}
+.map.small .card h1 {
+  font-size: 21px;
+}
+.map.small .review-bar {
+  margin: -8px -10px 6px;
+}
+.map.small .dots {
+  margin-bottom: 14px;
+}
+.map.small .about {
   display: none;
 }
-.map.small .checks {
-  margin-top: 8px;
+.map.small .body .card h1 ~ p {
+  margin-top: 10px;
 }
-.map.small .checks .how {
-  padding: 0 12px 12px 50px;
+.map.small .answers {
+  grid-template-columns: 1fr 1fr 1.3fr;
 }
-.map.small .checks fieldset {
-  margin-left: -38px;
+.map.small .answers legend {
+  margin-bottom: 8px;
 }
-.map.small .review .send:not(:has(button)) {
+.map.small .answers .button {
+  padding: 0;
+  font-size: 15px;
+}
+.map.small kbd {
   display: none;
+}
+/* a finger leaves nothing behind */
+@media (hover: none) {
+  .map .review .button:not(.primary, [aria-pressed='true']):hover {
+    border-color: var(--line);
+    background: var(--paper);
+  }
+  .map .todo a:hover {
+    background: none;
+  }
 }
 .map.small .style {
   left: 12px;
