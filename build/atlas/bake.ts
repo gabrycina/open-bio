@@ -7,6 +7,7 @@ import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
+import * as sugars from './places/sugars-genes-immunity'
 import { Pack } from './pack'
 
 /** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
@@ -77,6 +78,15 @@ const drawings: Record<string, () => Drawn> = {
   ras: proteins.ras,
   'amino-acids': proteins.aminoAcids,
   'histone-charge': proteins.histoneCharge,
+  'peptide-bond': sugars.peptide,
+  'sugar-ring': sugars.ring,
+  'glucose-chains': sugars.polymers,
+  'blood-groups': sugars.blood,
+  hydroxylase: sugars.hydroxylase,
+  'dna-dyes': sugars.dyes,
+  helpers: sugars.helpers,
+  pax6: sugars.eyes,
+  matured: sugars.matured,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

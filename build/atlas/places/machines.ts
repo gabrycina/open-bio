@@ -56,7 +56,7 @@ export function ribosome() {
 }
 
 /** 1JFF: one tubulin pair, upright, its outer face towards +x. */
-function tubulin(h = 0.8) {
+export function tubulin(h = 0.8) {
   const raw = nm(readPDB('1JFF')),
     protein = raw.filter((a) => a.chain === 'A' || a.chain === 'B'),
     drug = raw.filter((a) => a.res === 'TA1'),
