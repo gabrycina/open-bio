@@ -33,6 +33,8 @@ export interface Place {
   signs?: Sign[]
   /** true: drawn only while a view asks for it or the visitor is there, so it never clutters */
   quiet?: boolean
+  /** its size in its own units, when that is not twice the radius: what moves needs more room */
+  across?: number
   /** where the name is printed, in the place's units, if not at the centre; false: no name */
   label?: Vec3 | false
   /** the color its name is tinted with: that of the thing itself, or white on something dark */

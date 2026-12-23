@@ -198,6 +198,7 @@ export const places: Place[] = [
     at: [420, 0, 0],
     unit: A,
     radius: 80,
+    across: 84,
     quiet: true,
     levels: [{ pack: 'trna-0', from: 0 }],
     shot: { height: 128, wide: 1.2 },
