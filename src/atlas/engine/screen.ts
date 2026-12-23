@@ -2,6 +2,7 @@
 //   nothing is blurred, so it is one pass over 8-bit colors;
 //   while anything moves, fewer pixels are drawn, which nobody can see in motion;
 //   the last frame before everything rests is drawn at full sharpness.
+// Where the camera jumps, the last picture fades out over the next one.
 import * as THREE from 'three'
 import { FINISH, INK, screenPass } from '../../engine/pipeline'
 
@@ -10,7 +11,11 @@ void main(){ vec4 c=inked(); float a=clamp(c.a,0.,1.); gl_FragColor=finish(vec3(
   // cut out, for pictures that lie on a color: only films ask for it
   if(uClear>.5) gl_FragColor=vec4(max(gl_FragColor.rgb-(1.-a),0.),a); }`
 const COPY = 'varying vec2 vUv; uniform sampler2D tC; void main(){ gl_FragColor=texture2D(tC,vUv); }'
+const OVER =
+  'varying vec2 vUv; uniform sampler2D tC; uniform float uShow; void main(){ gl_FragColor=vec4(texture2D(tC,vUv).rgb,uShow); }'
 const POP = 1
+/** seconds a kept picture takes to fade */
+const LEAVE = 0.34
 
 interface Level {
   w: number
@@ -42,6 +47,9 @@ export class Screen {
     uClear: 0,
   })
   private copy = screenPass(COPY, { tC: null })
+  private over = Object.assign(screenPass(OVER, { tC: null, uShow: 0 }), { transparent: true })
+  private last?: Level
+  private kept?: THREE.WebGLRenderTarget
 
   constructor(
     private r: THREE.WebGLRenderer,
@@ -72,7 +80,16 @@ export class Screen {
     this.r.setRenderTarget(onto)
     this.r.render(this.scene, this.cam)
   }
-  draw(scene: THREE.Scene, camera: THREE.PerspectiveCamera, moving: boolean) {
+  /** Holds on to the picture on the screen, to fade it out over what comes. */
+  keep() {
+    if (!this.last?.flat) return
+    this.kept?.dispose()
+    this.kept = new THREE.WebGLRenderTarget(this.last.w, this.last.h, { depthBuffer: false })
+    this.pass(this.flat, this.kept)
+    this.over.uniforms.tC.value = this.kept.texture
+    this.over.uniforms.uShow.value = 1
+  }
+  draw(scene: THREE.Scene, camera: THREE.PerspectiveCamera, moving: boolean, dt: number) {
     const l = moving && this.quick.w < this.sharp.w ? this.quick : this.sharp,
       { w, h } = l,
       onto = l === this.quick ? (l.out ??= new THREE.WebGLRenderTarget(w, h, { depthBuffer: false })) : null
@@ -95,6 +112,17 @@ export class Screen {
     if (onto) {
       this.copy.uniforms.tC.value = onto.texture
       this.pass(this.copy, null)
+    }
+    this.last = l
+    if (!this.kept) return
+    const show = (this.over.uniforms.uShow.value -= dt / LEAVE)
+    if (show > 0) {
+      this.r.autoClear = false
+      this.pass(this.over, null)
+      this.r.autoClear = true
+    } else {
+      this.kept.dispose()
+      this.kept = undefined
     }
   }
 }

@@ -84,6 +84,8 @@ export class Atlas {
   private pointer: [number, number] | null = null
   private loading = 0
   private size: Size = { width: 1, height: 1, ratio: 1, left: 0, bottom: 0 }
+  /** where the panels are going; `size` follows them smoothly */
+  private cover = this.size
   /** how far the camera steps back so the subject fits the free part of the window */
   private fit = 1
   private span = 1.2
@@ -137,7 +139,7 @@ export class Atlas {
 
   // ---- steering ---------------------------------------------------------------
   private room() {
-    const { width, height, left, bottom } = this.size
+    const { width, height, left, bottom } = this.cover
     return Math.max(height / (height - bottom), (this.span * height) / (width - left))
   }
   private wide(cam: Camera): Camera {
@@ -428,20 +430,42 @@ export class Atlas {
   // ---- one frame --------------------------------------------------------------
   /** share: how much of the full size is drawn, in each direction, while things move */
   resize(size: Size, share: number) {
-    const first = this.size.width === 1
-    this.size = size
+    const first = this.size.width === 1,
+      now = first || this.calm,
+      was = this.fit
+    this.cover = size
+    this.size = now ? size : { ...size, left: this.size.left, bottom: this.size.bottom }
+    this.fit = this.room()
+    const by = this.fit / was
+    if (!first && by !== 1) {
+      if (now || this.flight) this.cam.h *= by
+      else (this.aim ??= { c: this.cam.c.clone(), h: this.cam.h }).h *= by
+    }
     const w = Math.max(2, Math.round(size.width * size.ratio)),
-      h = Math.max(2, Math.round(size.height * size.ratio)),
-      fit = this.room()
-    if (!first) this.cam.h *= fit / this.fit
-    this.fit = fit
+      h = Math.max(2, Math.round(size.height * size.ratio))
     this.paper.resize(w, h, share)
     this.lens.aspect = w / h
+    this.center()
+  }
+  /** The subject sits in the middle of the part no panel covers. */
+  private center() {
+    const { left, bottom, width, height } = this.size
     this.lens.updateProjectionMatrix()
-    // the subject sits in the middle of the part no panel covers
-    this.lens.projectionMatrix.elements[8] = -size.left / size.width
-    this.lens.projectionMatrix.elements[9] = -size.bottom / size.height
+    this.lens.projectionMatrix.elements[8] = -left / width
+    this.lens.projectionMatrix.elements[9] = -bottom / height
     this.lens.projectionMatrixInverse.copy(this.lens.projectionMatrix).invert()
+  }
+  /** Follows a panel that opens or closes. */
+  private slide(dt: number) {
+    const { size, cover } = this,
+      k = 1 - Math.exp(-dt * 16)
+    if (size.left === cover.left && size.bottom === cover.bottom) return
+    for (const side of ['left', 'bottom'] as const) {
+      size[side] += (cover[side] - size[side]) * k
+      if (Math.abs(cover[side] - size[side]) < 0.3) size[side] = cover[side]
+    }
+    this.center()
+    this.wake()
   }
 
   private move(dt: number) {
@@ -452,7 +476,10 @@ export class Atlas {
       if (f.t === 0 && f.wait > 0 && (next.state === 'asked' || next.state === 'none')) f.wait -= dt
       else f.t = Math.min(1, f.t + (dt / f.path.seconds) * (f.hurry ? 2.5 : 1))
       f.path.at(f.t, this.cam)
-      if (f.t > CUT && this.stage !== f.to.place) this.enter(f.to)
+      if (f.t > CUT && this.stage !== f.to.place) {
+        if (f.path.cut) this.paper.keep()
+        this.enter(f.to)
+      }
       if (f.t === 1) {
         this.flight = null
         if (this.goal !== f.to) this.enter(f.to)
@@ -689,6 +716,7 @@ export class Atlas {
     this.age += dt
     if (!this.calm) this.clock += dt * Math.max(0, this.awake / REST)
     this.air.uTime.value = this.clock
+    this.slide(dt)
     this.move(dt)
     const loaded = this.place(dt)
     if (Math.floor(this.age / 5) !== Math.floor((this.age - dt) / 5)) this.tidy()
@@ -698,7 +726,7 @@ export class Atlas {
     this.lens.quaternion.copy(this.cam.q)
     this.lens.position.copy(Z).applyQuaternion(this.cam.q)
     this.lens.updateMatrixWorld()
-    this.paper.draw(this.scene, this.lens, !rest)
+    this.paper.draw(this.scene, this.lens, !rest, dt)
     return { ...this.report(), loaded, rest }
   }
   report() {
