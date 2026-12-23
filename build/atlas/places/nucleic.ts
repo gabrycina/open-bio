@@ -385,7 +385,19 @@ export function nucleosome() {
     ),
     wrap = backbone(D, (ch) => STRAND[ch === 'I' ? 0 : 1], 4.2, 2, 6)
   wrap.deleteAttribute('uv')
-  farBead = mergeGeometries([lump.toNonIndexed(), wrap.toNonIndexed()])!.scale(0.1, 0.1, 0.1)
+  // chromatin shows many of these at the size of a thumbnail
+  const plain = paint(
+      skin(
+        coreH.filter((a) => a.name === 'CA').map((a) => ({ p: a.p, r: 4.6 })),
+        9,
+      ),
+      coreH,
+      colorH,
+      12,
+    ),
+    cord = backbone(D, (ch) => STRAND[ch === 'I' ? 0 : 1], 4.2, 1, 5)
+  cord.deleteAttribute('uv')
+  farBead = mergeGeometries([plain.toNonIndexed(), cord.toNonIndexed()])!.scale(0.1, 0.1, 0.1)
   const far = new Pack().mesh('histones', lump).mesh('dna', wrap)
   const mid = new Pack()
     .mesh('histones', paint(skin(H, 1.7, 0.3), H, colorH, 5), { spec: 0.18 })

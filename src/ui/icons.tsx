@@ -57,3 +57,46 @@ export const Logo = () => (
     />
   </svg>
 )
+
+/** Checked by an expert, on the map, or open for anyone to draw. The middle one is a cell with
+ *  its nucleus, like the mark of the site. */
+export const StageIcon = ({ stage }: { stage: 'checked' | 'drawn' | 'open' }) => (
+  <svg viewBox="0 0 20 20" width="20" height="20" className={`stage ${stage}`} aria-hidden="true">
+    {stage === 'checked' ? (
+      <>
+        <circle cx="10" cy="10" r="9" fill="currentColor" />
+        <path
+          d="M6 10.300l2.800 2.800L14.200 7.400"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </>
+    ) : stage === 'drawn' ? (
+      <>
+        <circle cx="10" cy="10" r="8.100" fill="none" stroke="currentColor" strokeWidth="1.700" />
+        <circle cx="10" cy="10" r="3.600" fill="currentColor" />
+      </>
+    ) : (
+      <>
+        <circle
+          cx="10"
+          cy="10"
+          r="8.100"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.500"
+          strokeDasharray="2.900 2.189"
+        />
+        <path
+          d="M10 6.800v6.400M6.800 10h6.400"
+          stroke="currentColor"
+          strokeWidth="1.500"
+          strokeLinecap="round"
+        />
+      </>
+    )}
+  </svg>
+)

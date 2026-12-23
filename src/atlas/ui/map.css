@@ -286,14 +286,14 @@
 .map .rail :is(a, button):hover {
   color: var(--ink);
 }
-.map .rail :is(a, button):not(.home):hover i {
+.map .rail :is(a, button):not(.home):hover i:not(.mini) {
   background: rgb(0 0 0 / 0.07);
 }
 .map .rail [aria-current],
 .map .rail [aria-pressed='true'] {
   color: var(--accent);
 }
-.map .rail [aria-current] i,
+.map .rail [aria-current] i:not(.mini),
 .map .rail [aria-pressed='true'] i {
   background: var(--tint-2);
 }
@@ -308,15 +308,8 @@
   border-top: 1px solid rgb(0 0 0 / 0.1);
 }
 .map .rail li i {
-  width: 40px;
+  --w: 40px;
   height: 40px;
-  background: #fff;
-  border: 1px solid var(--line);
-}
-.map .rail li img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .map .rail li [aria-current] i {
   box-shadow:
@@ -374,14 +367,6 @@
 }
 .map .search .results {
   margin: 0;
-}
-.map .search .results a {
-  grid-template-columns: 56px 1fr;
-}
-.map .search .results img,
-.map .search .results i {
-  width: 56px;
-  height: 40px;
 }
 .map .search .empty {
   padding: 10px 8px;
@@ -596,8 +581,8 @@
   font-size: 14px;
 }
 .map .trust svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 .map .cards {
   display: grid;
@@ -635,61 +620,123 @@
 .map .cards a:hover b {
   color: var(--accent);
 }
-.map .area {
-  margin-top: 18px;
-}
-.map .area h3 {
-  color: var(--soft);
+.map .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
   font-size: 14px;
-  font-stretch: 100%;
-  font-weight: 540;
-  letter-spacing: 0;
+}
+.map .legend li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.map .stage,
+.map .stage.checked {
+  flex: none;
+  color: var(--ink);
+}
+.map .stage.open {
+  color: #8a8a8a;
 }
 .map .topics {
   margin-top: 4px;
 }
 .map .topics a {
+  text-decoration: none;
+}
+.map .topics > li > a,
+.map .ideas a {
   display: flex;
-  gap: 10px;
-  align-items: baseline;
-  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
   margin: 0 -10px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 10px;
   color: var(--ink);
   font-size: 15px;
+  line-height: 20px;
   text-decoration: none;
 }
-.map .topics a:hover {
+.map .topics > li > a:hover,
+.map .ideas a:hover {
   background: var(--wash);
 }
-.map .topics .drawn a {
+.map .topics span,
+.map .ideas span {
+  flex: 1;
+}
+.map .topics > li:not(.open) > a {
   font-weight: 600;
 }
-.map .topics small {
-  flex: none;
+.map .topics small,
+.map .ideas small {
   color: var(--soft);
+  font-size: 13px;
   font-weight: 460;
 }
-.map .ideas li {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14.5px;
+.map .topics > li > a > small {
+  flex: none;
 }
-.map .ideas li:last-child {
-  border: 0;
+.map .ideas {
+  margin-top: 8px;
 }
 .map .ideas small {
   display: block;
-  color: var(--soft);
-  font-size: 13px;
+}
+.map .ideas em {
+  flex: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 580;
+}
+.map .ideas a:hover .stage {
+  color: var(--ink);
+}
+/* a strip to swipe through, running past the edge of the panel so that it asks for it */
+.map .cards.row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin: 4px -24px 14px;
+  padding: 0 24px 2px;
+  scroll-padding: 24px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.map .cards.row li {
+  flex: 0 0 142px;
+  scroll-snap-align: start;
+}
+.map .mini {
+  --w: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--w);
+  height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #fff;
+  background-position: calc(var(--x) * -64px - (64px - var(--w)) / 2) calc(var(--y) * -40px);
+  background-size: 512px auto;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.map .places .mini {
+  --w: 64px;
+}
+.map .mini.none {
+  background: none;
+  box-shadow: none;
 }
 .map .results {
   margin: 0 -12px;
 }
 .map .results a {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: auto 1fr;
   gap: 14px;
   align-items: center;
   padding: 8px 12px;
@@ -700,20 +747,6 @@
 .map .results li[aria-selected='true'] a,
 .map .results.places a:hover {
   background: var(--wash);
-}
-.map .results img,
-.map .results i {
-  display: block;
-  width: 76px;
-  height: 50px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: #fff;
-}
-.map .results i {
-  border: 1.5px dashed #d4d4d4;
-  background: none;
 }
 .map .results b {
   display: block;

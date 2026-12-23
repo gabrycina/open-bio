@@ -8,6 +8,10 @@ interface Shown {
   line?: SVGGElement
   push: number
   text: string
+  /** size of the words, measured only when they change */
+  w: number
+  h: number
+  measured: number
 }
 const SVG = 'http://www.w3.org/2000/svg'
 
@@ -40,7 +44,7 @@ export function Tags({
       el.dataset.key = key
       el.innerHTML = '<b></b><small></small>'
       box.append(el)
-      const s: Shown = { el, push: 0, text: '' }
+      const s: Shown = { el, push: 0, text: '', w: 0, h: 0, measured: 0 }
       if (kind === 'note') {
         s.line = document.createElementNS(SVG, 'g')
         s.line.innerHTML =
@@ -50,10 +54,22 @@ export function Tags({
       shown.set(key, s)
       return s
     }
+    // Asking the page for a size makes it lay everything out again, so this happens only
+    // when the window or the typeface has changed.
+    let W = 0,
+      H = 0,
+      round = 0
+    const again = () => {
+      W = box.clientWidth
+      H = box.clientHeight
+      round++
+    }
+    again()
+    const watch = new ResizeObserver(again)
+    watch.observe(box)
+    document.fonts.addEventListener('loadingdone', again)
     const draw = ({ tags }: Frame) => {
-      const W = box.clientWidth,
-        H = box.clientHeight,
-        { cover, open } = now.current,
+      const { cover, open } = now.current,
         x0 = cover.left,
         y1 = H - cover.bottom,
         small = W < 760,
@@ -73,6 +89,7 @@ export function Tags({
           text = `${t.text}|${t.sub ?? ''}|${count ?? ''}`
         if (s.text !== text) {
           s.text = text
+          s.measured = 0
           el.firstChild!.textContent = t.text
           el.lastChild!.textContent = count ? String(count) : (t.sub ?? '')
           if (t.kind === 'note') el.style.color = t.tone ?? ''
@@ -83,8 +100,13 @@ export function Tags({
           if (s.line) s.line.style.color = t.tone ?? ''
         }
         if (t.kind === 'pin') el.classList.toggle('on', !!t.on)
-        const w = el.offsetWidth,
-          h = el.offsetHeight,
+        const print = round * 2 + (t.on ? 1 : 0)
+        if (s.measured !== print) {
+          s.w = el.offsetWidth
+          s.h = el.offsetHeight
+          s.measured = print
+        }
+        const { w, h } = s,
           x = t.x * W,
           y = t.y * H
         let left: number,
@@ -148,7 +170,12 @@ export function Tags({
           shown.delete(key)
         }
     }
-    return map.onFrame(draw)
+    const stop = map.onFrame(draw)
+    return () => {
+      stop()
+      watch.disconnect()
+      document.fonts.removeEventListener('loadingdone', again)
+    }
   }, [map])
   return (
     <div

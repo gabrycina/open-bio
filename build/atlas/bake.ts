@@ -47,22 +47,28 @@ const drawings: Record<string, () => Drawn> = {
 
 export function bake(only: string[]) {
   mkdirSync(OUT, { recursive: true })
+  const made = new Set<string>()
   let total = 0
   for (const [name, draw] of Object.entries(drawings)) {
     if (only.length && !only.includes(name)) continue
     const t = Date.now()
     for (const [file, pack] of Object.entries(draw())) {
       if (!(pack instanceof Pack)) continue
-      const bytes = pack.bytes()
-      total += bytes.length
-      writeFileSync(`${OUT}/${file}.bin`, bytes)
-      console.log(`${file.padEnd(18)} ${(bytes.length / 1024).toFixed(0).padStart(6)} kB`)
+      for (const fine of pack.fine ? [false, true] : [false]) {
+        const bytes = pack.bytes(fine),
+          name = file + (fine ? '-fine' : '')
+        total += bytes.length
+        made.add(name + '.bin')
+        writeFileSync(`${OUT}/${name}.bin`, bytes)
+        console.log(`${name.padEnd(22)} ${(bytes.length / 1024).toFixed(0).padStart(6)} kB`)
+      }
     }
     if (Date.now() - t > 4000) console.log(`  took ${((Date.now() - t) / 1000).toFixed(1)} s`)
   }
   if (!only.length) {
     const wanted = new Set(places.flatMap((p) => p.levels.map((l) => l.pack + '.bin')))
-    for (const f of readdirSync(OUT)) if (!wanted.has(f)) rmSync(`${OUT}/${f}`)
+    for (const f of readdirSync(OUT))
+      if (!made.has(f) || !wanted.has(f.replace('-fine', ''))) rmSync(`${OUT}/${f}`)
     for (const f of wanted) if (!readdirSync(OUT).includes(f)) throw new Error(`${f} was not drawn`)
   }
   console.log(`total ${(total / 1048576).toFixed(1)} MB`)

@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Logo, ReviewIcon, StarLineIcon, TopicsIcon } from '../../ui/icons'
 import { Link } from '../../ui/Link'
-import { REPO, thumbOf, type Found } from './library'
+import { REPO, type Found } from './library'
+import { Mini } from './panels'
 import { pathOf, subjectOf } from './route'
 import { starAsked } from './StarCard'
 
@@ -75,9 +76,7 @@ export function Rail({
                   aria-current={href === path || undefined}
                   onPointerEnter={() => warm(place)}
                 >
-                  <i>
-                    <img src={thumbOf(id)} alt="" />
-                  </i>
+                  <Mini id={id} />
                   <span>{name}</span>
                 </Link>
               </li>

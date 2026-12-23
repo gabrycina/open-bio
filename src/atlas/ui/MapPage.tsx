@@ -17,7 +17,7 @@ import { Link } from '../../ui/Link'
 import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
 import { pathTo, placeById } from '../places'
-import { checks, thumbOf } from './library'
+import { checks, fetchMinis, thumbOf, tileOf } from './library'
 import { IdeaPanel, PlacePanel, Results, SearchField, TopicPanel, TopicsPanel, type Actions } from './panels'
 import { Rail, useRecent } from './Rail'
 import { checksHere, goalOfCheck, pinsOf, ReviewPanel, useAnswers } from './review'
@@ -57,6 +57,7 @@ export function MapPage({ path }: { path: string }) {
     answers = useAnswers(),
     box = useRef<HTMLDivElement>(null),
     input = useRef<HTMLInputElement>(null),
+    kept = useRef<{ body: React.ReactNode; key?: string }>(null),
     first = useRef<Goal>(goalOf(subject) ?? { place: 'cell' }),
     // with nothing picked, the map has the window to itself
     panel = small || reviewing || subject.type !== 'home',
@@ -99,7 +100,18 @@ export function MapPage({ path }: { path: string }) {
       later = setTimeout(() => next && map.send({ type: 'warm', place: next.place }), 1500)
     return () => clearTimeout(later)
   }, [subject, state.phase, map])
-  const warm = useCallback((place: string) => map.send({ type: 'warm', place }), [map]),
+  // the pictures for the search list are there before anybody opens it
+  useEffect(() => {
+    if (state.phase === 'ready') fetchMinis()
+  }, [state.phase])
+  const warm = useCallback(
+      (place: string, picture = place) => {
+        map.send({ type: 'warm', place })
+        const large = !small && thumbOf(picture)
+        if (large) new Image().src = large
+      },
+      [map, small],
+    ),
     again = () => map.send({ type: 'fly', ...(goalOf(subject) ?? { place: state.here }) })
 
   const close = () => {
@@ -208,7 +220,9 @@ export function MapPage({ path }: { path: string }) {
     },
     finding = small && (searching || !!query.trim())
   let body: React.ReactNode
-  if (finding) body = results
+  // a panel on its way out keeps what it shows, and one that is not there loads nothing
+  if (!panel) body = kept.current?.body
+  else if (finding) body = results
   else if (reviewing)
     body = (
       <ReviewPanel
@@ -237,6 +251,8 @@ export function MapPage({ path }: { path: string }) {
         warm={warm}
       />
     )
+  const key = panel ? (finding ? 'search' : reviewing ? 'review' + path : path) : kept.current?.key
+  if (panel) kept.current = { body, key }
   const picture = !small && !reviewing && (subject.type === 'view' || subject.type === 'place'),
     field = (
       <SearchField
@@ -291,7 +307,7 @@ export function MapPage({ path }: { path: string }) {
         )}
         <div
           className="body"
-          key={finding ? 'search' : reviewing ? 'review' + path : path}
+          key={key}
           ref={(el) => {
             if (el) setScrolled(el.scrollTop > SCROLLED)
           }}
@@ -359,7 +375,7 @@ export function MapPage({ path }: { path: string }) {
       <button
         className="style"
         style={{
-          backgroundImage: `url(${thumbOf(detail ? 'cell' : 'cell-detailed')})`,
+          backgroundImage: `url(${tileOf(detail ? 'cell' : 'cell-detailed')})`,
           ...(small && { bottom: cover.bottom + (story ? 84 : 16) }),
         }}
         onClick={() => {

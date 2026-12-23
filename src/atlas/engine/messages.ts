@@ -80,4 +80,6 @@ export type Update =
       /** share of the wanted detail that has loaded */
       loaded: number
       ms: number
+      /** nothing moves any more: no further frames until something happens */
+      rest: boolean
     }

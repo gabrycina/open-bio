@@ -1,21 +1,16 @@
 // Reads the packs written by build/atlas/pack.ts and turns their parts into three.js meshes.
 import * as THREE from 'three'
-import type { ArrayName, PackHeader, Part, Slab } from '../types'
+import { unsqueeze } from '../packing'
+import type { PackHeader, Part, Slab } from '../types'
 import { dress, type Air, type Dress } from './dress'
-
-const ARRAYS = {
-  Int16: Int16Array,
-  Int8: Int8Array,
-  Uint8: Uint8Array,
-  Uint16: Uint16Array,
-  Uint32: Uint32Array,
-  Float32: Float32Array,
-} satisfies Record<ArrayName, unknown>
 
 export interface Pack {
   header: PackHeader
-  body: ArrayBuffer
+  bytes: Uint8Array
+  /** where the numbers begin */
   start: number
+  /** what two parts share is unpacked, and sent to the graphics chip, once */
+  shared: Map<string, THREE.BufferAttribute>
 }
 const urls = import.meta.glob<string>('../packs/*.bin', { eager: true, query: '?url', import: 'default' })
 export const packUrl = (name: string) => urls[`../packs/${name}.bin`]
@@ -25,12 +20,15 @@ export async function fetchPack(name: string, signal?: AbortSignal): Promise<Pac
   if (!url) throw new Error(`There is no pack called ${name}. Run npm run bake.`)
   const r = await fetch(url, { signal })
   if (!r.ok || !r.body) throw new Error(`Could not load ${name}.`)
-  const body = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
-    length = new DataView(body).getUint32(4, true)
+  const bytes = new Uint8Array(
+      await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),
+    ),
+    start = 8 + new DataView(bytes.buffer).getUint32(4, true)
   return {
-    header: JSON.parse(new TextDecoder().decode(new Uint8Array(body, 8, length))),
-    body,
-    start: Math.ceil((8 + length) / 4) * 4,
+    header: JSON.parse(new TextDecoder().decode(bytes.subarray(8, start))),
+    bytes,
+    start,
+    shared: new Map(),
   }
 }
 
@@ -71,10 +69,14 @@ export function makeActor(pack: Pack, part: Part, air: Air, show: { value: numbe
   const g = part.kind === 'mesh' ? new THREE.BufferGeometry() : new THREE.InstancedBufferGeometry(),
     perCopy = new Set(['spot', 'turn', 'tint', 'tint2', 'end', 'delay'])
   const attribute = (name: string, s: Slab) => {
-    const a = new ARRAYS[s.type](pack.body, pack.start + s.offset, s.length)
-    return perCopy.has(name)
-      ? new THREE.InstancedBufferAttribute(a, s.size, true)
-      : new THREE.BufferAttribute(a, s.size, true)
+    const copies = perCopy.has(name),
+      key = `${s.offset}/${copies}`,
+      have = pack.shared.get(key)
+    if (have) return have
+    const Kind = copies ? THREE.InstancedBufferAttribute : THREE.BufferAttribute,
+      made = new Kind(unsqueeze(pack.bytes, pack.start + s.offset, s), s.size, name !== 'index')
+    pack.shared.set(key, made)
+    return made
   }
   const states: Record<string, THREE.BufferAttribute[]> = {}
   for (const name in part.slabs) {
@@ -89,8 +91,7 @@ export function makeActor(pack: Pack, part: Part, air: Air, show: { value: numbe
     g.setAttribute('position', new THREE.BufferAttribute(ROD.p, 3))
     g.setIndex(ROD.index)
   } else {
-    const [s] = part.slabs.index
-    g.setIndex(new THREE.BufferAttribute(new ARRAYS[s.type](pack.body, pack.start + s.offset, s.length), 1))
+    g.setIndex(attribute('index', part.slabs.index[0]))
   }
   if (g instanceof THREE.InstancedBufferGeometry) g.instanceCount = part.count
 

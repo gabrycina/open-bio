@@ -4,6 +4,8 @@ import prints from 'virtual:packs'
 import type { Citations, Reviewers } from '../../content/citations'
 import people from '../../content/reviewers.json'
 import { atlasStatus, makeChecks } from '../content'
+import minis from '../minis.json'
+import sheet from '../minis.webp'
 import { placeById, places } from '../places'
 import record from '../reviews.json'
 import type { Kind, Place, View } from '../types'
@@ -42,12 +44,31 @@ export const topicById = new Map(topics.map((t) => [t.id, t]))
 export const visible = places.filter((p) => p.levels.length)
 export const inside = (id: string) => visible.filter((p) => p.in === id)
 
-const pictures = import.meta.glob<string>('../thumbs/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-export const thumbOf = (id: string) => pictures[`../thumbs/${id}.webp`] as string | undefined
+const large = import.meta.glob<string>('../thumbs/*.webp', { eager: true, query: '?url', import: 'default' }),
+  tiles = import.meta.glob<string>('../tiles/*.webp', { eager: true, query: '?url', import: 'default' })
+export const thumbOf = (id: string) => large[`../thumbs/${id}.webp`] as string | undefined
+export const tileOf = (id: string) => tiles[`../tiles/${id}.webp`] as string | undefined
+/** Where the tiny picture is on the shared sheet, counted in pictures. */
+export const miniOf = (id: string) => {
+  const i = minis.indexOf(id)
+  return i < 0 ? undefined : { x: i % 8, y: Math.floor(i / 8) }
+}
+export const fetchMinis = () => void (new Image().src = sheet)
+export { sheet as MINIS }
+
+/** How far something is: checked by an expert, drawn, or open for anyone to draw. */
+export type Stage = 'checked' | 'drawn' | 'open'
+const isChecked = (v: View) =>
+  checks.ofView.get(v.id)!.every((c) => status.items[c.target].state === 'checked')
+export const stageOf = (list: View[]): Stage =>
+  !list.length ? 'open' : list.every(isChecked) ? 'checked' : 'drawn'
+/** Claims an idea on GitHub, so that two people never draw the same thing. */
+export const drawUrl = (topic: Topic, idea: Idea) =>
+  `${REPO}/issues/new?${new URLSearchParams({
+    template: 'draw.md',
+    title: `Draw: ${idea.text}`,
+    body: `I would like to draw this for the map.\n\n**Idea:** ${idea.text}\n**Topic:** [${topic.name}](https://openbiology.vercel.app/topic/${topic.id})\n\n**How I would show it:**\n\n**Sources I would use:**\n`,
+  })}`
 
 export type Found =
   { type: 'view'; view: View } | { type: 'place'; place: Place } | { type: 'idea'; topic: Topic; idea: Idea }

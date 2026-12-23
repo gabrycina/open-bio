@@ -130,7 +130,7 @@ export interface Look {
   /** how far apart in time the first and last instance move, 0 to 1 */
   spread?: number
 }
-export type ArrayName = 'Int16' | 'Int8' | 'Uint8' | 'Uint16' | 'Uint32' | 'Float32'
+export type ArrayName = 'Int16' | 'Int8' | 'Uint8' | 'Uint16' | 'Uint32'
 export interface Slab {
   type: ArrayName
   size: number

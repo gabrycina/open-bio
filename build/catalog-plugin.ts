@@ -59,19 +59,21 @@ export const pictures = () => Object.fromEntries(sceneSlugs().map((s) => [s, pic
 
 const PACKS = 'src/atlas/packs'
 /** Taken after unzipping, so a new version of the zip program changes nothing. */
-export const packPrints = () =>
-  Object.fromEntries(
-    readdirSync(PACKS)
-      .filter((f) => f.endsWith('.bin'))
-      .sort()
-      .map((f) => [
-        f.slice(0, -4),
-        createHash('sha256')
-          .update(gunzipSync(readFileSync(join(PACKS, f))))
-          .digest('hex')
-          .slice(0, 14),
-      ]),
+export const packPrints = () => {
+  const files = readdirSync(PACKS).sort(),
+    print = (name: string) => {
+      const h = createHash('sha256')
+      // the detailed parts belong to the same drawing
+      for (const f of [name + '.bin', name + '-fine.bin'])
+        if (files.includes(f)) h.update(gunzipSync(readFileSync(join(PACKS, f))))
+      return h.digest('hex').slice(0, 14)
+    }
+  return Object.fromEntries(
+    files
+      .filter((f) => f.endsWith('.bin') && !f.endsWith('-fine.bin'))
+      .map((f) => [f.slice(0, -4), print(f.slice(0, -4))]),
   )
+}
 export const topics = () => {
   const { lectures } = JSON.parse(readFileSync('curriculum/mit-7016-map.json', 'utf8')) as {
     lectures: { topic: string; concepts: { text: string; kind: string }[] }[]
@@ -105,37 +107,6 @@ export function catalog(): Plugin {
         const m = server.moduleGraph.getModuleById('\0' + name)
         if (m) server.moduleGraph.invalidateModule(m)
       }
-    },
-  }
-}
-
-/**
- * Asks for the map's engine and its first drawing as soon as the page starts to arrive,
- * instead of one after the other. Both are cached for good, so nothing loads twice.
- */
-export function headStart(): Plugin {
-  return {
-    name: 'open-bio-head-start',
-    apply: 'build',
-    transformIndexHtml: {
-      order: 'post',
-      handler(_, { bundle }) {
-        const files = Object.values(bundle ?? {}),
-          pack = files.find((f) => /cell-0-[^/]+\.bin$/.test(f.fileName)),
-          engine = files.find(
-            (f) =>
-              /worker-[^/]+\.js$/.test(f.fileName) &&
-              String(f.type === 'asset' ? f.source : f.code).includes('chromatin-0'),
-          )
-        if (!pack || !engine) throw new Error('The first files of the map were not found in the build.')
-        return [
-          {
-            tag: 'script',
-            children: `/^\\/(scene|reviewers|contribute)/.test(location.pathname)||(fetch('/${engine.fileName}'),location.pathname==='/'&&fetch('/${pack.fileName}'))`,
-            injectTo: 'head-prepend',
-          },
-        ]
-      },
     },
   }
 }

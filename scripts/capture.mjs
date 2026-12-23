@@ -39,18 +39,18 @@ export async function withScene(slug, work, { ratio = 1 } = {}) {
 }
 
 /** The current picture as WebP. crop is [x, y, width] in a 1600 by 900 frame. */
-export async function webp(page, { width = 1600, height = 900, crop = [0, 0, 1600] } = {}) {
+export async function webp(page, { width = 1600, height = 900, crop = [0, 0, 1600], quality = 0.86 } = {}) {
   const png = (await page.screenshot()).toString('base64')
   const url = await page.evaluate(
-    async ([png, w, h, [x, y, s]]) => {
+    async ([png, w, h, [x, y, s], quality]) => {
       const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob()),
         canvas = Object.assign(document.createElement('canvas'), { width: w, height: h }),
         g = canvas.getContext('2d')
       g.imageSmoothingQuality = 'high'
       g.drawImage(image, x, y, s, (s * h) / w, 0, 0, w, h)
-      return canvas.toDataURL('image/webp', 0.86)
+      return canvas.toDataURL('image/webp', quality)
     },
-    [png, width, height, crop],
+    [png, width, height, crop, quality],
   )
   return Buffer.from(url.split(',')[1], 'base64')
 }
