@@ -5,8 +5,10 @@
 import * as THREE from 'three'
 import { FINISH, INK, screenPass } from '../../engine/pipeline'
 
-const FLAT = `varying vec2 vUv; ${INK} ${FINISH}
-void main(){ vec4 c=inked(); gl_FragColor=finish(vec3(1.-clamp(c.a,0.,1.))+c.rgb,vUv-.5); }`
+const FLAT = `varying vec2 vUv; uniform float uClear; ${INK} ${FINISH}
+void main(){ vec4 c=inked(); float a=clamp(c.a,0.,1.); gl_FragColor=finish(vec3(1.-a)+c.rgb,vUv-.5);
+  // cut out, for pictures that lie on a color: only films ask for it
+  if(uClear>.5) gl_FragColor=vec4(max(gl_FragColor.rgb-(1.-a),0.),a); }`
 const COPY = 'varying vec2 vUv; uniform sampler2D tC; void main(){ gl_FragColor=texture2D(tC,vUv); }'
 const POP = 1
 
@@ -37,11 +39,16 @@ export class Screen {
     uFade: new THREE.Vector2(90, 99),
     uPop: POP,
     uWhite: 1,
+    uClear: 0,
   })
   private copy = screenPass(COPY, { tC: null })
 
-  constructor(private r: THREE.WebGLRenderer) {
+  constructor(
+    private r: THREE.WebGLRenderer,
+    clear = false,
+  ) {
     this.quad.frustumCulled = false
+    this.flat.uniforms.uClear.value = clear ? 1 : 0
   }
   /** share: how much of the full size is drawn, in each direction, while things move */
   resize(w: number, h: number, share: number) {

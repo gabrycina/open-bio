@@ -26,7 +26,7 @@ const url = `http://localhost:${server.httpServer.address().port}`,
 
 const tours = {
   explore: {
-    from: '/',
+    from: '/map',
     warm: [
       '/topic/dna-replication',
       '/idea/two-meters-in-a-nucleus',

@@ -11,7 +11,7 @@
 
 A free, open atlas of biology in 3D. Nothing to install, no account.
 
-### [Open the map](https://openbiology.vercel.app)
+### [Open the map](https://openbiology.vercel.app/map)
 
 [Check a fact](BIO_REVIEW.md) &nbsp;&nbsp; [Contribute](CONTRIBUTING.md) &nbsp;&nbsp; [How it works](AGENTS.md)
 
@@ -65,13 +65,13 @@ Each of the 475 facts links to the exact place in a paper or database that backs
 
 [![Checking the idea about the walking motor: a question at a time, each with its source and a numbered pin on the drawing](docs/review.webp)](https://openbiology.vercel.app/idea/a-motor-that-walks?review)
 
-**No expert has checked anything yet.** If you studied biology, [check one](https://openbiology.vercel.app/?review). One answer already helps, and your name appears next to it.
+**No expert has checked anything yet.** If you studied biology, [check one](https://openbiology.vercel.app/map?review). One answer already helps, and your name appears next to it.
 
 ## Help build it
 
 Open Bio wants to be made by many people. You do not have to be an expert, or a programmer.
 
-- **You know biology:** [check a fact](https://openbiology.vercel.app/?review), or say what a picture gets wrong.
+- **You know biology:** [check a fact](https://openbiology.vercel.app/map?review), or say what a picture gets wrong.
 - **You write code or draw:** take one of the [open issues](https://github.com/gabrycina/open-bio/issues). [CONTRIBUTING.md](CONTRIBUTING.md) shows how, and coding agents are welcome.
 - **You have a minute:** star the repo. It is how the people above find it.
 

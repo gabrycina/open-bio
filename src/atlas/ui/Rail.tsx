@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Logo, ReviewIcon, StarLineIcon, TopicsIcon } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import type { Found } from './library'
-import { subjectOf } from './route'
+import { pathOf, subjectOf } from './route'
 import { openStar } from './StarCard'
 
 const KEY = 'open-bio-recent'
@@ -39,10 +39,14 @@ export function Rail({
 }) {
   return (
     <nav className="rail" aria-label="Main">
-      <Link href="/" className="home" aria-label="Open Bio, the whole cell" title="Open Bio">
+      <Link href="/" className="home" aria-label="Open Bio, front page" title="Open Bio">
         <Logo />
       </Link>
-      <Link href="/" onClick={() => onReview(false)} aria-current={(!reviewing && path === '/') || undefined}>
+      <Link
+        href={pathOf.home}
+        onClick={() => onReview(false)}
+        aria-current={(!reviewing && subjectOf(path).type === 'home') || undefined}
+      >
         <i>
           <TopicsIcon />
         </i>

@@ -4,7 +4,7 @@ Pictures go live first. Then people who know the field check them, one fact at a
 
 ## Check something
 
-1. Open [the map](https://openbiology.vercel.app/?review) and press **Review**, wherever you are. The number beside each name is how many things are left to check there.
+1. Open [the map](https://openbiology.vercel.app/map?review) and press **Review**, wherever you are. The number beside each name is how many things are left to check there.
 2. Each question flies you to the spot it is about, with a numbered pin on it. The claim, its source and the picture are in front of you together. Answer **Correct**, **Wrong** or **Not my field**. The keys 1, 2 and 3 do the same.
 3. Press **Send**, say who you are, and send it through GitHub or as copied text. Your answers stay in your browser until then, so you can stop and come back.
 

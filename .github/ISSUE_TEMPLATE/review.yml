@@ -8,7 +8,7 @@ body:
       value: |
         **Coming from the map?** Everything is filled in. Read it once more, then submit it to finish.
 
-        **Starting here?** Open [the map](https://openbiology.vercel.app/?review) instead. It asks one question at a time and fills in this form for you.
+        **Starting here?** Open [the map](https://openbiology.vercel.app/map?review) instead. It asks one question at a time and fills in this form for you.
 
         **What happens next:** a maintainer confirms who you are from your public link. Then your name appears next to each thing you checked. This page is public.
   - type: input

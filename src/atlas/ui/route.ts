@@ -15,8 +15,8 @@ export type Subject =
 
 export function subjectOf(path: string): Subject {
   const [, page, id = ''] = path.split('/')
-  // /topics is where the list used to be
-  if (!page || (page === 'topics' && !id)) return { type: 'home' }
+  // the map used to start at /, and its list of topics had a page of its own
+  if (!page || (['map', 'topics'].includes(page) && !id)) return { type: 'home' }
   const view = viewById.get(id),
     place = placeById.get(id),
     topic = topicById.get(id)
@@ -25,7 +25,7 @@ export function subjectOf(path: string): Subject {
   if (page === 'topic' && topic) return { type: 'topic', topic }
   return { type: 'missing' }
 }
-export const isMap = (path: string) => /^\/($|topics$|(idea|place|topic)\/)/.test(path)
+export const isMap = (path: string) => /^\/($|map$|topics$|(idea|place|topic)\/)/.test(path)
 
 export const goalOf = (s: Subject): Goal | undefined =>
   s.type === 'view'
@@ -38,6 +38,7 @@ export const goalOf = (s: Subject): Goal | undefined =>
           ? { place: 'cell' }
           : undefined
 export const pathOf = {
+  home: '/map',
   view: (v: View) => `/idea/${v.id}`,
   place: (id: string) => `/place/${id}`,
   topic: (id: string) => `/topic/${id}`,

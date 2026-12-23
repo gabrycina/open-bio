@@ -31,6 +31,8 @@ Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one co
 
 ## The page
 
+The front page is `/` and the map is `/map`. The front page has its own folder, `src/landing/`, and loads the 3D code only after everything on it has arrived.
+
 It is laid out like an online map, because people already know how to use one: a slim rail, a search box, a panel and the map. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
 
 Finding the way follows five rules. Keep them when you add something:
@@ -58,6 +60,7 @@ The page itself is black on white. The map holds all the color, its backdrop is 
 | `src/atlas/packs/`, `thumbs/`, `painted/`           | made by the commands below; commit them                     |
 | `src/atlas/engine/`                                 | the camera, loading and drawing; runs in a worker           |
 | `src/atlas/ui/`                                     | the page: panel, search, review                             |
+| `src/landing/`                                      | the front page; its pictures come from `npm run media`      |
 | `src/atlas/reviews.json`                            | what experts have checked                                   |
 
 ## Commands
@@ -70,6 +73,7 @@ npm run look -- dna the-cell-swallows@0.5   # pictures of places, or of moments 
 npm run thumbs [-- name]                # the small pictures in the panel
 npm run paint -- <id>                   # paint the picture at rest again (needs Blender, free)
 npm run film [-- name]                 # the moving pictures of the README, in docs/ (needs libwebp)
+npm run media [-- name]                 # the pictures and loops of the front page (needs ffmpeg, libwebp)
 npm run tour [-- name]                 # the two recordings of the page in the README
 node scripts/get-pdb.mjs 1abc           # fetch a structure from the Protein Data Bank, slimmed down
 npm run check                           # types, formatting, tests, build

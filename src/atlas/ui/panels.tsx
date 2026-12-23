@@ -328,7 +328,7 @@ export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
     first = topic.views[0]
   return (
     <div className="page">
-      <Back href="/" to="All topics" />
+      <Back href={pathOf.home} to="All topics" />
       <h1>{topic.name}</h1>
       <p className="sub">{count(topic.ideas.length, 'idea')}</p>
       <Ideas list={topic.views} warm={warm} />
@@ -556,13 +556,13 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
     parent = place.in ? placeById.get(place.in) : undefined,
     up = parent?.levels.length ? parent : undefined,
     out: Step | undefined = up && {
-      href: up.id === 'cell' ? '/' : pathOf.place(up.id),
+      href: up.id === 'cell' ? pathOf.home : pathOf.place(up.id),
       does: 'Zoom out',
       name: up.name,
     }
   return (
     <div className="page">
-      <Back href={out?.href ?? '/'} to={up?.name ?? 'All topics'}>
+      <Back href={out?.href ?? pathOf.home} to={up?.name ?? 'All topics'}>
         <Share />
       </Back>
       <h1>{place.name}</h1>

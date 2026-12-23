@@ -1,0 +1,843 @@
+/* The front page: white, black type, and all the color in the pictures. */
+.landing {
+  /* a circle with twelve soft teeth */
+  --cog: polygon(
+    50% 0%,
+    52.16% 0.58%,
+    54.18% 2.18%,
+    56% 4.39%,
+    57.64% 6.67%,
+    59.21% 8.47%,
+    60.87% 9.43%,
+    62.79% 9.43%,
+    65.05% 8.65%,
+    67.6% 7.5%,
+    70.29% 6.5%,
+    72.84% 6.12%,
+    75% 6.7%,
+    76.58% 8.28%,
+    77.53% 10.68%,
+    78% 13.51%,
+    78.28% 16.29%,
+    78.74% 18.64%,
+    79.7% 20.3%,
+    81.36% 21.26%,
+    83.71% 21.72%,
+    86.49% 22%,
+    89.32% 22.47%,
+    91.72% 23.42%,
+    93.3% 25%,
+    93.88% 27.16%,
+    93.5% 29.71%,
+    92.5% 32.4%,
+    91.35% 34.95%,
+    90.57% 37.21%,
+    90.57% 39.13%,
+    91.53% 40.79%,
+    93.33% 42.36%,
+    95.61% 44%,
+    97.82% 45.82%,
+    99.42% 47.84%,
+    100% 50%,
+    99.42% 52.16%,
+    97.82% 54.18%,
+    95.61% 56%,
+    93.33% 57.64%,
+    91.53% 59.21%,
+    90.57% 60.87%,
+    90.57% 62.79%,
+    91.35% 65.05%,
+    92.5% 67.6%,
+    93.5% 70.29%,
+    93.88% 72.84%,
+    93.3% 75%,
+    91.72% 76.58%,
+    89.32% 77.53%,
+    86.49% 78%,
+    83.71% 78.28%,
+    81.36% 78.74%,
+    79.7% 79.7%,
+    78.74% 81.36%,
+    78.28% 83.71%,
+    78% 86.49%,
+    77.53% 89.32%,
+    76.58% 91.72%,
+    75% 93.3%,
+    72.84% 93.88%,
+    70.29% 93.5%,
+    67.6% 92.5%,
+    65.05% 91.35%,
+    62.79% 90.57%,
+    60.87% 90.57%,
+    59.21% 91.53%,
+    57.64% 93.33%,
+    56% 95.61%,
+    54.18% 97.82%,
+    52.16% 99.42%,
+    50% 100%,
+    47.84% 99.42%,
+    45.82% 97.82%,
+    44% 95.61%,
+    42.36% 93.33%,
+    40.79% 91.53%,
+    39.13% 90.57%,
+    37.21% 90.57%,
+    34.95% 91.35%,
+    32.4% 92.5%,
+    29.71% 93.5%,
+    27.16% 93.88%,
+    25% 93.3%,
+    23.42% 91.72%,
+    22.47% 89.32%,
+    22% 86.49%,
+    21.72% 83.71%,
+    21.26% 81.36%,
+    20.3% 79.7%,
+    18.64% 78.74%,
+    16.29% 78.28%,
+    13.51% 78%,
+    10.68% 77.53%,
+    8.28% 76.58%,
+    6.7% 75%,
+    6.12% 72.84%,
+    6.5% 70.29%,
+    7.5% 67.6%,
+    8.65% 65.05%,
+    9.43% 62.79%,
+    9.43% 60.87%,
+    8.47% 59.21%,
+    6.67% 57.64%,
+    4.39% 56%,
+    2.18% 54.18%,
+    0.58% 52.16%,
+    0% 50%,
+    0.58% 47.84%,
+    2.18% 45.82%,
+    4.39% 44%,
+    6.67% 42.36%,
+    8.47% 40.79%,
+    9.43% 39.13%,
+    9.43% 37.21%,
+    8.65% 34.95%,
+    7.5% 32.4%,
+    6.5% 29.71%,
+    6.12% 27.16%,
+    6.7% 25%,
+    8.28% 23.42%,
+    10.68% 22.47%,
+    13.51% 22%,
+    16.29% 21.72%,
+    18.64% 21.26%,
+    20.3% 20.3%,
+    21.26% 18.64%,
+    21.72% 16.29%,
+    22% 13.51%,
+    22.47% 10.68%,
+    23.42% 8.28%,
+    25% 6.7%,
+    27.16% 6.12%,
+    29.71% 6.5%,
+    32.4% 7.5%,
+    34.95% 8.65%,
+    37.21% 9.43%,
+    39.13% 9.43%,
+    40.79% 8.47%,
+    42.36% 6.67%,
+    44% 4.39%,
+    45.82% 2.18%,
+    47.84% 0.58%
+  );
+  --side: clamp(16px, 4vw, 64px);
+  overflow-x: clip;
+  background: #fff;
+  color: var(--ink);
+}
+.landing :is(h1, h2) {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+  text-align: center;
+}
+.landing h2 {
+  font-size: clamp(42px, 8vw, 136px);
+}
+.landing h2 + p {
+  max-width: 34em;
+  margin: clamp(18px, 2.4vw, 32px) auto 0;
+  padding: 0 var(--side);
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+.landing .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--ink);
+  border-radius: 26px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.landing .pill.primary {
+  background: var(--ink);
+  color: #fff;
+}
+.landing .pill:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .landing .pill:hover {
+    background: var(--wash);
+  }
+  .landing .pill.primary:hover {
+    background: var(--hover);
+  }
+}
+
+/* ---- the bar on top ---- */
+.landing > header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--side);
+  pointer-events: none;
+}
+.landing > header > a,
+.landing > header nav {
+  pointer-events: auto;
+}
+.landing > header > a {
+  display: grid;
+  color: var(--ink);
+}
+.landing > header svg {
+  width: 40px;
+  height: 40px;
+}
+.landing > header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.landing > header nav a:not(.pill) {
+  font-weight: 560;
+  text-decoration: none;
+}
+.landing > header .pill {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.landing > header {
+  transition: translate 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing > header.away:not(:focus-within) {
+  translate: 0 -100%;
+}
+.landing > header.over {
+  background: #fff;
+}
+
+/* ---- the cell that comes apart ---- */
+.landing .hero {
+  height: 240vh;
+}
+.landing .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+.landing h1 {
+  position: absolute;
+  inset: 11svh 0 auto;
+  font-size: min(17.6vw, 36svh);
+  line-height: 0.8;
+  white-space: nowrap;
+}
+.landing .cell {
+  --size: min(76svh, 92vw);
+  position: absolute;
+  top: calc(52svh - var(--size) / 2);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing h1 {
+  transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing .cell img {
+  width: 100%;
+  height: 100%;
+  /* where the nucleus sits */
+  transform-origin: 54% 55%;
+  will-change: transform, opacity;
+}
+.landing .burst img {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.landing .foot {
+  position: absolute;
+  inset: auto 0 max(3.4svh, 20px);
+  z-index: 3;
+  padding: 0 var(--side);
+  text-align: center;
+}
+.landing .foot > p {
+  margin-bottom: 14px;
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 620;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+.landing .foot > div {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.landing .find {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(440px, 100%);
+  height: 52px;
+  border: 1px solid var(--ink);
+  border-radius: 26px;
+  background: #fff;
+}
+.landing .find > svg {
+  position: absolute;
+  left: 19px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.landing .find input {
+  width: 100%;
+  height: 100%;
+  padding: 0 56px 0 47px;
+  border: 0;
+  border-radius: 26px;
+  outline: 0;
+  background: none;
+  font-size: 16px;
+}
+.landing .find input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.landing .find button {
+  position: absolute;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+}
+.landing .find ul {
+  position: absolute;
+  right: -1px;
+  bottom: calc(100% + 8px);
+  left: -1px;
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid var(--ink);
+  border-radius: 24px;
+  background: #fff;
+  text-align: left;
+}
+.landing .find li a,
+.landing .find .none {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  padding: 8px 14px;
+  border-radius: 18px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.landing .find li b {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 620;
+}
+.landing .find [aria-selected='true'] a {
+  background: var(--wash);
+}
+
+/* ---- the shelf ---- */
+.landing .shelf {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: -106vh auto 0;
+  padding: 0 var(--side);
+}
+.landing .shelf ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 56px) clamp(14px, 2.6vw, 36px);
+}
+.landing .tile a {
+  display: block;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+.landing .tile i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.landing .tile b {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.landing .tile video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(18px, 2.4vw, 32px);
+  object-fit: cover;
+  transition: scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing .tile.wide {
+  grid-column: span 2;
+}
+.landing .tile.wide i {
+  aspect-ratio: 2.09;
+}
+.landing .tile.round video {
+  border-radius: 50%;
+}
+.landing .tile.cog video {
+  border-radius: 0;
+  clip-path: var(--cog);
+}
+.landing .tile.cut img {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .landing .tile a:hover video {
+    scale: 1.025;
+  }
+  .landing .tile a:hover b {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+.landing .shelf > p {
+  margin-top: clamp(48px, 6vw, 88px);
+  text-align: center;
+}
+
+/* ---- the dish ---- */
+.landing .play {
+  padding-top: clamp(104px, 12vw, 190px);
+}
+.landing .dish {
+  position: relative;
+  width: min(760px, 100vw - 2 * var(--side), 88svh);
+  margin: clamp(36px, 5vw, 72px) auto 0;
+  aspect-ratio: 1;
+  border: clamp(5px, 0.9vw, 11px) solid #dfecf4;
+  border-radius: 50%;
+  background: #f3f8fb;
+  box-shadow: inset 0 0 0 clamp(5px, 0.8vw, 9px) #fff;
+  touch-action: pan-y;
+}
+.landing .dish a {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.landing .dish a.held {
+  z-index: 2;
+  cursor: grabbing;
+}
+.landing .dish img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+.landing .dish b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 7px 14px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% -50%;
+  rotate: var(--level);
+  scale: 0.9;
+  transition:
+    opacity 0.14s,
+    scale 0.14s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .landing .dish a:not(.held):hover b {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.landing .dish a:focus-visible b {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---- the strip ---- */
+.landing .count {
+  padding-top: clamp(104px, 12vw, 190px);
+}
+.landing .slot {
+  width: min(400px, 100vw - 2 * var(--side));
+  margin: clamp(32px, 4vw, 60px) auto 0;
+  overflow: hidden;
+  border-top: 6px solid var(--ink);
+  border-radius: 3px;
+}
+.landing .paper {
+  margin: 0 14px;
+  padding: 30px 26px 26px;
+  border: solid var(--line);
+  border-width: 0 1px 1px;
+  font-stretch: 88%;
+  text-align: center;
+  will-change: transform;
+}
+.landing .paper > svg {
+  width: 38px;
+  height: 38px;
+}
+.landing .paper dl {
+  margin: 20px 0;
+  border: dashed var(--ink);
+  border-width: 1px 0;
+  padding: 12px 0;
+}
+.landing .paper dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 17px;
+}
+.landing .paper dd {
+  font-weight: 700;
+}
+.landing .paper .none {
+  font-weight: 700;
+  color: #b0413e;
+}
+.landing .paper > p {
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+.landing .paper .pill {
+  width: 100%;
+  height: 46px;
+  font-stretch: 100%;
+}
+.landing .bars {
+  display: flex;
+  gap: 2px;
+  height: 46px;
+  margin-top: 24px;
+}
+.landing .bars i {
+  flex: 1;
+}
+
+/* ---- the people ---- */
+.landing .people {
+  padding-top: clamp(104px, 12vw, 190px);
+}
+.landing .cells {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(8px, 1.4vw, 20px);
+  max-width: 1112px;
+  margin: clamp(36px, 5vw, 72px) auto 0;
+  padding: 0 var(--side);
+}
+.landing .cells a {
+  display: block;
+  aspect-ratio: 1;
+}
+.landing .cells img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.landing .cells a {
+  position: relative;
+  text-decoration: none;
+}
+.landing .cells svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--cell);
+  rotate: var(--from);
+  transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing .cells circle {
+  fill: var(--core);
+  transition: r 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing .cells b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: clamp(13px, 1.5vw, 19px);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing .cells svg {
+    animation: drift var(--time) linear infinite;
+  }
+  @keyframes drift {
+    to {
+      rotate: calc(var(--from) + 360deg);
+    }
+  }
+}
+@media (hover: hover) {
+  .landing .cells a:hover circle {
+    r: 50px;
+  }
+  .landing .cells a:hover svg {
+    scale: 1.08;
+  }
+  .landing .cells a:hover b {
+    opacity: 1;
+  }
+}
+.landing .ways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  max-width: 1112px;
+  margin: clamp(56px, 7vw, 104px) auto 0;
+  padding: 0 var(--side);
+}
+.landing .ways > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.landing .people h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 720;
+}
+.landing .ways p {
+  flex: 1;
+  margin: 10px 0 22px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.landing .open {
+  max-width: 1112px;
+  margin: clamp(56px, 7vw, 104px) auto 0;
+  padding: 0 var(--side);
+}
+.landing .open ul {
+  margin-top: 14px;
+}
+.landing .open li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 540;
+  text-decoration: none;
+}
+.landing .open li svg {
+  flex: none;
+  transition: translate 0.18s;
+}
+@media (hover: hover) {
+  .landing .open li a:hover svg {
+    translate: 5px 0;
+  }
+}
+
+/* ---- the motor on its track. 1 nm is a thirtieth of the track ---- */
+.landing .walk {
+  --nm: clamp(2.6px, 0.34vw, 5px);
+  position: relative;
+  height: calc(var(--nm) * 104);
+  margin-top: clamp(40px, 6vw, 100px);
+  overflow: hidden;
+}
+.landing .track {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--nm) * 30);
+  background-size: auto 100%;
+}
+.landing .motor {
+  position: absolute;
+  bottom: calc(var(--nm) * 26);
+  left: 0;
+  width: calc(var(--nm) * 60);
+  height: calc(var(--nm) * 75);
+  background-size: calc(var(--across) * 100%) calc(var(--down) * 100%);
+}
+.landing footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 40px;
+  padding: 34px var(--side) 40px;
+  font-size: 15px;
+}
+.landing footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+}
+.landing footer a {
+  text-decoration: none;
+}
+.landing footer a:hover {
+  text-decoration: underline;
+}
+
+/* what comes into view grows into its place */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landing .tile:not(.cut) i {
+      animation: arrive linear both;
+      animation-range: entry 0% entry 75%;
+      animation-timeline: view();
+    }
+    @keyframes arrive {
+      from {
+        scale: 0.72;
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* the Golgi goes left and the nucleus right, so their ways never cross */
+@media (min-width: 721px) {
+  .landing .tile:nth-child(2) {
+    grid-area: 1 / 3;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 720px) {
+  .landing h1 {
+    inset: 84px 0 auto;
+    font-size: min(33vw, 21svh);
+    line-height: 0.82;
+    white-space: normal;
+  }
+  .landing h1 span {
+    display: block;
+  }
+  .landing .cell {
+    --size: min(112vw, 58svh);
+    top: calc(52svh - var(--size) / 2);
+  }
+  .landing .foot > p {
+    font-size: min(17px, 4.3vw);
+    font-stretch: 100%;
+  }
+  .landing .foot > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .landing .find {
+    width: 100%;
+  }
+  .landing .shelf ul {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-flow: dense;
+  }
+  /* one less, so that every row is full */
+  .landing .tile:last-child {
+    display: none;
+  }
+  .landing .cells {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .landing .ways {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .landing .dish {
+    width: calc(100vw - 24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .hero {
+    height: 100svh;
+  }
+  .landing .shelf {
+    margin-top: 40px;
+  }
+  .landing .burst {
+    display: none;
+  }
+}

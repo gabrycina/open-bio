@@ -107,8 +107,10 @@ export class Atlas {
     private calm: boolean,
     /** called when something arrived that the resting map should show */
     private arrived: () => void = () => {},
+    /** leaves the paper out, so the drawing can lie on something else */
+    clear = false,
   ) {
-    this.paper = new Screen(renderer)
+    this.paper = new Screen(renderer, clear)
     for (const spot of spots.values()) {
       const group = new THREE.Group()
       group.matrixAutoUpdate = false
