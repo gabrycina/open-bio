@@ -9,6 +9,8 @@ import * as dnaMachines from './places/machines-of-dna'
 import * as dnaStories from './places/machines-of-dna-stories'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
+import * as seeing from './places/seeing-and-signals'
+import * as sugars from './places/sugars-genes-immunity'
 import { Pack } from './pack'
 
 /** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
@@ -92,6 +94,21 @@ const drawings: Record<string, () => Drawn> = {
   'two-messages': dnaStories.twoMessages,
   reading: dnaStories.reading,
   mutations: dnaStories.mutations,
+  'peptide-bond': sugars.peptide,
+  'sugar-ring': sugars.ring,
+  'glucose-chains': sugars.polymers,
+  'blood-groups': sugars.blood,
+  hydroxylase: sugars.hydroxylase,
+  'dna-dyes': sugars.dyes,
+  helpers: sugars.helpers,
+  pax6: sugars.eyes,
+  matured: sugars.matured,
+  limit: seeing.limit,
+  closer: seeing.closer,
+  blinking: seeing.blinking,
+  labels: seeing.labels,
+  reach: seeing.reach,
+  shuffle: seeing.shuffle,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

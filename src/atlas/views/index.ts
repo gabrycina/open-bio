@@ -18,7 +18,9 @@ import { machinesOfDna } from './machines-of-dna.ts'
 import { neurons } from './neurons.ts'
 import { nucleicAcids } from './nucleic-acids.ts'
 import { proteinQuality } from './protein-quality.ts'
+import { seeingAndSignals } from './seeing-and-signals.ts'
 import { signaling } from './signaling.ts'
+import { sugarsGenesImmunityViews } from './sugars-genes-immunity.ts'
 import { tCellsAndAntibodies } from './t-cells-and-antibodies.ts'
 import { translation } from './translation.ts'
 import { virusesAndEffluxPumps } from './viruses-and-efflux-pumps.ts'
@@ -48,7 +50,9 @@ export const views: View[] = [
   ...neurons,
   ...nucleicAcids,
   ...proteinQuality,
+  ...seeingAndSignals,
   ...signaling,
+  ...sugarsGenesImmunityViews,
   ...tCellsAndAntibodies,
   ...translation,
   ...virusesAndEffluxPumps,

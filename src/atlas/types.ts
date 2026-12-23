@@ -208,7 +208,7 @@ export interface Look {
   drift?: number
   /** dash length along a stick, in units of the place */
   dash?: number
-  /** how far apart in time the first and last instance move, 0 to 1 */
+  /** how far apart in time the first and last instance move, 0 to 1; -1: an even pace from step to step */
   spread?: number
 }
 export type ArrayName = 'Int16' | 'Int8' | 'Uint8' | 'Uint16' | 'Uint32'
