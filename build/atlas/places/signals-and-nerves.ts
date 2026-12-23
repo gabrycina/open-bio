@@ -311,8 +311,9 @@ const moments = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n),
 /** Two ribbons of one chain can have their long edges the wrong way round against each other, and
  * would then turn inside out on the way from one to the other. This slides the points of the
  * second around its own rim until each lies where it lies on the first. Its form stays the same. */
-function matched(a: THREE.BufferGeometry, b: THREE.BufferGeometry, seg = 8) {
-  const S = seg + 1,
+function matched(a: THREE.BufferGeometry, b: THREE.BufferGeometry) {
+  const seg = process.env.HD ? 20 : 8, // as many points around as `ribbons` in molecule.ts draws
+    S = seg + 1,
     read = (g: THREE.BufferGeometry, name: string) =>
       Array.from({ length: g.attributes[name].count }, (_, i) =>
         V().fromBufferAttribute(g.attributes[name] as THREE.BufferAttribute, i),
