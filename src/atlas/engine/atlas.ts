@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import type { Quaternion, Vector3 } from 'three'
 import { V, clamp, smooth } from '../../engine/geometry'
 import { Pipeline } from '../../engine/pipeline'
+import { HUE } from '../palette'
 import { pathTo } from '../places'
 import type { Level } from '../types'
 import { viewById } from '../views'
@@ -474,6 +475,7 @@ export class Atlas {
             key: `sign/${s.place.id}/${i}`,
             kind: 'sign',
             text: g.text,
+            tone: g.tone && HUE[g.tone],
             x,
             y,
             dx: 0,
@@ -501,7 +503,7 @@ export class Atlas {
       if (!s.seen || s.place.quiet || s.place.label === false || !s.place.in) continue
       if (s.place.id === this.stage && s.size > H * 0.16) continue
       const parent = this.sites.get(s.place.in)!.size,
-        { x, y, away } = project(s.p),
+        { x, y, away } = project(s.place.label ? pointIn(s, s.place.label) : s.p),
         opacity =
           smooth(60, 120, parent) *
           smooth(7500, 4200, parent) *
@@ -513,6 +515,8 @@ export class Atlas {
           key: s.place.id,
           kind: 'place',
           text: s.place.name,
+          tone: s.place.tone && HUE[s.place.tone],
+          inside: !!s.place.label,
           x,
           y,
           dx: 0,

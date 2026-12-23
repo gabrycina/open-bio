@@ -87,48 +87,62 @@
   color: var(--soft);
   font-size: 13px;
 }
-.tag.note {
+.tag.place,
+.tag.sign {
+  --halo: #fcfbf9;
+  color: color-mix(in oklab, var(--hue) 40%, var(--ink));
+  transition: opacity 0.16s;
+}
+.tag.light {
+  --halo: #40315a;
+  color: #fff;
+}
+/* names are printed on the picture, with a thin edge that keeps them readable on anything */
+.tag.note,
+.tag.place,
+.tag.sign {
   text-shadow:
-    0 0 3px #fff,
-    0 0 3px #fff,
-    0 0 6px #fff,
-    0 0 10px #fff;
+    1px 0 var(--halo, #fcfbf9),
+    -1px 0 var(--halo, #fcfbf9),
+    0 1px var(--halo, #fcfbf9),
+    0 -1px var(--halo, #fcfbf9),
+    0.8px 0.8px var(--halo, #fcfbf9),
+    -0.8px -0.8px var(--halo, #fcfbf9),
+    0 0 2px var(--halo, #fcfbf9),
+    0 0 3px var(--halo, #fcfbf9),
+    0 0 6px var(--halo, #fcfbf9);
 }
 .tag.place {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 11px 4px 1px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 1px 4px rgb(27 23 64 / 0.14);
+  padding: 4px 6px;
   pointer-events: auto;
   cursor: pointer;
-  transition: opacity 0.16s;
 }
 .tag.place::before {
   content: '';
-  width: 9px;
-  height: 9px;
-  margin: 0 1px 0 6px;
-  border: 2px solid #fff;
+  position: absolute;
+  top: var(--up, 0);
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid #fff;
   border-radius: 50%;
-  background: var(--violet);
-  box-shadow: 0 0 0 1.5px var(--violet);
+  background: currentColor;
+  opacity: var(--dot, 0);
 }
 .tag.place b {
   font-size: 16px;
-  font-weight: 640;
+  font-weight: 620;
 }
-.tag.place:hover {
-  color: var(--pink);
-}
-.tag.place:hover::before {
-  background: var(--pink);
-  box-shadow: 0 0 0 1.5px var(--pink);
+.tag.place:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 .tag.place small:not(:empty) {
-  min-width: 20px;
+  display: inline-block;
+  min-width: 19px;
+  margin-left: 5px;
   padding: 2px 5px;
   border-radius: 10px;
   background: var(--pink);
@@ -136,6 +150,7 @@
   font-size: 12px;
   font-weight: 620;
   text-align: center;
+  text-shadow: none;
 }
 .tag.pin {
   display: grid;
@@ -170,18 +185,13 @@
 }
 
 .tag.sign {
-  max-width: 150px;
-  padding: 2px 8px 3px;
-  border-radius: 9px;
-  background: rgb(255 255 255 / 0.8);
+  max-width: 130px;
   font-size: 14px;
-  font-weight: 540;
   text-align: center;
   white-space: normal;
-  transition: opacity 0.16s;
 }
 .tag.sign b {
-  font-weight: inherit;
+  font-weight: 460;
 }
 
 /* ---- the panel ---- */
@@ -1120,5 +1130,5 @@
   font-size: 14px;
 }
 .map.small .tag.sign {
-  font-size: 12px;
+  font-size: 13px;
 }

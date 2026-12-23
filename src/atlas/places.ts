@@ -37,9 +37,9 @@ export const places: Place[] = [
     until: 16,
     shot: { height: 18.4, yaw: -0.2, pitch: 0.1 },
     signs: [
-      { text: 'Cytoplasm', at: [-5.6, -1.6, 1.5] },
-      { text: 'Endoplasmic reticulum', at: [4.3, -1.6, 1.6] },
-      { text: 'Centrosome', at: [-2.4, 1.9, 1.2] },
+      { text: 'Cytoplasm', at: [2.5, 4.4, 1.5], tone: 'coral' },
+      { text: 'Endoplasmic reticulum', at: [4.3, -1.6, 1.6], tone: 'blue' },
+      { text: 'Centrosome', at: [-2.4, 1.9, 1.2], tone: 'sea' },
     ],
     about: 'A small animal cell, cut open at the front so you can look inside.',
     sources: [stax('4-3-eukaryotic-cells', 'Whole section')],
@@ -47,6 +47,8 @@ export const places: Place[] = [
   {
     id: 'nucleus',
     name: 'Nucleus',
+    tone: 'white',
+    label: [0.7, 2.2, 1],
     also: ['nuclear envelope', 'nuclear pore', 'nucleolus', 'chromosomes'],
     in: 'cell',
     at: NUCLEUS.at,
@@ -56,9 +58,9 @@ export const places: Place[] = [
     until: 7,
     shot: { yaw: -0.15, pitch: 0.12 },
     signs: [
-      { text: 'Nucleolus', at: [-1.2, -0.6, 1] },
-      { text: 'Chromosomes', at: [0.9, -1.5, 0.6] },
-      { text: 'Nuclear envelope', at: [0.2, -3.0, 0.4] },
+      { text: 'Nucleolus', at: [-1.2, -0.6, 1], tone: 'white' },
+      { text: 'Chromosomes', at: [0.9, -1.5, 0.6], tone: 'white' },
+      { text: 'Nuclear envelope', at: [0.2, -3.0, 0.4], tone: 'white' },
     ],
     about: 'The room that holds the DNA. Pores in its double wall control what goes in and out.',
     sources: [stax('4-3-eukaryotic-cells', 'Section "The Nucleus"')],
@@ -66,6 +68,7 @@ export const places: Place[] = [
   {
     id: 'chromatin',
     name: 'Chromatin',
+    tone: 'white',
     also: ['beads on a string', 'histones'],
     in: 'nucleus',
     at: [0.55, 0.95, 1.95],
@@ -80,6 +83,7 @@ export const places: Place[] = [
   {
     id: 'nucleosome',
     name: 'Nucleosome',
+    tone: 'iris',
     also: ['histone octamer', '1KX5'],
     in: 'chromatin',
     at: [0, 0, 0],
@@ -92,8 +96,8 @@ export const places: Place[] = [
     ],
     shot: { yaw: 0.35, pitch: 0.25 },
     signs: [
-      { text: 'Histone proteins', at: [0, 0, 34] },
-      { text: 'DNA', at: [-38, 22, 20] },
+      { text: 'Histone proteins', at: [0, 0, 34], tone: 'white' },
+      { text: 'DNA', at: [-38, 22, 20], tone: 'blue' },
     ],
     about: 'Eight histone proteins with 147 base pairs of DNA wrapped around them.',
     sources: [pdb('1KX5', 'Entry title and coordinates')],
@@ -101,6 +105,7 @@ export const places: Place[] = [
   {
     id: 'dna',
     name: 'DNA double helix',
+    tone: 'blue',
     also: ['deoxyribonucleic acid', 'B-DNA', '1BNA', 'double helix'],
     in: 'chromatin',
     at: [38, 4, 24],
@@ -113,8 +118,8 @@ export const places: Place[] = [
     ],
     shot: { height: 56, wide: 0.8 },
     signs: [
-      { text: 'Sugar and phosphate strand', at: [-15, 12, 2] },
-      { text: 'Base pairs', at: [0, -3, 3] },
+      { text: 'Sugar and phosphate strand', at: [-15, 12, 2], tone: 'amber' },
+      { text: 'Base pairs', at: [0, -3, 3], tone: 'slate' },
     ],
     about: 'Twelve base pairs, a little more than one full turn of the helix.',
     sources: [
@@ -167,6 +172,7 @@ export const places: Place[] = [
   {
     id: 'ribosome',
     name: 'Ribosome',
+    tone: 'blue',
     also: ['80S', '4UG0', 'protein synthesis', 'ribosomal RNA'],
     in: 'cell',
     at: [3.55, 0.6, 3.4],
@@ -178,8 +184,8 @@ export const places: Place[] = [
     ],
     shot: { yaw: 0.5, pitch: 0.05, wide: 1.25 },
     signs: [
-      { text: 'Small subunit', at: [0, 80, 60] },
-      { text: 'Large subunit', at: [0, -40, 90] },
+      { text: 'Small subunit', at: [0, 80, 60], tone: 'white' },
+      { text: 'Large subunit', at: [0, -40, 90], tone: 'white' },
     ],
     about: 'The machine that builds proteins. Two subunits, made of RNA and protein.',
     sources: [pdb('4UG0', 'Coordinates of the human ribosome')],
@@ -202,6 +208,7 @@ export const places: Place[] = [
   {
     id: 'golgi',
     name: 'Golgi',
+    tone: 'amber',
     also: ['Golgi apparatus', 'cisternae'],
     in: 'cell',
     at: [-3.6, 1, 2.2],
@@ -210,13 +217,14 @@ export const places: Place[] = [
     radius: 1.8,
     levels: [{ pack: 'golgi-0', from: 0 }],
     until: 8,
-    signs: [{ text: 'Sacs', at: [0, 0.1, 0.6] }],
+    signs: [{ text: 'Sacs', at: [0, 0.1, 0.6], tone: 'amber' }],
     about: 'A stack of flat sacs that finishes and sorts proteins.',
     sources: [stax('4-4-the-endomembrane-system-and-proteins', 'Section "The Golgi Apparatus"')],
   },
   {
     id: 'mitochondrion',
     name: 'Mitochondrion',
+    tone: 'brick',
     also: ['mitochondria', 'cristae', 'ATP', 'mitochondrial DNA', 'power'],
     in: 'cell',
     at: [4.3, 2.3, 2.9],
@@ -230,9 +238,9 @@ export const places: Place[] = [
     until: 13,
     shot: { height: 1.9, yaw: 0.12, pitch: 0.1, wide: 1.45 },
     signs: [
-      { text: 'Outer membrane', at: [0, -0.36, 0.03] },
-      { text: 'Folds of the inner membrane', at: [0.14, -0.13, 0.03] },
-      { text: 'Matrix', at: [-0.42, -0.05, 0.03] },
+      { text: 'Outer membrane', at: [0, -0.36, 0.03], tone: 'brick' },
+      { text: 'Folds of the inner membrane', at: [0.14, -0.13, 0.03], tone: 'brick' },
+      { text: 'Matrix', at: [-0.42, -0.05, 0.03], tone: 'amber' },
     ],
     about: 'Makes most of the cell’s ATP. The folds of its inner wall give it room for more machinery.',
     sources: [stax('4-3-eukaryotic-cells', 'Section "Mitochondria"')],
@@ -257,6 +265,7 @@ export const places: Place[] = [
   {
     id: 'microtubule',
     name: 'Microtubule',
+    tone: 'sea',
     also: ['tubulin', 'cytoskeleton', 'dynamic instability', '1JFF'],
     in: 'cell',
     at: [-4.3, 4.3, 2.3],
@@ -286,6 +295,7 @@ export const places: Place[] = [
   {
     id: 'membrane',
     name: 'Cell membrane',
+    tone: 'coral',
     also: ['lipid bilayer', 'plasma membrane', 'phospholipids'],
     in: 'cell',
     at: patch.at,
@@ -295,9 +305,9 @@ export const places: Place[] = [
     levels: [{ pack: 'membrane-0', from: 34 }],
     shot: { height: 15, at: [0, 0, 17], pitch: 0.16, yaw: 0.1 },
     signs: [
-      { text: 'Heads', at: [-3, 2.7, 18] },
-      { text: 'Tails', at: [-3, 0, 18] },
-      { text: 'Heads', at: [-3, -2.9, 18] },
+      { text: 'Heads', at: [-3, 2.7, 18], tone: 'white' },
+      { text: 'Tails', at: [-3, 0, 18], tone: 'amber' },
+      { text: 'Heads', at: [-3, -2.9, 18], tone: 'white' },
     ],
     about: 'Two layers of lipids, tails inside, heads facing the water on both sides.',
     sources: [doi('10.1016/j.bbamem.2011.07.022', 'Area per lipid and thickness of fluid bilayers')],
@@ -372,6 +382,7 @@ export const places: Place[] = [
   {
     id: 'endocytosis',
     name: 'Coated pit',
+    tone: 'coral',
     also: ['endocytosis', 'clathrin', 'LDL receptor', 'vesicle'],
     in: 'cell',
     at: pit.at,
@@ -387,6 +398,7 @@ export const places: Place[] = [
   {
     id: 'ldl',
     name: 'LDL particle',
+    tone: 'amber',
     also: ['cholesterol', 'lipoprotein', 'apoB'],
     in: 'endocytosis',
     at: [95, 75, 40],

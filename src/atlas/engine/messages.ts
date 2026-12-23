@@ -56,6 +56,8 @@ export interface Tag {
   opacity: number
   /** places: size on screen, so the larger one keeps its name when two collide */
   size?: number
+  /** places: the point was picked by hand, so the name goes right there */
+  inside?: boolean
   /** pins: the one being looked at */
   on?: boolean
 }
