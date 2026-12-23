@@ -9,7 +9,9 @@ import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import { Pack } from './pack'
 
-const OUT = 'src/atlas/packs'
+/** HD=1 draws finer copies, only for the painted pictures: nobody ever downloads them. */
+const HD = !!process.env.HD,
+  OUT = HD ? '.satellite' : 'src/atlas/packs'
 type Drawn = Record<string, unknown>
 
 /** The name says which packs a function makes, so one place can be redrawn alone. */
@@ -105,7 +107,7 @@ export function bake(only: string[]) {
     }
     if (Date.now() - t > 4000) console.log(`  took ${((Date.now() - t) / 1000).toFixed(1)} s`)
   }
-  if (!only.length) {
+  if (!only.length && !HD) {
     const wanted = new Set(places.flatMap((p) => p.levels.map((l) => l.pack + '.bin')))
     for (const f of readdirSync(OUT))
       if (!made.has(f) || !wanted.has(f.replace('-fine', ''))) rmSync(`${OUT}/${f}`)

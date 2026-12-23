@@ -106,6 +106,8 @@ export function frame(
 export const moved = <T extends { p: Vector3 }>(atoms: T[], m: THREE.Matrix4) =>
   atoms.map((a) => ({ ...a, p: a.p.clone().applyMatrix4(m) }))
 
+/** Finer for the painted pictures; see bake.ts. */
+const HD = !!process.env.HD
 type Paint = string | ((a: Residue) => string)
 const say = (c: Paint, a: Residue) => (typeof c === 'string' ? c : c(a))
 export const NUCLEIC = /^(D?[ACGTU]|DI|DOC|DDG|5IU|2DA|G46|ATP)$/
@@ -175,7 +177,7 @@ export class Bench {
     const g = paint(
       skin(
         atoms.map((a) => ({ p: a.p, r })),
-        h,
+        HD ? h * 0.5 : h,
         0,
         1.5,
       ),

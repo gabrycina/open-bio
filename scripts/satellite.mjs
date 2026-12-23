@@ -5,7 +5,8 @@
 //   --samples=96  light rays per pixel     --pixels=1800  height of the frame
 //   --shard=0/4   every fourth one, to split the work over several machines
 import { spawn } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'vite'
@@ -34,6 +35,19 @@ try {
     jobs.push({ id, scene: file + '.json', out: `${OUT}/${id}.webp`, crop: file + '.crop' })
   }
   await writeFile(join(work, 'jobs.json'), JSON.stringify(jobs))
+  /** Where each cropped picture sits, in frame heights from the middle. Saved one by one, so
+   *  work that stops halfway is not lost. */
+  const note = (id) => {
+    let index = {}
+    try {
+      index = JSON.parse(readFileSync(`${OUT}/index.json`, 'utf8'))
+    } catch {
+      // the first picture
+    }
+    index[id] = JSON.parse(readFileSync(join(work, id + '.crop'), 'utf8'))
+    const sorted = Object.entries(index).sort(([a], [b]) => (a < b ? -1 : 1))
+    writeFileSync(`${OUT}/index.json`, JSON.stringify(Object.fromEntries(sorted)) + '\n')
+  }
   const failed = await new Promise((done) => {
     const b = spawn(
       process.env.BLENDER ?? 'blender',
@@ -51,17 +65,14 @@ try {
       { stdio: ['ignore', 'pipe', 'inherit'] },
     )
     b.stdout.on('data', (d) => {
-      for (const l of String(d).split('\n'))
+      for (const l of String(d).split('\n')) {
         if (/^(DEVICE|PAINTED|Traceback|\w*Error)/.test(l)) console.log(l)
+        if (l.startsWith('PAINTED')) note(l.split(' ')[1])
+      }
     })
     b.on('close', done)
   })
   if (failed) throw new Error('Blender stopped early.')
-  // where each cropped picture sits, in frame heights from the middle
-  const index = JSON.parse(await readFile(`${OUT}/index.json`, 'utf8').catch(() => '{}'))
-  for (const j of jobs) index[j.id] = JSON.parse(await readFile(j.crop, 'utf8'))
-  const sorted = Object.fromEntries(Object.entries(index).sort(([a], [b]) => (a < b ? -1 : 1)))
-  await writeFile(`${OUT}/index.json`, JSON.stringify(sorted, null, 1) + '\n')
 } finally {
   await vite.close()
   await rm(work, { recursive: true })

@@ -11,7 +11,8 @@ import { makeChecks } from '../src/atlas/content'
 import { cameraFor, makeFlight, pointIn, spotOf } from '../src/atlas/engine/space'
 import { pathTo, placeById, places } from '../src/atlas/places'
 import record from '../src/atlas/reviews.json'
-import { views } from '../src/atlas/views'
+import satellite from '../src/atlas/satellite/index.json'
+import { viewById, views } from '../src/atlas/views'
 import { find } from '../src/atlas/ui/library'
 import {
   statusOf,
@@ -69,6 +70,12 @@ test('every picture is there in all three sizes', () => {
   expect(minis, 'run npm run thumbs').toEqual(ids)
   for (const id of [...views.map((v) => v.id), ...places.filter((p) => p.levels.length).map((p) => p.id)])
     expect(ids, 'run npm run thumbs').toContain(id)
+})
+
+test('every painted picture shows something on the map, and we know where it goes', () => {
+  const files = readdirSync('src/atlas/satellite').filter((f) => f.endsWith('.webp'))
+  expect(files.map((f) => f.replace('.webp', '')).sort()).toEqual(Object.keys(satellite).sort())
+  for (const id of Object.keys(satellite)) expect(viewById.has(id) || placeById.has(id), id).toBe(true)
 })
 
 test('numbers come back as they went in', () => {

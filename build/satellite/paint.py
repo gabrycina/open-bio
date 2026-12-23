@@ -256,7 +256,10 @@ def paint(job, on):
         if p["kind"] == "mesh":
             me = mesh(p, get)
             me.materials.append(material(p, False))
-            put(p["name"], me, m)
+            o = put(p["name"], me, m)
+            if p["look"].get("alpha") is not None or p["look"].get("side"):
+                # walls you look through keep no light from what is inside
+                o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
         elif p["kind"] == "balls":
             balls(p, get(p["spot"], 3), get(p["scale"], 1), get(p["tint"], 4), m)
         elif p["kind"] == "sticks":

@@ -9,6 +9,10 @@ import { placeById, places } from '../../src/atlas/places'
 import type { PackHeader, Part, Slab } from '../../src/atlas/types'
 import { viewById, views } from '../../src/atlas/views'
 
+/** Thousands of loose dots give a moving picture depth, and only blur a still one. */
+const dust = (p: { kind: string; look: { fine?: boolean }; numbers: Record<string, { length: number }> }) =>
+  p.kind === 'balls' && !!p.look.fine && p.numbers.spot.length > 12000
+
 const PIXELS = 1200 // the live map chooses its detail for a window this tall
 export const everything = () => [
   ...views.map((v) => v.id),
@@ -50,12 +54,10 @@ export function sceneOf(id: string, file: string) {
         .makeRotationFromQuaternion(back)
         .multiply(new THREE.Matrix4().compose(rel, s.q, new THREE.Vector3(k, k, k)))
     for (const pack of [level.pack, level.pack + '-fine']) {
-      const path = `src/atlas/packs/${pack}.bin`
+      const fine = `.satellite/${pack}.bin`,
+        path = existsSync(fine) ? fine : `src/atlas/packs/${pack}.bin`
       if (existsSync(path))
-        for (const p of unpack(
-          path,
-          s.place.id === stage || s.place.rest !== undefined ? (s.place.rest ?? 0) : 0,
-        ))
+        for (const p of unpack(path, s.place.rest ?? 0).filter((p) => !dust(p)))
           parts.push({
             ...p,
             matrix: matrix.clone().transpose().elements,

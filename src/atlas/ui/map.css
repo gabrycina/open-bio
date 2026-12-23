@@ -1531,7 +1531,7 @@
   animation: star 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .map .star::backdrop {
-  background: rgb(0 0 0 / 0.28);
+  background: rgb(255 255 255 / 0.72);
   animation: card 0.22s ease-out;
 }
 @keyframes star {
