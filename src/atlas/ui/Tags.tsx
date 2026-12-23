@@ -34,7 +34,7 @@ export function Tags({
       svg = box.querySelector('svg')!,
       shown = new Map<string, Shown>()
     const make = (key: string, kind: string): Shown => {
-      const el = document.createElement(kind === 'note' ? 'div' : 'button')
+      const el = document.createElement(kind === 'note' || kind === 'sign' ? 'div' : 'button')
       el.className = `tag ${kind}`
       el.dataset.key = key
       el.innerHTML = '<b></b><small></small>'
@@ -61,8 +61,8 @@ export function Tags({
         seen = new Set<string>(),
         clash = (a: number, b: number, c: number, d: number) =>
           taken.find(([p, q, r, s]) => a < q && b > p && c < s && d > r)
-      // notes first, then pins, then place names from large to small
-      const rank = { note: 0, pin: 1, place: 2 }
+      // notes first, then pins, then place names from large to small, then the names of parts
+      const rank = { note: 0, pin: 1, place: 2, sign: 3 }
       tags.sort((a, b) => rank[a.kind] - rank[b.kind] || (b.size ?? 0) - (a.size ?? 0))
       for (const t of tags) {
         seen.add(t.key)
@@ -116,9 +116,9 @@ export function Tags({
           dot.setAttribute('cy', y.toFixed(1))
           s.line!.style.opacity = String(opacity)
         } else {
-          left = x - (t.kind === 'pin' ? w / 2 : 11)
+          left = x - (t.kind === 'place' ? 11 : w / 2)
           top = y - (t.kind === 'pin' ? h + 7 : h / 2)
-          if (t.kind === 'place') {
+          if (t.kind !== 'pin') {
             const off = x < x0 + 8 || left + w > W - 8 || y > y1 - 8 || y < 60
             if (off || clash(left - 4, left + w + 4, top, top + h)) opacity = 0
             else taken.push([left - 4, left + w + 4, top, top + h])

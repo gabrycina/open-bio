@@ -1,4 +1,5 @@
 // Reads measured structures and turns them into parts of a pack.
+import { HUE } from '../../src/atlas/palette'
 import { readFileSync } from 'node:fs'
 import * as THREE from 'three'
 import type { BufferGeometry, Vector3 } from 'three'
@@ -56,20 +57,20 @@ export function align<T extends { p: Vector3 }>(atoms: T[], c: Vector3, y: Vecto
 const VDW: Record<string, number> = { C: 1.7, N: 1.55, O: 1.52, P: 1.8, S: 1.8, H: 1.1, MG: 1.4, MN: 1.4 }
 export const radius = (el: string) => VDW[el.toUpperCase()] ?? 1.6
 export const ELEMENT: Record<string, string> = {
-  C: '#8d93a8',
-  N: '#3f6fe8',
-  O: '#e4483f',
-  P: '#f59a23',
-  S: '#f2c53c',
-  H: '#ffffff',
+  C: HUE.slate,
+  N: HUE.navy,
+  O: HUE.brick,
+  P: HUE.amber,
+  S: HUE.honey,
+  H: HUE.white,
 }
 /** The four letters keep the same colour everywhere in the atlas. */
 export const LETTER: Record<string, string> = {
-  A: '#2fa866',
-  T: '#e5484d',
-  G: '#f0b429',
-  C: '#3f7fe8',
-  U: '#b14fd0',
+  A: HUE.leaf,
+  T: HUE.brick,
+  G: HUE.honey,
+  C: HUE.blue,
+  U: HUE.mauve,
 }
 export const letter = (res: string) =>
   (res.length === 2 ? res[1] : /^[ACGU]$/.test(res) ? res : MODIFIED[res]) ?? 'U'

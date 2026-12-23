@@ -5,7 +5,7 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(#fff, #e9eff8);
+  background: #fcfbf9;
 }
 .map .canvas {
   position: absolute;
@@ -87,8 +87,7 @@
   color: var(--soft);
   font-size: 13px;
 }
-.tag.note,
-.tag.place {
+.tag.note {
   text-shadow:
     0 0 3px #fff,
     0 0 3px #fff,
@@ -99,7 +98,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 6px 5px 0;
+  padding: 3px 11px 4px 1px;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 1px 4px rgb(27 23 64 / 0.14);
   pointer-events: auto;
   cursor: pointer;
   transition: opacity 0.16s;
@@ -115,7 +117,8 @@
   box-shadow: 0 0 0 1.5px var(--violet);
 }
 .tag.place b {
-  font-weight: 620;
+  font-size: 16px;
+  font-weight: 640;
 }
 .tag.place:hover {
   color: var(--pink);
@@ -133,7 +136,6 @@
   font-size: 12px;
   font-weight: 620;
   text-align: center;
-  text-shadow: none;
 }
 .tag.pin {
   display: grid;
@@ -165,6 +167,21 @@
   width: 36px;
   height: 36px;
   background: var(--pink);
+}
+
+.tag.sign {
+  max-width: 150px;
+  padding: 2px 8px 3px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.8);
+  font-size: 14px;
+  font-weight: 540;
+  text-align: center;
+  white-space: normal;
+  transition: opacity 0.16s;
+}
+.tag.sign b {
+  font-weight: inherit;
 }
 
 /* ---- the panel ---- */
@@ -966,6 +983,36 @@
   border-width: 0 1.5px 1.5px;
 }
 
+.map .style {
+  position: absolute;
+  bottom: 16px;
+  left: calc(408px + 18px);
+  z-index: 1;
+  display: grid;
+  align-items: end;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  background: #fff center / 175% no-repeat;
+  box-shadow: var(--edge);
+  transition: left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.map .style span {
+  padding: 3px 0 4px;
+  background: rgb(255 255 255 / 0.9);
+  font-size: 13px;
+  font-weight: 600;
+}
+.map .style:hover span {
+  color: var(--pink);
+}
+.map.shut .style {
+  left: 34px;
+}
+
 /* ---- phones: the panel becomes a sheet ---- */
 .map.small .panel {
   inset: auto 0 0;
@@ -1029,7 +1076,7 @@
 .map.small .story {
   width: calc(100% - 32px);
 }
-.map.small .story + .tools {
+.map.small .story ~ .tools {
   margin-bottom: 64px;
 }
 .map.small .tag.note b {
@@ -1059,4 +1106,19 @@
 }
 .map.small .review .send:not(:has(button)) {
   display: none;
+}
+.map.small .style {
+  left: 12px;
+  width: 60px;
+  height: 60px;
+}
+.map.small .style span {
+  padding: 1px 0 2px;
+  font-size: 11px;
+}
+.map.small .tag.place b {
+  font-size: 14px;
+}
+.map.small .tag.sign {
+  font-size: 12px;
 }

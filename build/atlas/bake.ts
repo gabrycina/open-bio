@@ -1,5 +1,6 @@
 // Draws every place once and saves the result as packs. Run through scripts/bake.mjs.
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { HUE } from '../../src/atlas/palette'
 import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
 import * as fats from './places/lipids'
@@ -28,7 +29,7 @@ const drawings: Record<string, () => Drawn> = {
     const { thread, beads } = machines.chromatin(nucleic.nucleosome())
     return {
       'chromatin-0': new Pack()
-        .swarm('beads', nucleic.bead(), beads, '#ffffff', { spec: 0.18 })
+        .swarm('beads', nucleic.bead(), beads, HUE.white, { spec: 0.18 })
         .mesh('DNA', thread, { spec: 0.2 }),
     }
   },

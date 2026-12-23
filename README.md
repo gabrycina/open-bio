@@ -24,6 +24,7 @@ It follows the lectures of a university introductory biology course. Three of th
 - **Each idea in the form it needs.** Some are places to look around, some play like a short film you can drag through, some put things side by side, some are data.
 - **Real molecules.** Proteins, DNA and RNA come from the Protein Data Bank.
 - **Honest about itself.** Each idea lists its sources, what was measured, and what the picture simplifies.
+- **Simple first.** The map opens with clear shapes and names. Press Detailed in the corner to see the crowded cell.
 - **Checked in the open.** Press Review anywhere. Nothing on the map has been checked by an expert yet: [be the first](BIO_REVIEW.md).
 
 Two longer zooms made before the map are still here: [lung to KRAS G12C](https://openbiology.vercel.app/scene/lung-to-kras-g12c) and [lymph node to T cell receptor](https://openbiology.vercel.app/scene/lymph-node-tcr).

@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import type { BufferGeometry, Quaternion, Vector3 } from 'three'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { ArrayName, Look, Part, Slab } from '../../src/atlas/types'
+import { HUE } from '../../src/atlas/palette'
 
 export interface Item {
   p: Vector3
@@ -99,7 +100,7 @@ export class Pack {
         ),
       col = g.attributes.color
     const colors = Array.from({ length: n }, (_, i) =>
-      col ? new THREE.Color(col.getX(i), col.getY(i), col.getZ(i)) : new THREE.Color(paint ?? '#fff'),
+      col ? new THREE.Color(col.getX(i), col.getY(i), col.getZ(i)) : new THREE.Color(paint ?? HUE.white),
     )
     const index = g.index ? Array.from(g.index.array) : Array.from({ length: n }, (_, i) => i)
     return {

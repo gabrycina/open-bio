@@ -1,5 +1,6 @@
 // DNA, its pieces, the nucleosome and transfer RNA. Units: ångströms, from PDB entries
 // 1BNA (DNA), 1KX5 (nucleosome) and 1EHZ (transfer RNA).
+import { HUE } from '../../../src/atlas/palette'
 import * as THREE from 'three'
 import type { Vector3 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -20,8 +21,8 @@ import {
   type Atom,
 } from '../molecules'
 
-export const STRAND = ['#4a62d8', '#f08a3c'],
-  HISTONE = ['#7c6bd6', '#b99be8', '#e58fb8', '#f2c2a0']
+export const STRAND = [HUE.navy, HUE.amber],
+  HISTONE = [HUE.iris, HUE.lilac, HUE.rose, HUE.peach]
 const BACKBONE = new Set([
   'P',
   'OP1',
@@ -41,7 +42,7 @@ const BACKBONE = new Set([
 const isBase = (a: Atom) => !BACKBONE.has(a.name)
 /** Phosphorus and oxygen keep their usual colours; everything else says which part it is. */
 const partColor = (a: Atom, strand: number) =>
-  a.el === 'P' ? ELEMENT.P : isBase(a) ? LETTER[letter(a.res)] : a.el === 'O' ? '#d96a5a' : STRAND[strand]
+  a.el === 'P' ? ELEMENT.P : isBase(a) ? LETTER[letter(a.res)] : a.el === 'O' ? HUE.brick : STRAND[strand]
 
 /** 1BNA standing upright, first strand running up. */
 export function duplex() {
@@ -148,7 +149,7 @@ export function dna() {
       order: 2,
     },
   )
-  near.sticks('hydrogen bonds', holds(atoms), 0.1, '#6b7290', { dash: 0.55 })
+  near.sticks('hydrogen bonds', holds(atoms), 0.1, HUE.slate, { dash: 0.55 })
   return { 'dna-0': far, 'dna-1': near }
 }
 
@@ -182,11 +183,11 @@ export function pairs() {
       pack,
       i === 5 ? 'AT' : 'GC',
       flat,
-      (a) => (isBase(a) ? (a.el === 'C' ? LETTER[letter(a.res)] : ELEMENT[a.el]) : '#b9bfd2'),
+      (a) => (isBase(a) ? (a.el === 'C' ? LETTER[letter(a.res)] : ELEMENT[a.el]) : HUE.stone),
       0.32,
       0.2,
     )
-    pack.sticks((i === 5 ? 'AT' : 'GC') + ' hydrogen bonds', holds(flat), 0.13, '#1b1740', { dash: 0.5 })
+    pack.sticks((i === 5 ? 'AT' : 'GC') + ' hydrogen bonds', holds(flat), 0.13, HUE.ink, { dash: 0.5 })
   }
   return { 'pairs-0': pack }
 }
@@ -208,13 +209,13 @@ export function nucleotide() {
       a.el === 'P' || /^O[P12]|P$|^O5'$/.test(a.name)
         ? a.el === 'P'
           ? ELEMENT.P
-          : '#f7b765'
+          : HUE.honey
         : isBase(a)
           ? a.el === 'N'
-            ? '#1f7f4b'
+            ? HUE.leaf
             : LETTER.A
           : a.el === 'O'
-            ? '#7d8fe8'
+            ? HUE.iris
             : STRAND[0],
     0.36,
     0.22,
@@ -247,16 +248,16 @@ export function sugars() {
         : isBase(a)
           ? LETTER[letter(a.res)]
           : a.el === 'O'
-            ? '#d96a5a'
+            ? HUE.brick
             : a.res === 'DT'
               ? STRAND[0]
-              : '#c06ad6'
+              : HUE.mauve
   molecule(pack, 'pair', [...dt, ...u], color, 0.34, 0.2)
   const marked = [...dt, ...u].filter(extra)
   pack.balls(
     'difference',
     marked.map((a) => ({ p: a.p, s: 1.25 })),
-    '#d42f70',
+    HUE.berry,
     { alpha: 0.16, alphaRim: 0.7, spec: 0.5, order: 3 },
   )
   return { 'sugars-0': pack, marked, dt, u }
@@ -306,7 +307,7 @@ export function trna() {
   pack.balls(
     'phosphates',
     S.map((s) => s.map((m): Item => ({ p: m.back, s: 1.75 }))),
-    '#c06ad6',
+    HUE.mauve,
     look,
   )
   const links = ids.slice(0, -1).map((_, k) => k)
@@ -314,14 +315,14 @@ export function trna() {
     'thread',
     S.map((s) => links.map((k) => [s[k].back, s[k + 1].back] as [Vector3, Vector3])),
     1.25,
-    '#c06ad6',
+    HUE.mauve,
     { ...look, delays: delays.map((d) => links.map((k) => (d[k] + d[k + 1]) / 2)) },
   )
   pack.sticks(
     'bases',
     S.map((s) => s.map((m) => [m.back.clone().lerp(m.sugar, 0.6), m.tip] as [Vector3, Vector3])),
     1.05,
-    colors.map((x) => ['#c06ad6', x]),
+    colors.map((x) => [HUE.mauve, x]),
     look,
   )
   pack.balls(
@@ -370,7 +371,7 @@ export function nucleosome() {
     D = atoms.filter((a) => a.chain === 'I' || a.chain === 'J'),
     H = atoms.filter((a) => a.chain !== 'I' && a.chain !== 'J'),
     colorH = (a: Atom) => HISTONE['ABCDEFGH'.indexOf(a.chain) % 4],
-    colorD = (a: Atom) => (isBase(a) ? '#c9d3f7' : STRAND[a.chain === 'I' ? 0 : 1])
+    colorD = (a: Atom) => (isBase(a) ? HUE.lilac : STRAND[a.chain === 'I' ? 0 : 1])
   // tails of the histones flop about and hide the disc from far away
   const coreH = H.filter((a) => Math.hypot(a.p.x, a.p.y) < 40 && Math.abs(a.p.z) < 28)
   const lump = paint(

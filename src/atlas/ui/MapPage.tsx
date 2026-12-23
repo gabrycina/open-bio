@@ -49,7 +49,8 @@ export function MapPage({ path }: { path: string }) {
           : { left: open ? PANEL : 0, bottom: 0 },
       [small, open, sheet, sheetHeight, tall],
     ),
-    [state, map] = useMap(box, first.current, cover, visitPlace)
+    [detail, setDetail] = useState(() => localStorage.getItem('open-bio-style') === 'detailed'),
+    [state, map] = useMap(box, first.current, detail, cover, visitPlace)
 
   useEffect(() => {
     const f = () => setTall(innerHeight)
@@ -129,6 +130,7 @@ export function MapPage({ path }: { path: string }) {
       else if (e.key === '+' || e.key === '=') map.send({ type: 'zoom', amount: 0.5, x: 0.5, y: 0.5 })
       else if (e.key === '-') map.send({ type: 'zoom', amount: -0.5, x: 0.5, y: 0.5 })
       else if (e.key === 'r') review(!reviewing)
+      else if (e.key === 'd') setDetail(!detail)
       else if (e.key === 'Escape' && reviewing) review(false)
       else if (e.key === ' ' && subject.type === 'view' && subject.view.story && !t.matches('button, a'))
         map.send({ type: state.playing ? 'pause' : 'play' })
@@ -273,6 +275,20 @@ export function MapPage({ path }: { path: string }) {
       {story && state.phase === 'ready' && (
         <Story map={map} playing={state.playing} name={title ?? ''} bottom={cover.bottom} left={cover.left} />
       )}
+      <button
+        className="style"
+        style={{
+          backgroundImage: `url(${thumbOf(detail ? 'cell' : 'cell-detailed')})`,
+          ...(small && { bottom: cover.bottom + (story ? 84 : 16) }),
+        }}
+        onClick={() => {
+          setDetail(!detail)
+          localStorage.setItem('open-bio-style', detail ? 'simple' : 'detailed')
+        }}
+        title={detail ? 'Show the simple map' : 'Show every detail'}
+      >
+        <span>{detail ? 'Simple' : 'Detailed'}</span>
+      </button>
       <div className="tools" style={{ bottom: cover.bottom + 16 }}>
         <Scale map={map} />
         <div>

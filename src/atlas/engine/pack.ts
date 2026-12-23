@@ -95,7 +95,7 @@ export function makeActor(pack: Pack, part: Part, air: Air, show: { value: numbe
   if (g instanceof THREE.InstancedBufferGeometry) g.instanceCount = part.count
 
   const moves = part.times.length > 1,
-    { material, uniforms } = dress(part, air, show, moves),
+    { material, uniforms } = dress(part, air, part.look.fine ? { value: 0 } : show, moves),
     mesh = new THREE.Mesh(g, material)
   mesh.frustumCulled = false
   mesh.renderOrder = part.look.order ?? 0

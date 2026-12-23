@@ -28,6 +28,8 @@ export interface Place {
   levels: Level[]
   /** how much larger than the frame the place may get before it gives way to its contents */
   until?: number
+  /** names of parts, printed on the picture when the place fills the frame */
+  signs?: Sign[]
   /** true: drawn only while a view asks for it or the visitor is there, so it never clutters */
   quiet?: boolean
   /** false: no name on the map */
@@ -39,6 +41,12 @@ export interface Place {
   rest?: number
   /** where the camera stands on a visit; see Shot */
   shot?: Shot
+}
+
+export interface Sign {
+  text: string
+  /** in the place's units */
+  at: Vec3
 }
 
 /** A camera position, relative to a place. */
@@ -107,6 +115,8 @@ export interface Look {
   /** name of a pattern in engine/skins.ts */
   skin?: string
   order?: number
+  /** true: left out of the simple map */
+  fine?: boolean
   /** thermal drift, in units of the place */
   drift?: number
   /** dash length along a stick, in units of the place */

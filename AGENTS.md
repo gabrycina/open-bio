@@ -12,11 +12,18 @@ An online map does not hold one giant picture. It holds places with exact positi
 
 Not every idea is a zoom. Of the 173 in the course, 78 are processes, 36 are data, 27 are comparisons, 26 are places to look at, and 6 are about how sizes connect. The `kind` of a view says which.
 
+## Two styles
+
+The **simple** map is the default: matte shapes, clear outlines, few things, and names on top. The **detailed** one adds light, texture and crowding. The switch is in the corner, like the satellite view of an online map. Both draw the same packs. A part marked `fine: true` is left out of the simple style, so mark whatever is atmosphere and keep whatever carries the idea. `signs` on a place are the printed names of its parts.
+
+Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one color wherever it appears.
+
 ## Where things are
 
 | Path | What it holds |
 |---|---|
 | `src/atlas/places.ts` | every place |
+| `src/atlas/palette.ts` | every color |
 | `src/atlas/views/lecture-*.ts` | the ideas of each lecture |
 | `build/atlas/places/*.ts` | the code that draws the packs |
 | `build/atlas/data/` | measured structures, slimmed down |
@@ -32,6 +39,7 @@ npm install
 npm run dev                             # the site
 npm run bake [-- name]                  # draw the packs again
 npm run look -- dna the-cell-swallows@0.5   # pictures of places, or of moments in a view, in shots/atlas
+npm run look -- --detail cell           # the same, in the detailed style
 npm run thumbs [-- name]                # the small pictures in the panel
 npm run check                           # types, formatting, tests, build
 npm run check-sources -- atlas          # do the cited entries exist?
