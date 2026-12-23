@@ -73,6 +73,11 @@ button {
   cursor: pointer;
 }
 :focus-visible {
+  outline: none;
+}
+/* only for somebody who moves around with the Tab key: any other key, like the ones for a
+   screenshot, would put a ring around whatever was clicked last */
+.tabbing :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

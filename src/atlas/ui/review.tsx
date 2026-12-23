@@ -149,6 +149,7 @@ export function ReviewPanel({
   list,
   active,
   here,
+  touched,
   answers,
   select,
 }: {
@@ -156,6 +157,8 @@ export function ReviewPanel({
   list: Check[]
   active?: string
   here: string
+  /** somebody has moved the map since it last flew */
+  touched: boolean
   answers: Answers
   select(target: string): void
 }) {
@@ -167,8 +170,6 @@ export function ReviewPanel({
     current = list.find((c) => c.target === active),
     // the question this panel picked itself; any other one comes from a pin on the map
     own = useRef(active),
-    // on the way here the map passes other places: that is not somebody walking off
-    arrived = useRef(false),
     pick = (c: Check) => {
       own.current = c.target
       select(c.target)
@@ -291,8 +292,7 @@ export function ReviewPanel({
     subjectPlace =
       subject.type === 'view' ? subject.view.place : subject.type === 'place' ? subject.place.id : '',
     away = here !== subjectPlace && !list.some((c) => c.claim?.look?.place === here)
-  if (!away) arrived.current = true
-  const moved = away && arrived.current && checks.ofPlace.has(here)
+  const moved = touched && away && checks.ofPlace.has(here)
   return (
     <div className="review">
       <Bar

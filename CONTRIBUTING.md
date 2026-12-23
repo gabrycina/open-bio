@@ -1,14 +1,12 @@
 # Contributing
 
-Most of the map is still empty, and every open idea can be yours. [The topics](https://openbiology.vercel.app/topics) show how far each one is:
+Thank you for looking in here. Open Bio wants to be made by many people, and you do not have to be an expert or a programmer.
 
-- a solid check: drawn, and checked by an expert
-- a ring with a dot: on the map, but no expert has looked at it yet
-- a dashed circle: open, nobody has drawn it
+**The quickest way in:** pick an [open issue](https://github.com/gabrycina/open-bio/issues), write "I would like this one" under it, and start. If nothing happens for 14 days, it is open again.
 
 ## Draw an idea
 
-1. **Take it.** Press "Draw it" next to an open idea. That opens an issue, so that two people never draw the same thing. If nothing happens for 14 days, it is open again.
+1. **Take it.** Write under the issue, so that two people never draw the same thing. An idea of your own? [Suggest it](https://github.com/gabrycina/open-bio/issues/new?template=idea.md) first.
 2. **Set up.** You need Node 24 or newer and Chrome.
 
    ```bash

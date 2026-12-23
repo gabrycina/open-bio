@@ -257,6 +257,7 @@ export function MapPage({ path }: { path: string }) {
         list={list}
         active={active}
         here={state.here}
+        touched={state.touched}
         answers={answers}
         select={select}
       />
