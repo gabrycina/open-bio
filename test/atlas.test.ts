@@ -143,14 +143,9 @@ describe('ideas', () => {
       if (look?.mark) expect(Math.hypot(...look.mark)).toBeLessThan(at.radius * 1.3)
     }
   })
-  test('every topic but the welcome is in one area, once', () => {
+  test('every topic is in one area, once', () => {
     const names = AREAS.flatMap(([, topics]) => topics)
-    expect([...names].sort()).toEqual(
-      map.lectures
-        .slice(1)
-        .map((l) => l.topic)
-        .sort(),
-    )
+    expect([...names].sort()).toEqual(map.lectures.map((l) => l.topic).sort())
     expect(new Set(names.map(slug)).size).toBe(names.length)
   })
   test('every idea on the map is one of its topic', () => {

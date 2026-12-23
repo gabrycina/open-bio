@@ -389,7 +389,7 @@ export function MapPage({ path }: { path: string }) {
         <span>{detail ? 'Map' : 'Satellite'}</span>
       </button>
       <div className="tools" style={{ bottom: cover.bottom + 16 }}>
-        <Scale map={map} />
+        {!placeById.get(state.here)?.mixed && <Scale map={map} />}
         <div>
           <button
             onClick={() => map.send({ type: 'zoom', amount: 0.7, x: 0.5, y: 0.5 })}

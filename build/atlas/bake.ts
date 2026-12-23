@@ -7,6 +7,8 @@ import * as fats from './places/lipids'
 import * as machines from './places/machines'
 import * as dnaMachines from './places/machines-of-dna'
 import * as dnaStories from './places/machines-of-dna-stories'
+import * as laid from './places/cloning-and-overview'
+import * as cloning from './places/cloning-and-overview-stories'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import { Pack } from './pack'
@@ -92,6 +94,18 @@ const drawings: Record<string, () => Drawn> = {
   'two-messages': dnaStories.twoMessages,
   reading: dnaStories.reading,
   mutations: dnaStories.mutations,
+  mending: cloning.mending,
+  plasmid: cloning.plasmid,
+  cdna: cloning.cdna,
+  clock: cloning.clock,
+  library: laid.library,
+  generations: laid.generations,
+  embryo: laid.embryo,
+  mutants: laid.mutants,
+  cousins: laid.cousins,
+  embrace: laid.embrace,
+  ladder: laid.ladder,
+  genomes: laid.genomes,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

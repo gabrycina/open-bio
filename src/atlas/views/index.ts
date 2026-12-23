@@ -7,6 +7,7 @@ import { cells } from './cells.ts'
 import { chemicalBonds } from './chemical-bonds.ts'
 import { chromatinAndRnaProcessing } from './chromatin-and-rna-processing.ts'
 import { chromatin } from './chromatin.ts'
+import { cloningAndOverview } from './cloning-and-overview.ts'
 import { cloningAndGeneEditing } from './cloning-and-gene-editing.ts'
 import { dnaRepairAndTranscription } from './dna-repair-and-transcription.ts'
 import { enzymes } from './enzymes.ts'
@@ -14,6 +15,7 @@ import { fluorescentProteins } from './fluorescent-proteins.ts'
 import { hivAndItsDrugs } from './hiv-and-its-drugs.ts'
 import { innateAndAdaptiveImmunity } from './innate-and-adaptive-immunity.ts'
 import { invasionAndNewTherapies } from './invasion-and-new-therapies.ts'
+import { lifeAtAGlance } from './life-at-a-glance.ts'
 import { machinesOfDna } from './machines-of-dna.ts'
 import { neurons } from './neurons.ts'
 import { nucleicAcids } from './nucleic-acids.ts'
@@ -38,12 +40,14 @@ export const views: View[] = [
   ...chromatinAndRnaProcessing,
   ...chromatin,
   ...cloningAndGeneEditing,
+  ...cloningAndOverview,
   ...dnaRepairAndTranscription,
   ...enzymes,
   ...fluorescentProteins,
   ...hivAndItsDrugs,
   ...innateAndAdaptiveImmunity,
   ...invasionAndNewTherapies,
+  ...lifeAtAGlance,
   ...machinesOfDna,
   ...neurons,
   ...nucleicAcids,
