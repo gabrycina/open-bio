@@ -167,4 +167,76 @@ export const makingAndMoving: View[] = [
       'Not every protein lets go. On other proteins the same tags can send it to the nucleus or to be destroyed',
     ],
   },
+  {
+    id: 'cyclin-is-destroyed',
+    topic: 'the-cell-cycle',
+    idea: 'Destroying cyclin through ubiquitin drives the cycle forward',
+    kind: 'process',
+    title: 'How the cell ends a division',
+    caption:
+      'CDK1 drives the cell into division, but only with cyclin. One machine marks cyclin with ubiquitin, another cuts it up. CDK1 stops, and the cycle can go on.',
+    place: 'end-of-cyclin',
+    story: { seconds: 14 },
+    notes: [
+      {
+        text: 'Cyclin with CDK1',
+        sub: 'they work as a pair',
+        at: [-86, -96, 80],
+        d: [130, 40],
+        when: [-1, 0.03],
+        tone: '#8a2f5c',
+      },
+      { text: 'Tagging machine', sub: 'APC/C', at: [-230, 130, 0], d: [-20, -70], tone: '#5b3a7a' },
+      {
+        text: 'Ubiquitin',
+        sub: 'the mark',
+        at: [-60, 60, 70],
+        d: [60, -120],
+        when: [0.24, 0.45],
+        tone: '#96700a',
+      },
+      {
+        text: 'Shredder',
+        sub: 'the proteasome',
+        at: [122, -20, 0],
+        d: [-110, -60],
+        when: [0.44, 2],
+        tone: '#1f6f60',
+      },
+      { text: 'CDK1', sub: 'stopped', at: [-20, -125, 60], d: [-110, 60], when: [0.72, 2], tone: '#5b6070' },
+      { text: 'Pieces of cyclin', at: [150, -172, 14], d: [-150, 10], when: [0.93, 2], tone: '#8a2f5c' },
+    ],
+    claims: [
+      {
+        id: 'cyclin-key-step',
+        text: 'Cyclin gets ubiquitin and is destroyed. This is the key step out of division and into the next round.',
+        basis: 'measured',
+        sources: [doi('10.1038/349132a0', 'Abstract, first sentence')],
+        look: { story: 0.42, height: 260, at: [-110, 20, 0], mark: [-60, 60, 70] },
+      },
+      {
+        id: 'cyclin-every-division',
+        text: 'Cyclin was found in sea urchin eggs, as a protein that is destroyed every time the cells divide.',
+        basis: 'measured',
+        sources: [doi('10.1016/0092-8674(83)90420-8', 'Abstract: "destroyed every time the cells divide"')],
+      },
+      {
+        id: 'cdk1-alone-off',
+        text: 'CDK1 alone has the shape of a kinase at rest. Cyclin has to change its shape to switch it on.',
+        basis: 'measured',
+        sources: [
+          doi(
+            '10.1038/ncomms7769',
+            'Abstract: "the inactive monomeric CDK fold and its ability to be remodelled by cyclin binding"',
+          ),
+        ],
+        look: { story: 1, mark: [-20, -110, 60] },
+      },
+    ],
+    simplified: [
+      'All shapes are measured and at one scale. Where they stand and how they move is drawn',
+      'The structure of APC/C holds a piece of cyclin A. Here a whole cyclin B is placed at the same spot',
+      'Cyclin is not yet unfolded as it goes in. The marks are cut off first and used again',
+    ],
+  },
 ]

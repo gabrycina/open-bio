@@ -2236,6 +2236,160 @@ function tags() {
   }
 }
 
+/** 6Q6H, 4YC3, 1UBQ and 6MSE at one scale: the machine that tags cyclin, cyclin with its kinase,
+ * the tag, and the shredder. Their shapes are measured; where they stand and all ways are drawn. */
+function cyclinEnd() {
+  const apc = readEntry('6Q6H').atoms,
+    seat = centre(of(apc, 'S')),
+    d = seat.clone().sub(centre(apc)),
+    tall = V(0.3, 1, 0.2).addScaledVector(d, -V(0.3, 1, 0.2).dot(d) / d.lengthSq()),
+    front = d.clone().normalize().applyAxisAngle(tall.clone().normalize(), -0.9),
+    m = shift(-190, 30).multiply(frame(apc, { up: tall, front })),
+    tagger = moved(apc, m),
+    hold = seat.clone().applyMatrix4(m),
+    pair = chain(readEntry('4YC3').atoms),
+    B = of(pair, 'B'),
+    turned = moved(pair, frame(pair, { front: V(0, 0.2, 1), up: centre(B).sub(centre(of(pair, 'A'))) })),
+    kin = solid(
+      of(turned, 'A').filter((a) => a.name !== 'O'),
+      HUE.coral,
+      { h: 2.4, r: 2.6 },
+    ),
+    kin2 = solid(
+      of(turned, 'A').filter((a) => a.name !== 'O'),
+      HUE.stone,
+      { h: 2.4, r: 2.6 },
+    ),
+    cyc = solid(
+      of(turned, 'B').filter((a) => a.name !== 'O'),
+      HUE.berry,
+      { h: 2.4, r: 2.6 },
+    ),
+    ub = solid(chain(readEntry('1UBQ').atoms), HUE.honey, { h: 2.4, r: 2.5 }),
+    mill = readEntry('6MSE').atoms.filter((a) => !a.het && a.name === 'CA'),
+    up = centre(of(mill, 'NOPQRST')).sub(centre(of(mill, 'nopqrst'))),
+    c = centre(of(mill, 'NOPQRSTnopqrst')),
+    out = centre(of(mill, 'u')).sub(c),
+    m2 = shift(196, -62).multiply(frame(mill, { c, up, front: out.clone().cross(up) })),
+    shred = moved(mill, m2),
+    mouth = centre(of(shred, 'u')),
+    CORE = 'GHIJKLMNOPQRSTghijklmnopqrst',
+    MOTOR = 'ABCDEF',
+    T = moments(72),
+    side = V(46, -6, 26),
+    site = hold.clone().add(side),
+    start = site.clone().add(V(6, -128, 40)),
+    // cyclin: comes, waits for its tags, crosses over, goes in
+    come = along([start, site.clone().add(V(30, -60, 40)), site], 0, 0.16),
+    cross = along(
+      [
+        site,
+        V(-10, 120, 60),
+        V(mouth.x - 70, mouth.y + 50, 50),
+        mouth.clone().add(V(8, 14, 20)),
+        mouth.clone().add(V(-14, -26, -14)),
+      ],
+      0.46,
+      0.76,
+    ),
+    cycAt = (t: number) => (t < 0.46 ? come(t) : cross(t)),
+    apart = kin.c.clone().sub(cyc.c),
+    fall = along([site.clone().add(apart), V(-60, -70, 40), V(-20, -110, 40)], 0.47, 0.72),
+    kinAt = (t: number) => (t < 0.47 ? cycAt(t).add(apart) : fall(t)),
+    off = ease,
+    gone = (t: number) => 1 - ease(0.7, 0.77, t),
+    ubAt = (i: number, t: number) => {
+      const own = V(20 + i * 23, 20 + (i % 2) * 14, 16),
+        on = cycAt(Math.min(t, 0.72)).add(own),
+        a = 0.17 + i * 0.065,
+        far = V(130, 90 - i * 30, 40).multiplyScalar(1 - ease(a, a + 0.1, t)),
+        free = V(-6 - i * 34, 44 - (i % 2) * 20, 10).multiplyScalar(ease(0.71, 0.95, t))
+      return on.add(far).add(free)
+    },
+    bits = Array.from({ length: 46 }, (_, i) => {
+      const a = 0.77 + (i / 46) * 0.13,
+        low = V(196, -62 - 80, 0),
+        k = Math.floor(i / 6),
+        end = V(
+          196 - 78 + ((k * 3) % 8) * 22 + (i % 6) * 3.4,
+          -166 - (k % 3) * 13 + Math.sin(i * 1.7) * 3,
+          14,
+        )
+      return { a, go: along([low, low.clone().lerp(end, 0.4), end], a, a + 0.1) }
+    }),
+    pack = new Bench()
+      .skin(
+        'tagger',
+        tagger.filter((a, i) => a.chain !== 'S' && i % 2),
+        (a) => (a.chain === 'R' ? HUE.plum : HUE.lilac),
+        {
+          h: 5.2,
+          r: 5.8,
+          shade: 1.2,
+          reach: 15,
+        },
+      )
+      .skin(
+        'shredder',
+        shred.filter((a) => !'uv'.includes(a.chain) && a.i % 3 === 0),
+        (a) => (CORE.includes(a.chain) ? HUE.sea : MOTOR.includes(a.chain) ? HUE.amber : HUE.mint),
+        { h: 5.4, r: 5.6, shade: 1.2, reach: 15 },
+      )
+      .done()
+      .swarm(
+        'cyclin',
+        cyc.g,
+        T.map((t) => [{ p: cycAt(t), s: Math.max(1e-3, gone(t)) }]),
+        HUE.white,
+        {
+          times: T,
+          spec: 0.18,
+        },
+      )
+      .swarm(
+        'CDK1, at work',
+        kin.g,
+        T.map((t) => [{ p: kinAt(t), s: Math.max(1e-3, 1 - off(0.52, 0.56, t)) }]),
+        HUE.white,
+        {
+          times: T,
+          spec: 0.18,
+        },
+      )
+      .swarm(
+        'CDK1, stopped',
+        kin2.g,
+        T.map((t) => [{ p: kinAt(t), s: Math.max(1e-3, off(0.5, 0.52, t)) }]),
+        HUE.white,
+        {
+          times: T,
+          spec: 0.18,
+        },
+      )
+      .swarm(
+        'ubiquitin',
+        ub.g,
+        T.map((t) =>
+          [0, 1, 2, 3].map((i) => ({
+            p: ubAt(i, t),
+            q: new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), i * 1.2),
+          })),
+        ),
+        HUE.white,
+        { times: T, spec: 0.18 },
+      )
+      .balls(
+        'pieces',
+        T.map((t) => bits.map((b) => ({ p: b.go(t), s: 1e-3 + 3.6 * ease(b.a, b.a + 0.02, t) }))),
+        HUE.berry,
+        { times: T, spec: 0.25 },
+      )
+  return {
+    'cyclin-end-0': pack,
+    points: { tagger: reach(tagger), shred: reach(shred), hold, site, mouth, apart, last: kinAt(1) },
+  }
+}
+
 export const signalsAndNerves = {
   address,
   prion,
@@ -2255,4 +2409,5 @@ export const signalsAndNerves = {
   synapse,
   factory,
   tags,
+  'cyclin-end': cyclinEnd,
 }

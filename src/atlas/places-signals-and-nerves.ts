@@ -243,6 +243,23 @@ const ROWS: Row[] = [
     about: 'Three copies of one protein. Small tags decide whether it sits on the membrane.',
     sources: [pdb('2MSC', 'Coordinates of K-Ras tethered to a small disc of membrane'), pdb('1UBQ')],
   },
+  {
+    id: 'end-of-cyclin',
+    pack: 'cyclin-end',
+    name: 'The end of cyclin',
+    also: ['APC/C', 'anaphase-promoting complex', 'cyclin B', 'CDK1', 'proteasome', 'exit from mitosis'],
+    in: 'cell',
+    radius: 340,
+    shot: { height: 450, wide: 1.45, at: [16, -8, 0] },
+    rest: 0.4,
+    about: 'Cyclin is tagged by one machine and cut up by another. Its kinase stops.',
+    sources: [
+      pdb('6Q6H', 'Coordinates of APC/C with a cyclin'),
+      pdb('4YC3', 'Coordinates of CDK1 with cyclin B1'),
+      pdb('6MSE', 'Coordinates of the proteasome'),
+      pdb('1UBQ'),
+    ],
+  },
 ]
 /** Benches of one parent stand in a column beside it, on the other side from the older ones. */
 export const signalsAndNerves = (parents: Place[]): Place[] => {
