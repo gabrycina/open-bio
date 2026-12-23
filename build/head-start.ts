@@ -34,7 +34,7 @@ export function headStart(): Plugin {
         return [
           {
             tag: 'script',
-            children: `{const p=location.pathname.slice(1).replace(/\\/$/,''),a=${JSON.stringify(at)},f=${JSON.stringify(packs)};/^(scene|reviewers|contribute)/.test(p)||(fetch('/${engine}'),(k=>k<0||fetch('/'+f[k]))(a[p]??a['place/cell']))}`,
+            children: `{const p=location.pathname.slice(1).replace(/\\/$/,''),a=${JSON.stringify(at)},f=${JSON.stringify(packs)};/^(scene|reviewers|contribute)/.test(p)||(g=>{g('${engine}');const k=a[p]??a['place/cell'];k<0||g(f[k])})(u=>fetch('/'+u).then(r=>r.arrayBuffer()).catch(()=>{}))}`,
             injectTo: 'head-prepend',
           },
           {

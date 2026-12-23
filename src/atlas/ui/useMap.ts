@@ -30,9 +30,12 @@ export function useMap(
     listeners = useRef(new Set<(f: Frame) => void>()),
     last = useRef<Frame | null>(null),
     pick = useRef(onPick),
+    // where a map that has to start again should open
+    wanted = useRef({ go: first, detail }),
     covered = useRef(cover),
     measure = useRef<() => Size>(null)
   pick.current = onPick
+  wanted.current.detail = detail
   covered.current = cover
 
   useEffect(() => {
@@ -45,29 +48,56 @@ export function useMap(
       }))
       return
     }
-    const canvas = document.createElement('canvas'),
-      w = new MapWorker(),
-      size = (): Size => ({
-        width: el.clientWidth,
-        height: el.clientHeight,
-        ratio: Math.min(devicePixelRatio || 1, 2),
-        ...covered.current,
-      })
+    let canvas: HTMLCanvasElement,
+      w: Worker,
+      tries = 0,
+      later: ReturnType<typeof setTimeout>
+    const size = (): Size => ({
+      width: el.clientWidth,
+      height: el.clientHeight,
+      ratio: Math.min(devicePixelRatio || 1, 2),
+      ...covered.current,
+    })
     measure.current = size
-    el.prepend(canvas)
-    worker.current = w
-    w.onmessage = ({ data }: MessageEvent<Update>) => {
-      if (data.type === 'ready') {
-        canvas.classList.add('on')
-        setState((s) => ({ ...s, phase: 'ready' }))
-      } else if (data.type === 'failed')
+    // A download can fail for no reason that matters. Start afresh before bothering anybody.
+    const start = () => {
+      tries++
+      canvas = document.createElement('canvas')
+      w = new MapWorker()
+      el.prepend(canvas)
+      worker.current = w
+      w.onmessage = hear
+      w.onerror = () => failed('The map could not be loaded. Check your connection, then reload.')
+      const off = canvas.transferControlToOffscreen()
+      w.postMessage(
+        {
+          type: 'open',
+          canvas: off,
+          size: size(),
+          calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          ...wanted.current,
+        } satisfies Command,
+        [off],
+      )
+    }
+    const failed = (message: string) => {
+      w.terminate()
+      canvas.remove()
+      if (tries < 3 && !/webgl/i.test(message)) later = setTimeout(start, 400 * tries)
+      else
         setState((s) => ({
           ...s,
           phase: 'failed',
-          message: /webgl/i.test(data.message)
+          message: /webgl/i.test(message)
             ? 'This map needs WebGL 2. Turn on hardware acceleration in your browser settings, then reload.'
-            : data.message,
+            : message,
         }))
+    }
+    const hear = ({ data }: MessageEvent<Update>) => {
+      if (data.type === 'ready') {
+        canvas.classList.add('on')
+        setState((s) => ({ ...s, phase: 'ready' }))
+      } else if (data.type === 'failed') failed(data.message)
       else if (data.type === 'picked') pick.current(data.place)
       else {
         last.current = data
@@ -79,29 +109,13 @@ export function useMap(
         )
       }
     }
-    w.onerror = () =>
-      setState((s) => ({
-        ...s,
-        phase: 'failed',
-        message: 'The map could not be loaded. Check your connection, then reload.',
-      }))
-    const off = canvas.transferControlToOffscreen()
-    w.postMessage(
-      {
-        type: 'open',
-        canvas: off,
-        size: size(),
-        calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
-        detail,
-        go: first,
-      } satisfies Command,
-      [off],
-    )
+    start()
     const watch = new ResizeObserver(() => w.postMessage({ type: 'size', size: size() } satisfies Command)),
       seen = () => w.postMessage({ type: 'visible', on: !document.hidden } satisfies Command)
     watch.observe(el)
     document.addEventListener('visibilitychange', seen)
     return () => {
+      clearTimeout(later)
       watch.disconnect()
       document.removeEventListener('visibilitychange', seen)
       w.terminate()
@@ -123,7 +137,10 @@ export function useMap(
 
   const map = useMemo<MapControls>(
     () => ({
-      send: (c) => worker.current?.postMessage(c),
+      send(c) {
+        if (c.type === 'fly') wanted.current.go = c
+        worker.current?.postMessage(c)
+      },
       onFrame(f) {
         listeners.current.add(f)
         if (last.current) f(last.current)
