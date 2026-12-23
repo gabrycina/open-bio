@@ -1063,7 +1063,7 @@ export function receptor() {
 }
 
 /** The largest piece that hangs together, without the crumbs a cut leaves behind. */
-export function largest(atoms: Residue[]) {
+function largest(atoms: Residue[]) {
   let best: Residue[] = []
   const left = new Set(atoms)
   while (left.size > best.length) {

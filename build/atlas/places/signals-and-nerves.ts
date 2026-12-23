@@ -3,11 +3,11 @@
 import * as THREE from 'three'
 import type { Vector3 } from 'three'
 import { HUE } from '../../../src/atlas/palette'
-import { rng } from '../../../src/engine/geometry'
+import { noise, randomDir, rng } from '../../../src/engine/geometry'
 import { Bench, frame, moved, readEntry, type Residue } from '../molecule'
 import { V, centre, readSDF } from '../molecules'
 import { Pack } from '../pack'
-import { facing, fit, largest } from './proteins'
+import { facing, fit } from './proteins'
 
 const of = (atoms: Residue[], chains: string) => atoms.filter((a) => chains.includes(a.chain)),
   chain = (atoms: Residue[]) => atoms.filter((a) => !a.het || ['PTR', 'SEP', 'TPO', 'LYR'].includes(a.res)),
@@ -1604,6 +1604,390 @@ function pore() {
   }
 }
 
+/** Collects patches of points into one surface with a color for each patch. */
+class Patches {
+  private pos: number[] = []
+  private col: number[] = []
+  private idx: number[] = []
+  add(rows: number, cols: number, f: (i: number, j: number) => Vector3, color: string, flip = false) {
+    const c = new THREE.Color(color),
+      o = this.pos.length / 3
+    for (let i = 0; i <= rows; i++)
+      for (let j = 0; j <= cols; j++) {
+        this.pos.push(...f(i, j).toArray())
+        this.col.push(c.r, c.g, c.b)
+      }
+    for (let i = 0; i < rows; i++)
+      for (let j = 0; j < cols; j++) {
+        const a = o + i * (cols + 1) + j,
+          [b, c2, d] = [a + 1, a + cols + 1, a + cols + 2]
+        this.idx.push(...(flip ? [a, c2, b, b, c2, d] : [a, b, c2, b, d, c2]))
+      }
+    return this
+  }
+  done() {
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3))
+    g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3))
+    g.setIndex(this.idx)
+    g.computeVertexNormals()
+    return g
+  }
+}
+/** A pipe along x from x0 to x1, its wall from radius a to b, between two angles around x.
+ * Angle 0 points up, a quarter turn points to the viewer. `round` softens the outer ends. */
+function pipe(
+  into: Patches,
+  [x0, x1]: number[],
+  [a, b]: number[],
+  [from, to]: number[],
+  [outside, within, cut]: string[],
+  round = 0,
+) {
+  const N = Math.max(8, Math.round((to - from) * 11)),
+    M = round ? 28 : 2,
+    dir = (t: number) => V(0, Math.cos(t), Math.sin(t)),
+    turn = (j: number) => from + ((to - from) * j) / N,
+    // more steps near the ends, where it bends
+    along = (i: number) => (round ? 0.5 - 0.5 * Math.cos((Math.PI * i) / M) : i / M),
+    x = (i: number) => x0 + (x1 - x0) * along(i),
+    outer = (i: number) => {
+      const d = Math.min(x(i) - x0, x1 - x(i))
+      return d >= round ? b : a + 0.02 + (b - a - 0.02) * Math.sqrt(Math.max(0, 1 - (1 - d / round) ** 2))
+    },
+    p = (i: number, t: number, r: number) => dir(t).multiplyScalar(r).setX(x(i))
+  into.add(M, N, (i, j) => p(i, turn(j), outer(i)), outside)
+  into.add(M, N, (i, j) => p(i, turn(j), a), within, true)
+  for (const [i, f] of [
+    [0, false],
+    [M, true],
+  ] as const)
+    into.add(1, N, (k, j) => p(i, turn(j), k ? outer(i) : a), cut, f)
+  if (to - from < 6.28)
+    for (const [t, f] of [
+      [from, true],
+      [to, false],
+    ] as const)
+      into.add(M, 1, (i, j) => p(i, t, j ? outer(i) : a), cut, f)
+  return into
+}
+
+/** A piece of an axon, cut open along its length, with one signal passing. Drawn by hand, in
+ * micrometres. The signal is far shorter than in life; see the idea that shows it. */
+function impulse() {
+  const BACK = [Math.PI + 0.12, 2 * Math.PI + 0.42],
+    shell = pipe(new Patches(), [-26, 26], [0.94, 1], BACK, [HUE.lilac, HUE.lilac, HUE.sand]).done(),
+    band = (x: number[], color: string) =>
+      pipe(new Patches(), x, [0.915, 1.025], BACK, [color, color, color]).done(),
+    T = moments(60),
+    [X0, X1] = [-6.1, 4.6],
+    front = (t: number) => X0 + (X1 - X0) * t,
+    r = rng(15),
+    pores: { p: Vector3; q: THREE.Quaternion }[] = [],
+    ions: Vector3[][] = T.map(() => []),
+    turnTo = (d: Vector3) => new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d)
+  for (let k = 0; k < 118; k++) {
+    const x = -13 + (k / 117) * 26 + (r() - 0.5) * 0.1,
+      a = BACK[0] + 0.16 + ((k * 0.618) % 1) * (BACK[1] - BACK[0] - 0.32),
+      d = V(0, Math.cos(a), Math.sin(a))
+    pores.push({ p: d.clone().multiplyScalar(0.97).setX(x), q: turnTo(d) })
+    for (let j = 0; j < 3; j++) {
+      const out = d
+          .clone()
+          .multiplyScalar(1.17 + 0.3 * r())
+          .setX(x + (r() - 0.5) * 0.3),
+        gate = d.clone().multiplyScalar(0.97).setX(x),
+        within = d
+          .clone()
+          .multiplyScalar(0.72 - 0.42 * r())
+          .setX(x + (r() - 0.5) * 0.5),
+        // when the front is here
+        now = (x - X0) / (X1 - X0) + j * 0.012 - 0.01,
+        way = along([out, gate, within], now, now + 0.075)
+      T.forEach((t, i) => ions[i].push(x > X1 + 0.5 ? out : x < X0 - 1.5 ? within : way(t)))
+    }
+  }
+  const pore = new THREE.CylinderGeometry(0.075, 0.075, 0.17, 12),
+    pack = new Pack()
+      .mesh('axon', shell, { side: 'double', spec: 0.12 })
+      .swarm('channels', pore, pores, HUE.sea, { spec: 0.2 })
+      .balls(
+        'sodium',
+        ions.map((s) => s.map((p) => ({ p, s: 0.05 }))),
+        HUE.iris,
+        { times: T, spec: 0.3 },
+      )
+  for (const [name, x, color] of [
+    ['signal', [-1.25, 0.25], HUE.honey],
+    ['rest', [-3.6, -1.25], HUE.stone],
+  ] as const)
+    pack.swarm(
+      name,
+      band([...x], color),
+      T.map((t) => [{ p: V(front(t)) }]),
+      HUE.white,
+      { times: T, side: 'double', spec: 0.15 },
+    )
+  return { 'impulse-0': pack, points: { from: front(0), to: front(1) } }
+}
+
+/** Two axons with myelin sleeves; the lower one has lost a sleeve. The signal takes twenty times
+ * longer for a bare stretch than for a wrapped one. Drawn by hand, in micrometres across; sleeves
+ * are far shorter than in life. */
+function myelin() {
+  const L = 8,
+    GAP = 0.8,
+    STEP = L + GAP,
+    Y = 4.1,
+    FULL = [0, 2 * Math.PI],
+    HOP = 0.042,
+    SLOW = 20 * HOP,
+    T = [...new Set([...moments(80), ...Array.from({ length: 30 }, (_, i) => i / 100)])].sort(
+      (a, b) => a - b,
+    ),
+    // nodes sit at the ends of the sleeves
+    node = (i: number) => (i - 2.5) * STEP,
+    core = () => pipe(new Patches(), [-26, 26], [0.05, 1], FULL, [HUE.lilac, HUE.lilac, HUE.lilac]),
+    sleeve = (open: boolean) => {
+      const g = new Patches(),
+        layers = 6,
+        far = open ? [Math.PI * 0.78, Math.PI * 2.2] : FULL
+      for (let k = 0; k < layers; k++) {
+        const a = 1.06 + (k * 0.98) / layers,
+          b = 1.06 + ((k + 1) * 0.98) / layers,
+          c = k % 2 ? HUE.sand : HUE.peach
+        if (!open && k < layers - 1) continue
+        pipe(
+          g,
+          [-L / 2 + (layers - 1 - k) * 0.11, L / 2 - (layers - 1 - k) * 0.11],
+          [open ? a : 1.06, b],
+          far,
+          [HUE.sand, c, c],
+          open ? 0.34 : 0.9,
+        )
+      }
+      return g.done()
+    },
+    [closed, cutOpen] = [sleeve(false), sleeve(true)],
+    ring = (w: number, color: string, r = 1.04) =>
+      pipe(new Patches(), [-w / 2, w / 2], [0.6, r], FULL, [color, color, color]).done(),
+    pack = new Pack().swarm('axons', core().done(), [{ p: V(0, Y) }, { p: V(0, -Y) }], HUE.white, {
+      spec: 0.12,
+    }),
+    sites: Vector3[] = [],
+    opened: Vector3[] = []
+  for (const row of [0, 1])
+    for (let i = -1; i < 6; i++) {
+      const p = V(node(i) + STEP / 2, row ? -Y : Y)
+      if (row && i === 2) continue
+      ;(i === 3 && !row ? opened : sites).push(p)
+    }
+  pack
+    .swarm(
+      'sleeves',
+      closed,
+      sites.map((p) => ({ p })),
+      HUE.white,
+      { spec: 0.12 },
+    )
+    .swarm(
+      'sleeve, cut open',
+      cutOpen,
+      opened.map((p) => ({ p })),
+      HUE.white,
+      { side: 'double', spec: 0.12 },
+    )
+  // when the signal is at each node
+  const at0 = (i: number) => 0.03 + i * HOP,
+    at1 = (i: number) => (i <= 2 ? at0(i) : at0(2) + SLOW + (i - 3) * HOP),
+    lit = (when: number, t: number) =>
+      ease(when - 0.012, when + 0.004, t) * (1 - ease(when + 0.05, when + 0.075, t)),
+    spots = [0, 1].flatMap((row) =>
+      Array.from({ length: 6 }, (_, i) => ({ p: V(node(i), row ? -Y : Y), when: row ? at1(i) : at0(i) })),
+    )
+  pack.swarm(
+    'signal at the gaps',
+    ring(GAP * 0.94, HUE.honey, 1.16),
+    T.map((t) => spots.map(({ p, when }) => ({ p, s: 0.8 + 0.2 * lit(when, t) }))),
+    HUE.white,
+    { times: T, spec: 0.2 },
+  )
+  // on the bare stretch it creeps
+  const creep = (t: number) => node(2) + STEP * Math.min(1, Math.max(0, (t - at1(2)) / SLOW)),
+    size = (t: number) =>
+      0.9 + 0.1 * ease(at1(2) - 0.005, at1(2) + 0.02, t) * (1 - ease(at1(3) - 0.02, at1(3) + 0.01, t))
+  pack.swarm(
+    'signal on the bare stretch',
+    ring(1.3, HUE.honey, 1.05),
+    T.map((t) => [{ p: V(creep(t), -Y), s: size(t) }]),
+    HUE.white,
+    { times: T, spec: 0.2 },
+  )
+  return {
+    'myelin-0': pack,
+    points: { nodes: [0, 1, 2, 3, 4, 5].map(node), times: [at0(5), at1(2), at1(3), at1(5)] },
+  }
+}
+
+/** Where one neuron meets the next, cut open, in nanometres. Drawn by hand after measured sizes:
+ * vesicles 42 nm across, a cleft of 24 nm. Calcium comes in, one vesicle opens, and what it
+ * holds crosses over. */
+function synapse() {
+  const R = 18.6, // middle of the vesicle's wall
+    W = 2.4, // half its thickness
+    CLEFT = 24,
+    FLAT = 2 * R, // the flat patch with the area of the vesicle
+    OUT = 150,
+    // how closed the vesicle is, from a ball to flat, and how far it floats above
+    steps: [open: number, lift: number][] = [
+      [Math.PI, 6.4],
+      [Math.PI, 6.4],
+      [2.86, 0],
+      [2.5, 0],
+      [1.9, 0],
+      [1.15, 0],
+      [0.45, 0],
+      [0.02, 0],
+      [0.02, 0],
+    ],
+    times = [0, 0.38, 0.45, 0.5, 0.58, 0.68, 0.8, 0.9, 1],
+    A = 44,
+    B = 40,
+    turn = (j: number) => Math.PI + (j / B) * Math.PI,
+    wall = (k: number, part: 'cap' | 'sheet') => {
+      const [open, lift] = steps[k],
+        ball = Math.max(R, (FLAT / open) * (open < 2 ? 1 : 0)),
+        hole = open > 3.1 ? 0.01 : ball * Math.sin(open),
+        neck = open > 3.1 || open < 0.3 ? 0 : 5 * Math.min(1, (open - 0.3) / 0.8),
+        f = (i: number, a: number, off: number) => {
+          if (part === 'cap') {
+            // starts at the top of the ball, ends at its mouth
+            const u = (i / A) * open,
+              n = V(Math.sin(u) * Math.cos(a), Math.cos(u), Math.sin(u) * Math.sin(a)),
+              y = neck + ball * (Math.cos(u) - Math.cos(open)) + lift
+            return V(ball * n.x, y, ball * n.z).addScaledVector(n, off)
+          }
+          const u = (i / A) ** 1.6,
+            q = hole + u * (OUT - hole),
+            y =
+              neck * Math.exp(-(q - hole) / 5) +
+              1.6 * noise(q * Math.cos(a) * 0.03, 2, q * Math.sin(a) * 0.03) * Math.min(1, u * 4)
+          return V(q * Math.cos(a), y + off, q * Math.sin(a))
+        },
+        g = new Patches()
+      g.add(A, B, (i, j) => f(i, turn(j), W), part === 'cap' ? HUE.coral : HUE.coral)
+      g.add(A, B, (i, j) => f(i, turn(j), -W), part === 'cap' ? HUE.rose : HUE.coral, true)
+      g.add(A, 1, (i, j) => f(i, Math.PI, j ? W : -W), HUE.sand, true)
+      g.add(A, 1, (i, j) => f(i, 0, j ? W : -W), HUE.sand)
+      return g.done()
+    },
+    K = steps.map((_, k) => k),
+    pack = new Pack()
+  for (const part of ['sheet', 'cap'] as const)
+    pack.mesh(
+      'releasing membrane ' + part,
+      K.map((k) => wall(k, part)),
+      { times, side: 'double', spec: 0.15 },
+    )
+  // the other neuron
+  const low = -CLEFT - 2 * W,
+    under = new Patches(),
+    base = (q: number, a: number, off: number) =>
+      V(
+        q * Math.cos(a),
+        low + off + 1.8 * noise(q * Math.cos(a) * 0.025, 7, q * Math.sin(a) * 0.025),
+        q * Math.sin(a),
+      )
+  under
+    .add(24, B, (i, j) => base((i / 24) * OUT, turn(j), W), HUE.sky)
+    .add(24, B, (i, j) => base((i / 24) * OUT, turn(j), -W), HUE.sky, true)
+    .add(24, 1, (i, j) => base((i / 24) * OUT, Math.PI, j ? W : -W), HUE.sand, true)
+    .add(24, 1, (i, j) => base((i / 24) * OUT, 0, j ? W : -W), HUE.sand)
+  pack.mesh('receiving membrane', under.done(), { side: 'double', spec: 0.15 })
+  // more vesicles waiting: whole ones behind, so nothing needs a cut
+  const waiting = [
+    V(-58, 36, -26),
+    V(56, 40, -30),
+    V(-98, 58, -34),
+    V(100, 34, -30),
+    V(-22, 78, -40),
+    V(38, 86, -44),
+    V(-68, 92, -48),
+    V(84, 88, -50),
+  ]
+  pack.balls(
+    'waiting vesicles',
+    waiting.map((p) => ({ p, s: R + W })),
+    HUE.coral,
+    { spec: 0.15 },
+  )
+  // channels for calcium left and right of the docked one, receptors below
+  const stud = (r1: number, h: number) => new THREE.CylinderGeometry(r1, r1 * 0.86, h, 20),
+    gates = [V(-34, 0, 1), V(34, 0, 1)],
+    seats = [-66, -44, -22, 0, 22, 44, 66].map((x, i) => V(x, low + 2, i % 2 ? -3 : 2))
+  pack
+    .swarm(
+      'calcium channels',
+      stud(4.6, 12),
+      gates.map((p) => ({ p })),
+      HUE.sea,
+      { spec: 0.2 },
+    )
+    .swarm(
+      'receptors',
+      stud(5, 13),
+      seats.map((p) => ({ p })),
+      HUE.blue,
+      { spec: 0.2 },
+    )
+  const T = moments(72),
+    r = rng(23),
+    calcium = Array.from({ length: 26 }, (_, i) => {
+      const g = gates[i % 2],
+        s = i % 2 ? 1 : -1,
+        from = V(g.x + s * (6 + r() * 34) - s * 8, -8 - r() * 9, 6 + r() * 6),
+        // they gather between the channel and the vesicle, never in it
+        to = V(s * (24 + r() * 26), 9 + r() * 24, 9 + r() * 10),
+        a = 0.08 + (i / 26) * 0.16
+      return along([from, V(g.x, -9, 7), V(g.x, 9, 7), to], a, a + 0.16)
+    }),
+    centreAt = R + steps[0][1] - R * Math.cos(Math.PI) - R,
+    N = 84,
+    cargo = Array.from({ length: N }, (_, i) => {
+      const home = randomDir(r).multiplyScalar((R - W - 2.6) * Math.cbrt(r() * 0.97 + 0.03))
+      home.z = -Math.abs(home.z) * 0.9 + 1
+      const lowFirst = (home.y + R) / (2 * R),
+        a = 0.47 + lowFirst * 0.15 + r() * 0.03,
+        seat = seats[Math.floor(r() * seats.length)],
+        bound = i < 21,
+        goal = bound
+          ? seats[i % 7].clone().add(V(((i % 3) - 1) * 3.4, 8.4, 3 + (i % 2) * 2))
+          : V(seat.x * (0.7 + 0.7 * r()) + (r() - 0.5) * 24, -5.5 - r() * 13, 2 + r() * 12)
+      return { home: home.add(V(0, centreAt, 0)), a, goal, wide: r() * 0.12 }
+    }),
+    way = cargo.map(({ home, a, goal, wide }) =>
+      along(
+        [home, V(home.x * 0.18, 4, 3), V(home.x * 0.25 + goal.x * 0.12, -7, 4), goal],
+        a,
+        a + 0.26 + wide,
+      ),
+    )
+  pack
+    .balls(
+      'calcium',
+      T.map((t) => calcium.map((f) => ({ p: f(t), s: 1.9 }))),
+      HUE.leaf,
+      { times: T, spec: 0.3 },
+    )
+    .balls(
+      'messenger',
+      T.map((t) => way.map((f) => ({ p: f(t), s: 1.75 }))),
+      HUE.honey,
+      { times: T, spec: 0.3 },
+    )
+  return { 'synapse-0': pack, points: { centreAt, low, seats, gates, waiting } }
+}
+
 export const signalsAndNerves = {
   address,
   prion,
@@ -1618,4 +2002,7 @@ export const signalsAndNerves = {
   shredder,
   efflux,
   pore,
+  impulse,
+  myelin,
+  synapse,
 }

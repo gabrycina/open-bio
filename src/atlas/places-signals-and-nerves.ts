@@ -172,8 +172,54 @@ const ROWS: Row[] = [
     about: 'A gate in the wall of the nucleus, built from about a thousand proteins. The front is cut away.',
     sources: [pdb('7R5J'), pdb('1EJL'), pdb('1A49')],
   },
+  {
+    id: 'axon',
+    pack: 'impulse',
+    name: 'Signal in an axon',
+    also: ['action potential', 'nerve impulse', 'refractory period', 'neuron'],
+    in: 'sizes',
+    unit: 1e-6,
+    radius: 8,
+    shot: { height: 5.6, wide: 1.5, yaw: 0.1, pitch: 0.12 },
+    rest: 0.6,
+    about: 'A short piece of a nerve fiber, cut open, while a signal passes.',
+    sources: [
+      doi(
+        '10.1152/physrev.00024.2004',
+        'Abstract: channels that have just been open cannot open again for a while',
+      ),
+    ],
+  },
+  {
+    id: 'myelin',
+    name: 'Myelin',
+    also: ['multiple sclerosis', 'node of Ranvier', 'saltatory conduction', 'nerve insulation'],
+    in: 'sizes',
+    unit: 1e-6,
+    radius: 26,
+    shot: { height: 21, wide: 1.9, yaw: 0.06, pitch: 0.1 },
+    rest: 0.55,
+    about: 'Two nerve fibers in their sleeves. The lower one has lost a sleeve.',
+    sources: [
+      doi('10.1016/j.cub.2006.11.042', 'Abstract: sleeves of wrapped membrane with gaps between them'),
+    ],
+  },
+  {
+    id: 'synapse',
+    name: 'Synapse',
+    also: ['neurotransmitter', 'synaptic vesicle', 'synaptic cleft', 'calcium', 'exocytosis'],
+    in: 'sizes',
+    unit: 1e-9,
+    radius: 120,
+    shot: { height: 150, wide: 1.35, at: [0, 14, 0], pitch: 0.16, yaw: 0.08 },
+    rest: 0.6,
+    about: 'The narrow gap where one neuron passes its signal to the next.',
+    sources: [
+      { type: 'bionumbers', id: '102775', locator: 'Diameter of a synaptic vesicle: 41.6 nm' },
+      { type: 'bionumbers', id: '108451', locator: 'Size of the synaptic cleft: 20 to 40 nm' },
+    ],
+  },
 ]
-void doi
 /** Benches of one parent stand in a column beside it, on the other side from the older ones. */
 export const signalsAndNerves = (parents: Place[]): Place[] => {
   const beside = new Map<string, number>()
