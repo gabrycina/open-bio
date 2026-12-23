@@ -1,13 +1,14 @@
-/* The map holds the color. Around it there is warm gray, and one accent for what can be pressed
-   or is switched on. Its lighter shades are mixed from it, so changing the accent is one line. */
+/* Black on white, like a clean lab bench: the map holds all the color. One accent marks what can
+   be pressed or is switched on, and its lighter shades are mixed from it. Grays are for thin
+   lines and quiet text, not for backgrounds. */
 :root {
-  --ink: #211f24;
-  --accent: #211f24;
-  --soft: #67636c;
-  --line: #e6e4e1;
-  --wash: #f6f5f3;
-  --tint: color-mix(in oklab, var(--accent) 11%, #fff);
-  --tint-2: color-mix(in oklab, var(--accent) 20%, #fff);
+  --ink: #0a0a0a;
+  --accent: #0a0a0a;
+  --soft: #666;
+  --line: #e6e6e6;
+  --wash: #f5f5f5;
+  --tint: color-mix(in oklab, var(--accent) 5%, #fff);
+  --tint-2: color-mix(in oklab, var(--accent) 9%, #fff);
   --paper: #fff;
   --green: #0b7a55;
   --bar: 56px;

@@ -1,11 +1,11 @@
 /* The map fills the window. The panel is a quiet white sheet beside it; the picture is
    where the color lives. */
 .map {
-  --edge: 0 0 0 1px rgb(33 31 36 / 0.07), 0 6px 22px rgb(33 31 36 / 0.1);
+  --edge: 0 0 0 1px rgb(0 0 0 / 0.07), 0 6px 22px rgb(0 0 0 / 0.1);
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #fcfbf9;
+  background: #fff;
 }
 .map .canvas {
   position: absolute;
@@ -89,7 +89,7 @@
 }
 .tag.place,
 .tag.sign {
-  --halo: #fcfbf9;
+  --halo: #fff;
   color: color-mix(in oklab, var(--hue) 40%, var(--ink));
   transition: opacity 0.16s;
 }
@@ -102,15 +102,15 @@
 .tag.place,
 .tag.sign {
   text-shadow:
-    1px 0 var(--halo, #fcfbf9),
-    -1px 0 var(--halo, #fcfbf9),
-    0 1px var(--halo, #fcfbf9),
-    0 -1px var(--halo, #fcfbf9),
-    0.8px 0.8px var(--halo, #fcfbf9),
-    -0.8px -0.8px var(--halo, #fcfbf9),
-    0 0 2px var(--halo, #fcfbf9),
-    0 0 3px var(--halo, #fcfbf9),
-    0 0 6px var(--halo, #fcfbf9);
+    1px 0 var(--halo, #fff),
+    -1px 0 var(--halo, #fff),
+    0 1px var(--halo, #fff),
+    0 -1px var(--halo, #fff),
+    0.8px 0.8px var(--halo, #fff),
+    -0.8px -0.8px var(--halo, #fff),
+    0 0 2px var(--halo, #fff),
+    0 0 3px var(--halo, #fff),
+    0 0 6px var(--halo, #fff);
 }
 .tag.place {
   padding: 4px 6px;
@@ -162,7 +162,7 @@
   background: var(--ink);
   color: #fff;
   font-size: 14px;
-  box-shadow: 0 2px 8px rgb(33 31 36 / 0.35);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
   pointer-events: auto;
 }
 .tag.pin small {
@@ -241,8 +241,8 @@
   gap: 14px;
   width: 78px;
   padding: 14px 0;
-  background: var(--wash);
-  box-shadow: 1px 0 0 rgb(33 31 36 / 0.07);
+  background: #fff;
+  box-shadow: 1px 0 0 rgb(0 0 0 / 0.07);
 }
 .map .rail a,
 .map .rail button {
@@ -288,7 +288,7 @@
   color: var(--ink);
 }
 .map .rail :is(a, button):not(.home):hover i {
-  background: rgb(33 31 36 / 0.07);
+  background: rgb(0 0 0 / 0.07);
 }
 .map .rail [aria-current],
 .map .rail [aria-pressed='true'] {
@@ -306,12 +306,13 @@
   min-height: 0;
   overflow: hidden;
   padding-top: 14px;
-  border-top: 1px solid rgb(33 31 36 / 0.1);
+  border-top: 1px solid rgb(0 0 0 / 0.1);
 }
 .map .rail li i {
   width: 40px;
   height: 40px;
   background: #fff;
+  border: 1px solid var(--line);
 }
 .map .rail li img {
   width: 100%;
@@ -320,7 +321,7 @@
 }
 .map .rail li [aria-current] i {
   box-shadow:
-    0 0 0 2px var(--wash),
+    0 0 0 2px #fff,
     0 0 0 4px var(--accent);
 }
 .map .rail li span {
@@ -347,11 +348,12 @@
   border-radius: 24px;
   background: #fff;
   box-shadow:
-    0 1px 3px rgb(33 31 36 / 0.2),
-    0 4px 14px rgb(33 31 36 / 0.1);
+    0 1px 3px rgb(0 0 0 / 0.2),
+    0 4px 14px rgb(0 0 0 / 0.1);
 }
 .map .search .field input {
   height: 48px;
+  border: 0;
   padding: 0 48px;
   border-radius: 24px;
   background: none;
@@ -411,9 +413,9 @@
   width: 100%;
   height: 42px;
   padding: 0 38px;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 21px;
-  background: var(--wash);
+  background: #fff;
   color: var(--ink);
   font-size: 15px;
   text-overflow: ellipsis;
@@ -476,7 +478,7 @@
   margin: 0 -24px 18px;
   padding-top: 32px;
   object-fit: cover;
-  background: #f8f7f4;
+  background: #fff;
 }
 .map .body .sub {
   margin-top: 4px;
@@ -536,13 +538,15 @@
   height: 40px;
   margin: 0 auto 6px;
   border-radius: 50%;
-  background: var(--tint);
+  border: 1px solid var(--line);
+  background: #fff;
   transition: background 0.12s;
 }
 .map .acts > :hover i {
   background: var(--tint-2);
 }
 .map .acts .main i {
+  border-color: var(--accent);
   background: var(--accent);
   color: #fff;
 }
@@ -617,7 +621,8 @@
   aspect-ratio: 1.6;
   object-fit: cover;
   border-radius: 8px;
-  background: var(--wash);
+  border: 1px solid var(--line);
+  background: #fff;
   transition: filter 0.15s;
 }
 .map .cards a:hover img {
@@ -702,10 +707,11 @@
   height: 50px;
   object-fit: cover;
   border-radius: 6px;
-  background: var(--wash);
+  border: 1px solid var(--line);
+  background: #fff;
 }
 .map .results i {
-  border: 1.5px dashed #d3d0cc;
+  border: 1.5px dashed #d4d4d4;
   background: none;
 }
 .map .results b {
@@ -766,7 +772,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #bab6b2;
+  background: #bbb;
 }
 .map .plain + p,
 .map section + .fine {
@@ -953,7 +959,7 @@
 .map .checks fieldset button {
   height: 40px;
   padding: 0;
-  border: 1px solid #d3d0cc;
+  border: 1px solid #d4d4d4;
   border-radius: 8px;
   background: #fff;
   font-size: 14px;
@@ -981,7 +987,7 @@
   width: 100%;
   margin-top: 8px;
   padding: 9px 12px;
-  border: 1px solid #d3d0cc;
+  border: 1px solid #d4d4d4;
   border-radius: 8px;
   background: #fff;
   font-size: 15px;
@@ -1100,7 +1106,7 @@
   padding: 0 16px;
   border-radius: 19px;
   background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 1px 3px rgb(33 31 36 / 0.16);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
 }
 .map .trail:empty {
   display: none;
@@ -1122,7 +1128,7 @@
   width: 6px;
   height: 6px;
   margin: 0 11px 2px 7px;
-  border: solid #aaa6a2;
+  border: solid #aaa;
   border-width: 1.5px 1.5px 0 0;
   transform: rotate(45deg);
 }
@@ -1185,7 +1191,7 @@
   border: 3px solid #fff;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 1px 5px rgb(33 31 36 / 0.4);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.4);
 }
 .map .story input::-moz-range-thumb {
   width: 14px;
@@ -1301,7 +1307,7 @@
   height: 4px;
   margin: 0 auto;
   border-radius: 2px;
-  background: #d3d0cc;
+  background: #d4d4d4;
 }
 .map.small .panel::before,
 .map.small .hero {

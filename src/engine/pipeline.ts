@@ -38,7 +38,7 @@ void main(){
 }`
 
 const COMP_FRAG = /* glsl */ `
-varying vec2 vUv; uniform vec2 uRes; uniform vec3 uBg0,uBg1; uniform float uMix,uTime,uSpread,uPop; uniform vec2 uIris,uHaze; uniform vec3 uHazeUp,uHazeDown;
+varying vec2 vUv; uniform vec2 uRes; uniform vec3 uBg0,uBg1; uniform float uMix,uTime,uSpread,uPop,uWhite; uniform vec2 uIris,uHaze; uniform vec3 uHazeUp,uHazeDown;
 uniform sampler2D tA,tB,tDA,tDB; uniform vec4 uCamA,uCamB; /* near far dist */ uniform vec4 uDofA,uDofB; /* aperture, range, veil, on */
 float coc(sampler2D t,vec2 uv,vec4 cam,vec4 dof,out float z){
   float d=texture2D(t,uv).x; float c=0.; z=99.;
@@ -72,7 +72,7 @@ void main(){
   vec3 col=bg*(1.-clamp(S.a,0.,1.))+S.rgb;
   float lum=dot(col,vec3(.2126,.7152,.0722)); col=mix(vec3(lum),col,uPop);
   vec3 x=max(col,0.); col=mix(x,1.-exp(-(x-.9)/.1)*.1,step(.9,x));
-  col*=1.-.04*smoothstep(.55,1.15,length(q));
+  col*=mix(1.-.04*smoothstep(.55,1.15,length(q)),1.0382,uWhite); // undoes the curve above, so white is white
   col=mix(col*12.92,1.055*pow(max(col,1e-5),vec3(1./2.4))-.055,step(.0031308,col));
   col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
   gl_FragColor=vec4(col,1.);
@@ -127,6 +127,7 @@ export class Pipeline {
       uTime: 0,
       uSpread: 0,
       uPop: 1.12, // a little extra color
+      uWhite: 0, // 1: a pure white backdrop and no darker corners
       uIris: new THREE.Vector2(),
       uHaze: new THREE.Vector2(),
       uHazeUp: new THREE.Color(),
