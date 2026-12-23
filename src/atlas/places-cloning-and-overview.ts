@@ -66,7 +66,7 @@ const BENCHES: Bench[] = [
     sources: [pdb('1RTD', 'Shape of the enzyme')],
   },
   {
-    pack: 'embryo-0',
+    pack: 'fly-embryo-0',
     unit: UM,
     id: 'fly-embryo',
     name: 'Fly embryo',

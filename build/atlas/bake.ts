@@ -100,7 +100,7 @@ const drawings: Record<string, () => Drawn> = {
   clock: cloning.clock,
   library: laid.library,
   generations: laid.generations,
-  embryo: laid.embryo,
+  'fly-embryo': laid.embryo,
   mutants: laid.mutants,
   cousins: laid.cousins,
   embrace: laid.embrace,

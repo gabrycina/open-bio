@@ -193,7 +193,7 @@ export function embryo() {
   }
   yolk.computeVertexNormals()
   return {
-    'embryo-0': new Pack()
+    'fly-embryo-0': new Pack()
       .mesh('yolk', yolk, { color: HUE.sand, spec: 0.05 })
       .balls('cells that do not', off, HUE.sand, { spec: 0.12 })
       .balls('cells that read the gene', on, HUE.navy, { spec: 0.12 }),
