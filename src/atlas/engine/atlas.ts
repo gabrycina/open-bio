@@ -90,6 +90,8 @@ export class Atlas {
   private awake = 0
   private fading = false
   over?: string
+  /** true from arrival until somebody turns, slides or zooms */
+  private untouched = true
 
   constructor(
     private renderer: THREE.WebGLRenderer,
@@ -137,6 +139,7 @@ export class Atlas {
   jump(goal: Goal) {
     this.cam = this.wide(cameraFor(goal.place, goal.shot))
     this.flight = this.aim = null
+    this.untouched = true
     this.goal = goal
     this.enter(goal)
   }
@@ -149,6 +152,7 @@ export class Atlas {
       to: goal,
     }
     this.aim = null
+    this.untouched = true
     // fetch the destination first, so it is there on arrival
     const s = this.sites.get(goal.place)!
     for (const t of s.tiles) if (t.level.from <= (s.r / to.h) * this.size.height * 1.2) this.load(t, true)
@@ -214,6 +218,7 @@ export class Atlas {
       if (this.stage !== this.flight.to.place) this.enter(this.flight.to)
       this.flight = null
     }
+    this.untouched = false
     this.aim ??= { c: this.cam.c.clone(), h: this.cam.h }
     return this.aim
   }
@@ -673,7 +678,18 @@ export class Atlas {
       story: this.story,
       playing: this.playing || this.rewinding,
       over: this.over,
+      still: this.still(),
     }
+  }
+  /** The ready-made picture that shows exactly this, if the camera stands where it was taken. */
+  private still() {
+    const { place, view, shot, story } = this.goal,
+      rest = this.sites.get(place)!.place.rest ?? 0,
+      own = view && viewById.get(view)?.shot
+    if (!this.untouched || this.flight || this.playing || this.rewinding || this.left) return
+    if (Math.abs((story ?? this.story) - rest) > 0.01 || Math.abs(this.story - rest) > 0.01) return
+    if (shot && JSON.stringify(shot) !== JSON.stringify(own)) return
+    return { id: view ?? place, fit: this.fit }
   }
   /** Everything needed for the first picture. */
   async open(goal: Goal) {

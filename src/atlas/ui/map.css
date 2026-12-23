@@ -42,6 +42,16 @@
   mask: radial-gradient(closest-side, #000 70%, transparent);
   pointer-events: none;
 }
+.map .still {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.map .still.on {
+  opacity: 1;
+  transition: opacity 0.45s;
+}
 .map .notice {
   position: absolute;
   top: 40%;

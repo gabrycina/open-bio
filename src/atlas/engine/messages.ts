@@ -77,6 +77,9 @@ export type Update =
       playing: boolean
       /** place under the pointer */
       over?: string
+      /** a view or place whose ready-made picture lines up with this frame, and how far the
+       *  camera stepped back to fit it into the window */
+      still?: { id: string; fit: number }
       /** share of the wanted detail that has loaded */
       loaded: number
       ms: number
