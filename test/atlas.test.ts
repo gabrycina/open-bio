@@ -61,6 +61,15 @@ test('drawings use only the colors of the palette', () => {
   for (const [file, text] of Object.entries(files)) expect(text.match(/'#[0-9a-f]{3,8}'/gi), file).toBeNull()
 })
 
+test('the page is flat: no blurred shadows', () => {
+  const [css] = Object.values(
+    import.meta.glob<string>('../src/atlas/ui/map.css', { eager: true, query: '?raw', import: 'default' }),
+  )
+  for (const [, value] of css.matchAll(/(?:box-shadow|--edge):([^;]+);/g))
+    for (const [, blur] of value.matchAll(/(?:-?[\d.]+(?:px)? ){2}([\d.]+)(?:px)?/g))
+      expect(Number(blur), value).toBe(0)
+})
+
 describe('ideas', () => {
   const claimIds = views.flatMap((v) => v.claims.map((c) => c.id))
   test('ids are never used twice', () => {

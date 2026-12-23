@@ -91,6 +91,7 @@ export class Atlas {
     U.uBg0.value.set(PAPER[0])
     U.uBg1.value.set(PAPER[1])
     U.uPop.value = 1
+    U.uWhite.value = 1
     for (const spot of spots.values()) {
       const group = new THREE.Group()
       group.matrixAutoUpdate = false

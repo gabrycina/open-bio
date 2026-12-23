@@ -17,7 +17,7 @@ export interface Air {
   uPlain: { value: number }
 }
 /** The sheet everything is drawn on: middle and edge. */
-export const PAPER = ['#fcfbf9', '#f1efec'] as const
+export const PAPER = ['#ffffff', '#ffffff'] as const
 export const makeAir = (): Air => ({
   uTime: { value: 0 },
   uNear: { value: new THREE.Vector2(0.46, 0.66) },
