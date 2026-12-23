@@ -17,7 +17,7 @@ import { go } from '../../ui/router'
 import { placeById } from '../places'
 import type { Kind, Place, View } from '../types'
 import { views } from '../views'
-import { BOARDS } from './boards'
+import { Board } from './boards'
 import {
   REPO,
   MINIS,
@@ -486,7 +486,6 @@ export function IdeaPanel({
   warm: Warm
 }) {
   const topic = topicById.get(view.topic)!,
-    Board = view.board && BOARDS[view.board],
     place = placeById.get(view.place)!,
     next = beside(view, 1)
   return (
@@ -505,7 +504,7 @@ export function IdeaPanel({
           'Overview',
           <>
             <p className="lead">{view.caption}</p>
-            {Board && <Board />}
+            {view.board && <Board of={view.board} />}
             <section>
               <h2>What the picture simplifies</h2>
               <ul className="plain">

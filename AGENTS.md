@@ -69,6 +69,8 @@ npm run check-sources -- atlas          # do the cited entries exist?
 4. Give each claim a `look`, so a reviewer is taken to the right spot. `mark` is where its pin goes.
 5. `npm run thumbs -- <id>` and `npm run check`.
 
+An idea of kind `data` also needs a chart. Give it to the view as `board`: plain data in one of the forms listed under charts in `src/atlas/types.ts` (bars, split, spans, lines, ladder, dots). `src/atlas/ui/charts.tsx` draws all of them, at panel width and on phones. Plot only numbers you read in the source. If a curve or a position is a sketch, say so under `simplified`. A chart about one thing is black; two kinds are `blue` and `brick`, which stay apart for color-blind readers.
+
 A place marked `quiet` is a bench: it is shown alone, off to the side of its parent. Use it for things laid side by side. Zooming out of a bench leads back to its parent.
 
 ## Rules
