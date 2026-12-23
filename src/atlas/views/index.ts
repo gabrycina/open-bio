@@ -1,31 +1,11 @@
+import { AREAS, slug } from '../topics'
 import type { View } from '../types'
-import { chemicalBonds } from './chemical-bonds'
-import { aminoAcids } from './amino-acids'
-import { enzymes } from './enzymes'
-import { nucleicAcids } from './nucleic-acids'
-import { chromatin } from './chromatin'
-import { translation } from './translation'
-import { cells } from './cells'
-import { proteinQuality } from './protein-quality'
-import { signaling } from './signaling'
-import { neurons } from './neurons'
-import { cellCycle } from './cell-cycle'
-import { cancerGenes } from './cancer-genes'
-import { fluorescentProteins } from './fluorescent-proteins'
 
-export const views: View[] = [
-  ...chemicalBonds,
-  ...aminoAcids,
-  ...enzymes,
-  ...nucleicAcids,
-  ...chromatin,
-  ...translation,
-  ...cells,
-  ...proteinQuality,
-  ...signaling,
-  ...neurons,
-  ...cellCycle,
-  ...cancerGenes,
-  ...fluorescentProteins,
-]
+/** Every file in this folder holds a list of ideas. They are shown in the order of the topics. */
+const files = import.meta.glob<Record<string, View[]>>('./*.ts', { eager: true }),
+  order = AREAS.flatMap(([, topics]) => topics.map(slug))
+export const views: View[] = Object.entries(files)
+  .filter(([file]) => file !== './index.ts')
+  .flatMap(([, lists]) => Object.values(lists).flat())
+  .sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic))
 export const viewById = new Map(views.map((v) => [v.id, v]))
