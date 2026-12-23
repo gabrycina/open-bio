@@ -158,7 +158,10 @@ export interface Ladder extends Drawn {
   scale: [top: number, bottom: number]
   /** true: equal steps are equal factors */
   log?: boolean
-  rows: { at: number; show: string; name?: string }[]
+  /** names of the lanes of a gel that has several, each with its color */
+  lanes?: Key[]
+  /** `lane` counts from 0 */
+  rows: { at: number; show: string; name?: string; lane?: number }[]
 }
 /** One dot for each thing counted. */
 export interface Dots extends Drawn {

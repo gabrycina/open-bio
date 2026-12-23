@@ -15,7 +15,7 @@ import satellite from '../src/atlas/satellite/index.json'
 import { viewById, views } from '../src/atlas/views'
 import { codons } from '../src/atlas/ui/boards'
 import { spread } from '../src/atlas/ui/charts'
-import { find } from '../src/atlas/ui/library'
+import { find, topics } from '../src/atlas/ui/library'
 import {
   statusOf,
   validateClaim,
@@ -250,7 +250,9 @@ describe('search', () => {
     ['walks', 'a-motor-that-walks'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
-    expect(find('penicillin')[0]?.type).toBe('idea')
+    // whichever is open today: ideas are drawn all the time
+    const open = topics.flatMap((t) => t.ideas).find((i) => !i.views.length)
+    if (open) expect(find(open.text)[0]).toMatchObject({ type: 'idea', idea: { text: open.text } })
     expect(find('zzz')).toEqual([])
   })
 })

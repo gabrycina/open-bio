@@ -11,6 +11,7 @@ import * as dnaMachines from './places/machines-of-dna'
 import * as dnaStories from './places/machines-of-dna-stories'
 import * as laid from './places/cloning-and-overview'
 import * as cloning from './places/cloning-and-overview-stories'
+import * as numbers from './places/numbers-of-life'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import * as seeing from './places/seeing-and-signals'
@@ -127,6 +128,17 @@ const drawings: Record<string, () => Drawn> = {
   embrace: laid.embrace,
   ladder: laid.ladder,
   genomes: laid.genomes,
+  stopper: numbers.stopper,
+  polyps: numbers.polyps,
+  escape: numbers.escape,
+  pox: numbers.pox,
+  pull: numbers.pull,
+  plug: numbers.plug,
+  guards: numbers.guards,
+  spores: numbers.spores,
+  family: numbers.family,
+  array: numbers.array,
+  patient: numbers.patient,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
