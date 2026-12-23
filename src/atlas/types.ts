@@ -88,6 +88,85 @@ export interface ViewClaim extends Claim {
   /** where in the picture to look when checking this claim */
   look?: Shot & { place?: string; story?: number; mark?: Vec3 }
 }
+
+// ---- charts -----------------------------------------------------------------
+export type Tone = keyof typeof HUE
+interface Drawn {
+  /** what is plotted, with its unit; also the name a screen reader gives the chart */
+  title: string
+  /** one quiet sentence below: who counted what, or how it was worked out */
+  foot?: string
+}
+/** A color and what it stands for. A chart has at most two. */
+export type Key = [name: string, tone: Tone]
+/** One bar for each row. */
+export interface Bars extends Drawn {
+  form: 'bars'
+  /** the value that fills the full width; default: the largest one */
+  full?: number
+  key?: Key[]
+  /** what the thin upright line on a bar stands for, when rows have `expect` */
+  expected?: string
+  rows: {
+    name: string
+    value: number
+    /** the value as printed; default: the plain number */
+    show?: string
+    expect?: number
+    /** which entry of `key` it belongs to */
+    of?: number
+    /** a small heading above this row */
+    group?: string
+  }[]
+}
+/** Each row is one whole, split in two. */
+export interface Split extends Drawn {
+  form: 'split'
+  key: [Key, Key]
+  /** a share of the first part, 0 to 1, marked on every row */
+  mark?: { at: number; text: string }
+  rows: { name: string; parts: [number, number] }[]
+}
+/** From one point on a scale to another. */
+export interface Spans extends Drawn {
+  form: 'spans'
+  key: [Key, Key]
+  scale: [from: number, to: number]
+  ticks: number[]
+  unit: string
+  rows: { name: string; from: number; to: number }[]
+}
+/** Curves. Points are in the units of the two ranges. */
+export interface Lines extends Drawn {
+  form: 'lines'
+  /** what a reader should take from the curve, for those who cannot see it */
+  says: string
+  across: [from: number, to: number]
+  up: [from: number, to: number]
+  ticks?: { across?: [number, string][]; up?: [number, string][] }
+  key?: Key[]
+  lines: { points: [number, number][]; of?: number }[]
+  /** words on the picture; `d` moves them, in pixels */
+  labels?: { at: [number, number]; text: string; sub?: string; d?: [number, number]; dot?: boolean }[]
+}
+/** Named places along one upright line: a map of a chromosome, or bands in a gel. */
+export interface Ladder extends Drawn {
+  form: 'ladder'
+  as: 'map' | 'gel'
+  scale: [top: number, bottom: number]
+  /** true: equal steps are equal factors */
+  log?: boolean
+  rows: { at: number; show: string; name?: string }[]
+}
+/** One dot for each thing counted. */
+export interface Dots extends Drawn {
+  form: 'dots'
+  key: [Key, Key]
+  /** how many there are of each */
+  counts: [number, number]
+}
+export type Chart = Bars | Split | Spans | Lines | Ladder | Dots
+
 export interface View {
   id: string
   /** the topic it belongs to, as in the address: /topic/nucleic-acids */
@@ -103,8 +182,8 @@ export interface View {
   /** a process: how long it takes to play */
   story?: { seconds: number }
   notes?: Note[]
-  /** a chart shown beside the picture */
-  board?: string
+  /** a chart shown beside the picture: its data, or the name of one drawn in ui/boards.tsx */
+  board?: Chart | 'diffraction' | 'code'
   claims: ViewClaim[]
   /** what the picture leaves out or changes */
   simplified: string[]

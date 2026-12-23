@@ -147,8 +147,8 @@ export class Bench {
         if (run.length > 3)
           made.push(
             ribbon({ ss, protein: run.flatMap((a) => [a, ox.get(a.i)!]) }, (i) => say(color, ca.get(i)!), {
-              sub: fine,
-              seg: fine > 5 ? 12 : 8,
+              sub: HD ? 10 : fine,
+              seg: HD ? 20 : fine > 5 ? 12 : 8,
             }),
           )
         run = []

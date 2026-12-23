@@ -65,7 +65,6 @@ const SPINE = ['CA', 'C', 'N', 'CB'],
       .transpose()
       .premultiply(new THREE.Matrix4().makeRotationZ(roll))
 
-
 /** Two pieces of ubiquitin, 1UBQ, laid side by side: its long helix and its sheet, each
  * turned to face the viewer. The dashes are the bonds between N and O of the backbone. */
 export function ubiquitin() {
