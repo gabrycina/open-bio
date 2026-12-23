@@ -1,11 +1,13 @@
-/* Colors come from the stain on a pathology slide: hematoxylin violet and eosin pink on white glass. */
+/* The map holds the color. Around it there is warm gray, and one accent for what can be pressed
+   or is switched on. Its lighter shades are mixed from it, so changing the accent is one line. */
 :root {
-  --ink: #1b1740;
-  --violet: #3a2f8f;
-  --pink: #d42f70;
-  --soft: #5d5880;
-  --line: #e2e4ef;
-  --wash: #f5f6fb;
+  --ink: #211f24;
+  --accent: #211f24;
+  --soft: #67636c;
+  --line: #e6e4e1;
+  --wash: #f6f5f3;
+  --tint: color-mix(in oklab, var(--accent) 11%, #fff);
+  --tint-2: color-mix(in oklab, var(--accent) 20%, #fff);
   --paper: #fff;
   --green: #0b7a55;
   --bar: 56px;
@@ -52,7 +54,7 @@ h3,
   text-wrap: balance;
 }
 a {
-  color: var(--violet);
+  color: var(--accent);
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 0.18em;
 }
@@ -69,7 +71,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--pink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .sr {
@@ -121,7 +123,7 @@ button {
 }
 .button.primary:hover,
 .controls .primary:hover {
-  background: var(--violet);
+  background: var(--accent);
 }
 button:disabled {
   opacity: 0.45;

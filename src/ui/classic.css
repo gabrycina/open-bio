@@ -67,7 +67,7 @@ kbd {
   white-space: nowrap;
 }
 .topbar nav a:hover {
-  color: var(--pink);
+  color: var(--accent);
 }
 
 /* ---- the scene ---- */
@@ -167,7 +167,7 @@ kbd {
   display: block;
   font-size: 15px;
   font-weight: 600;
-  color: var(--pink);
+  color: var(--accent);
 }
 .caption p span {
   display: block;
@@ -231,11 +231,11 @@ progress::-webkit-progress-bar {
   background: var(--line);
 }
 progress::-webkit-progress-value {
-  background: var(--pink);
+  background: var(--accent);
   transition: width 0.3s;
 }
 progress::-moz-progress-bar {
-  background: var(--pink);
+  background: var(--accent);
 }
 .unhide {
   position: absolute;
@@ -351,8 +351,8 @@ progress::-moz-progress-bar {
   margin-top: -8px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: var(--pink);
-  box-shadow: 0 0 0 1px var(--pink);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 .thumb span {
   position: absolute;
@@ -360,7 +360,7 @@ progress::-moz-progress-bar {
   right: 24px;
   padding: 1px 7px;
   border-radius: 5px;
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -492,7 +492,7 @@ progress::-moz-progress-bar {
   font-size: 16px;
 }
 .sources .here h3 {
-  color: var(--pink);
+  color: var(--accent);
 }
 .sources li + li {
   margin-top: 16px;
@@ -603,7 +603,7 @@ progress::-moz-progress-bar {
   height: 10px;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: var(--pink);
+  background: var(--accent);
 }
 .planned strong {
   font-weight: 560;
@@ -651,7 +651,7 @@ progress::-moz-progress-bar {
   content: counter(s);
   position: absolute;
   left: 0;
-  color: var(--pink);
+  color: var(--accent);
   font-weight: 640;
 }
 .steps strong {
@@ -697,7 +697,7 @@ progress::-moz-progress-bar {
     inset: 0;
     z-index: 40;
     display: block;
-    background: rgb(27 23 64 / 0.22);
+    background: rgb(33 31 36 / 0.22);
   }
   .stage {
     left: 0;

@@ -46,3 +46,14 @@ export const CenterIcon = icon(
   'M8 1.500v3M8 11.500v3M1.500 8h3M11.500 8h3M8 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',
 )
 export const WatchIcon = icon('M2 3.500h12v9H2zM6.700 6v4L10 8z')
+/** A round cell with an opening. The same shape is in public/icon.svg, for the browser tab. */
+export const Logo = () => (
+  <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+    <path
+      fill="currentColor"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      d="M27.83 9.30A13.6 13.6 0 1 1 22.70 4.17L22.43 4.44A5.2 5.2 0 1 0 27.56 9.57Z"
+    />
+  </svg>
+)

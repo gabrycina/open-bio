@@ -1,6 +1,6 @@
 // The slim column on the left: the ways in, and the places visited lately.
 import { useEffect, useState } from 'react'
-import { BookIcon, CodeIcon, ReviewIcon } from '../../ui/icons'
+import { BookIcon, CodeIcon, Logo, ReviewIcon } from '../../ui/icons'
 import { Link } from '../../ui/Link'
 import { REPO, thumbOf, type Found } from './library'
 import { pathOf, subjectOf } from './route'
@@ -42,11 +42,8 @@ export function Rail({
 }) {
   return (
     <nav className="rail" aria-label="Main">
-      <Link href="/" className="home" title="The whole cell">
-        <i>
-          <img src="/icon.svg" alt="" />
-        </i>
-        Open Bio
+      <Link href="/" className="home" aria-label="Open Bio, the whole cell" title="Open Bio">
+        <Logo />
       </Link>
       <Link href="/lectures" aria-current={/^\/lecture/.test(path) || undefined}>
         <i>
