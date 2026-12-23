@@ -144,13 +144,12 @@ describe('ideas', () => {
     )
     expect(new Set(names.map(slug)).size).toBe(names.length)
   })
-  test('a topic that is on the map is complete', () => {
-    for (const id of new Set(views.map((v) => v.topic)))
-      for (const c of map.lectures.find((l) => slug(l.topic) === id)!.concepts)
-        expect(
-          views.some((v) => v.topic === id && v.idea === c.text),
-          c.text,
-        ).toBe(true)
+  test('every idea on the map is one of its topic', () => {
+    for (const v of views)
+      expect(
+        map.lectures.find((l) => slug(l.topic) === v.topic)?.concepts.map((c) => c.text),
+        v.id,
+      ).toContain(v.idea)
   })
 })
 

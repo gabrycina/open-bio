@@ -17,7 +17,7 @@ Like an online map, but of living things. Search for a cell, a molecule or an id
 
 ## What is on it
 
-Three topics are drawn so far: chemical bonds and lipids, nucleic acids, and cells and their parts. Another 31, from enzymes to cancer to the immune system, are listed on the site as not drawn yet.
+Three topics are drawn so far: chemical bonds and lipids, nucleic acids, and cells and their parts. Translation has begun. Another 30, from enzymes to cancer to the immune system, are open: the site shows what is checked, what is drawn and what nobody has drawn yet.
 
 - **One world, true sizes.** The base pair sits in the helix, the helix in the chromatin, the chromatin in the nucleus. A bar in the corner always shows the scale.
 - **Each idea in the form it needs.** Some are places to look around, some play like a short film you can drag through, some put things side by side, some are data.
