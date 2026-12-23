@@ -80,7 +80,7 @@ export const cellsThatDivide: View[] = [
     ],
     simplified: [
       'Only 4 chromosomes are drawn. A human cell has 46',
-      'Drawn by hand. The width of the cell follows the measured volume of HeLa cells',
+      'Drawn by hand. The width of the cell follows the measured volume of HeLa cells. The sizes inside are estimates',
       'Everything else in the cell is left out',
     ],
   },
@@ -131,6 +131,7 @@ export const cellsThatDivide: View[] = [
       'One moment of the process, not the whole motion',
       'Only 4 chromosomes are drawn. A human cell has 46, and they fill the plane like a plate',
       'Real threads are thinner and far more numerous',
+      'Drawn by hand. The sizes of the chromosomes are estimates',
     ],
   },
   {
@@ -176,7 +177,7 @@ export const cellsThatDivide: View[] = [
     simplified: [
       'Only 3 of the 23 pairs are drawn',
       'Four equal cells form when sperm are made. When an egg is made, the split is uneven, which is not shown',
-      'Drawn by hand, and the size of the cells is only roughly right',
+      'Drawn by hand. The sizes of the cells and the chromosomes are estimates',
     ],
   },
   {
@@ -212,7 +213,7 @@ export const cellsThatDivide: View[] = [
     simplified: [
       'In a living cell they are not sorted. Here they stand in rows, from large to small',
       'The body cell is from a woman, with two X chromosomes. A man has one X and one Y',
-      'The two cells are only outlines, not to scale. Where the patches lie is made up',
+      'The two cells are only outlines, not to scale. The sizes of the chromosomes are estimates, and where the patches lie is made up',
     ],
   },
   {
@@ -273,7 +274,7 @@ export const cellsThatDivide: View[] = [
     simplified: [
       'The cutting and mending of the DNA is a long repair process. Only its result is shown',
       'Real chromosomes are longer and looser at this moment',
-      'Drawn by hand, with one swap. A long chromosome often has several',
+      'Drawn by hand at an estimated size, with one swap. A long chromosome often has several',
     ],
   },
   {
@@ -316,7 +317,7 @@ export const cellsThatDivide: View[] = [
     simplified: [
       'The arcs follow real hours, but the story does not: M is slowed down so that it can be seen',
       'HeLa cells are cancer cells and divide often. Many cells of the body rest for months or years',
-      'Only two chromosomes are drawn',
+      'Drawn by hand, with only two chromosomes. The sizes of the cell and its nucleus are estimates',
     ],
   },
   {

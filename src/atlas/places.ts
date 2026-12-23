@@ -8,6 +8,7 @@ import { numbersOfLife } from './places-numbers-of-life.ts'
 import { sugarsGenesImmunity } from './places-sugars-genes-immunity.ts'
 import { cellsThatDivide } from './places-cells-that-divide.ts'
 import { signalsAndNerves } from './places-signals-and-nerves.ts'
+import { lastCells } from './places-last-cells.ts'
 import type { Place } from './types.ts'
 
 const UM = 1e-6,
@@ -437,6 +438,7 @@ export const places: Place[] = [
   ...machinesOfDna(mapped),
   ...sugarsGenesImmunity(mapped),
   ...cellsThatDivide,
+  ...lastCells,
   ...cloningAndOverview(mapped),
   ...numbersOfLife(mapped),
   ...signalsAndNerves(mapped),

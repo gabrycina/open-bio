@@ -181,10 +181,15 @@ def mesh(p, get, seed=0.0, tint=None):
     me.update(calc_edges=True)
     me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", col.astype(np.float32).ravel())
     if p["look"].get("alpha") is None and not p["look"].get("side") and p["look"].get("skin") not in PATTERNS:
-        # the ends of tubes are open; close every small ring, never a large cut
+        # the ends of tubes are open; close every small ring, never a large cut,
+        # and never a ring that already has a lid of its own lying on it
         b = bmesh.new()
         b.from_mesh(me)
-        bmesh.ops.holes_fill(b, edges=[e for e in b.edges if e.is_boundary], sides=32)
+        rims = {}
+        for e in b.edges:
+            if e.is_boundary:
+                rims.setdefault(frozenset(tuple(round(x, 4) for x in w.co) for w in e.verts), []).append(e)
+        bmesh.ops.holes_fill(b, edges=[e[0] for e in rims.values() if len(e) == 1], sides=32)
         b.to_mesh(me)
         b.free()
     me.shade_smooth()

@@ -50,6 +50,7 @@ export const cellsThatAct: View[] = [
     ],
     simplified: [
       'Drawn by hand, as a thin slice. Real fingers and pits are round, and fingers are often longer',
+      'The sizes of the fingers, the pits and the cells are estimates',
       'In life, several pits feed one finger',
       'What fills the inside of the fingers, such as blood vessels, is left out',
     ],
@@ -92,7 +93,7 @@ export const cellsThatAct: View[] = [
       },
     ],
     simplified: [
-      'One moment and one slice, drawn by hand',
+      'One moment and one slice, drawn by hand. The sizes of the cells are estimates',
       'The signals themselves are not drawn',
       'In the large intestine there are no Paneth cells, and other cells do this job',
     ],
@@ -143,6 +144,7 @@ export const cellsThatAct: View[] = [
     ],
     simplified: [
       'The stem cells are not seen splitting. Only the new cells that leave them are shown',
+      'Drawn by hand. The sizes of the pit and its cells are estimates',
       'New cells divide a few more times on the way up, which is left out',
       'There are more kinds of cells than the two drawn here',
     ],
@@ -203,7 +205,7 @@ export const cellsThatAct: View[] = [
     simplified: [
       'At the end, the cells in front are taken away to show the inside',
       'All cells split at the same time here. In life they do not, and outer cells become flat',
-      'Drawn by hand. The first egg has the measured volume, 1.4 million cubic micrometers',
+      'Drawn by hand. The first egg has the measured volume, 1.4 million cubic micrometers. The sizes of the later embryo and its cells are estimates',
     ],
   },
   {
@@ -261,7 +263,7 @@ export const cellsThatAct: View[] = [
     simplified: [
       'There are several ways to do this. Often the whole grown cell is joined with the egg',
       'The egg has the size of a human egg. At this stage its DNA is not in a round nucleus',
-      'Drawn by hand, and the grown cells and tubes are only roughly to size',
+      'Drawn by hand. The sizes of the grown cells, their nuclei and the tubes are estimates',
     ],
   },
   {
@@ -312,7 +314,7 @@ export const cellsThatAct: View[] = [
       },
     ],
     simplified: [
-      'Drawn by hand. Two cells stand for a whole tissue',
+      'Drawn by hand, and the sizes of the cells are estimates. Two cells stand for a whole tissue',
       'Dead cells often break into several pieces, which are eaten one by one',
       'The small bags that bring the acid and enzymes for digestion are left out',
     ],
@@ -372,7 +374,7 @@ export const cellsThatAct: View[] = [
       },
     ],
     simplified: [
-      'Cut in half, and drawn by hand',
+      'Cut in half, and drawn by hand. Only the width of the virus is measured',
       'A real virus holds far more of these parts. The proteins that pinch it off are left out',
       'After it leaves, the inside of the virus is rebuilt into a cone, which is not shown',
     ],
@@ -494,7 +496,7 @@ export const cellsThatAct: View[] = [
       },
     ],
     simplified: [
-      'Drawn by hand. The ties are drawn far too large',
+      'Drawn by hand. The sizes of the cells are estimates, and the ties are drawn far too large',
       'Many tumor cells leave in groups, and some keep their E-cadherin',
       'Actin, which pushes the cell forward, is not shown',
     ],
