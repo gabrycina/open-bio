@@ -83,7 +83,7 @@ npm run check-sources -- atlas          # do the cited entries exist?
 ## Adding an idea
 
 1. If it needs a new place, add it to `places.ts` after its parent, draw it in `build/atlas/places/`, and register the pack in `build/atlas/bake.ts`.
-2. Add the view to its topic's file. `idea` must match the wording in `curriculum/mit-7016-map.json`.
+2. Add the view to its topic's file. `idea` repeats the sentence of the idea, word for word. New ideas have theirs in `src/atlas/wanted.ts`: add a line there first if yours is missing.
 3. `npm run bake`, `npm run look`, open every picture, and fix what is wrong. Repeat. Code that runs is the start, not the end.
 4. Give each claim a `look`, so a reviewer is taken to the right spot. `mark` is where its pin goes.
 5. `npm run thumbs -- <id>` and `npm run check`. If you have Blender, `npm run paint -- <place id>` too. It is fine to leave that to us.

@@ -122,7 +122,7 @@ export function People({ star }: { star: ReactNode }) {
         </div>
         <div>
           <h3>Check a fact</h3>
-          <p>Studied biology? Tell us what is right and what is wrong, one question at a time.</p>
+          <p>Work in biology or medicine? Tell us what is right and what is wrong, one question at a time.</p>
           <Link className="pill" href="/map?review">
             Start checking
           </Link>

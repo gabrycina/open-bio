@@ -96,9 +96,13 @@ function Search() {
               <Link href={hrefOf(h)} tabIndex={-1} onPointerEnter={() => setOn(i)}>
                 <b>{nameOf(h)}</b>
                 {h.type === 'topic'
-                  ? `Topic, ${h.topic.ideas.length} ideas`
+                  ? `Topic, ${h.topic.views.length} ideas`
                   : (h.why ??
-                    (h.type === 'view' ? h.view.caption : h.type === 'place' ? h.place.about : h.topic.name))}
+                    (h.type === 'view'
+                      ? h.view.caption
+                      : h.type === 'place'
+                        ? h.place.about
+                        : 'Not drawn yet. You could be the one.'))}
               </Link>
             </li>
           ))}
@@ -322,7 +326,7 @@ const Part = ({ id, src }: { id: string; src: string }) => (
 const idea = (loop: string, name: string, shape?: Shape) => (
   <Play loop={loop} shape={shape} name={name} href={pathOf.view(viewById.get(LOOPS[loop].view!)!)} />
 )
-const IDEAS = topics.reduce((n, t) => n + t.ideas.length, 0)
+const IDEAS = topics.flatMap((t) => t.ideas).filter((i) => i.views.length).length
 const Shelf = () => (
   <section className="shelf">
     <h2>All on one map</h2>
@@ -396,7 +400,7 @@ function Strip() {
           </dl>
           <p>
             Every fact links to the paper it came from. {checked ? 'Most still need' : 'None has had'} the
-            eyes of an expert. Studied biology? That last line is yours.
+            eyes of an expert. Work in biology? That last line is yours.
           </p>
           <div className="bars" aria-hidden="true">
             {[...LETTERS].map((l, i) => (

@@ -172,7 +172,7 @@ export function Results({
             : f.type === 'place'
               ? [f.place.id, f.place.name, `Place, ${across(f.place)}`]
               : f.type === 'topic'
-                ? [f.topic.views[0]?.id ?? '', f.topic.name, `Topic, ${count(f.topic.ideas.length, 'idea')}`]
+                ? [f.topic.views[0]?.id ?? '', f.topic.name, `Topic, ${count(f.topic.views.length, 'idea')}`]
                 : ['', f.idea.text, `${f.topic.name}, not drawn yet`]
         return (
           <li key={f.type + id + name} aria-selected={i === at}>
@@ -290,7 +290,7 @@ export function HomePanel({ lead, warm, more }: { lead: string; warm: Warm; more
                     <Mini id={t.views[0]?.id ?? ''} />
                     <span>
                       <b>{t.name}</b>
-                      <small>{count(t.ideas.length, 'idea')}</small>
+                      <small>{count(t.views.length, 'idea')}</small>
                     </span>
                   </Link>
                 </li>
@@ -330,7 +330,7 @@ export function TopicPanel({ topic, warm }: { topic: Topic; warm: Warm }) {
     <div className="page">
       <Back href={pathOf.home} to="All topics" />
       <h1>{topic.name}</h1>
-      <p className="sub">{count(topic.ideas.length, 'idea')}</p>
+      <p className="sub">{count(topic.views.length, 'idea')}</p>
       <Ideas list={topic.views} warm={warm} />
       {!!waiting.length && (
         <section>

@@ -23,6 +23,10 @@ export const status = atlasStatus(
 export interface Idea {
   text: string
   kind: Kind
+  /** other words people search for */
+  also?: string[]
+  /** where people talk about drawing it */
+  issue?: number
   views: View[]
 }
 export interface Topic {
@@ -64,11 +68,13 @@ export const stageOf = (list: View[]): Stage =>
   !list.length ? 'open' : list.every(isChecked) ? 'checked' : 'drawn'
 /** Claims an idea on GitHub, so that two people never draw the same thing. */
 export const drawUrl = (topic: Topic, idea: Idea) =>
-  `${REPO}/issues/new?${new URLSearchParams({
-    template: 'draw.md',
-    title: `Draw: ${idea.text}`,
-    body: `I would like to draw this for the map.\n\n**Idea:** ${idea.text}\n**Topic:** [${topic.name}](https://openbiology.vercel.app/topic/${topic.id})\n\n**How I would show it:**\n\n**Sources I would use:**\n`,
-  })}`
+  idea.issue
+    ? `${REPO}/issues/${idea.issue}`
+    : `${REPO}/issues/new?${new URLSearchParams({
+        template: 'draw.md',
+        title: `Draw: ${idea.text}`,
+        body: `I would like to draw this for the map.\n\n**Idea:** ${idea.text}\n**Topic:** [${topic.name}](https://openbiology.vercel.app/topic/${topic.id})\n\n**How I would show it:**\n\n**Sources I would use:**\n`,
+      })}`
 
 export type Found =
   | { type: 'view'; view: View }
@@ -130,6 +136,7 @@ const index: Entry[] = [
       .map((idea) => ({
         found: { type: 'idea' as const, topic, idea },
         title: idea.text,
+        called: idea.also,
         rest: [topic.name],
         weight: 0,
       })),
