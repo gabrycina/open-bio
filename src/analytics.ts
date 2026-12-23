@@ -16,6 +16,7 @@ export function countVisits() {
           cookieless_mode: 'always',
           disable_session_recording: true,
           disable_surveys: true,
+          advanced_disable_flags: true,
           capture_performance: { web_vitals: true },
           respect_dnt: true,
         }),
