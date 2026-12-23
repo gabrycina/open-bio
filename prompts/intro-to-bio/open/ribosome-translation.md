@@ -3,6 +3,7 @@ slug: ribosome-translation
 title: Turning a message into a protein
 chapter: genes
 summary: Slide down a strand of RNA into the ribosome, where three letters become one amino acid.
+issue: 12
 lectures: [3, 6, 10]
 keywords: ["ribosome", "translation", "tRNA", "codon", "anticodon", "mRNA", "peptide bond", "start codon", "genetic code"]
 structures: ["4UG0", "6Y0G", "5LZS"]

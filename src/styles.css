@@ -433,6 +433,9 @@ kbd {
   font-size: 13px;
   font-weight: 520;
 }
+.badge.disputed {
+  color: var(--warn, #a8432a);
+}
 .badge.partly,
 .badge.checked,
 .state.checked {
@@ -597,6 +600,14 @@ progress::-moz-progress-bar {
   right: 28px;
   bottom: 104px;
   width: 150px;
+}
+.ruler::before {
+  content: '';
+  position: absolute;
+  inset: -50px -28px -50px -60px;
+  background: linear-gradient(to left, rgb(255 255 255 / 0.72), transparent);
+  mask: linear-gradient(transparent, #000 50px calc(100% - 50px), transparent);
+  pointer-events: none;
 }
 .ruler input {
   position: absolute;

@@ -3,6 +3,7 @@ slug: hiv-drug-targets
 title: Four ways to stop HIV
 chapter: microbes
 summary: Follow the virus into a T cell and meet the drugs that block each step.
+issue: 37
 lectures: [4, 18, 34]
 keywords: ["HIV", "gp120", "CD4", "reverse transcriptase", "integrase", "protease", "AZT", "antiretroviral", "combination therapy"]
 structures: ["5VN3", "1GC1", "1RTD", "5U1C", "1HSG"]

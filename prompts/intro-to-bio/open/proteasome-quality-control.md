@@ -3,6 +3,7 @@ slug: proteasome-quality-control
 title: The shredder that keeps a cell clean
 chapter: genes
 summary: Follow a badly folded protein as it is tagged, unfolded and cut into pieces.
+issue: 13
 lectures: [19, 20, 23]
 keywords: ["ubiquitin", "proteasome", "chaperone", "misfolded protein", "prion", "degradation", "ATP"]
 structures: ["5GJR", "1UBQ"]

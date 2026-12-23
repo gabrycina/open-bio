@@ -3,6 +3,7 @@ slug: mitochondria-atp-synthase
 title: The spinning motor that powers you
 chapter: energy
 summary: Fall from a muscle into a mitochondrion and ride the rotor that makes ATP.
+issue: 7
 lectures: [4, 5, 11]
 keywords: ["ATP", "ATP synthase", "proton gradient", "cristae", "rotor", "oxidative phosphorylation", "chemiosmosis"]
 structures: ["5ARA", "6J5I"]

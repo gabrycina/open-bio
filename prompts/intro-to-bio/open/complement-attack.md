@@ -3,6 +3,7 @@ slug: complement-attack
 title: The proteins that punch holes in bacteria
 chapter: immunity
 summary: Blood carries a trap. See it tag a bacterium and drill a ring-shaped pore.
+issue: 34
 lectures: [30]
 keywords: ["complement", "C3b", "membrane attack complex", "innate immunity", "opsonization", "perforin", "lysis"]
 structures: ["2I07", "6H04"]

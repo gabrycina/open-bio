@@ -3,6 +3,7 @@ slug: cell-cycle-cyclin-cdk
 title: The clock that tells a cell to divide
 chapter: heredity
 summary: Follow the rise and fall of one protein that decides when a cell copies its DNA.
+issue: 14
 lectures: [16, 21, 23, 25]
 keywords: ["cell cycle", "cyclin", "CDK2", "checkpoint", "retinoblastoma", "E2F", "p53", "phosphorylation", "yeast"]
 structures: ["1FIN", "1QMZ", "1N4M"]

@@ -3,6 +3,7 @@ slug: ips-cell-reprogramming
 title: Turning back the clock of a cell
 chapter: cancer
 summary: Take a skin cell, add four proteins, and watch it forget what it was.
+issue: 32
 lectures: [35]
 keywords: ["stem cell", "iPS cell", "Yamanaka", "OCT4", "SOX2", "pluripotent", "nuclear transfer", "Gurdon", "reprogramming"]
 structures: ["6T90"]

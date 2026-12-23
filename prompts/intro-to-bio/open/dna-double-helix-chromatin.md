@@ -3,6 +3,7 @@ slug: dna-double-helix-chromatin
 title: Two meters of DNA in one tiny nucleus
 chapter: molecules
 summary: Unpack a chromosome loop by loop until you reach the base pairs that carry the code.
+issue: 2
 lectures: [2, 6, 7, 9, 27]
 keywords: ["double helix", "base pair", "Watson Crick", "histone", "nucleosome", "chromatin", "Chargaff", "major groove"]
 structures: ["1BNA", "1KX5", "1AOI"]

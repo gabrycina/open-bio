@@ -3,6 +3,7 @@ slug: insulin-signaling-glut4
 title: How insulin opens the door for sugar
 chapter: signals
 summary: After a meal, one hormone tells muscle to take in glucose. Follow the message to the gate.
+issue: 20
 lectures: [20, 21]
 keywords: ["insulin", "GLUT4", "glucose", "diabetes", "receptor tyrosine kinase", "AKT", "vesicle", "pancreas"]
 structures: ["6PXV", "7WSM", "7WSN"]

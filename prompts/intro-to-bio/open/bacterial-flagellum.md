@@ -3,6 +3,7 @@ slug: bacterial-flagellum
 title: The motor that lets bacteria swim
 chapter: microbes
 summary: Chase a swimming bacterium to the rotating motor at the base of its tail.
+issue: 39
 lectures: []
 keywords: ["flagellum", "rotary motor", "flagellin", "chemotaxis", "proton motive force", "E. coli", "Salmonella"]
 structures: ["7CGO", "1UCU"]

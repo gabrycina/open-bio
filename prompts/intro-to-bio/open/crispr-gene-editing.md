@@ -3,6 +3,7 @@ slug: crispr-gene-editing
 title: Scissors that read
 chapter: tools
 summary: See how a borrowed bacterial defense finds one address in three billion letters and cuts.
+issue: 41
 lectures: [1, 16]
 keywords: ["CRISPR", "Cas9", "guide RNA", "PAM", "gene editing", "restriction enzyme", "plasmid", "homology-directed repair"]
 structures: ["5F9R", "4OO8", "1ERI"]

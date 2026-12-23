@@ -3,6 +3,7 @@ slug: gfp-fluorescence-imaging
 title: The jellyfish light that shows cells at work
 chapter: tools
 summary: Follow a green glow from a jellyfish to the three amino acids that make it.
+issue: 42
 lectures: [3, 27, 28, 29]
 keywords: ["GFP", "fluorescence", "microscopy", "jellyfish", "chromophore", "DAPI", "super-resolution", "diffraction limit"]
 structures: ["1EMA", "1D30"]

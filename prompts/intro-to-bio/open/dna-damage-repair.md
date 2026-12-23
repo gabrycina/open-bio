@@ -3,6 +3,7 @@ slug: dna-damage-repair
 title: Fixing DNA before it matters
 chapter: genes
 summary: See what sunlight does to a skin cell, and how a repair crew cuts out the damage.
+issue: 10
 lectures: [8, 23]
 keywords: ["DNA repair", "ultraviolet", "thymine dimer", "nucleotide excision", "mismatch repair", "MutS", "TFIIH", "XPA"]
 structures: ["6RO4", "1E3M"]

@@ -3,6 +3,7 @@ slug: dna-replication-fork
 title: Copying DNA at full speed
 chapter: genes
 summary: Zoom into a dividing cell to the fork where two new strands are made in two different ways.
+issue: 9
 lectures: [6, 7, 8]
 keywords: ["DNA replication", "helicase", "DNA polymerase", "Okazaki fragment", "leading strand", "lagging strand", "primase", "ligase", "telomerase"]
 structures: ["6XTX", "6HV9", "5FKV", "1X9N", "7BG9"]

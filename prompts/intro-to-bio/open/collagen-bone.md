@@ -3,6 +3,7 @@ slug: collagen-bone
 title: Why bones are strong and why they are always being rebuilt
 chapter: organs
 summary: From a thigh bone down to the triple helix of collagen, with the cells that tear bone down and build it back.
+issue: 27
 lectures: [2, 3]
 keywords: ["collagen", "osteoclast", "osteoblast", "triple helix", "glycine", "brittle bone", "RANKL", "cathepsin K"]
 structures: ["1CAG", "3ME2", "1ATK"]

@@ -3,6 +3,7 @@ slug: neuron-action-potential
 title: The spark that runs along a nerve
 chapter: nerves
 summary: Ride an electrical pulse down an axon and through the gate that makes it.
+issue: 21
 lectures: [22]
 keywords: ["action potential", "axon", "sodium channel", "Nav1.7", "potassium channel", "myelin", "node of Ranvier", "threshold", "membrane potential"]
 structures: ["6J8J", "2R9R"]

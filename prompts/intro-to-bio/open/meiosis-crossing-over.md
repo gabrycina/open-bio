@@ -3,6 +3,7 @@ slug: meiosis-crossing-over
 title: Why you are not a copy of your parents
 chapter: heredity
 summary: Meet the moment two matching chromosomes swap pieces, so every egg and sperm is new.
+issue: 16
 lectures: [12, 13, 14]
 keywords: ["meiosis", "crossing over", "recombination", "homolog", "synaptonemal complex", "Holliday junction", "DMC1", "linkage", "genetic map"]
 structures: ["7C9C", "6F5X", "1DCW"]

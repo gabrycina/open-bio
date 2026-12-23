@@ -3,6 +3,7 @@ slug: mitosis-spindle
 title: How one cell pulls itself in two
 chapter: heredity
 summary: Watch chromosomes line up and split as a machine of tiny tubes pulls the copies apart.
+issue: 15
 lectures: [11, 12]
 keywords: ["mitosis", "spindle", "microtubule", "kinetochore", "metaphase", "anaphase", "sister chromatid", "tubulin", "cytokinesis"]
 structures: ["1JFF", "3J6F", "2VE7"]

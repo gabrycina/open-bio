@@ -3,6 +3,7 @@ slug: pax6-eye-genetics
 title: The master switch for building an eye
 chapter: heredity
 summary: From an iris to one protein gripping DNA, and the fly gene that turned out to be its twin.
+issue: 18
 lectures: [13, 15, 17, 18, 28]
 keywords: ["PAX6", "aniridia", "eyeless", "transcription factor", "development", "pedigree", "Drosophila", "homology"]
 structures: ["6PAX"]

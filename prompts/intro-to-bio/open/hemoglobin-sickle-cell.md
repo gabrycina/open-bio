@@ -3,6 +3,7 @@ slug: hemoglobin-sickle-cell
 title: One letter of DNA that bends a blood cell
 chapter: molecules
 summary: Follow one changed amino acid from a sickled red cell to the sticky patch that causes it.
+issue: 3
 lectures: [3, 4, 5, 10]
 keywords: ["hemoglobin", "sickle cell", "valine", "glutamic acid", "heme", "oxygen", "fiber", "quaternary structure", "malaria"]
 structures: ["2HBS", "2DN1", "2DN2"]

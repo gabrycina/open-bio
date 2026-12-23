@@ -3,6 +3,7 @@ slug: transcription-splicing
 title: Reading a gene and editing the copy
 chapter: genes
 summary: Enter the nucleus to watch a gene copied into RNA, then cut and joined into its final message.
+issue: 11
 lectures: [8, 9]
 keywords: ["transcription", "RNA polymerase II", "mRNA", "promoter", "splicing", "intron", "exon", "spliceosome", "cap", "poly-A tail"]
 structures: ["5FLM", "1I6H", "7NVY", "5XJC"]

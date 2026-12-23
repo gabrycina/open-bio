@@ -3,6 +3,7 @@ slug: bcr-abl-imatinib
 title: The first drug aimed at one cancer mistake
 chapter: cancer
 summary: Two chromosomes swap ends, a stuck enzyme is born, and a small pill fits its lock.
+issue: 30
 lectures: [25, 26]
 keywords: ["leukemia", "CML", "BCR-ABL", "imatinib", "Gleevec", "kinase inhibitor", "Philadelphia chromosome", "translocation"]
 structures: ["1IEP"]

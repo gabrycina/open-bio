@@ -3,6 +3,7 @@ slug: virus-entry-endocytosis
 title: How a virus talks its way in
 chapter: microbes
 summary: Ride with an influenza virus as a cell swallows it, and see the spring that sets it free.
+issue: 35
 lectures: [2, 11, 33]
 keywords: ["influenza", "hemagglutinin", "endocytosis", "clathrin", "receptor", "sialic acid", "SARS-CoV-2", "spike", "ACE2", "LDL"]
 structures: ["1RU7", "1HGF", "1XI4", "1N7D", "6M0J", "7DF4", "6VSB"]

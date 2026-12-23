@@ -3,6 +3,7 @@ slug: bacteriophage-infection
 title: A virus that lands like a spacecraft
 chapter: microbes
 summary: A phage touches down on a bacterium, contracts its tail and sends in its DNA.
+issue: 36
 lectures: [7, 33]
 keywords: ["bacteriophage", "T4", "phage", "capsid", "tail", "E. coli", "Hershey Chase", "DNA injection"]
 structures: ["5IV5", "5IV7"]

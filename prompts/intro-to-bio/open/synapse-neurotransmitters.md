@@ -3,6 +3,7 @@ slug: synapse-neurotransmitters
 title: How one nerve cell talks to the next
 chapter: nerves
 summary: Arrive at the end of a nerve and cross the narrow gap with a cloud of molecules.
+issue: 22
 lectures: [19, 22]
 keywords: ["synapse", "neurotransmitter", "vesicle", "SNARE", "calcium", "glutamate", "AMPA receptor", "serotonin", "reuptake", "antidepressant"]
 structures: ["1SFC", "3KG2", "5WEO", "6BQG"]

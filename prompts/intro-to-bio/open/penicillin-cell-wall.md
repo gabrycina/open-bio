@@ -3,6 +3,7 @@ slug: penicillin-cell-wall
 title: How penicillin breaks a bacterium
 chapter: microbes
 summary: See the mesh that keeps a bacterium from bursting, the drug that ruins it, and the change that beats the drug.
+issue: 38
 lectures: [32, 33]
 keywords: ["penicillin", "antibiotic", "peptidoglycan", "cell wall", "MRSA", "resistance", "PBP2a", "efflux pump", "Gram stain"]
 structures: ["1VQQ", "1MWU", "2DHH"]

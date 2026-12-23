@@ -3,6 +3,7 @@ slug: photosynthesis-chloroplast
 title: How a leaf catches light
 chapter: energy
 summary: Go from a green leaf to the metal cluster that splits water and gives us oxygen.
+issue: 8
 lectures: [5]
 keywords: ["photosystem II", "chlorophyll", "thylakoid", "chloroplast", "light reactions", "oxygen", "starch"]
 structures: ["3WU2", "5XNL", "3AMK"]

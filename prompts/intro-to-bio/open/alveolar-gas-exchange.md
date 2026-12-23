@@ -3,6 +3,7 @@ slug: alveolar-gas-exchange
 title: Where air becomes breath
 chapter: organs
 summary: Breathe in, and follow oxygen across the thinnest wall in the body into a red cell.
+issue: 25
 lectures: [4]
 keywords: ["alveolus", "oxygen", "carbon dioxide", "diffusion", "capillary", "surfactant", "hemoglobin", "carbonic anhydrase"]
 structures: ["2DN1", "1CA2", "4YZF"]

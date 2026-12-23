@@ -3,6 +3,7 @@ slug: mendel-pea-genetics
 title: What made Mendel's peas wrinkled
 chapter: heredity
 summary: Start with a round and a wrinkled pea and end at the enzyme that explains the famous 3 to 1.
+issue: 17
 lectures: [13]
 keywords: ["Mendel", "dominant", "recessive", "allele", "genotype", "phenotype", "starch branching enzyme", "independent assortment"]
 structures: ["3AMK"]

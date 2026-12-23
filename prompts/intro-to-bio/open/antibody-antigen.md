@@ -3,6 +3,7 @@ slug: antibody-antigen
 title: How an antibody finds its target
 chapter: immunity
 summary: From a drop of serum to the fingertip loops that recognize one shape among billions.
+issue: 33
 lectures: [27, 30, 31]
 keywords: ["antibody", "antigen", "epitope", "B cell", "immunoglobulin", "V(D)J recombination", "CDR", "vaccine", "affinity maturation"]
 structures: ["1IGT", "1FDL"]

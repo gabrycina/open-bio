@@ -3,6 +3,7 @@ slug: tumor-invasion-her2
 title: How a tumor breaks loose
 chapter: cancer
 summary: Watch cells let go of their neighbors and crawl, and see an antibody stop one kind of growth signal.
+issue: 29
 lectures: [21, 26]
 keywords: ["metastasis", "E-cadherin", "integrin", "EMT", "HER2", "trastuzumab", "Herceptin", "breast cancer", "actin"]
 structures: ["1N8Z", "3Q2V", "1JV2"]

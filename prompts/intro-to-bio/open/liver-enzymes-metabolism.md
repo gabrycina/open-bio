@@ -3,6 +3,7 @@ slug: liver-enzymes-metabolism
 title: How the liver handles food and drugs
 chapter: energy
 summary: Travel through a liver lobule to an enzyme that turns one molecule into another thousands of times.
+issue: 6
 lectures: [4, 5, 13]
 keywords: ["enzyme", "active site", "activation energy", "phenylalanine hydroxylase", "PKU", "cytochrome P450", "CYP3A4", "glycogen", "hepatocyte"]
 structures: ["6HYC", "1TQN", "3NXU"]

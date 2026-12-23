@@ -3,6 +3,7 @@ slug: cell-membrane-ion-channels
 title: The wall every cell lives behind
 chapter: molecules
 summary: Zoom into a red blood cell to see the thin oily film around it, and the channel that lets only potassium through.
+issue: 1
 lectures: [1, 2]
 keywords: ["phospholipid", "lipid bilayer", "potassium channel", "KcsA", "hydrophobic", "cholesterol", "selectivity filter"]
 structures: ["1K4C"]

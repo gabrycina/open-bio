@@ -3,6 +3,7 @@ slug: nephron-filtration
 title: How a kidney cleans your blood
 chapter: organs
 summary: Enter one of a million tiny filters and follow the water your body decides to keep.
+issue: 26
 lectures: []
 keywords: ["kidney", "nephron", "glomerulus", "podocyte", "filtration", "aquaporin", "reabsorption", "urine"]
 structures: ["1J4N", "4NEF"]

@@ -3,6 +3,7 @@ slug: animal-cell-organelles
 title: A tour of an animal cell
 chapter: cells
 summary: Fly from tissue into one cell and visit the rooms where it stores genes, makes proteins and burns fuel.
+issue: 4
 lectures: [1, 11, 19]
 keywords: ["organelle", "nucleus", "mitochondrion", "endoplasmic reticulum", "Golgi", "cytoskeleton", "lysosome", "eukaryote"]
 structures: ["4UG0", "5ARA", "3J6F"]

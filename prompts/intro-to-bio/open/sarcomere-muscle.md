@@ -3,6 +3,7 @@ slug: sarcomere-muscle
 title: What pulls when a muscle pulls
 chapter: nerves
 summary: Go from a biceps to the single molecular step that adds up to every movement.
+issue: 23
 lectures: []
 keywords: ["muscle", "sarcomere", "actin", "myosin", "ATP", "power stroke", "contraction", "troponin", "calcium"]
 structures: ["5H53", "6X5Z"]

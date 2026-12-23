@@ -3,6 +3,7 @@ slug: dna-sequencing-pcr
 title: How we read and copy DNA
 chapter: tools
 summary: Follow one hair root to a tube, copy its DNA a billion times and read it letter by letter.
+issue: 40
 lectures: [1, 17]
 keywords: ["PCR", "Sanger sequencing", "Taq polymerase", "primer", "dideoxynucleotide", "gel", "microsatellite", "DNA fingerprint"]
 structures: ["3KTQ"]

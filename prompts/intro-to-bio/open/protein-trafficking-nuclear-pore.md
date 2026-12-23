@@ -3,6 +3,7 @@ slug: protein-trafficking-nuclear-pore
 title: How a protein finds the right address
 chapter: cells
 summary: Watch a finished protein show its address label at the gate of the nucleus and get carried through.
+issue: 5
 lectures: [19]
 keywords: ["nuclear pore", "nuclear localization signal", "importin", "signal sequence", "endoplasmic reticulum", "vesicle", "sorting"]
 structures: ["7R5K", "7R5J", "1EE5", "1EJL"]

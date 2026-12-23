@@ -3,6 +3,7 @@ slug: cardiac-action-potential
 title: What sets the beat of a heart
 chapter: nerves
 summary: Follow one heartbeat from the whole heart to the three channels that shape it.
+issue: 24
 lectures: [22]
 keywords: ["heart", "cardiac action potential", "Nav1.5", "hERG", "calcium", "pacemaker", "arrhythmia", "gap junction"]
 structures: ["6LQA", "5VA1"]

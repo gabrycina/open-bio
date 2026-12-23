@@ -3,6 +3,7 @@ slug: gpcr-adrenaline
 title: Adrenaline at the door of a cell
 chapter: signals
 summary: A fright releases one small molecule. See how a cell feels it without letting it in.
+issue: 19
 lectures: [20, 21]
 keywords: ["GPCR", "adrenaline", "epinephrine", "G protein", "cyclic AMP", "adenylyl cyclase", "amplification", "beta-2 adrenergic receptor"]
 structures: ["3SN6"]

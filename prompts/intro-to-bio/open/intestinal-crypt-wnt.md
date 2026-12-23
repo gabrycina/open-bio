@@ -3,6 +3,7 @@ slug: intestinal-crypt-wnt
 title: The gut that rebuilds itself every week
 chapter: organs
 summary: Slide down between the folds of the gut to the stem cells and the signal that keeps them young.
+issue: 28
 lectures: [24, 25]
 keywords: ["stem cell", "crypt", "villus", "Paneth cell", "Wnt", "beta-catenin", "APC", "colon cancer", "LGR5"]
 structures: ["4F0A", "1TH1", "1JDH", "1JPW"]

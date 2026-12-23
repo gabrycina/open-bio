@@ -3,6 +3,7 @@ slug: apoptosis-worm
 title: The death that shapes a body
 chapter: cancer
 summary: In a tiny worm, 131 cells always die on time. See the machine that carries it out.
+issue: 31
 lectures: [15, 24]
 keywords: ["apoptosis", "C. elegans", "CED-3", "CED-4", "CED-9", "EGL-1", "caspase", "apoptosome", "programmed cell death"]
 structures: ["3LQQ", "1TY4", "3J2T", "1PAU"]
