@@ -1,15 +1,21 @@
 name: Expert review
-description: Filled in for you when you press Review on the map
+description: Say what is right and wrong on the map. The map fills this in for you
 title: 'Review of '
 labels: ['needs-bio-review']
 body:
   - type: markdown
     attributes:
-      value: It is easier to start on the map. Press Review, answer, then Send, and this form fills itself in.
+      value: |
+        **Coming from the map?** Everything is filled in. Read it once more, then submit it to finish.
+
+        **Starting here?** Open [the map](https://openbiology.vercel.app/?review) instead. It asks one question at a time and fills in this form for you.
+
+        **What happens next:** a maintainer confirms who you are from your public link. Then your name appears next to each thing you checked. This page is public.
   - type: input
     id: scene
     attributes:
       label: Scene
+      description: The part of the site you checked. The map is called atlas
     validations:
       required: true
   - type: input
@@ -22,12 +28,14 @@ body:
     id: role
     attributes:
       label: Role
+      description: 'For example: PhD student'
     validations:
       required: true
   - type: input
     id: field
     attributes:
       label: Field
+      description: 'For example: structural biology'
     validations:
       required: true
   - type: input
@@ -41,5 +49,6 @@ body:
     id: result
     attributes:
       label: Answers
+      description: One line for each answer, written by the map. Please leave the codes as they are
     validations:
       required: true

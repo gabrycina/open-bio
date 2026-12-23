@@ -2,10 +2,10 @@
 import { useEffect, useState } from 'react'
 import { Logo, ReviewIcon, StarLineIcon, TopicsIcon } from '../../ui/icons'
 import { Link } from '../../ui/Link'
-import { REPO, type Found } from './library'
+import type { Found } from './library'
 import { Mini } from './panels'
 import { pathOf, subjectOf } from './route'
-import { starAsked } from './StarCard'
+import { openStar } from './StarCard'
 
 const KEY = 'open-bio-recent'
 const load = (): string[] => {
@@ -84,19 +84,12 @@ export function Rail({
           })}
         </ul>
       )}
-      <a
-        className="last"
-        href={REPO}
-        target="_blank"
-        rel="noreferrer"
-        title="Star Open Bio on GitHub"
-        onClick={starAsked}
-      >
+      <button className="last" onClick={openStar} aria-haspopup="dialog" title="Star Open Bio on GitHub">
         <i>
           <StarLineIcon />
         </i>
         Star
-      </a>
+      </button>
     </nav>
   )
 }

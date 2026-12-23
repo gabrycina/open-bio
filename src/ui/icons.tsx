@@ -37,6 +37,15 @@ export const ReviewIcon = icon(
 export const LinkIcon = icon(
   'M9.500 2.500h4v4M13.500 2.500L7.500 8.500M11.500 9.500v3.500h-8.500V4.500H6.500',
 )
+export const BackIcon = icon('M10 3L5 8l5 5')
+export const ListIcon = icon('M6 4h7.500M6 8h7.500M6 12h7.500M2.600 4h.01M2.600 8h.01M2.600 12h.01')
+export const PinIcon = icon(
+  'M8 14.500S3 10.200 3 6.500a5 5 0 0 1 10 0c0 3.700-5 8-5 8zM8 8.300a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z',
+)
+export const ClockIcon = icon('M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zM8 4.700V8l2.200 1.500')
+export const PersonIcon = icon(
+  'M8 7.500a2.700 2.700 0 1 0 0-5.400 2.700 2.700 0 0 0 0 5.400zM2.800 14a5.200 5.200 0 0 1 10.400 0',
+)
 export const TopicsIcon = icon(
   'M2.500 2.500h4.500v4.500H2.500zM9 2.500h4.500v4.500H9zM2.500 9h4.500v4.500H2.500zM9 9h4.500v4.500H9z',
 )
