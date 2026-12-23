@@ -106,3 +106,34 @@ export function catalog(): Plugin {
     },
   }
 }
+
+/**
+ * Asks for the map's engine and its first drawing as soon as the page starts to arrive,
+ * instead of one after the other. Both are cached for good, so nothing loads twice.
+ */
+export function headStart(): Plugin {
+  return {
+    name: 'open-bio-head-start',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_, { bundle }) {
+        const files = Object.values(bundle ?? {}),
+          pack = files.find((f) => /cell-0-[^/]+\.bin$/.test(f.fileName)),
+          engine = files.find(
+            (f) =>
+              /worker-[^/]+\.js$/.test(f.fileName) &&
+              String(f.type === 'asset' ? f.source : f.code).includes('chromatin-0'),
+          )
+        if (!pack || !engine) throw new Error('The first files of the map were not found in the build.')
+        return [
+          {
+            tag: 'script',
+            children: `/^\\/(scene|reviewers|contribute)/.test(location.pathname)||(fetch('/${engine.fileName}'),location.pathname==='/'&&fetch('/${pack.fileName}'))`,
+            injectTo: 'head-prepend',
+          },
+        ]
+      },
+    },
+  }
+}
