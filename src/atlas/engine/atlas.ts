@@ -12,8 +12,10 @@ import type { Goal, Pin, Size, Tag } from './messages'
 import { fetchPack, makeActor, packUrl, type Actor, type Pack } from './pack'
 import { Screen } from './screen'
 import {
+  CUT,
   TAN,
   cameraFor,
+  makeCut,
   makeFlight,
   pointIn,
   spotOf,
@@ -149,9 +151,13 @@ export class Atlas {
     this.enter(goal)
   }
   private route(goal: Goal) {
-    const to = this.wide(cameraFor(goal.place, goal.shot))
+    const to = this.wide(cameraFor(goal.place, goal.shot)),
+      from = { c: this.cam.c.clone(), h: this.cam.h, q: this.cam.q.clone() },
+      { place } = this.sites.get(goal.place)!,
+      // around a bench there is nothing to fly past
+      empty = this.alone || (place.quiet && place.in === 'cell')
     this.flight = {
-      path: makeFlight({ c: this.cam.c.clone(), h: this.cam.h, q: this.cam.q.clone() }, to),
+      path: empty && this.stage !== goal.place ? makeCut(from, to) : makeFlight(from, to),
       t: 0,
       to: goal,
       wait: 1.5,
@@ -444,7 +450,7 @@ export class Atlas {
       if (f.t === 0 && f.wait > 0 && (next.state === 'asked' || next.state === 'none')) f.wait -= dt
       else f.t = Math.min(1, f.t + (dt / f.path.seconds) * (f.hurry ? 2.5 : 1))
       f.path.at(f.t, this.cam)
-      if (f.t > 0.42 && this.stage !== f.to.place) this.enter(f.to)
+      if (f.t > CUT && this.stage !== f.to.place) this.enter(f.to)
       if (f.t === 1) {
         this.flight = null
         if (this.goal !== f.to) this.enter(f.to)

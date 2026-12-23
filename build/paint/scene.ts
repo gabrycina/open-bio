@@ -18,8 +18,9 @@ export const everything = () => [
   ...views.filter((v) => v.shot && !LIVE.has(v.place)).map((v) => v.id),
   ...places.filter((p) => p.levels.length && !LIVE.has(p.id)).map((p) => p.id),
 ]
-/** Crowded scenes inside the cell are clearer as the live map draws them. */
-const LIVE = new Set(['cell', 'nucleus', 'golgi', 'mitochondria', 'mitochondrion'])
+/** Crowded scenes inside the cell are clearer as the live map draws them. The gut comes out with
+ *  black slivers. */
+const LIVE = new Set(['cell', 'nucleus', 'golgi', 'mitochondria', 'mitochondrion', 'gut-lining'])
 
 export function sceneOf(id: string, file: string) {
   const view = viewById.get(id),

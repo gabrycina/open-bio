@@ -6,7 +6,7 @@ const icon = (d: string) =>
           d={d}
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.6"
+          strokeWidth="1.35"
           strokeLinecap="round"
           strokeLinejoin="round"
         />

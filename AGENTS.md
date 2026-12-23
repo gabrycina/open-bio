@@ -69,6 +69,8 @@ npm run bake [-- name]                  # draw the packs again
 npm run look -- dna the-cell-swallows@0.5   # pictures of places, or of moments in a view, in shots/atlas
 npm run thumbs [-- name]                # the small pictures in the panel
 npm run paint -- <id>                   # paint the picture at rest again (needs Blender, free)
+npm run film [-- name]                 # the moving pictures of the README, in docs/ (needs libwebp)
+npm run tour [-- name]                 # the two recordings of the page in the README
 node scripts/get-pdb.mjs 1abc           # fetch a structure from the Protein Data Bank, slimmed down
 npm run check                           # types, formatting, tests, build
 npm run check-sources -- atlas          # do the cited entries exist?

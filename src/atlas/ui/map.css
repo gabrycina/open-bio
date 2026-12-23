@@ -268,6 +268,16 @@
 .map .rail svg {
   width: 20px;
   height: 20px;
+  stroke-width: 1.15;
+}
+.map .rail svg path {
+  stroke-width: inherit;
+}
+.tabbing .map .rail :is(a, button):focus-visible {
+  outline: none;
+}
+.tabbing .map .rail :focus-visible i {
+  outline: 2px solid var(--accent);
 }
 .map .rail .home {
   margin: 2px 0 8px;

@@ -113,4 +113,24 @@ export function makeFlight(from: Camera, to: Camera) {
     },
   }
 }
+/**
+ * Between two places with nothing to see on the way: a push into the one, then out of the push
+ * at the other. In to something smaller, back from something larger.
+ */
+export function makeCut(from: Camera, to: Camera): Flight {
+  const way = to.h > from.h * 4 ? 1 : -1,
+    ease = (t: number) => 1 - (1 - t) ** 3
+  return {
+    seconds: 0.62,
+    at(t, out) {
+      const [cam, by] =
+        t <= CUT ? [from, (t / CUT) ** 2 * 0.3] : [to, -(1 - ease((t - CUT) / (1 - CUT))) * 0.3]
+      out.c.copy(cam.c)
+      out.q.copy(cam.q)
+      out.h = cam.h * Math.exp(way * by)
+    },
+  }
+}
+/** share of a flight after which the destination is the subject */
+export const CUT = 0.42
 export type Flight = ReturnType<typeof makeFlight>
