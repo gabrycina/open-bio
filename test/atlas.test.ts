@@ -13,9 +13,10 @@ import { pathTo, placeById, places } from '../src/atlas/places'
 import record from '../src/atlas/reviews.json'
 import painted from '../src/atlas/painted/index.json'
 import { viewById, views } from '../src/atlas/views'
+import { wanted } from '../src/atlas/wanted'
 import { codons } from '../src/atlas/ui/boards'
 import { spread } from '../src/atlas/ui/charts'
-import { find, topics } from '../src/atlas/ui/library'
+import { find, topicById, topics } from '../src/atlas/ui/library'
 import {
   statusOf,
   validateClaim,
@@ -121,7 +122,7 @@ describe('ideas', () => {
     expect(new Set(views.map((v) => v.id)).size).toBe(views.length)
   })
   test.each(views.map((v) => [v.id, v] as const))('%s', (_, v) => {
-    const ideas = map.lectures.find((l) => slug(l.topic) === v.topic)?.concepts
+    const ideas = topicById.get(v.topic)?.ideas
     expect(
       ideas?.some((c) => c.text === v.idea),
       `"${v.idea}" is not an idea of ${v.topic}`,
@@ -148,10 +149,13 @@ describe('ideas', () => {
     expect([...names].sort()).toEqual(map.lectures.map((l) => l.topic).sort())
     expect(new Set(names.map(slug)).size).toBe(names.length)
   })
+  test('wanted ideas belong to a topic', () => {
+    for (const w of wanted) expect(topicById.has(slug(w.topic)), w.text).toBe(true)
+  })
   test('every idea on the map is one of its topic', () => {
     for (const v of views)
       expect(
-        map.lectures.find((l) => slug(l.topic) === v.topic)?.concepts.map((c) => c.text),
+        topicById.get(v.topic)?.ideas.map((c) => c.text),
         v.id,
       ).toContain(v.idea)
   })
@@ -256,12 +260,24 @@ describe('search', () => {
     ['walks', 'a-motor-that-walks'],
     ['nerves', 'neurons-and-action-potentials'],
     ['hemoglobin', 'enzymes-and-hemoglobin'],
+    // what the front page suggests
+    ['how a cell divides', 'one-cell-becomes-two'],
+    ['how DNA is copied', 'dna-replication'],
+    ['antibody', 'an-antibody-against-her2'],
+    ['CRISPR', 'guide-finds-cas9-cuts'],
+    ['cancer', 'cancer-genes'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))
   test('ideas that are not drawn yet can be found too', () => {
     // whichever is open today: ideas are drawn all the time
     const open = topics.flatMap((t) => t.ideas).find((i) => !i.views.length)
     if (open) expect(find(open.text)[0]).toMatchObject({ type: 'idea', idea: { text: open.text } })
     expect(find('zzz')).toEqual([])
+    // what people ask for most leads to where they can help
+    for (const q of ['covid', 'p53', 'muscle', 'photosynthesis', 'Ozempic'])
+      expect(
+        find(q).some((h) => h.type === 'idea' || h.type === 'view'),
+        q,
+      ).toBe(true)
   })
 })
 

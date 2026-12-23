@@ -5,6 +5,7 @@
 //   virtual:packs         a fingerprint of each drawing in the atlas
 //   virtual:topics        what the atlas covers, and the ideas in each topic
 import { AREAS, slug } from '../src/atlas/topics.ts'
+import { wanted } from '../src/atlas/wanted.ts'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
@@ -82,7 +83,15 @@ export const topics = () => {
     names.map((name) => {
       const found = lectures.find((l) => l.topic === name)
       if (!found) throw new Error(`No ideas are listed for the topic ${name}.`)
-      return { id: slug(name), name, area, ideas: found.concepts.map(({ text, kind }) => ({ text, kind })) }
+      return {
+        id: slug(name),
+        name,
+        area,
+        ideas: [
+          ...found.concepts.map(({ text, kind }) => ({ text, kind })),
+          ...wanted.filter((w) => w.topic === name).map(({ topic: _, ...idea }) => idea),
+        ],
+      }
     }),
   )
 }

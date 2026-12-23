@@ -123,7 +123,7 @@ export function MapPage({ path }: { path: string }) {
         ? pathOf.topic(subject.view.topic)
         : above && above !== 'cell' && placeById.get(above)!.levels.length
           ? pathOf.place(above)
-          : '/',
+          : pathOf.home,
     )
   }
   // Hands on the map move the panel along: it always tells about what is in front of you. An
@@ -136,7 +136,7 @@ export function MapPage({ path }: { path: string }) {
         if (!rest || here === at.current) return
         at.current = here
         if (reviewing || !['home', 'place'].includes(subject.type)) return
-        const to = here === 'cell' || here === 'world' ? '/' : pathOf.place(here)
+        const to = here === 'cell' || here === 'world' ? pathOf.home : pathOf.place(here)
         flown.current = to
         go(to, true)
       }),
@@ -292,7 +292,7 @@ export function MapPage({ path }: { path: string }) {
         }
       />
     )
-  const key = finding ? 'search' : reviewing ? 'review' + path : path === '/topics' ? '/' : path,
+  const key = finding ? 'search' : reviewing ? 'review' + path : subject.type === 'home' ? pathOf.home : path,
     field = (
       <SearchField
         ref={input}

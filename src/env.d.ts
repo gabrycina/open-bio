@@ -16,7 +16,7 @@ declare module 'virtual:topics' {
     id: string
     name: string
     area: string
-    ideas: { text: string; kind: import('./atlas/types').Kind }[]
+    ideas: Omit<import('./atlas/wanted').Wanted, 'topic'>[]
   }[]
   export default topics
 }

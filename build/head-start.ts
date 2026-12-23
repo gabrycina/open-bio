@@ -4,7 +4,7 @@ import { views } from '../src/atlas/views/index.ts'
 
 /**
  * Asks for the map's engine, the typeface and the first drawing as soon as the page starts to
- * arrive, instead of one after the other. All are cached for good, so nothing loads twice.
+ * arrive, instead of one after the other. The front page shows itself first and asks later. All are cached for good, so nothing loads twice.
  */
 export function headStart(): Plugin {
   return {
@@ -34,7 +34,7 @@ export function headStart(): Plugin {
         return [
           {
             tag: 'script',
-            children: `{const p=location.pathname.slice(1).replace(/\\/$/,''),a=${JSON.stringify(at)},f=${JSON.stringify(packs)};/^(scene|reviewers|contribute)/.test(p)||(g=>{g('${engine}');const k=a[p]??a['place/cell'];k<0||g(f[k])})(u=>fetch('/'+u).then(r=>r.arrayBuffer()).catch(()=>{}))}`,
+            children: `{const p=location.pathname.slice(1).replace(/\\/$/,''),a=${JSON.stringify(at)},f=${JSON.stringify(packs)};/^(scene|reviewers|contribute)/.test(p)||(g=>{const s=()=>{g('${engine}');const k=a[p]??a['place/cell'];k<0||g(f[k])};p||/review/.test(location.search)?s():addEventListener('load',()=>setTimeout(s,2500))})(u=>fetch('/'+u).then(r=>r.arrayBuffer()).catch(()=>{}))}`,
             injectTo: 'head-prepend',
           },
           {

@@ -19,7 +19,7 @@ export default function Classic({ page, slug }: { page: string; slug?: string })
           Open Bio
         </Link>
         <nav>
-          <Link href="/">Open the map</Link>
+          <Link href="/map">Open the map</Link>
         </nav>
       </header>
       {page === 'reviewers' ? (
@@ -32,7 +32,7 @@ export default function Classic({ page, slug }: { page: string; slug?: string })
         <main className="page">
           <h1>This page is not here</h1>
           <p>
-            Everything now lives on one map. <Link href="/">Open it</Link>
+            Everything now lives on one map. <Link href="/map">Open it</Link>
           </p>
         </main>
       )}

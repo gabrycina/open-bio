@@ -23,7 +23,8 @@
     "thumbs": "node scripts/look.mjs --thumbs",
     "paint": "node scripts/paint.mjs",
     "film": "node scripts/film.mjs",
-    "tour": "node scripts/tour.mjs"
+    "tour": "node scripts/tour.mjs",
+    "media": "node scripts/media.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",
