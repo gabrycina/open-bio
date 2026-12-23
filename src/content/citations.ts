@@ -151,7 +151,7 @@ export interface ItemStatus {
   /** the reviews behind this state, newest first */
   by: { reviewer: string; date: string; note?: string }[]
 }
-export interface SceneStatus {
+export interface Status {
   badge: 'draft' | 'partly' | 'checked'
   checked: number
   total: number
@@ -159,13 +159,20 @@ export interface SceneStatus {
   items: Record<string, ItemStatus>
 }
 
-export function sceneStatus(c: Citations, picture: string, reviewers: Reviewers): SceneStatus {
-  const authors = new Set(c.authors.map((a) => a.github.toLowerCase())),
+export type SceneStatus = Status
+
+/** Works out where every item stands. `targets` pairs each item with its current fingerprint. */
+export function statusOf(
+  targets: [target: string, hash: string][],
+  from: Pick<Citations, 'authors' | 'reviews'>,
+  reviewers: Reviewers,
+): Status {
+  const authors = new Set(from.authors.map((a) => a.github.toLowerCase())),
     counts = (r: Review) => {
       const person = reviewers[r.reviewer]
       return !!person && !(person.github && authors.has(person.github.toLowerCase()))
     },
-    reviews = c.reviews.filter(counts).sort((a, b) => b.date.localeCompare(a.date))
+    reviews = from.reviews.filter(counts).sort((a, b) => b.date.localeCompare(a.date))
   const items: Record<string, ItemStatus> = {}
   const add = (target: string, hash: string) => {
     const all = reviews.flatMap((r) =>
@@ -193,10 +200,7 @@ export function sceneStatus(c: Citations, picture: string, reviewers: Reviewers)
       })),
     }
   }
-  for (const s of c.scales) {
-    add(`scale:${s.id}`, scaleHash(s, picture))
-    for (const claim of s.claims) add(`claim:${claim.id}`, claimHash(claim))
-  }
+  for (const [target, hash] of targets) add(target, hash)
   const list = Object.values(items),
     checked = list.filter((i) => i.state === 'checked').length
   return {
@@ -207,6 +211,15 @@ export function sceneStatus(c: Citations, picture: string, reviewers: Reviewers)
     badge: checked === 0 ? 'draft' : checked === list.length ? 'checked' : 'partly',
   }
 }
+export const sceneStatus = (c: Citations, picture: string, reviewers: Reviewers) =>
+  statusOf(
+    c.scales.flatMap((s) => [
+      [`scale:${s.id}`, scaleHash(s, picture)] as [string, string],
+      ...s.claims.map((x) => [`claim:${x.id}`, claimHash(x)] as [string, string]),
+    ]),
+    c,
+    reviewers,
+  )
 
 // ---- validation -------------------------------------------------------------
 const ID: Record<SourceType, RegExp> = {
@@ -230,6 +243,23 @@ export const LICENSES = [
   'public-domain',
 ]
 
+export function validateSource(src: Source, where: string): string[] {
+  const out: string[] = []
+  if (!ID[src.type]?.test(src.id)) out.push(`${where}: "${src.id}" is not a valid ${src.type} id`)
+  if (!src.locator) out.push(`${where}: say where in ${src.id} the claim is supported (locator)`)
+  return out
+}
+export function validateClaim(claim: Claim): string[] {
+  const out: string[] = [],
+    where = `claim "${claim.id}"`
+  if (!/^[a-z0-9-]+$/.test(claim.id ?? ''))
+    out.push(`${where}: id must be lowercase letters, digits and dashes`)
+  if (!claim.text) out.push(`${where}: has no text`)
+  if (!['measured', 'modelled', 'illustrated'].includes(claim.basis))
+    out.push(`${where}: basis must be measured, modelled or illustrated`)
+  if (!claim.sources?.length) out.push(`${where}: has no source`)
+  return [...out, ...(claim.sources ?? []).flatMap((s) => validateSource(s, where))]
+}
 /** Returns every problem found, in words a contributor can act on. Empty means valid. */
 export function validateCitations(c: Citations, reviewers: Reviewers = {}): string[] {
   const out: string[] = [],
@@ -256,20 +286,9 @@ export function validateCitations(c: Citations, reviewers: Reviewers = {}): stri
     need(Array.isArray(s.simplifications), `${at}: simplifications must be a list, even if empty`)
     need(s.claims?.length, `${at}: needs at least one claim with a source`)
     for (const claim of s.claims ?? []) {
-      const where = `claim "${claim.id}"`
-      need(/^[a-z0-9-]+$/.test(claim.id ?? ''), `${where}: id must be lowercase letters, digits and dashes`)
-      need(!seen.has(`claim:${claim.id}`), `${where}: id is used twice`)
+      need(!seen.has(`claim:${claim.id}`), `claim "${claim.id}": id is used twice`)
       seen.add(`claim:${claim.id}`)
-      need(claim.text, `${where}: has no text`)
-      need(
-        ['measured', 'modelled', 'illustrated'].includes(claim.basis),
-        `${where}: basis must be measured, modelled or illustrated`,
-      )
-      need(claim.sources?.length, `${where}: has no source`)
-      for (const src of claim.sources ?? []) {
-        need(ID[src.type]?.test(src.id), `${where}: "${src.id}" is not a valid ${src.type} id`)
-        need(src.locator, `${where}: say where in ${src.id} the claim is supported (locator)`)
-      }
+      out.push(...validateClaim(claim))
     }
   }
   need(Array.isArray(c.assets), 'assets: must be a list, even if empty')
@@ -280,8 +299,15 @@ export function validateCitations(c: Citations, reviewers: Reviewers = {}): stri
       `asset "${a.file}": license "${a.license}" is not one of ${LICENSES.join(', ')}`,
     )
   }
-  need(Array.isArray(c.reviews), 'reviews: must be a list, even if empty')
-  for (const r of c.reviews ?? []) {
+  return [...out, ...validateReviews(c.reviews, reviewers)]
+}
+export function validateReviews(reviews: Review[], reviewers: Reviewers): string[] {
+  const out: string[] = [],
+    need = (ok: unknown, message: string) => {
+      if (!ok) out.push(message)
+    }
+  need(Array.isArray(reviews), 'reviews: must be a list, even if empty')
+  for (const r of reviews ?? []) {
     need(
       reviewers[r.reviewer],
       `review by "${r.reviewer}": add this person to src/content/reviewers.json first`,

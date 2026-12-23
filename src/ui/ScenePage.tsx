@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { lessons, readyLessons, type ReadyLesson } from '../content/catalog'
-import { clamp } from '../engine/geometry'
+import { readyLessons, type ReadyLesson } from '../content/catalog'
+import { clamp } from '../engine/math'
 import { useScene } from '../viewer/useScene'
 import { Badge } from './Badge'
 import { PauseIcon, PlayIcon } from './icons'
@@ -99,8 +99,8 @@ export function ScenePage({ lesson, start }: { lesson: ReadyLesson; start: numbe
       const t = e.target as HTMLElement
       if (t.matches('input:not([type=range]), textarea, select')) return
       const range = t.matches('input[type=range]'),
-        i = lessons.indexOf(lesson),
-        n = lessons.length
+        i = readyLessons.indexOf(lesson),
+        n = readyLessons.length
       if (e.key === ' ' && !t.matches('button, a')) toggle()
       else if (!range && (e.key === 'ArrowDown' || e.key === 'ArrowRight'))
         toScale(Math.min(scales.length - 1, current + 1))
@@ -108,8 +108,8 @@ export function ScenePage({ lesson, start }: { lesson: ReadyLesson; start: numbe
       else if (e.key === 'h') setBare((x) => !x)
       else if (e.key === 's') setPanel((x) => !x)
       else if (e.key === 'Escape') (setBare(false), setPanel(false))
-      else if (e.key === ']') go(`/scene/${lessons[(i + 1) % n].slug}`)
-      else if (e.key === '[') go(`/scene/${lessons[(i + n - 1) % n].slug}`)
+      else if (e.key === ']') go(`/scene/${readyLessons[(i + 1) % n].slug}`)
+      else if (e.key === '[') go(`/scene/${readyLessons[(i + n - 1) % n].slug}`)
       else return
       e.preventDefault()
     }

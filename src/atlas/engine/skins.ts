@@ -11,7 +11,7 @@ export const SKINS: Record<string, { vert?: string; frag?: string }> = {
   er: {
     frag: `float k=vSeed*5.; float q=vnoise(vO*.85+k*3.7)*.65+vnoise(vO*2.3+k*1.3)*.35;
       float lim=.49+k*.018+.22*smoothstep(-.2,.9,normalize(vO).z)+.35*smoothstep(.35,.9,normalize(vO).y);
-      if(q<lim) discard; base=mix(base,vec3(.75,.93,1.),smoothstep(lim+.05,lim,q)*.8);
+      if(q<lim||normalize(vO).z>.42) discard; base=mix(base,vec3(.75,.93,1.),smoothstep(lim+.05,lim,q)*.8);
       vec2 w=worley(vO*9.); base=mix(base,vec3(.98,.62,.36),smoothstep(.2,.12,w.x)*.8);`,
   },
   mitochondrion: {

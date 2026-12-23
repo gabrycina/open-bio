@@ -15,11 +15,11 @@ export const lecture02: View[] = [
       {
         text: 'Phosphorus',
         sub: 'one atom in this lipid',
-        at: [0.6, 10.9, 0],
+        at: [0.55, 11.1, -0.67],
         d: [120, -30],
         tone: '#b86a08',
       },
-      { text: 'Carbon', at: [0, -4, 0], d: [120, 40] },
+      { text: 'Carbon', at: [3.36, 0.18, 1.14], d: [110, 40], tone: '#96700a' },
     ],
     claims: [
       {
@@ -33,6 +33,7 @@ export const lecture02: View[] = [
         text: 'A membrane lipid holds carbon, hydrogen, oxygen, one nitrogen and one phosphorus.',
         basis: 'measured',
         sources: [{ type: 'ligand', id: 'POV', locator: 'Chemical formula C42 H82 N O8 P' }],
+        look: { mark: [0.55, 11.1, -0.67] },
       },
     ],
     simplified: ['Atoms are drawn smaller than they are, so the bonds can be seen'],
@@ -47,16 +48,16 @@ export const lecture02: View[] = [
       'Solid rods are covalent bonds, which hold a molecule together. Dashes are hydrogen bonds: longer, weaker, easy to open.',
     place: 'base-pairs',
     notes: [
-      { text: 'Covalent bond', sub: 'about 1.5 Å', at: [-13.6, -0.6, 0], d: [-60, 90] },
-      { text: 'Hydrogen bond', sub: 'about 2.9 Å', at: [-8.6, 1.6, 0], d: [-40, -110], tone: '#d42f70' },
+      { text: 'Covalent bond', sub: 'about 1.5 Å', at: [-4.38, 1.91, -0.31], d: [60, -110] },
+      { text: 'Hydrogen bond', sub: 'about 2.9 Å', at: [-8.1, 1.95, 0], d: [-40, -110], tone: '#d42f70' },
     ],
     claims: [
       {
         id: 'bonds-covalent-length',
         text: 'Neighboring carbon atoms joined by a covalent bond are about 1.5 Å apart.',
         basis: 'measured',
-        sources: [{ type: 'pdb', id: '1BNA', locator: "Coordinates: residue A5, C4' to C5' is 1.50 Å" }],
-        look: { height: 14, at: [-10, 0, 0] },
+        sources: [{ type: 'pdb', id: '1BNA', locator: 'Coordinates: residue B20, C5 to C7 is 1.50 Å' }],
+        look: { height: 11, at: [-6, 0.4, 0], mark: [-4.38, 1.91, -0.31] },
       },
       {
         id: 'bonds-hydrogen-length',
@@ -65,7 +66,7 @@ export const lecture02: View[] = [
         sources: [
           { type: 'pdb', id: '1BNA', locator: 'Coordinates: A5 N6 to B20 O4 is 2.91 Å; N1 to N3 is 2.70 Å' },
         ],
-        look: { height: 11, at: [-8.5, 0, 0], mark: [-8.6, 1.6, 0] },
+        look: { height: 11, at: [-8.5, 0, 0], mark: [-8.1, 1.95, 0] },
       },
       {
         id: 'bonds-weak',
@@ -115,7 +116,7 @@ export const lecture02: View[] = [
             locator: 'Abstract: "based on repulsion by the solvent instead of attractive forces"',
           },
         ],
-        look: { story: 1 },
+        look: { story: 1, mark: [0, 0, 1] },
       },
     ],
     simplified: [
@@ -157,7 +158,7 @@ export const lecture02: View[] = [
             locator: 'Abstract: "responsible for assembly of membranes of cells"',
           },
         ],
-        look: { story: 0.56 },
+        look: { story: 0.56, mark: [15, 0, 6] },
       },
       {
         id: 'bilayer-vesicles',
@@ -170,7 +171,7 @@ export const lecture02: View[] = [
             locator: 'Title: diffusion of ions across the layers of swollen phospholipids',
           },
         ],
-        look: { story: 1 },
+        look: { story: 1, mark: [7, 8, 6] },
       },
     ],
     simplified: [
@@ -202,6 +203,7 @@ export const lecture02: View[] = [
           { type: 'ligand', id: 'ELA', locator: 'Formula C18 H34 O2, name 9-octadecenoic acid' },
           { type: 'ligand', id: 'OLA', locator: 'Formula C18 H34 O2' },
         ],
+        look: { mark: [-25.85, 0, 0.8] },
       },
       {
         id: 'fats-bend',
@@ -211,7 +213,7 @@ export const lecture02: View[] = [
           { type: 'ligand', id: 'OLA', locator: 'Ideal coordinates' },
           { type: 'ligand', id: 'ELA', locator: 'Ideal coordinates' },
         ],
-        look: { height: 34, at: [12, 0, 4] },
+        look: { height: 34, at: [12, 0, 4], mark: [17.2, -0.5, 6.1] },
       },
     ],
     simplified: [
@@ -229,7 +231,7 @@ export const lecture02: View[] = [
       'Fat does not dissolve in blood, so it rides inside particles like this one. It is cut open here to show its oily core.',
     place: 'ldl',
     notes: [
-      { text: 'Oily core', sub: 'cholesterol, stored', at: [3, 2.5, 3], d: [120, -90], tone: '#96700a' },
+      { text: 'Oily core', sub: 'cholesterol, stored', at: [3, 2.5, 3], d: [300, -190], tone: '#96700a' },
       { text: 'One long protein', sub: 'apoB-100', at: [-8.5, 4, 7], d: [-110, -60], tone: '#187563' },
       { text: 'Lipid coat', sub: 'a single layer', at: [-4, -8, 7.4], d: [-110, 60], tone: '#2467bd' },
     ],
@@ -239,6 +241,7 @@ export const lecture02: View[] = [
         text: 'LDL particles carry cholesterol from the blood into cells, which catch them with the LDL receptor.',
         basis: 'measured',
         sources: [{ type: 'doi', id: '10.1073/pnas.0908004107', locator: 'Abstract, first sentence' }],
+        look: { mark: [3, 2.5, 3] },
       },
       {
         id: 'ldl-one-protein',

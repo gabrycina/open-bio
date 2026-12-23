@@ -1,4 +1,4 @@
-import { clamp } from './geometry'
+import { clamp } from './math'
 
 /** Largest 1-2-5 length (in metres) that fits the space available. */
 export function niceBar(maxMeters: number) {

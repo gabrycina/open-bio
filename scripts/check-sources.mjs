@@ -1,7 +1,8 @@
-// npm run check-sources [-- <scene-slug> ...]
+// npm run check-sources [-- atlas | <scene-slug> ...]
 // Asks each public database whether the cited entry exists. It cannot tell whether the
 // entry supports the claim: a person has to read it.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { createServer } from 'vite'
 import { frontMatter } from '../build/catalog-plugin.ts'
 
 const wanted = process.argv.slice(2),
@@ -17,6 +18,19 @@ for (const slug of readdirSync('src/scenes')) {
     for (const claim of scale.claims)
       for (const s of claim.sources) add(s.type, s.id, `${slug}, claim ${claim.id}`)
 }
+if (!wanted.length || wanted.includes('atlas')) {
+  const server = await createServer({
+      server: { middlewareMode: true, ws: false },
+      logLevel: 'error',
+      appType: 'custom',
+    }),
+    { views } = await server.ssrLoadModule('/src/atlas/views/index.ts'),
+    { places } = await server.ssrLoadModule('/src/atlas/places.ts')
+  await server.close()
+  for (const v of views)
+    for (const c of v.claims) for (const s of c.sources) add(s.type, s.id, `${v.id}, claim ${c.id}`)
+  for (const p of places) for (const s of p.sources) add(s.type, s.id, `place ${p.id}`)
+}
 if (!wanted.length)
   for (const f of readdirSync('prompts/intro-to-bio/open'))
     for (const id of frontMatter(readFileSync(`prompts/intro-to-bio/open/${f}`, 'utf8')).structures)
@@ -24,6 +38,8 @@ if (!wanted.length)
 
 const address = {
   pdb: (id) => `https://data.rcsb.org/rest/v1/core/entry/${id}`,
+  ligand: (id) => `https://data.rcsb.org/rest/v1/core/chemcomp/${id}`,
+  bionumbers: (id) => `https://bionumbers.hms.harvard.edu/bionumber.aspx?id=${id}`,
   uniprot: (id) => `https://rest.uniprot.org/uniprotkb/${id}.json?fields=accession`,
   doi: (id) => `https://doi.org/api/handles/${id}`,
   pubmed: (id) =>

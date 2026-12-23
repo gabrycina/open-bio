@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import type { Quaternion, Vector3 } from 'three'
 import { V, clamp } from '../../engine/geometry'
-import { placeById, places } from '../places'
+import { places } from '../places'
 import type { Place, Shot } from '../types'
 
 export const FOV = 32
@@ -35,18 +35,14 @@ export const spotOf = (id: string) => {
   if (!s) throw new Error(`There is no place called ${id}.`)
   return s
 }
-/** From the world down to this place. */
-export function pathTo(id: string): Place[] {
-  const out: Place[] = []
-  for (let p = placeById.get(id); p; p = p.in ? placeById.get(p.in) : undefined) out.unshift(p)
-  return out
-}
 /** A point given in a place's own units, in metres. */
 export const pointIn = ({ place, p, q }: Spot, at: readonly number[]) =>
   V(at[0], at[1], at[2]).multiplyScalar(place.unit).applyQuaternion(q).add(p)
 
 /** The camera looks at c from the direction q, with a frame h metres high. */
 export interface Camera {
+  /** see Shot.wide */
+  wide?: number
   c: Vector3
   h: number
   q: Quaternion
@@ -54,8 +50,9 @@ export interface Camera {
 export function cameraFor(id: string, shot: Shot = {}): Camera {
   const s = spotOf(id),
     own = s.place.shot ?? {},
-    { height, at, yaw, pitch } = { ...own, ...shot }
+    { height, at, yaw, pitch, wide } = { ...own, ...shot }
   return {
+    wide: wide ?? 1.2,
     c: pointIn(s, at ?? [0, 0, 0]),
     h: (height ?? s.place.radius * 2.7) * s.place.unit,
     q: s.q

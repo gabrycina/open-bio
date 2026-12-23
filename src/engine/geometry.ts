@@ -1,38 +1,16 @@
 import * as THREE from 'three'
 import type { BufferGeometry, Material, Quaternion, Vector3 } from 'three'
-import { ImprovedNoise } from 'three/examples/jsm/math/ImprovedNoise.js'
+import { rng, type Rand } from './math'
 
-export type Rand = () => number
+export type { Rand }
 export type Triple = [number, number, number]
 export interface Atom {
   p: Vector3
   r: number
 }
 
-// ---- deterministic randomness and noise -------------------------------------
-export function rng(seed: number): Rand {
-  let s = seed >>> 0
-  return () => {
-    s = (s + 0x6d2b79f5) | 0
-    let t = Math.imul(s ^ (s >>> 15), 1 | s)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-const perlin = new ImprovedNoise()
-export const noise = (x: number, y: number, z: number) => perlin.noise(x + 91.7, y + 47.3, z + 13.1)
+export { clamp, noise, rng, smax, smin, smooth } from './math'
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
-export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
-export const smooth = (a: number, b: number, x: number) => {
-  const t = clamp((x - a) / (b - a))
-  return t * t * (3 - 2 * t)
-}
-export const smax = (a: number, b: number, k: number) => {
-  const h = clamp(0.5 - (0.5 * (b - a)) / k)
-  return a * h + b * (1 - h) + k * h * (1 - h)
-}
-
-export const smin = (a: number, b: number, k: number) => -smax(-a, -b, k)
 
 export function randomDir(r: Rand) {
   const y = r() * 2 - 1,

@@ -26,7 +26,7 @@ export interface Place {
   /** size of the sphere that holds the place, in its own units */
   radius: number
   levels: Level[]
-  /** radius in pixels at which the place gives way to what is inside it */
+  /** how much larger than the frame the place may get before it gives way to its contents */
   until?: number
   /** true: drawn only while a view asks for it or the visitor is there, so it never clutters */
   quiet?: boolean
@@ -49,6 +49,8 @@ export interface Shot {
   at?: Vec3
   yaw?: number
   pitch?: number
+  /** width of the subject against the height of the frame, so narrow windows step back; default 1.2 */
+  wide?: number
 }
 
 /** What an idea needs on screen. */
@@ -59,6 +61,8 @@ export interface Note {
   sub?: string
   /** point it names, in the place's units */
   at: Vec3
+  /** where that point has moved to by the end of the story */
+  to?: Vec3
   /** offset of the text in pixels */
   d?: [number, number]
   tone?: string

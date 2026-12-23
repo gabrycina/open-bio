@@ -88,14 +88,14 @@ export const lecture06: View[] = [
         sources: [
           { type: 'pdb', id: '1BNA', locator: 'A5 with B20: N6 to O4 is 2.91 Å, N1 to N3 is 2.70 Å' },
         ],
-        look: { height: 12, at: [-8.5, 0, 0] },
+        look: { height: 12, at: [-8.5, 0, 0], mark: [-8.1, 1.95, 0] },
       },
       {
         id: 'pairs-gc',
         text: 'G and C are joined by three.',
         basis: 'measured',
         sources: [{ type: 'pdb', id: '1BNA', locator: 'A4 with B21: 2.61, 2.72 and 2.74 Å' }],
-        look: { height: 12, at: [8.5, 0, 0] },
+        look: { height: 12, at: [8.5, 0, 0], mark: [8.5, 0.6, 0] },
       },
       {
         id: 'pairs-chargaff',
@@ -120,7 +120,7 @@ export const lecture06: View[] = [
     kind: 'data',
     title: 'How X-rays showed the helix',
     caption:
-      'X-rays scatter off DNA into a cross. Only a helix does that, and the spacing of the spots gives its size.',
+      'X-rays scatter off DNA into a cross, the mark of a helix. The spacing of the marks gives its size.',
     place: 'dna',
     shot: { height: 50 },
     board: 'diffraction',
@@ -131,6 +131,30 @@ export const lecture06: View[] = [
         basis: 'measured',
         sources: [
           { type: 'doi', id: '10.1038/171740a0', locator: 'Pages 740 to 741: layer lines and the 3.4 Å arc' },
+        ],
+      },
+      {
+        id: 'xray-cross',
+        text: 'A helix scatters X-rays into a cross of layer lines, with an empty diamond above and below the center.',
+        basis: 'modelled',
+        sources: [
+          {
+            type: 'doi',
+            id: '10.1107/S0365110X52001635',
+            locator: 'The transform of atoms on a helix: layer lines follow Bessel functions',
+          },
+        ],
+      },
+      {
+        id: 'xray-two-strands',
+        text: 'The missing fourth layer line fits two strands set three eighths of a turn apart.',
+        basis: 'measured',
+        sources: [
+          {
+            type: 'doi',
+            id: '10.1038/171740a0',
+            locator: 'Page 741: two co-axial chains and the absent fourth layer line',
+          },
         ],
       },
     ],
@@ -148,8 +172,8 @@ export const lecture06: View[] = [
       'RNA has one more oxygen on its sugar, and uses the letter U where DNA uses T. Both changes are circled.',
     place: 'dna-and-rna',
     notes: [
-      { text: 'DNA', at: [-6.5, 5.4, 0], d: [-20, -60] },
-      { text: 'RNA', at: [6.5, 5.4, 0], d: [-20, -60] },
+      { text: 'DNA', at: [-7.42, 4.03, 0.23], d: [-30, -100] },
+      { text: 'RNA', at: [5.76, 3.89, 0], d: [-30, -100] },
     ],
     claims: [
       {
@@ -160,6 +184,7 @@ export const lecture06: View[] = [
           { type: 'pdb', id: '1EHZ', locator: "Residue 7 has an O2' atom" },
           { type: 'pdb', id: '1BNA', locator: 'Residue A8 has none' },
         ],
+        look: { mark: [5.83, -1.72, 2.29] },
       },
       {
         id: 'rna-uracil',
@@ -169,6 +194,7 @@ export const lecture06: View[] = [
           { type: 'pdb', id: '1BNA', locator: 'Residue A8 (thymine) has the methyl carbon C7' },
           { type: 'pdb', id: '1EHZ', locator: 'Residue 7 (uracil) has none' },
         ],
+        look: { mark: [-2.77, 0.35, -0.54] },
       },
     ],
     simplified: ['Hydrogen atoms are left out'],
@@ -184,8 +210,8 @@ export const lecture06: View[] = [
     place: 'transfer-rna',
     story: { seconds: 8 },
     notes: [
-      { text: 'Reads the message', at: [0, -36, 0], d: [100, 40], when: [0.93, 2] },
-      { text: 'Carries an amino acid', at: [0, 36, 0], d: [-110, -50], when: [0.93, 2] },
+      { text: 'Reads the message', at: [-15.9, -37, 5], d: [130, 20], when: [0.93, 2] },
+      { text: 'Carries an amino acid', at: [-25.3, 40.6, -17], d: [-70, -40], when: [0.93, 2] },
     ],
     claims: [
       {
@@ -195,7 +221,7 @@ export const lecture06: View[] = [
         sources: [
           { type: 'pdb', id: '1EHZ', locator: 'Coordinates of yeast transfer RNA for phenylalanine' },
         ],
-        look: { story: 1 },
+        look: { story: 1, mark: [-15.9, -37, 5] },
       },
     ],
     simplified: [

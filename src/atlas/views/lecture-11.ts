@@ -27,21 +27,21 @@ export const lecture11: View[] = [
         text: 'A human red blood cell is 7 to 8 µm across.',
         basis: 'measured',
         sources: [{ type: 'bionumbers', id: '100509', locator: 'Red blood cell diameter' }],
-        look: { height: 34, at: [98, 4, 0] },
+        look: { height: 34, at: [98, 4, 0], mark: [98, 5, 4] },
       },
       {
         id: 'sizes-bacterium',
         text: 'An E. coli bacterium is about 2 µm long and 1 µm wide.',
         basis: 'measured',
         sources: [{ type: 'bionumbers', id: '101788', locator: 'Rule of thumb for size and volume' }],
-        look: { height: 14, at: [124, 3, 6] },
+        look: { height: 14, at: [124, 3, 6], mark: [124, 3, 7] },
       },
       {
         id: 'sizes-nerve',
         text: 'A nerve cell can be over a meter long and still only about 10 µm wide.',
         basis: 'measured',
         sources: [{ type: 'bionumbers', id: '104901', locator: 'Length of the longest human nerve fibers' }],
-        look: { height: 130, at: [-105, -20, 0] },
+        look: { height: 130, at: [-105, -20, 0], mark: [-128, 8, 10] },
       },
     ],
     simplified: ['The nerve fiber is cut off at the edge of the picture', 'Colors are not real'],
@@ -103,7 +103,7 @@ export const lecture11: View[] = [
         text: 'Joining lets a damaged mitochondrion share the parts of a healthy one. Splitting makes new ones and helps remove bad ones.',
         basis: 'illustrated',
         sources: [{ type: 'doi', id: '10.1126/science.1219855', locator: 'Abstract, sentences 2 and 3' }],
-        look: { story: 0.5 },
+        look: { story: 0.5, mark: [0, 0.32, 0] },
       },
       {
         id: 'mito-dna',
@@ -155,7 +155,7 @@ export const lecture11: View[] = [
         text: 'The building block is a pair of two similar proteins, alpha and beta tubulin.',
         basis: 'measured',
         sources: [{ type: 'pdb', id: '1JFF', locator: 'Chains A and B' }],
-        look: { height: 42, at: [0, -78, 11], story: 0.58 },
+        look: { height: 42, at: [0, -78, 11], story: 0.58, mark: [11, -80, 0] },
       },
     ],
     simplified: [
@@ -174,14 +174,21 @@ export const lecture11: View[] = [
     place: 'motor',
     story: { seconds: 9 },
     notes: [
-      { text: 'Kinesin', sub: 'two heads, one stalk', at: [0, 20, 4], d: [130, 20], tone: '#a11f54' },
+      {
+        text: 'Kinesin',
+        sub: 'two heads, one stalk',
+        at: [-60, 22, 3],
+        to: [52, 22, 3],
+        d: [130, 20],
+        tone: '#a11f54',
+      },
       {
         text: 'Load',
         sub: 'a small bubble of membrane',
-        at: [-20, 84, 10],
-        d: [-130, -10],
+        at: [-68, 70, 14],
+        to: [44, 70, 14],
+        d: [-130, -30],
         tone: '#96700a',
-        when: [-1, 0.3],
       },
     ],
     claims: [
@@ -190,14 +197,14 @@ export const lecture11: View[] = [
         text: 'Kinesin moves in steps of 8 nm.',
         basis: 'measured',
         sources: [{ type: 'doi', id: '10.1038/365721a0', locator: 'Abstract, last sentence' }],
-        look: { height: 70, at: [0, 16, 0] },
+        look: { height: 70, at: [0, 22, 0], story: 0.535, mark: [4, 17, 4] },
       },
       {
         id: 'motor-heads',
         text: 'Kinesin has two heads.',
         basis: 'measured',
         sources: [{ type: 'pdb', id: '3KIN', locator: 'Two copies, forming the dimer' }],
-        look: { height: 50, at: [0, 18, 0] },
+        look: { height: 40, at: [0, 18, 0], story: 0.5, mark: [-4, 21, 4] },
       },
     ],
     simplified: [
@@ -233,7 +240,7 @@ export const lecture11: View[] = [
             locator: 'Abstract: "receptor binding and internalization are coupled in specialized regions"',
           },
         ],
-        look: { story: 0.3 },
+        look: { story: 0.3, mark: [0, -20, 0] },
       },
       {
         id: 'swallow-one-receptor',
@@ -242,7 +249,7 @@ export const lecture11: View[] = [
         sources: [
           { type: 'doi', id: '10.1073/pnas.76.7.3330', locator: 'Abstract: "a single receptor molecule"' },
         ],
-        look: { story: 0.55 },
+        look: { story: 0.55, mark: [-46, -50, 0] },
       },
     ],
     simplified: [

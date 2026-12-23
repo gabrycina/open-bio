@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { clamp } from '../engine/geometry'
+import { clamp } from '../engine/math'
 import type { FrameUpdate, SceneControls } from '../viewer/useScene'
 
 const MAX = 12

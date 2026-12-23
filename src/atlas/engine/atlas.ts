@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import type { Quaternion, Vector3 } from 'three'
 import { V, clamp, smooth } from '../../engine/geometry'
 import { Pipeline } from '../../engine/pipeline'
+import { pathTo } from '../places'
 import type { Level } from '../types'
 import { viewById } from '../views'
 import { makeAir } from './dress'
@@ -13,7 +14,6 @@ import {
   TAN,
   cameraFor,
   makeFlight,
-  pathTo,
   pointIn,
   spotOf,
   spots,
@@ -67,7 +67,9 @@ export class Atlas {
   private pointer: [number, number] | null = null
   private loading = 0
   private size: Size = { width: 1, height: 1, ratio: 1, left: 0, bottom: 0 }
+  /** how far the camera steps back so the subject fits the free part of the window */
   private fit = 1
+  private span = 1.2
   story = 0
   playing = false
   private rewinding = false
@@ -106,7 +108,15 @@ export class Atlas {
   }
 
   // ---- steering ---------------------------------------------------------------
-  private wide = (cam: Camera): Camera => ({ ...cam, h: cam.h * this.fit })
+  private room() {
+    const { width, height, left, bottom } = this.size
+    return Math.max(height / (height - bottom), (this.span * height) / (width - left))
+  }
+  private wide(cam: Camera): Camera {
+    this.span = cam.wide ?? 1.2
+    this.fit = this.room()
+    return { ...cam, h: cam.h * this.fit }
+  }
   jump(goal: Goal) {
     this.cam = this.wide(cameraFor(goal.place, goal.shot))
     this.flight = this.aim = null
@@ -184,15 +194,43 @@ export class Atlas {
   }
   zoom(amount: number, x: number, y: number) {
     const aim = this.hands(),
-      h = clamp(aim.h * Math.exp(-amount), MIN_HEIGHT, MAX_HEIGHT),
-      hit = amount > 0 ? this.pick(x, y, 26) : undefined
-    // zooming in heads for whatever is under the pointer; the point stays put on screen
-    const [px, py] = this.screen(x, y),
-      p = hit
-        ? hit.p.clone()
-        : aim.c.clone().add(V(px, py, 0).multiplyScalar(this.cam.h).applyQuaternion(this.cam.q))
-    aim.c.lerp(p, amount > 0 ? 1 - h / aim.h : 0)
+      hit = amount > 0 ? this.pick(x, y, 26) : undefined,
+      room = this.sites.get(this.around(aim.c))!,
+      [px, py] = this.screen(x, y)
+    let h = clamp(aim.h * Math.exp(-amount), MIN_HEIGHT, MAX_HEIGHT),
+      p = aim.c.clone().add(V(px, py, 0).multiplyScalar(this.cam.h).applyQuaternion(this.cam.q)),
+      pull = 0
+    if (amount > 0) {
+      // Going in always leads somewhere: to what is under the pointer or, the closer you
+      // get, to the nearest thing worth seeing. Where nothing is smaller, it stops.
+      const next = hit ?? this.nearestInside(room, px, py)
+      if (hit) {
+        p = hit.p.clone()
+        pull = 0.35
+      } else if (next) {
+        pull = smooth(room.r * 1.1, room.r * 0.2, aim.h)
+        p.lerp(next.p, pull)
+      }
+      // inside something with nothing smaller in it, stay with it
+      const out = room.place.in && !next ? p.distanceTo(room.p) / (room.r * 0.7) : 0
+      if (out > 1) p.sub(room.p).divideScalar(out).add(room.p)
+      const near = next && next.p.distanceTo(aim.c) < next.r * 1.5
+      h = Math.max(h, Math.min(aim.h, near ? next.r * 0.12 : room.r * (next ? 0.05 : 0.12)))
+      aim.c.lerp(p, 1 - (h / aim.h) ** (1 + 3 * pull))
+    }
     aim.h = h
+  }
+  private nearestInside(room: Site, px: number, py: number) {
+    let best: Site | undefined,
+      least = Infinity
+    if (room.place.quiet) return
+    for (const s of this.sites.values()) {
+      if (s.place.in !== room.place.id || s.place.quiet) continue
+      const f = 1 / (2 * TAN * Math.max(0.2, s.away)),
+        d = Math.hypot(s.rel.x * f - px, s.rel.y * f - py, s.rel.z)
+      if (d < least) ((best = s), (least = d))
+    }
+    return best
   }
   point(x: number, y: number) {
     this.pointer = x < 0 ? null : [x, y]
@@ -202,6 +240,7 @@ export class Atlas {
     const { width, height, left, bottom } = this.size
     return [((x - 0.5) * width - left / 2) / height, 0.5 - y - bottom / 2 / height]
   }
+  at = (x: number, y: number) => this.pick(x, y, 14)?.place.id
   /** The smallest named place under the pointer. */
   private pick(x: number, y: number, slack = 0) {
     const [px, py] = this.screen(x, y),
@@ -237,6 +276,11 @@ export class Atlas {
       })
       .finally(() => this.loading--)
   }
+  warm(id: string) {
+    const s = this.sites.get(id)!,
+      h = cameraFor(id).h * this.fit
+    for (const t of s.tiles) if (t.level.from <= (s.r / h) * this.size.height) this.load(t)
+  }
   /** Frees detail nobody has looked at for a while. */
   private tidy() {
     for (const s of this.sites.values())
@@ -258,8 +302,7 @@ export class Atlas {
     this.size = size
     const w = Math.max(2, Math.round(size.width * size.ratio * scale)),
       h = Math.max(2, Math.round(size.height * size.ratio * scale)),
-      free = [size.width - size.left, size.height - size.bottom],
-      fit = Math.max(size.height / free[1], (1.22 * size.height) / free[0])
+      fit = this.room()
     if (!first) this.cam.h *= fit / this.fit
     this.fit = fit
     this.renderer.setSize(w, h, false)
@@ -325,7 +368,7 @@ export class Atlas {
       const wide = Math.max(1, this.lens.aspect) * TAN * 1.25 * near + r,
         inside = Math.hypot(s.rel.x, s.rel.y) < wide && s.away + r > 0.3 && s.away - r < 3.1,
         allowed = s.place.quiet ? alone === s.place.id : !alone
-      s.seen = allowed && inside && s.size > 1.2 && flat < (s.place.until ?? Infinity)
+      s.seen = allowed && inside && s.size > 1.2 && (s.r * this.fit) / h < (s.place.until ?? Infinity)
       s.want = -1
       s.tiles.forEach((t, i) => {
         if (s.seen && s.size >= t.level.from * (t.show.value > 0 ? 0.85 : 1)) s.want = i
@@ -381,7 +424,9 @@ export class Atlas {
     if (view)
       view.notes?.forEach((n, i) => {
         const s = this.sites.get(view.place)!,
-          { x, y, away } = project(pointIn(s, n.at)),
+          { x, y, away } = project(
+            pointIn(s, n.to ? n.at.map((v, k) => v + (n.to![k] - v) * this.story) : n.at),
+          ),
           [a, b] = n.when ?? [-1, 2],
           opacity =
             arrived *
@@ -405,7 +450,17 @@ export class Atlas {
     for (const p of this.pins) {
       const { x, y } = project(pointIn(spotOf(p.place), p.at))
       if (p.place === this.stage)
-        out.push({ key: 'pin/' + p.id, kind: 'pin', text: p.text, x, y, dx: 0, dy: 0, opacity: arrived })
+        out.push({
+          key: 'pin/' + p.id,
+          kind: 'pin',
+          text: p.text,
+          on: p.on,
+          x,
+          y,
+          dx: 0,
+          dy: 0,
+          opacity: arrived,
+        })
     }
     for (const s of this.sites.values()) {
       if (!s.seen || s.place.quiet || s.place.label === false || !s.place.in) continue
@@ -419,17 +474,27 @@ export class Atlas {
           smooth(1.75, 1.3, away) *
           smooth(0.45, 0.6, away)
       if (opacity > 0.02 && x > 0 && x < 1 && y > 0 && y < 1)
-        out.push({ key: s.place.id, kind: 'place', text: s.place.name, x, y, dx: 0, dy: 0, opacity })
+        out.push({
+          key: s.place.id,
+          kind: 'place',
+          text: s.place.name,
+          x,
+          y,
+          dx: 0,
+          dy: 0,
+          opacity,
+          size: s.size,
+        })
     }
     return out
   }
-  /** The innermost place around the camera's target that is not much larger than the frame. */
-  private here() {
+  /** The innermost place around a point. */
+  private around(p: Vector3, widest = 0) {
     let best = 'world',
       r = Infinity
     if (!this.flight && this.sites.get(this.stage)!.place.quiet) return this.stage
     for (const s of this.sites.values())
-      if (!s.place.quiet && s.r < r && s.p.distanceTo(this.cam.c) < s.r * 1.15 && this.cam.h < s.r * 5) {
+      if (!s.place.quiet && s.r < r && s.p.distanceTo(p) < s.r * 1.15 && widest < s.r * 5) {
         best = s.place.id
         r = s.r
       }
@@ -456,8 +521,8 @@ export class Atlas {
     this.over = this.pointer ? this.pick(...this.pointer)?.place.id : undefined
     return {
       tags: this.tags(),
-      height: this.cam.h / this.fit,
-      here: this.here(),
+      height: this.cam.h,
+      here: this.around(this.cam.c, this.cam.h / this.fit),
       flying: !!this.flight,
       story: this.story,
       playing: this.playing || this.rewinding,

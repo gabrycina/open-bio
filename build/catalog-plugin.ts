@@ -2,8 +2,12 @@
 // them up to date by hand:
 //   virtual:open-lessons  the front matter of every prompt in prompts/intro-to-bio/open
 //   virtual:pictures      a fingerprint of each scene's drawing code and data
+//   virtual:packs         a fingerprint of each drawing in the atlas
+//   virtual:course        the lectures the atlas follows, and the ideas in each
 import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { join } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import type { Plugin } from 'vite'
 import { fingerprint } from '../src/content/citations.ts'
 
@@ -52,10 +56,39 @@ export const pictureOf = (slug: string) =>
   )
 export const pictures = () => Object.fromEntries(sceneSlugs().map((s) => [s, pictureOf(s)]))
 
+const PACKS = 'src/atlas/packs'
+/** Taken after unzipping, so a new version of the zip program changes nothing. */
+export const packPrints = () =>
+  Object.fromEntries(
+    readdirSync(PACKS)
+      .filter((f) => f.endsWith('.bin'))
+      .sort()
+      .map((f) => [
+        f.slice(0, -4),
+        createHash('sha256')
+          .update(gunzipSync(readFileSync(join(PACKS, f))))
+          .digest('hex')
+          .slice(0, 14),
+      ]),
+  )
+export const course = () => {
+  const map = JSON.parse(readFileSync('curriculum/mit-7016-map.json', 'utf8'))
+  return map.lectures.map(
+    (l: Record<string, never> & { concepts: { text: string; kind: string; at: string }[] }) => ({
+      number: l.lecture,
+      topic: l.topic,
+      url: l.url,
+      ideas: l.concepts.map(({ text, kind, at }) => ({ text, kind, at })),
+    }),
+  )
+}
+
 export function catalog(): Plugin {
   const make: Record<string, () => unknown> = {
     'virtual:open-lessons': openLessons,
     'virtual:pictures': pictures,
+    'virtual:packs': packPrints,
+    'virtual:course': course,
   }
   return {
     name: 'open-bio-catalog',
@@ -65,7 +98,7 @@ export function catalog(): Plugin {
       if (id[0] === '\0' && name in make) return `export default ${JSON.stringify(make[name]())}`
     },
     handleHotUpdate({ file, server }) {
-      if (!file.includes(OPEN) && !file.includes(SCENES)) return
+      if (![OPEN, SCENES, PACKS, 'curriculum'].some((d) => file.includes(d))) return
       for (const name in make) {
         const m = server.moduleGraph.getModuleById('\0' + name)
         if (m) server.moduleGraph.invalidateModule(m)

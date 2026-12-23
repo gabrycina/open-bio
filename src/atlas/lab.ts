@@ -35,7 +35,6 @@ send(
     type: 'open',
     canvas: off,
     size: { width: innerWidth, height: innerHeight, ratio, left: 0, bottom: 0 },
-    quality: 1,
     calm: false,
     go: { place: 'cell' },
   },

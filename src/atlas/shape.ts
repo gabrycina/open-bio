@@ -1,5 +1,5 @@
 // The outline of the cell, shared by its drawing and by the places that sit on its surface.
-import { noise } from '../engine/geometry'
+import { noise } from '../engine/math'
 
 export const CELL = { radius: 8.6 }
 export const NUCLEUS = { at: [0.9, -1.1, -0.2] as [number, number, number], radius: 3.15 }

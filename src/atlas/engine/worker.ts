@@ -51,6 +51,10 @@ function handle(c: Command) {
   else if (c.type === 'pan') atlas.pan(c.x, c.y)
   else if (c.type === 'zoom') atlas.zoom(c.amount, c.x, c.y)
   else if (c.type === 'point') atlas.point(c.x, c.y)
+  else if (c.type === 'click') {
+    const place = atlas.at(c.x, c.y)
+    if (place) send({ type: 'picked', place })
+  } else if (c.type === 'warm') atlas.warm(c.place)
   else if (c.type === 'play') atlas.play()
   else if (c.type === 'pause') atlas.pause()
   else if (c.type === 'story') atlas.tell(c.at)

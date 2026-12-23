@@ -5,9 +5,11 @@ export interface Pin {
   place: string
   at: readonly number[]
   text: string
+  /** the one being looked at */
+  on?: boolean
 }
 export type Command =
-  | { type: 'open'; canvas: OffscreenCanvas; size: Size; quality: number; calm: boolean; go: Goal }
+  | { type: 'open'; canvas: OffscreenCanvas; size: Size; calm: boolean; go: Goal }
   | { type: 'size'; size: Size }
   | { type: 'visible'; on: boolean }
   | ({ type: 'fly'; quick?: boolean } & Goal)
@@ -16,6 +18,9 @@ export type Command =
   /** amount is in ln units; x and y are the pointer, 0 to 1 */
   | { type: 'zoom'; amount: number; x: number; y: number }
   | { type: 'point'; x: number; y: number }
+  | { type: 'click'; x: number; y: number }
+  /** fetch a place before anyone asks for it */
+  | { type: 'warm'; place: string }
   | { type: 'play' }
   | { type: 'pause' }
   | { type: 'story'; at: number }
@@ -47,10 +52,15 @@ export interface Tag {
   dx: number
   dy: number
   opacity: number
+  /** places: size on screen, so the larger one keeps its name when two collide */
+  size?: number
+  /** pins: the one being looked at */
+  on?: boolean
 }
 export type Update =
   | { type: 'ready' }
   | { type: 'failed'; message: string }
+  | { type: 'picked'; place: string }
   | {
       type: 'frame'
       tags: Tag[]

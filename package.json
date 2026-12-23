@@ -20,7 +20,8 @@
     "poster": "node scripts/poster.mjs",
     "readme": "node scripts/readme-table.mjs",
     "bake": "node scripts/bake.mjs",
-    "look": "node scripts/look.mjs"
+    "look": "node scripts/look.mjs",
+    "thumbs": "node scripts/look.mjs --thumbs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",
