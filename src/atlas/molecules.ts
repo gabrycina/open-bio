@@ -100,7 +100,7 @@ const ROWS: Row[] = [
     'cell',
     38,
     { height: 70, wide: 1.3 },
-    'The oxygen carrier of red blood cells: four chains, each with an iron ring.',
+    'The protein that carries oxygen in blood: four chains, each with an iron ring.',
     '1GZX',
     ['haemoglobin', 'heme', 'oxygen'],
   ],

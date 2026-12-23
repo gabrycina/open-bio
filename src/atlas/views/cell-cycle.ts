@@ -92,7 +92,6 @@ export const cellCycle: View[] = [
     ],
     simplified: [
       'CDK2 without cyclin is not shown, so the change itself cannot be seen',
-      'Full activity also needs a phosphate on the loop, which is missing here',
       'CDK2 is drawn as a ribbon, cyclin as a surface',
     ],
   },
