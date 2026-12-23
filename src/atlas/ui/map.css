@@ -1272,6 +1272,16 @@
   color: var(--accent);
 }
 
+/* no room for the slider and the scale side by side: the scale moves up */
+@media (max-width: 1239px) {
+  .map .story {
+    width: 240px;
+  }
+  .map .story ~ .tools .scale {
+    margin-bottom: 62px;
+  }
+}
+
 /* ---- phones: the panel becomes a sheet ---- */
 .map.small .panel {
   inset: auto 0 0;
