@@ -125,12 +125,13 @@ export class Bench {
     this.meshes.push({ name, g, look: { spec: 0.18, ...look }, shade })
     return this
   }
+  /** `grow` enlarges the finished drawing around the origin. */
   ribbons(
     name: string,
     e: Pick<Entry, 'spans'>,
     atoms: Residue[],
     color: Paint,
-    { fine = 4, look = {} as Look } = {},
+    { fine = 4, look = {} as Look, grow = 1 } = {},
   ) {
     const made: BufferGeometry[] = []
     for (const chain of new Set(atoms.map((a) => a.chain))) {
@@ -156,9 +157,9 @@ export class Bench {
         run.push(a)
       }
       flush()
-      this.cast([...ca.values()])
+      this.cast([...ca.values()].map((a) => ({ p: a.p.clone().multiplyScalar(grow) })))
     }
-    return this.put(name, mergeGeometries(made)!, look)
+    return this.put(name, mergeGeometries(made)!.scale(grow, grow, grow), look)
   }
   /** A shaded ribbon on its own, for drawings that change shape. */
   sheet(e: Pick<Entry, 'spans'>, atoms: Residue[], color: Paint) {
@@ -187,8 +188,14 @@ export class Bench {
       this.cast(atoms.filter((a) => a.name === 'CA' || a.name === "C1'" || a.name === 'P'))
     return this.put(name, g, look, look.alpha === undefined ? shade : 0)
   }
-  /** Balls and rods. Carbon takes the color given; the other elements keep theirs. */
-  sticks(name: string, atoms: Residue[], carbon: Paint, { ball = 0.42, rod = 0.24, whole = false } = {}) {
+  /** Balls and rods. Carbon takes the color given; the other elements keep theirs. `scale` says
+   * how much the atoms were enlarged, so that bonds are still found. */
+  sticks(
+    name: string,
+    atoms: Residue[],
+    carbon: Paint,
+    { ball = 0.42, rod = 0.24, whole = false, scale = 1 } = {},
+  ) {
     const color = (a: Residue) => (whole || a.el === 'C' ? say(carbon, a) : (ELEMENT[a.el] ?? HUE.sea)),
       pairs: [Residue, Residue][] = []
     atoms.forEach((a, i) => {
@@ -199,7 +206,7 @@ export class Bench {
             : ['P', 'S'].includes(a.el) || ['P', 'S'].includes(b.el)
               ? 1.95
               : 1.68
-        if (near < max && a.chain === b.chain) pairs.push([a, b])
+        if (near < max * scale && a.chain === b.chain) pairs.push([a, b])
       }
     })
     this.pack.balls(
@@ -226,6 +233,17 @@ export class Bench {
       { spec: 0.3 },
     )
     return this
+  }
+  /** A round tube through the points. */
+  cord(name: string, points: Vector3[], color: string, r: number, seg = 8) {
+    const [P, R] = resample(
+        points,
+        points.map(() => r),
+        4,
+      ),
+      t = new Tubes()
+    t.add(P, R, seg, color)
+    return this.put(name, t.build(), {}, 0.6)
   }
   dashes(name: string, lines: [Vector3, Vector3][], color: string, r = 0.13, dash = 0.7) {
     this.pack.sticks(name, lines, r, color, { dash })

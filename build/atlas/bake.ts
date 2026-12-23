@@ -74,6 +74,7 @@ const drawings: Record<string, () => Drawn> = {
   retinoblastoma: proteins.retinoblastoma,
   ras: proteins.ras,
   'amino-acids': proteins.aminoAcids,
+  'histone-charge': proteins.histoneCharge,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */
