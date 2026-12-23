@@ -14,7 +14,7 @@ Like an online map, but of living things. Search for a cell, a molecule or an id
 
 </div>
 
-[![The map, showing an animal cell with places you can fly to](docs/map.webp)](https://openbiology.vercel.app)
+[![The map open at the nucleus, with its details beside it](docs/map.webp)](https://openbiology.vercel.app)
 
 ## What is on it
 

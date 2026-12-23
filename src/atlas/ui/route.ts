@@ -11,6 +11,7 @@ export type Subject =
   | { type: 'view'; view: View }
   | { type: 'place'; place: Place }
   | { type: 'lecture'; lecture: Lecture }
+  | { type: 'lectures' }
   | { type: 'missing' }
 
 export function subjectOf(path: string): Subject {
@@ -21,10 +22,11 @@ export function subjectOf(path: string): Subject {
     lecture = lectureByNumber.get(Number(id))
   if (page === 'idea' && view) return { type: 'view', view }
   if (page === 'place' && place?.levels.length) return { type: 'place', place }
+  if (page === 'lectures' && !id) return { type: 'lectures' }
   if (page === 'lecture' && lecture) return { type: 'lecture', lecture }
   return { type: 'missing' }
 }
-export const isMap = (path: string) => /^\/($|(idea|place|lecture)\/)/.test(path)
+export const isMap = (path: string) => /^\/($|lectures$|(idea|place|lecture)\/)/.test(path)
 
 export const goalOf = (s: Subject): Goal | undefined =>
   s.type === 'view'
