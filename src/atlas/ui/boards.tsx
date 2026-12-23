@@ -1,39 +1,8 @@
-// Charts and calculated pictures that stand beside the 3D view.
+// What stands beside the 3D view. Most ideas give a chart as plain data, drawn by charts.tsx.
+// Here are the few pictures that need code of their own.
 import { useEffect, useRef } from 'react'
-
-// atoms for each carbon atom in a dried E. coli cell, BioNumbers 101800
-const RATIO = [
-    ['Hydrogen', 1.77],
-    ['Carbon', 1],
-    ['Oxygen', 0.49],
-    ['Nitrogen', 0.24],
-  ] as const,
-  SUM = RATIO.reduce((n, [, x]) => n + x, 0)
-
-function Elements() {
-  return (
-    <figure className="board">
-      <figcaption>Of every 100 of these atoms in a dried bacterium</figcaption>
-      <table>
-        <tbody>
-          {RATIO.map(([name, x]) => {
-            const n = (100 * x) / SUM
-            return (
-              <tr key={name} title={`${name}: ${n.toFixed(1)} of 100 atoms`}>
-                <th scope="row">{name}</th>
-                <td>
-                  <i style={{ width: `${(n / 55) * 100}%` }} />
-                  <span>{Math.round(n)}</span>
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-      <p>Phosphorus and sulfur are also there, in amounts too small for this count.</p>
-    </figure>
-  )
-}
+import type { View } from '../types'
+import { ChartView } from './charts'
 
 /** Bessel function of the first kind, by its integral. */
 const bessel = (n: number, x: number) => {
@@ -106,4 +75,55 @@ function Diffraction() {
     </figure>
   )
 }
-export const BOARDS: Record<string, () => React.ReactNode> = { elements: Elements, diffraction: Diffraction }
+
+const LETTERS = ['U', 'C', 'A', 'G'],
+  // the standard code, third letter changing fastest, in the order U, C, A, G; * is stop
+  CODE = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG',
+  NAMES: Record<string, string> = Object.fromEntries(
+    'Ala Arg Asn Asp Cys Gln Glu Gly His Ile Leu Lys Met Phe Pro Ser Thr Trp Tyr Val Stop'
+      .split(' ')
+      .map((name, i) => ['ARNDCQEGHILKMFPSTWYV*'[i], name]),
+  )
+/** The amino acid each of the 64 three letter words stands for. */
+export const codons = [...CODE].map((a, i) => ({
+  word: LETTERS[i >> 4] + LETTERS[(i >> 2) & 3] + LETTERS[i & 3],
+  means: NAMES[a],
+}))
+function GeneticCode() {
+  return (
+    <figure className="board code">
+      <figcaption>All 64 three letter words, and what they mean</figcaption>
+      <table>
+        <tbody>
+          {LETTERS.map((_, row) => (
+            <tr key={row}>
+              {LETTERS.map((_, column) => (
+                <td key={column}>
+                  {codons.slice(row * 16 + column * 4, row * 16 + column * 4 + 4).map(({ word, means }) => (
+                    <span
+                      key={word}
+                      className={means === 'Phe' ? 'here' : means === 'Stop' ? 'stop' : undefined}
+                    >
+                      {word} <b>{means}</b>
+                    </span>
+                  ))}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>The two words in black are the ones for phenylalanine, which this transfer RNA carries.</p>
+    </figure>
+  )
+}
+
+const SPECIAL: Record<Extract<View['board'], string>, () => React.ReactNode> = {
+  diffraction: Diffraction,
+  code: GeneticCode,
+}
+export function Board({ of: board }: { of: NonNullable<View['board']> }) {
+  if (typeof board !== 'string') return <ChartView c={board} />
+  const Special = SPECIAL[board]
+  return <Special />
+}

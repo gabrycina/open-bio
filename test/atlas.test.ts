@@ -11,7 +11,10 @@ import { makeChecks } from '../src/atlas/content'
 import { cameraFor, makeFlight, pointIn, spotOf } from '../src/atlas/engine/space'
 import { pathTo, placeById, places } from '../src/atlas/places'
 import record from '../src/atlas/reviews.json'
-import { views } from '../src/atlas/views'
+import satellite from '../src/atlas/satellite/index.json'
+import { viewById, views } from '../src/atlas/views'
+import { codons } from '../src/atlas/ui/boards'
+import { spread } from '../src/atlas/ui/charts'
 import { find } from '../src/atlas/ui/library'
 import {
   statusOf,
@@ -71,6 +74,12 @@ test('every picture is there in all three sizes', () => {
     expect(ids, 'run npm run thumbs').toContain(id)
 })
 
+test('every painted picture shows something on the map, and we know where it goes', () => {
+  const files = readdirSync('src/atlas/satellite').filter((f) => f.endsWith('.webp'))
+  expect(files.map((f) => f.replace('.webp', '')).sort()).toEqual(Object.keys(satellite).sort())
+  for (const id of Object.keys(satellite)) expect(viewById.has(id) || placeById.has(id), id).toBe(true)
+})
+
 test('numbers come back as they went in', () => {
   const r = (n: number) => Array.from({ length: n }, (_, i) => Math.imul(i + 1, 2654435761))
   for (const [type, size] of [
@@ -123,7 +132,7 @@ describe('ideas', () => {
     expect(v.simplified.length, 'every picture leaves something out: say what').toBeGreaterThan(0)
     expect(v.caption.length).toBeLessThanOrEqual(170)
     expect(
-      JSON.stringify([v.title, v.caption, v.notes, v.simplified, v.claims.map((c) => c.text)]),
+      JSON.stringify([v.title, v.caption, v.notes, v.simplified, v.claims.map((c) => c.text), v.board]),
     ).not.toMatch(DASHES)
     if (v.kind === 'process') expect(v.story, 'a process needs a story').toBeTruthy()
     const place = placeById.get(v.place)!
@@ -150,6 +159,43 @@ describe('ideas', () => {
         map.lectures.find((l) => slug(l.topic) === v.topic)?.concepts.map((c) => c.text),
         v.id,
       ).toContain(v.idea)
+  })
+})
+
+describe('charts', () => {
+  const charts = views.flatMap((v) => (typeof v.board === 'object' ? [[v.id, v.board] as const] : []))
+  test.each(charts)('%s draws only what it says', (_, c) => {
+    expect(c.title.length).toBeLessThanOrEqual(80)
+    if (c.form === 'bars') {
+      const full = c.full ?? Math.max(...c.rows.map((r) => r.value))
+      for (const r of c.rows) {
+        expect(r.value, r.name).toBeGreaterThanOrEqual(0)
+        expect(r.value, r.name).toBeLessThanOrEqual(full)
+        expect((c.key ?? [0]).length, r.name).toBeGreaterThan(r.of ?? 0)
+      }
+      expect(!!c.expected, 'say what the line on the bars means').toBe(c.rows.some((r) => r.expect))
+      expect((c.key ?? []).length).toBeLessThanOrEqual(2)
+    }
+    if (c.form === 'spans')
+      for (const r of c.rows) {
+        expect(r.from, r.name).toBeGreaterThanOrEqual(c.scale[0])
+        expect(r.to, r.name).toBeLessThanOrEqual(c.scale[1])
+      }
+    if (c.form === 'ladder') {
+      const down = c.scale[1] > c.scale[0] ? 1 : -1
+      c.rows.slice(1).forEach((r, i) => expect((r.at - c.rows[i].at) * down, r.show).toBeGreaterThan(0))
+    }
+    if (c.form === 'lines') expect(c.says.length, 'tell it in words too').toBeGreaterThan(40)
+  })
+  test('the genetic code has 64 words, 3 of them stops', () => {
+    const count = (name: string) => codons.filter((c) => c.means === name).length
+    expect(new Set(codons.map((c) => c.word)).size).toBe(64)
+    expect(new Set(codons.map((c) => c.means)).size).toBe(21)
+    expect([count('Stop'), count('Met'), count('Trp'), count('Leu'), count('Phe')]).toEqual([3, 1, 1, 6, 2])
+    expect(codons.find((c) => c.word === 'AUG')?.means).toBe('Met')
+  })
+  test('labels on a ladder never cover each other, and move only when they must', () => {
+    expect(spread([10, 12, 13, 90], 20)).toEqual([10, 30, 50, 90])
   })
 })
 
@@ -244,7 +290,9 @@ describe('reviews of the map', () => {
   test('a new drawing asks for a new look, and leaves the claims alone', () => {
     const next = makeChecks({ ...prints, 'pairs-0': 'different' }).all,
       moved = next.filter((c, i) => c.hash !== checks.all[i].hash).map((c) => c.target)
-    expect(moved.sort()).toEqual(['place:base-pairs', 'view:a-with-t-g-with-c', 'view:strong-and-weak-bonds'])
+    const shown = views.filter((v) => v.place === 'base-pairs').map((v) => `view:${v.id}`)
+    expect(shown.length).toBeGreaterThan(1)
+    expect(moved.sort()).toEqual(['place:base-pairs', ...shown].sort())
   })
   test('what the page sends can be read back', () => {
     const lines = checks.all.map((c) => `${c.target} wrong ${c.hash} because`).join('\n'),

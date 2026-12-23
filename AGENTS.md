@@ -14,7 +14,9 @@ Not every idea is a zoom. Of the 173 on our list, 78 are processes, 36 are data,
 
 ## Two styles
 
-The **simple** map is the default: matte shapes, clear outlines, few things, and names on top. The **detailed** one adds light, texture and crowding. The switch is in the corner, like the satellite view of an online map. Both draw the same packs. A part marked `fine: true` is left out of the simple style, so mark whatever is atmosphere and keep whatever carries the idea. `signs` on a place are the printed names of its parts.
+The **map** is the default: matte shapes, clear outlines, few things, and names on top. **Satellite** adds light, texture and crowding. The switch is in the corner, as on any online map. Both draw the same packs. In the code they are called simple and detailed.
+
+When the satellite style comes to rest, a picture painted ahead of time in Blender, with real light and soft shadows, fades in exactly over the live drawing (`src/atlas/ui/Still.tsx`). It is gone the moment anything moves. Where there is no painted picture, the live drawing stays. An idea without a camera position of its own (`shot`) shares the picture of its place. A part marked `fine: true` is left out of the simple style, so mark whatever is atmosphere and keep whatever carries the idea. `signs` on a place are the printed names of its parts.
 
 Names are printed straight on the picture, as on a paper map: no cards. `tone` tints a name like the thing it names, or makes it white on something dark. A large thing carries its name, a smaller one has it just below, and one too small to see gets a dot. If the centre of a place is busy, give `label` a calmer point.
 
@@ -35,18 +37,20 @@ The page itself is black on white. The map holds all the color, its backdrop is 
 
 ## Where things are
 
-| Path                                    | What it holds                                     |
-| --------------------------------------- | ------------------------------------------------- |
-| `src/atlas/places.ts`                   | every place                                       |
-| `src/atlas/palette.ts`                  | every color                                       |
-| `src/atlas/topics.ts`                   | every topic, grouped into areas                   |
-| `src/atlas/views/*.ts`                  | the ideas, one file for each topic                |
-| `build/atlas/places/*.ts`               | the code that draws the packs                     |
-| `build/atlas/data/`                     | measured structures, slimmed down                 |
-| `src/atlas/packs/`, `src/atlas/thumbs/` | made by the commands below; commit them           |
-| `src/atlas/engine/`                     | the camera, loading and drawing; runs in a worker |
-| `src/atlas/ui/`                         | the page: panel, search, review                   |
-| `src/atlas/reviews.json`                | what experts have checked                         |
+| Path                                                | What it holds                                               |
+| --------------------------------------------------- | ----------------------------------------------------------- |
+| `src/atlas/places.ts`                               | every place                                                 |
+| `src/atlas/palette.ts`                              | every color                                                 |
+| `src/atlas/topics.ts`                               | every topic, grouped into areas                             |
+| `src/atlas/views/*.ts`                              | the ideas, one file for each topic                          |
+| `build/atlas/places/*.ts`                           | the code that draws the packs                               |
+| `build/atlas/data/`                                 | measured structures, slimmed down                           |
+| `src/atlas/molecules.ts`, `build/atlas/molecule.ts` | places that show one molecule, and the tools that draw them |
+| `build/satellite/`                                  | turns a place into a Blender scene and paints it            |
+| `src/atlas/packs/`, `thumbs/`, `satellite/`         | made by the commands below; commit them                     |
+| `src/atlas/engine/`                                 | the camera, loading and drawing; runs in a worker           |
+| `src/atlas/ui/`                                     | the page: panel, search, review                             |
+| `src/atlas/reviews.json`                            | what experts have checked                                   |
 
 ## Commands
 
@@ -57,6 +61,8 @@ npm run bake [-- name]                  # draw the packs again
 npm run look -- dna the-cell-swallows@0.5   # pictures of places, or of moments in a view, in shots/atlas
 npm run look -- --detail cell           # the same, in the detailed style
 npm run thumbs [-- name]                # the small pictures in the panel
+npm run satellite -- <id>               # paint the satellite picture again (needs Blender, free)
+node scripts/get-pdb.mjs 1abc           # fetch a structure from the Protein Data Bank, slimmed down
 npm run check                           # types, formatting, tests, build
 npm run check-sources -- atlas          # do the cited entries exist?
 ```
@@ -67,7 +73,11 @@ npm run check-sources -- atlas          # do the cited entries exist?
 2. Add the view to its topic's file. `idea` must match the wording in `curriculum/mit-7016-map.json`.
 3. `npm run bake`, `npm run look`, open every picture, and fix what is wrong. Repeat. Code that runs is the start, not the end.
 4. Give each claim a `look`, so a reviewer is taken to the right spot. `mark` is where its pin goes.
-5. `npm run thumbs -- <id>` and `npm run check`.
+5. `npm run thumbs -- <id>` and `npm run check`. If you have Blender, `npm run satellite -- <place id>` too. It is fine to leave that to us.
+
+To show one molecule, start from `build/atlas/places/proteins.ts`: ribbons, surfaces, sticks and balls are ready to use, and `POINTS=1 npm run bake -- <name>` prints where named parts ended up, for notes. Before painting, `HD=1 npm run bake -- <name>` makes finer surfaces for Blender only (in `.satellite/`, not committed).
+
+An idea of kind `data` also needs a chart. Give it to the view as `board`: plain data in one of the forms listed under charts in `src/atlas/types.ts` (bars, split, spans, lines, ladder, dots). `src/atlas/ui/charts.tsx` draws all of them, at panel width and on phones. Plot only numbers you read in the source. If a curve or a position is a sketch, say so under `simplified`. A chart about one thing is black; two kinds are `blue` and `brick`, which stay apart for color-blind readers.
 
 A place marked `quiet` is a bench: it is shown alone, off to the side of its parent. Use it for things laid side by side. Zooming out of a bench leads back to its parent.
 

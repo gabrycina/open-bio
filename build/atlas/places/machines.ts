@@ -52,7 +52,7 @@ export function ribosome() {
       )
     return pack
   }
-  return { 'ribosome-0': build(11, 6.5), 'ribosome-1': build(3.4, 3.9) }
+  return { 'ribosome-0': build(11, 6.5), 'ribosome-1': process.env.HD ? build(1.7, 3.5) : build(3.4, 3.9) }
 }
 
 /** 1JFF: one tubulin pair, upright, its outer face towards +x. */

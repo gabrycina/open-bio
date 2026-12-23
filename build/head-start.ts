@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite'
-import { places } from '../src/atlas/places'
-import { views } from '../src/atlas/views'
+import { places } from '../src/atlas/places.ts'
+import { views } from '../src/atlas/views/index.ts'
 
 /**
  * Asks for the map's engine, the typeface and the first drawing as soon as the page starts to

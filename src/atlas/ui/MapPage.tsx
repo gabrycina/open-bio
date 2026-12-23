@@ -23,6 +23,7 @@ import { Rail, useRecent } from './Rail'
 import { checksHere, goalOfCheck, pinsOf, ReviewPanel, useAnswers } from './review'
 import { beside, goalOf, pathOf, subjectOf, visitPlace } from './route'
 import { StarCard } from './StarCard'
+import { Still } from './Still'
 import { Tags } from './Tags'
 import { useMap, type MapControls } from './useMap'
 
@@ -287,6 +288,7 @@ export function MapPage({ path }: { path: string }) {
             }}
           />
         )}
+        <Still map={map} on={detail && state.phase === 'ready'} cover={cover} />
         <Tags map={map} cover={cover} open={left} onPlace={visitPlace} onPin={select} />
       </div>
       {state.phase === 'failed' && <p className="notice">{state.message}</p>}
@@ -382,9 +384,9 @@ export function MapPage({ path }: { path: string }) {
           setDetail(!detail)
           localStorage.setItem('open-bio-style', detail ? 'simple' : 'detailed')
         }}
-        title={detail ? 'Show the simple map' : 'Show every detail'}
+        title={detail ? 'Show the simple map' : 'Show rich pictures with real light'}
       >
-        <span>{detail ? 'Simple' : 'Detailed'}</span>
+        <span>{detail ? 'Map' : 'Satellite'}</span>
       </button>
       <div className="tools" style={{ bottom: cover.bottom + 16 }}>
         <Scale map={map} />

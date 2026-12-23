@@ -10,7 +10,18 @@ export const chemicalBonds: View[] = [
     caption:
       'Take the water out of a cell, and almost every atom left is hydrogen, carbon, oxygen or nitrogen.',
     place: 'phospholipid',
-    board: 'elements',
+    board: {
+      form: 'bars',
+      title: 'Of every 100 of these atoms in a dried bacterium',
+      // atoms for each carbon atom, printed as a share of all four
+      rows: [
+        { name: 'Hydrogen', value: 1.77, show: '51' },
+        { name: 'Carbon', value: 1, show: '29' },
+        { name: 'Oxygen', value: 0.49, show: '14' },
+        { name: 'Nitrogen', value: 0.24, show: '7' },
+      ],
+      foot: 'Phosphorus and sulfur are also there, in amounts too small for this count.',
+    },
     notes: [
       {
         text: 'Phosphorus',
