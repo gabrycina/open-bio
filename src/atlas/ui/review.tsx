@@ -130,7 +130,8 @@ export function ReviewPanel({
       subject.type === 'view' ? subject.view.title : subject.type === 'place' ? subject.place.name : 'Review'
   // start with the first open question, so the reviewer sees at once how it works
   useEffect(() => {
-    if (!active && list.length) select((list.find((c) => !now[c.target]) ?? list[0]).target)
+    if (list.length && !list.some((c) => c.target === active))
+      select((list.find((c) => !now[c.target]) ?? list[0]).target)
   }, [list])
 
   const answer = (c: Check, verdict: Verdict) => {

@@ -4,7 +4,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "An open-source, interactive 3D introduction to biology.",
+  "description": "One connected, interactive 3D picture of biology.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -18,7 +18,6 @@
     "record-review": "node scripts/record-review.mjs",
     "shots": "node scripts/shots.mjs",
     "poster": "node scripts/poster.mjs",
-    "readme": "node scripts/readme-table.mjs",
     "bake": "node scripts/bake.mjs",
     "look": "node scripts/look.mjs",
     "thumbs": "node scripts/look.mjs --thumbs"

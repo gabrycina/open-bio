@@ -62,8 +62,10 @@ export function MapPage({ path }: { path: string }) {
   useEffect(() => {
     if (flown.current === path) return
     flown.current = path
-    setActive(undefined)
     setQuery('')
+    // while reviewing, the first open question decides where to look
+    if (reviewing && checksHere(subject).length) return
+    setActive(undefined)
     const goal = goalOf(subject)
     if (goal) map.send({ type: 'fly', ...goal })
     if (subject.type === 'missing') document.title = 'Open Bio'
@@ -80,6 +82,11 @@ export function MapPage({ path }: { path: string }) {
 
   // ---- review --------------------------------------------------------------------
   const list = useMemo(() => checksHere(subject), [subject])
+  // the address says so too, so a reload or a shared link stays in review
+  useEffect(() => {
+    const query = reviewing ? '?review' : ''
+    if (location.search !== query) history.replaceState(null, '', location.pathname + query)
+  }, [path, reviewing])
   const select = useCallback(
     (target: string) => {
       setActive(target)
@@ -101,7 +108,6 @@ export function MapPage({ path }: { path: string }) {
     setQuery('')
     if (small && sheet === 'low') setSheet('half')
     if (on) setOpen(true)
-    history.replaceState(null, '', location.pathname + (on ? '?review' : ''))
   }
   const left = useMemo(() => {
     if (!reviewing) return
