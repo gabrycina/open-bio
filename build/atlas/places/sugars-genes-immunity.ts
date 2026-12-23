@@ -450,7 +450,7 @@ export function blood() {
 }
 
 /** The direction from which these groups are little hidden and stand well apart from each other. */
-function apart(protein: Residue[], groups: Residue[][]) {
+export function apart(protein: Residue[], groups: Residue[][]) {
   const ca = protein.filter((a) => a.name === 'CA').map((a) => a.p),
     mids = groups.map(centre)
   let best = V(0, 0, 1),

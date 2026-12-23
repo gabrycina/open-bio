@@ -5,6 +5,7 @@ import { places } from '../../src/atlas/places'
 import * as cell from './places/cell'
 import * as fats from './places/lipids'
 import * as machines from './places/machines'
+import * as numbers from './places/numbers-of-life'
 import * as nucleic from './places/nucleic'
 import * as proteins from './places/proteins'
 import * as seeing from './places/seeing-and-signals'
@@ -94,6 +95,17 @@ const drawings: Record<string, () => Drawn> = {
   labels: seeing.labels,
   reach: seeing.reach,
   shuffle: seeing.shuffle,
+  stopper: numbers.stopper,
+  polyps: numbers.polyps,
+  escape: numbers.escape,
+  pox: numbers.pox,
+  pull: numbers.pull,
+  plug: numbers.plug,
+  guards: numbers.guards,
+  spores: numbers.spores,
+  family: numbers.family,
+  array: numbers.array,
+  patient: numbers.patient,
 }
 
 /** Points are printed as [x, y, z] with one decimal. */

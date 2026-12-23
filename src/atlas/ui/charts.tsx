@@ -146,12 +146,45 @@ export function spread(at: number[], gap: number) {
 function Rungs({ c }: Of<Ladder>) {
   const f = c.log ? Math.log : (n: number) => n,
     [top, bottom] = c.scale.map(f),
-    long = 230,
-    y = c.rows.map((r) => 12 + ((f(r.at) - top) / (bottom - top)) * long),
+    lanes = c.lanes ?? [],
+    head = lanes.length ? 22 : 0,
+    // several lanes are read band by band, so every band gets room for its line of text
+    long = lanes.length ? 21 * (c.rows.length - 1) : 230,
+    y = c.rows.map((r) => 12 + head + ((f(r.at) - top) / (bottom - top)) * long),
     text = spread(y, 21),
-    H = Math.max(long + 24, text.at(-1)! + 12),
+    H = Math.max(long + 24 + head, text.at(-1)! + 12),
     gel = c.as === 'gel',
     says = c.rows.map((r) => [r.show, r.name].filter(Boolean).join(' ')).join(', ')
+  if (lanes.length)
+    return (
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`From top to bottom: ${says}`}>
+        {lanes.map(([name, tone], k) => (
+          <g key={name}>
+            <text x={34 + k * 46} y="14" textAnchor="middle" style={{ fill: HUE[tone] }}>
+              {name}
+            </text>
+            <rect className="lane" x={14 + k * 46} y={head} width="40" height={long + 24} />
+          </g>
+        ))}
+        {c.rows.map((r, k) => (
+          <g key={r.show}>
+            <rect
+              x={18 + (r.lane ?? 0) * 46}
+              y={y[k] - 2}
+              width="32"
+              height="4"
+              style={{ fill: HUE[lanes[r.lane ?? 0][1]] }}
+            />
+            <text x="206" y={text[k] + 4.5}>
+              {r.name}
+              <tspan className="quiet" x="228">
+                {r.show}
+              </tspan>
+            </text>
+          </g>
+        ))}
+      </svg>
+    )
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`From top to bottom: ${says}`}>
       <rect
