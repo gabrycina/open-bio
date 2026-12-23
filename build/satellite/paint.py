@@ -199,6 +199,8 @@ def put(name, data, matrix):
 
 
 def balls(p, spot, size, tint, matrix):
+    if not len(spot):
+        return
     cloud = bpy.data.pointclouds.new(p["name"])
     cloud.resize(len(spot))
     cloud.attributes["position"].data.foreach_set("vector", spot.ravel())
@@ -210,6 +212,8 @@ def balls(p, spot, size, tint, matrix):
 
 
 def sticks(p, a, b, c1, c2, matrix, sides=20):
+    if not len(a):
+        return
     if p["look"].get("dash"):
         # a row of short rods
         rows = []
@@ -338,4 +342,7 @@ def paint(job):
 
 
 for job in json.load(open(jobs)):
-    paint(job)
+    try:
+        paint(job)
+    except Exception as e:  # one bad scene must not cost the others
+        print("FAILED", job["id"], repr(e), flush=True)

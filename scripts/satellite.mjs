@@ -67,7 +67,7 @@ try {
     )
     b.stdout.on('data', (d) => {
       for (const l of String(d).split('\n')) {
-        if (/^(DEVICE|PAINTED|Traceback|\w*Error)/.test(l)) console.log(l)
+        if (/^(DEVICE|PAINTED|FAILED|Traceback|\w*Error)/.test(l)) console.log(l)
         if (l.startsWith('PAINTED')) note(l.split(' ')[1])
       }
     })
