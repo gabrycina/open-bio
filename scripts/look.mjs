@@ -1,5 +1,6 @@
 // npm run look -- <view or place>[@story] ...
 // Saves a picture of each to shots/atlas/. With no names, all views at rest.
+// Add --detail for the detailed style.
 // npm run thumbs
 // Saves the small pictures the panel shows, for every idea and place.
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -27,7 +28,7 @@ const browser = await chromium.launch({
 })
 await mkdir(thumbs ? 'src/atlas/thumbs' : 'shots/atlas', { recursive: true })
 try {
-  const url = `http://localhost:${server.httpServer.address().port}/lab.html`,
+  const url = `http://localhost:${server.httpServer.address().port}/lab.html${process.argv.includes('--detail') ? '?detail' : ''}`,
     queue = [...wanted]
   // three pages at once: enough to be quick, few enough not to starve the graphics chip
   await Promise.all(

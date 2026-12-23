@@ -1,4 +1,5 @@
 // Molecular machines and moving parts. Units: nanometres; the ribosome is in ångströms.
+import { HUE } from '../../../src/atlas/palette'
 import * as THREE from 'three'
 import type { Vector3 } from 'three'
 import { readFileSync } from 'node:fs'
@@ -27,7 +28,7 @@ export function ribosome() {
     cb = centre(B),
     atoms = align(pts, centre(pts), ca.clone().sub(cb), V(0.2, 0.1, 1))
   const color = (a: (typeof atoms)[number]) =>
-    small(a.chain) ? (rna(a) ? '#f0a35e' : '#c9553b') : rna(a) ? '#8fb4ea' : '#3a5fc0'
+    small(a.chain) ? (rna(a) ? HUE.amber : HUE.brick) : rna(a) ? HUE.blue : HUE.navy
   const build = (h: number, grow: number) => {
     const pack = new Pack()
     for (const [name, mine] of [
@@ -80,7 +81,7 @@ function tubulin(h = 0.5) {
       1.7,
     ),
     atoms,
-    (t) => (t.chain === 'A' ? '#3fae92' : '#a6dccb'),
+    (t) => (t.chain === 'A' ? HUE.sea : HUE.mint),
     0.9,
   )
 }
@@ -131,7 +132,7 @@ export function microtubule() {
     ),
     shrink = grow.map((d) => 1 - d)
   return {
-    'microtubule-0': new Pack().swarm('tubulin', tubulin(), [start, fixed, fixed, curl], '#ffffff', {
+    'microtubule-0': new Pack().swarm('tubulin', tubulin(), [start, fixed, fixed, curl], HUE.white, {
       times: [0, 0.54, 0.62, 1],
       delays: [grow, grow, shrink],
       spread: 5,
@@ -169,7 +170,7 @@ export function motor() {
         1.7,
       ),
       head,
-      () => '#ffffff',
+      () => HUE.white,
       0.9,
     )
   // Every step is drawn as a swing up, over and down, so it needs a state in the middle.
@@ -215,15 +216,13 @@ export function motor() {
     times = Array.from({ length: n }, (_, i) => i / (n - 1))
   return {
     'motor-0': new Pack()
-      .swarm('microtubule', tubulin(0.6), flat, '#ffffff', { spec: 0.16 })
-      .swarm('kinesin', shape, heads, ['#d42f70', '#f0803c'], { times, spec: 0.25 })
-      .sticks('stalk', rods, 0.75, '#a43a86', { times })
-      .balls(
-        'vesicle',
-        cargo,
-        ['#f3b63f', ...studs.map((_, i) => ['#2fa58c', '#e0567a', '#3f86e0'][i % 3])],
-        { times, spec: 0.4 },
-      ),
+      .swarm('microtubule', tubulin(0.6), flat, HUE.white, { spec: 0.16 })
+      .swarm('kinesin', shape, heads, [HUE.berry, HUE.amber], { times, spec: 0.25 })
+      .sticks('stalk', rods, 0.75, HUE.plum, { times })
+      .balls('vesicle', cargo, [HUE.honey, ...studs.map((_, i) => [HUE.sea, HUE.berry, HUE.blue][i % 3])], {
+        times,
+        spec: 0.4,
+      }),
   }
 }
 
@@ -378,9 +377,9 @@ export function endocytosis() {
   /** The back half of the membrane, cut open so the inside shows. T: half its thickness. */
   const T = 2.6,
     B = 40,
-    outside = new THREE.Color('#ee8a62'),
-    within = new THREE.Color('#e27a5c'),
-    cut = new THREE.Color('#fbd9ae')
+    outside = new THREE.Color(HUE.coral),
+    within = new THREE.Color(HUE.coral),
+    cut = new THREE.Color(HUE.sand)
   const wall = (k: number, part: 'cap' | 'sheet') => {
     const { r: rr, open, ball } = ring(k),
       neck = -Math.min(14, ball * Math.sin(open) * 0.25 + 5) * (open > 0.3 ? 1 : 0),
@@ -447,7 +446,7 @@ export function endocytosis() {
         }
       }),
     )
-  pack.balls('LDL', cargo, '#f3b63f', { times, spec: 0.35, drift: 0.8 })
+  pack.balls('LDL', cargo, HUE.honey, { times, spec: 0.35, drift: 0.8 })
   pack.sticks(
     'receptors',
     K.map((k) =>
@@ -457,7 +456,7 @@ export function endocytosis() {
       }),
     ),
     1.5,
-    '#3a56d4',
+    HUE.navy,
     { times },
   )
   // clathrin: a cage of six- and five-sided rings on the inner face
@@ -496,7 +495,7 @@ export function endocytosis() {
         return [p.clone().add(fly), q.clone().add(fly).lerp(p.clone().add(fly), 0.3)] as [Vector3, Vector3]
       }),
     )
-  pack.sticks('clathrin', cage, 1.7, '#2fa58c', { times })
+  pack.sticks('clathrin', cage, 1.7, HUE.sea, { times })
   return { 'endocytosis-0': pack }
 }
 export { ldl }

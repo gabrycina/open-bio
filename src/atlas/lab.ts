@@ -36,6 +36,7 @@ send(
     canvas: off,
     size: { width: innerWidth, height: innerHeight, ratio, left: 0, bottom: 0 },
     calm: false,
+    detail: new URLSearchParams(location.search).has('detail'),
     go: { place: 'cell' },
   },
   [off],

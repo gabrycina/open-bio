@@ -4,10 +4,11 @@ import * as THREE from 'three'
 import type { Quaternion, Vector3 } from 'three'
 import { V, clamp, smooth } from '../../engine/geometry'
 import { Pipeline } from '../../engine/pipeline'
+import { HUE } from '../palette'
 import { pathTo } from '../places'
 import type { Level } from '../types'
 import { viewById } from '../views'
-import { makeAir } from './dress'
+import { makeAir, PAPER } from './dress'
 import type { Goal, Pin, Size, Tag } from './messages'
 import { fetchPack, makeActor, type Actor } from './pack'
 import {
@@ -70,6 +71,9 @@ export class Atlas {
   /** how far the camera steps back so the subject fits the free part of the window */
   private fit = 1
   private span = 1.2
+  /** 0: the simple map. 1: every detail. Moves smoothly between the two. */
+  private detail = 0
+  private wantDetail = 0
   story = 0
   playing = false
   private rewinding = false
@@ -79,11 +83,14 @@ export class Atlas {
   constructor(
     private renderer: THREE.WebGLRenderer,
     private calm: boolean,
+    detail = false,
   ) {
+    this.detail = this.wantDetail = detail ? 1 : 0
     this.pipe = new Pipeline(renderer, 1)
     const U = this.pipe.comp.uniforms
-    U.uBg0.value.set('#ffffff')
-    U.uBg1.value.set('#e6edf7')
+    U.uBg0.value.set(PAPER[0])
+    U.uBg1.value.set(PAPER[1])
+    U.uPop.value = 1
     for (const spot of spots.values()) {
       const group = new THREE.Group()
       group.matrixAutoUpdate = false
@@ -166,6 +173,10 @@ export class Atlas {
   tell(at: number) {
     this.pause()
     this.story = clamp(at)
+  }
+  setDetail(on: boolean) {
+    this.wantDetail = on ? 1 : 0
+    if (this.calm) this.detail = this.wantDetail
   }
   setPins(pins: Pin[]) {
     this.pins = pins
@@ -395,7 +406,12 @@ export class Atlas {
         if (draw) {
           t.lastUsed = this.clock
           const story = s.place.id === this.stage ? this.story : (s.place.rest ?? 0)
-          for (const a of t.actors) a.tell(story)
+          for (const a of t.actors) {
+            a.tell(story)
+            if (!a.part.look.fine) continue
+            a.uniforms.uShow.value = t.show.value * this.detail
+            a.mesh.visible = this.detail > 0
+          }
         }
       })
       s.group.visible = s.group.children.length > 0
@@ -447,6 +463,27 @@ export class Atlas {
             opacity,
           })
       })
+    // names of the parts, unless the idea on show brings its own notes
+    for (const s of this.sites.values()) {
+      if (!s.seen || !s.place.signs || (view?.notes && s.place.id === this.stage)) continue
+      const fill = s.size / (H / this.fit),
+        near = smooth(0.24, 0.36, fill) * smooth(2.2, 1.5, fill) * arrived
+      if (near > 0.01)
+        s.place.signs.forEach((g, i) => {
+          const { x, y, away } = project(pointIn(s, g.at))
+          out.push({
+            key: `sign/${s.place.id}/${i}`,
+            kind: 'sign',
+            text: g.text,
+            tone: g.tone && HUE[g.tone],
+            x,
+            y,
+            dx: 0,
+            dy: 0,
+            opacity: near * smooth(1.6, 1.3, away) * smooth(0.3, 0.5, away),
+          })
+        })
+    }
     for (const p of this.pins) {
       const { x, y } = project(pointIn(spotOf(p.place), p.at))
       if (p.place === this.stage)
@@ -466,9 +503,9 @@ export class Atlas {
       if (!s.seen || s.place.quiet || s.place.label === false || !s.place.in) continue
       if (s.place.id === this.stage && s.size > H * 0.16) continue
       const parent = this.sites.get(s.place.in)!.size,
-        { x, y, away } = project(s.p),
+        { x, y, away } = project(s.place.label ? pointIn(s, s.place.label) : s.p),
         opacity =
-          smooth(90, 190, parent) *
+          smooth(60, 120, parent) *
           smooth(7500, 4200, parent) *
           smooth(H * 0.6, H * 0.42, s.size) *
           smooth(1.75, 1.3, away) *
@@ -478,6 +515,8 @@ export class Atlas {
           key: s.place.id,
           kind: 'place',
           text: s.place.name,
+          tone: s.place.tone && HUE[s.place.tone],
+          inside: !!s.place.label,
           x,
           y,
           dx: 0,
@@ -504,6 +543,9 @@ export class Atlas {
   frame(dt: number) {
     this.clock += dt
     this.air.uTime.value = this.clock
+    const step = dt / 0.35
+    this.detail += clamp(this.wantDetail - this.detail, -step, step)
+    this.air.uPlain.value = 1 - this.detail
     this.move(dt)
     const loaded = this.place(dt)
     if (Math.floor(this.clock / 5) !== Math.floor((this.clock - dt) / 5)) this.tidy()
@@ -512,7 +554,13 @@ export class Atlas {
     this.lens.updateMatrixWorld()
     this.pipe.draw(
       0,
-      { scene: this.scene, aperture: 0.007, focus: 0.34, ao: 0.8, ink: 0.36 },
+      {
+        scene: this.scene,
+        aperture: 0.007 * this.detail,
+        focus: 0.34,
+        ao: 0.4 + 0.35 * this.detail,
+        ink: 0.62 - 0.26 * this.detail,
+      },
       this.lens,
       1,
       0,

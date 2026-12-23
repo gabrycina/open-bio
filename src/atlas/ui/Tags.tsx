@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { clamp } from '../../engine/math'
+import { clamp, smooth } from '../../engine/math'
+import { HUE } from '../palette'
 import type { Frame, MapControls } from './useMap'
 
 interface Shown {
@@ -34,7 +35,7 @@ export function Tags({
       svg = box.querySelector('svg')!,
       shown = new Map<string, Shown>()
     const make = (key: string, kind: string): Shown => {
-      const el = document.createElement(kind === 'note' ? 'div' : 'button')
+      const el = document.createElement(kind === 'note' || kind === 'sign' ? 'div' : 'button')
       el.className = `tag ${kind}`
       el.dataset.key = key
       el.innerHTML = '<b></b><small></small>'
@@ -61,8 +62,8 @@ export function Tags({
         seen = new Set<string>(),
         clash = (a: number, b: number, c: number, d: number) =>
           taken.find(([p, q, r, s]) => a < q && b > p && c < s && d > r)
-      // notes first, then pins, then place names from large to small
-      const rank = { note: 0, pin: 1, place: 2 }
+      // notes first, then pins, then place names from large to small, then the names of parts
+      const rank = { note: 0, pin: 1, place: 2, sign: 3 }
       tags.sort((a, b) => rank[a.kind] - rank[b.kind] || (b.size ?? 0) - (a.size ?? 0))
       for (const t of tags) {
         seen.add(t.key)
@@ -74,7 +75,11 @@ export function Tags({
           s.text = text
           el.firstChild!.textContent = t.text
           el.lastChild!.textContent = count ? String(count) : (t.sub ?? '')
-          el.style.color = t.tone ?? ''
+          if (t.kind === 'note') el.style.color = t.tone ?? ''
+          else {
+            el.classList.toggle('light', t.tone === HUE.white)
+            el.style.setProperty('--hue', t.tone ?? HUE.slate)
+          }
           if (s.line) s.line.style.color = t.tone ?? ''
         }
         if (t.kind === 'pin') el.classList.toggle('on', !!t.on)
@@ -116,9 +121,17 @@ export function Tags({
           dot.setAttribute('cy', y.toFixed(1))
           s.line!.style.opacity = String(opacity)
         } else {
-          left = x - (t.kind === 'pin' ? w / 2 : 11)
+          left = x - w / 2
           top = y - (t.kind === 'pin' ? h + 7 : h / 2)
-          if (t.kind === 'place') {
+          if (t.kind === 'place' && !t.inside) {
+            // a large thing carries its name, a smaller one has it just below, and one too
+            // small to see is marked with a dot
+            const size = t.size ?? 0
+            top += (1 - smooth(w * 0.55, w * 0.75, size)) * (h / 2 + Math.max(5, size * 0.9))
+            el.style.setProperty('--dot', smooth(12, 8, size).toFixed(2))
+            el.style.setProperty('--up', `${(y - top).toFixed(1)}px`)
+          }
+          if (t.kind !== 'pin') {
             const off = x < x0 + 8 || left + w > W - 8 || y > y1 - 8 || y < 60
             if (off || clash(left - 4, left + w + 4, top, top + h)) opacity = 0
             else taken.push([left - 4, left + w + 4, top, top + h])

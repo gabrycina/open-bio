@@ -34,6 +34,7 @@ describe('places', () => {
     expect(p.sources.flatMap((s) => validateSource(s, `place ${id}`))).toEqual([])
     if (p.levels.length) expect(p.sources.length, 'where does its shape come from?').toBeGreaterThan(0)
     expect(p.about + p.name).not.toMatch(DASHES)
+    for (const g of p.signs ?? []) expect(Math.hypot(...g.at), g.text).toBeLessThan(p.radius * 1.1)
   })
   test('nothing sits outside what holds it, unless it is a bench shown alone', () => {
     for (const p of places) {
@@ -48,6 +49,16 @@ describe('places', () => {
     const used = new Set(places.flatMap((p) => p.levels.map((l) => l.pack)))
     expect(Object.keys(prints).filter((k) => !used.has(k))).toEqual([])
   })
+})
+
+test('drawings use only the colors of the palette', () => {
+  const files = import.meta.glob<string>(['../build/atlas/**/*.ts'], {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  })
+  expect(Object.keys(files).length).toBeGreaterThan(4)
+  for (const [file, text] of Object.entries(files)) expect(text.match(/'#[0-9a-f]{3,8}'/gi), file).toBeNull()
 })
 
 describe('ideas', () => {

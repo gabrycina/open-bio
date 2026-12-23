@@ -9,7 +9,7 @@ export interface Pin {
   on?: boolean
 }
 export type Command =
-  | { type: 'open'; canvas: OffscreenCanvas; size: Size; calm: boolean; go: Goal }
+  | { type: 'open'; canvas: OffscreenCanvas; size: Size; calm: boolean; detail: boolean; go: Goal }
   | { type: 'size'; size: Size }
   | { type: 'visible'; on: boolean }
   | ({ type: 'fly'; quick?: boolean } & Goal)
@@ -21,6 +21,8 @@ export type Command =
   | { type: 'click'; x: number; y: number }
   /** fetch a place before anyone asks for it */
   | { type: 'warm'; place: string }
+  /** the simple map, or every detail */
+  | { type: 'style'; detail: boolean }
   | { type: 'play' }
   | { type: 'pause' }
   | { type: 'story'; at: number }
@@ -43,7 +45,7 @@ export interface Size {
 
 export interface Tag {
   key: string
-  kind: 'place' | 'note' | 'pin'
+  kind: 'place' | 'note' | 'pin' | 'sign'
   text: string
   sub?: string
   tone?: string
@@ -54,6 +56,8 @@ export interface Tag {
   opacity: number
   /** places: size on screen, so the larger one keeps its name when two collide */
   size?: number
+  /** places: the point was picked by hand, so the name goes right there */
+  inside?: boolean
   /** pins: the one being looked at */
   on?: boolean
 }

@@ -13,12 +13,17 @@ export interface Air {
   uNear: { value: THREE.Vector2 }
   uFog: { value: THREE.Vector2 }
   uFogColor: { value: THREE.Color }
+  /** 1: the simple map, flat and quiet. 0: every detail. */
+  uPlain: { value: number }
 }
+/** The sheet everything is drawn on: middle and edge. */
+export const PAPER = ['#fcfbf9', '#f1efec'] as const
 export const makeAir = (): Air => ({
   uTime: { value: 0 },
   uNear: { value: new THREE.Vector2(0.46, 0.66) },
   uFog: { value: new THREE.Vector2(1.25, 2.5) },
-  uFogColor: { value: new THREE.Color('#f4f7fc') },
+  uFogColor: { value: new THREE.Color(PAPER[0]) },
+  uPlain: { value: 1 },
 })
 export type Dress = Record<string, THREE.IUniform>
 
@@ -73,7 +78,7 @@ const VERTEX: Record<Part['kind'], (moves: boolean, skin: string) => string> = {
   }`,
 }
 const FRAGMENT = (part: Part, clear: boolean, skin: string) => /* glsl */ `
-uniform float uTime,uAlpha,uAlphaRim,uAlphaPow,uSpec,uRimAmt,uShow,uMute,uDash,uGrain; uniform vec2 uFog,uNear; uniform vec3 uFogColor,uShade,uRim;
+uniform float uTime,uAlpha,uAlphaRim,uAlphaPow,uSpec,uRimAmt,uShow,uMute,uDash,uGrain,uPlain; uniform vec2 uFog,uNear; uniform vec3 uFogColor,uShade,uRim;
 varying vec3 vN,vP,vO,vC; varying vec4 vC2; varying float vSeed;
 ${part.kind === 'balls' ? 'varying vec4 vBall; uniform mat4 projectionMatrix;' : ''} ${part.kind === 'sticks' ? 'varying vec3 vTip; varying float vLong;' : ''}
 void main(){
@@ -92,12 +97,13 @@ void main(){
   float gone=1.-smoothstep(2.1,2.9,depth); if(gone<=ig) discard;
   vec3 V=normalize(-P); float nv=clamp(dot(N,V),0.,1.);
   vec3 L=normalize(vec3(-.45,.75,.62)),F=normalize(vec3(.8,-.25,.35));
-  float d=smoothstep(-.5,.95,dot(N,L));
+  float d=smoothstep(-.5,.95,dot(N,L)); d=mix(d,.45+.55*d,uPlain);
   vec3 dark=base*mix(vec3(1.),base,.45)*uShade;
-  vec3 col=mix(dark,base,d)+base*.10*max(dot(N,F),0.);
-  float sp=max(dot(N,normalize(L+V)),0.); col+=uSpec*(.55*pow(sp,60.)+.25*pow(sp,12.));
-  col=mix(col,uRim,uRimAmt*pow(1.-nv,3.))+glow;
+  vec3 col=mix(dark,base,d)+base*.10*max(dot(N,F),0.)*(1.-uPlain);
+  float sp=max(dot(N,normalize(L+V)),0.); col+=uSpec*.3*(1.-uPlain)*(.55*pow(sp,60.)+.25*pow(sp,12.));
+  col=mix(col,uRim,uRimAmt*mix(.7,.25,uPlain)*pow(1.-nv,3.))+glow;
   float g=dot(col,vec3(.3,.6,.1)); col=mix(col,mix(vec3(g),vec3(.93,.94,.97),.72),uMute);
+  col=mix(col,vec3(1.),.1*uPlain);
   float fog=smoothstep(uFog.x,uFog.y,depth); col=mix(col,uFogColor,fog);
   ${
     clear

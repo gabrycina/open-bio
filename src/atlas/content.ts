@@ -56,6 +56,7 @@ export function makeChecks(prints: Record<string, string>) {
             p.id,
             tidy(p.name),
             tidy(p.about),
+            ...(p.signs ? [p.signs.map((s) => [s.text, s.at])] : []),
             p.sources.map((s) => [s.type, s.id, tidy(s.locator)]),
             drawing(p),
           ]),

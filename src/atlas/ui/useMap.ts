@@ -21,6 +21,7 @@ export interface MapState {
 export function useMap(
   box: RefObject<HTMLDivElement | null>,
   first: Goal,
+  detail: boolean,
   cover: { left: number; bottom: number },
   onPick: (place: string) => void,
 ) {
@@ -91,6 +92,7 @@ export function useMap(
         canvas: off,
         size: size(),
         calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        detail,
         go: first,
       } satisfies Command,
       [off],
@@ -114,6 +116,10 @@ export function useMap(
   useEffect(() => {
     if (measure.current) worker.current?.postMessage({ type: 'size', size: measure.current() })
   }, [cover.left, cover.bottom])
+
+  useEffect(() => {
+    worker.current?.postMessage({ type: 'style', detail } satisfies Command)
+  }, [detail])
 
   const map = useMemo<MapControls>(
     () => ({

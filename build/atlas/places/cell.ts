@@ -1,4 +1,5 @@
 // The animal cell and its larger parts. Units: micrometres.
+import { HUE } from '../../../src/atlas/palette'
 import * as THREE from 'three'
 import type { BufferGeometry, Vector3 } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -77,7 +78,7 @@ export function cell() {
   const outer = ball(30, R)
   pack
     .mesh('membrane back', outer, {
-      color: '#f7a35c',
+      color: HUE.peach,
       side: 'back',
       alpha: 0.12,
       alphaRim: 0.6,
@@ -89,7 +90,7 @@ export function cell() {
       shade: [0.8, 0.62, 0.72],
     })
     .mesh('membrane', outer, {
-      color: '#ee6f4e',
+      color: HUE.coral,
       alpha: 0.05,
       alphaRim: 1,
       alphaPow: 2.6,
@@ -106,7 +107,7 @@ export function cell() {
     const d = randomDir(r)
     if (d.z > 0.62) continue
     coat.push({ p: d.clone().multiplyScalar(R(d) * 1.008), s: 0.05 + r() * 0.05 })
-    coatColor.push(['#1f9e9a', '#6d5fc0', '#f3c14b', '#3c98db'][(r() * 4) | 0])
+    coatColor.push([HUE.sea, HUE.iris, HUE.honey, HUE.blue][(r() * 4) | 0])
   }
   const hair = new Tubes()
   for (let i = 0; i < 230; i++) {
@@ -126,17 +127,19 @@ export function cell() {
         [0.075, 0.055, 0.03],
         5,
       )
-    hair.add(P, Q, 7, '#f08a5c')
+    hair.add(P, Q, 7, HUE.coral)
   }
-  pack.balls('receptors', coat, coatColor, { spec: 0.2 }).mesh('surface', hair.build())
+  pack
+    .balls('receptors', coat, coatColor, { spec: 0.2, fine: true })
+    .mesh('surface', hair.build(), { fine: true })
 
   // rough endoplasmic reticulum: sheets with holes, wrapped around the nucleus
   pack.swarm(
     'endoplasmic reticulum',
     ball(20, nucleusR),
     [1.13, 1.24, 1.35, 1.47].map((s) => ({ p: NUC, s })),
-    ['#2787cb', '#3aa0dd', '#2787cb', '#3aa0dd'],
-    { skin: 'er', side: 'double', spec: 0.3, rim: '#d4f0ff', shade: [0.55, 0.62, 0.78] },
+    [HUE.blue, HUE.sky, HUE.blue, HUE.sky],
+    { skin: 'er', side: 'double', spec: 0.3, rim: HUE.ice, shade: [0.55, 0.62, 0.78] },
   )
   // mitochondria; the one you can enter is a place of its own
   const mito: Item[] = [],
@@ -145,13 +148,18 @@ export function cell() {
     const p = inside(0.86, true)
     if (mito.some((m) => m.p.distanceTo(p) < 1.7)) continue
     mito.push({ p, q: randomQuat(r), s: 0.36 + r() * 0.1 })
-    colors.push(['#ee5a48', '#f0705a', '#e64a55'][(r() * 3) | 0])
+    colors.push([HUE.brick, HUE.coral, HUE.brick][(r() * 3) | 0])
   }
-  pack.swarm('mitochondria', capsule(), mito, colors, {
-    skin: 'mitochondrion',
-    spec: 0.4,
-    shade: [0.72, 0.42, 0.55],
-  })
+  // the simple map keeps a few of everything
+  const some = 11,
+    skin = {
+      skin: 'mitochondrion',
+      spec: 0.4,
+      shade: [0.72, 0.42, 0.55] as [number, number, number],
+    }
+  pack
+    .swarm('mitochondria', capsule(), mito.slice(0, some), colors.slice(0, some), skin)
+    .swarm('more mitochondria', capsule(), mito.slice(some), colors.slice(some), { ...skin, fine: true })
 
   const bubbles: Item[] = [],
     bubbleColor: string[] = [],
@@ -159,18 +167,20 @@ export function cell() {
     dustColor: string[] = []
   for (let i = 0; i < 190; i++) {
     bubbles.push({ p: inside(0.92, true), s: 0.09 + r() * r() * 0.32 })
-    bubbleColor.push(['#35b98a', '#f6c04c', '#8f78d6', '#69b7ea', '#f28b82'][(r() * 5) | 0])
+    bubbleColor.push([HUE.leaf, HUE.honey, HUE.iris, HUE.sky, HUE.coral][(r() * 5) | 0])
   }
   for (let i = 0; i < 9000; i++) {
     dust.push({ p: inside(0.96), s: 0.018 + r() * 0.028 })
-    dustColor.push(['#e98f5e', '#5a9bd0', '#c8a2dc', '#e8bd63', '#65bb9c'][(r() * 5) | 0])
+    dustColor.push([HUE.amber, HUE.blue, HUE.lilac, HUE.honey, HUE.leaf][(r() * 5) | 0])
   }
   pack
-    .balls('vesicles', bubbles, bubbleColor, { spec: 0.5 })
-    .balls('proteins', dust, dustColor, { spec: 0.1, drift: 0.02 })
+    .balls('vesicles', bubbles.slice(0, 26), bubbleColor.slice(0, 26), { spec: 0.5 })
+    .balls('more vesicles', bubbles.slice(26), bubbleColor.slice(26), { spec: 0.5, fine: true })
+    .balls('proteins', dust, dustColor, { spec: 0.1, drift: 0.02, fine: true })
 
   const hub = V(-2.4, 1.9, 1.2),
-    mt = new Tubes()
+    mt = new Tubes(),
+    few = new Tubes()
   for (let i = 0; i < 46; i++) {
     const d = randomDir(r),
       e = d.clone().multiplyScalar(R(d) * 0.95),
@@ -178,16 +188,20 @@ export function cell() {
       away = mid.clone().sub(NUC)
     if (away.length() < NR * 1.45) mid.copy(NUC).addScaledVector(away.normalize(), NR * 1.5)
     const [P] = resample([hub, mid, e], [1, 1], 16)
-    mt.add(P, 0.028, 5, '#5fb8a2')
+    ;(i % 4 ? mt : few).add(P, 0.028, 5, HUE.sea)
   }
-  return { 'cell-0': pack.mesh('microtubules', mt.build(), { spec: 0.1 }) }
+  return {
+    'cell-0': pack
+      .mesh('microtubules', few.build(), { spec: 0.1 })
+      .mesh('more microtubules', mt.build(), { spec: 0.1, fine: true }),
+  }
 }
 
 export function nucleus() {
   const r = rng(9),
     shell = ball(24, nucleusR),
     chrom = new Tubes(),
-    land = ['#e0559a', '#8c5be0', '#4f86e8', '#f0803c', '#c446b0', '#5cb8d8', '#f2b63c', '#e8505c']
+    land = [HUE.berry, HUE.iris, HUE.blue, HUE.amber, HUE.mauve, HUE.sky, HUE.honey, HUE.brick]
   for (let c = 0; c < 23; c++) {
     const home = randomDir(r).multiplyScalar(NR * 0.64 * Math.cbrt(r()))
     let p = home.clone()
@@ -208,21 +222,21 @@ export function nucleus() {
   }
   return {
     'nucleus-0': new Pack()
-      .mesh('envelope back', shell, { color: '#6a3590', side: 'back', rimAmt: 0, shade: [0.7, 0.55, 0.8] })
+      .mesh('envelope back', shell, { color: HUE.iris, side: 'back', rimAmt: 0, shade: [0.74, 0.66, 0.86] })
       .mesh('chromosomes', chrom.build(), { spec: 0.15 })
       .mesh(
         'nucleolus',
         mergeGeometries([lump(V(-1.2, -0.6, 1), 0.72, 1), lump(V(1.3, -0.9, 0.6), 0.44, 7)])!,
-        { color: '#57206b' },
+        { color: HUE.plum },
       )
       .mesh('envelope', shell, {
-        color: '#8a4aa8',
+        color: HUE.plum,
         skin: 'pores',
         alpha: 0.2,
         alphaRim: 0.95,
         alphaPow: 1.5,
         spec: 0.4,
-        rim: '#e9c7ff',
+        rim: HUE.lilac,
         rimAmt: 0.3,
         order: 6,
       }),
@@ -246,7 +260,7 @@ export function golgi() {
       p.setXYZ(k, x * s.x + o.x, v.y * s.y * fat + 0.53 * x * x + 0.1 * v.z * v.z + o.y, v.z * s.z + o.z)
     }
     g.computeVertexNormals()
-    sheets.push(tint(g, ['#f3b52f', '#f6c04c', '#f0a72a'][i % 3]))
+    sheets.push(tint(g, [HUE.honey, HUE.honey, HUE.honey][i % 3]))
   }
   const buds: Item[] = []
   for (let i = 0; i < 60; i++) {
@@ -260,7 +274,7 @@ export function golgi() {
   return {
     'golgi-0': new Pack()
       .mesh('cisternae', mergeGeometries(sheets)!, { spec: 0.35 })
-      .balls('vesicles', buds, '#f8cf6e', { spec: 0.5, drift: 0.02 }),
+      .balls('vesicles', buds, HUE.honey, { spec: 0.5, drift: 0.02, fine: true }),
   }
 }
 
@@ -307,7 +321,7 @@ export function mitochondrion() {
     g.setAttribute('color', new THREE.BufferAttribute(out, 3))
     return g
   }
-  color(body, (_x, _y, z, nz) => (z > 0.012 && nz > 0.7 ? '#f9c48f' : '#e4573f'))
+  color(body, (_x, _y, z, nz) => (z > 0.012 && nz > 0.7 ? HUE.peach : HUE.brick))
   // engines along the folds: ATP synthase sits on the inner membrane
   const r = rng(4),
     p = body.attributes.position,
@@ -341,13 +355,13 @@ export function mitochondrion() {
       'far',
       capsule().rotateZ(Math.PI / 2),
       [{ p: V(0, 0.05, -0.02), s: 0.37 }],
-      '#ec5f4b',
+      HUE.coral,
       { skin: 'mitochondrion', spec: 0.4, shade: [0.72, 0.42, 0.55] },
     ),
     'mitochondrion-1': new Pack()
       .mesh('matrix', body, { spec: 0.22, shade: [0.72, 0.46, 0.55] })
-      .mesh('outer membrane', hull, { color: '#d9455a', spec: 0.35, shade: [0.72, 0.42, 0.6] })
-      .balls('ATP synthase', engines, '#7a4fd0', { spec: 0.3 })
+      .mesh('outer membrane', hull, { color: HUE.brick, spec: 0.35, shade: [0.72, 0.42, 0.6] })
+      .balls('ATP synthase', engines, HUE.iris, { spec: 0.3, fine: true })
       .mesh('DNA', rings.build(), { spec: 0.4 }),
   }
 }
@@ -405,8 +419,8 @@ export function mitochondria() {
     pack = new Pack(),
     r = rng(2)
   for (const [side, color] of [
-    [1, '#ee5a48'],
-    [-1, '#f08a3c'],
+    [1, HUE.brick],
+    [-1, HUE.amber],
   ] as const) {
     const gs = steps.map(([w, g]) => half(side, w, g))
     pack
@@ -444,7 +458,7 @@ export function mitochondria() {
         return { p: V(x, h.d.y + 0.08 * x * x, h.d.z), s: i < 16 ? 0.058 : 0.017 }
       }),
     spots = steps.map(([, g], k) => where(k < 3 ? 0 : k === 3 ? 0.15 : 1, g)),
-    colors = home.map((h) => (h.side > 0 ? '#3a56d4' : '#1f9d72'))
+    colors = home.map((h) => (h.side > 0 ? HUE.navy : HUE.leaf))
   return {
     'mitochondria-0': pack.balls('contents', spots, colors, {
       times,
@@ -461,10 +475,10 @@ export function sizes() {
     r = rng(12)
   // the egg, with its clear coat and the crown of small cells around it
   const egg = ball(26, (d) => 60 * (1 + 0.012 * noise(d.x * 3, d.y * 3, d.z * 3))).translate(0, 0, 0)
-  pack.mesh('egg', egg, { color: '#f4b183', spec: 0.3, rim: '#fff3e2', rimAmt: 0.6, skin: 'lumpy' }).mesh(
+  pack.mesh('egg', egg, { color: HUE.peach, spec: 0.3, rim: HUE.white, rimAmt: 0.6, skin: 'lumpy' }).mesh(
     'egg coat',
     ball(20, () => 72),
-    { color: '#9fb6ec', alpha: 0.06, alphaRim: 0.55, alphaPow: 2.4, order: 4 },
+    { color: HUE.blue, alpha: 0.06, alphaRim: 0.55, alphaPow: 2.4, order: 4 },
   )
   // a nerve cell: its body, its branches and the first stretch of its axon
   const nerve = new Tubes(),
@@ -481,7 +495,7 @@ export function sizes() {
         pts.map((_, i) => thick * (1 - 0.1 * i)),
         4,
       )
-      nerve.add(P, Q, 8, '#7f6bd8')
+      nerve.add(P, Q, 8, HUE.iris)
       if (depth)
         for (let k = 0; k < 2; k++)
           branch(
@@ -517,7 +531,7 @@ export function sizes() {
       axon.map(() => 1.1),
       14,
     )
-  nerve.add(AP, AR, 8, '#7f6bd8')
+  nerve.add(AP, AR, 8, HUE.iris)
   pack.mesh(
     'nerve cell',
     mergeGeometries([
@@ -527,7 +541,7 @@ export function sizes() {
           body.y,
           body.z,
         ),
-        '#7f6bd8',
+        HUE.iris,
       ),
       tint2(nerve.build()),
     ])!,
@@ -551,7 +565,7 @@ export function sizes() {
     [105, 7, 1],
   ].map(([x, y, z]) => ({ p: V(x, y, z), q: randomQuat(r) }))
   reds[0].q = new THREE.Quaternion().setFromEuler(new THREE.Euler(1.1, 0, 0.3))
-  pack.swarm('red blood cells', disc, reds, '#e2443f', { spec: 0.45 })
+  pack.swarm('red blood cells', disc, reds, HUE.brick, { spec: 0.45 })
   // bacteria: rods 2 µm long and 1 µm wide
   const rod = new THREE.CapsuleGeometry(0.5, 1, 8, 16),
     germs: Item[] = Array.from({ length: 26 }, () => ({
@@ -559,7 +573,7 @@ export function sizes() {
       q: randomQuat(r),
     }))
   germs.push({ p: V(124, 3, 7), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 1.1)) })
-  pack.swarm('bacteria', rod, germs, '#2fa58c', { spec: 0.45 })
+  pack.swarm('bacteria', rod, germs, HUE.sea, { spec: 0.45 })
   return { 'sizes-0': pack }
 }
 const tint2 = (g: BufferGeometry) => {

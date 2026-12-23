@@ -1,0 +1,27 @@
+// Every color in the atlas. Matte and few: muted enough that names and outlines lead, far
+// enough apart that neighbors never blur. One thing keeps one color wherever it appears.
+export const HUE = {
+  coral: '#e58a72',
+  brick: '#c45d5b',
+  berry: '#b25a80',
+  rose: '#eba6b4',
+  peach: '#f5c4a2',
+  amber: '#e69c5f',
+  honey: '#eec06c',
+  sand: '#f4e3c6',
+  leaf: '#62a07a',
+  sea: '#519c8d',
+  mint: '#b9dccf',
+  sky: '#8abfe0',
+  ice: '#cfe4f0',
+  blue: '#5a88c2',
+  navy: '#48619f',
+  iris: '#827db8',
+  lilac: '#c5bbe0',
+  plum: '#6d5189',
+  mauve: '#b07fab',
+  stone: '#c9ccd8',
+  slate: '#6e7288',
+  ink: '#1b1740',
+  white: '#ffffff',
+} as const

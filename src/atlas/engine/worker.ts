@@ -55,6 +55,7 @@ function handle(c: Command) {
     const place = atlas.at(c.x, c.y)
     if (place) send({ type: 'picked', place })
   } else if (c.type === 'warm') atlas.warm(c.place)
+  else if (c.type === 'style') atlas.setDetail(c.detail)
   else if (c.type === 'play') atlas.play()
   else if (c.type === 'pause') atlas.pause()
   else if (c.type === 'story') atlas.tell(c.at)
@@ -68,7 +69,7 @@ async function open(c: Extract<Command, { type: 'open' }>) {
       stencil: false,
       powerPreference: 'high-performance',
     }),
-    a = new Atlas(renderer, c.calm)
+    a = new Atlas(renderer, c.calm, c.detail)
   size = c.size
   a.resize(size, scale)
   await a.open(c.go)

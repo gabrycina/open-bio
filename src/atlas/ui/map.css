@@ -5,7 +5,7 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(#fff, #e9eff8);
+  background: #fcfbf9;
 }
 .map .canvas {
   position: absolute;
@@ -87,45 +87,62 @@
   color: var(--soft);
   font-size: 13px;
 }
+.tag.place,
+.tag.sign {
+  --halo: #fcfbf9;
+  color: color-mix(in oklab, var(--hue) 40%, var(--ink));
+  transition: opacity 0.16s;
+}
+.tag.light {
+  --halo: #40315a;
+  color: #fff;
+}
+/* names are printed on the picture, with a thin edge that keeps them readable on anything */
 .tag.note,
-.tag.place {
+.tag.place,
+.tag.sign {
   text-shadow:
-    0 0 3px #fff,
-    0 0 3px #fff,
-    0 0 6px #fff,
-    0 0 10px #fff;
+    1px 0 var(--halo, #fcfbf9),
+    -1px 0 var(--halo, #fcfbf9),
+    0 1px var(--halo, #fcfbf9),
+    0 -1px var(--halo, #fcfbf9),
+    0.8px 0.8px var(--halo, #fcfbf9),
+    -0.8px -0.8px var(--halo, #fcfbf9),
+    0 0 2px var(--halo, #fcfbf9),
+    0 0 3px var(--halo, #fcfbf9),
+    0 0 6px var(--halo, #fcfbf9);
 }
 .tag.place {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 6px 5px 0;
+  padding: 4px 6px;
   pointer-events: auto;
   cursor: pointer;
-  transition: opacity 0.16s;
 }
 .tag.place::before {
   content: '';
-  width: 9px;
-  height: 9px;
-  margin: 0 1px 0 6px;
-  border: 2px solid #fff;
+  position: absolute;
+  top: var(--up, 0);
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid #fff;
   border-radius: 50%;
-  background: var(--violet);
-  box-shadow: 0 0 0 1.5px var(--violet);
+  background: currentColor;
+  opacity: var(--dot, 0);
 }
 .tag.place b {
+  font-size: 16px;
   font-weight: 620;
 }
-.tag.place:hover {
-  color: var(--pink);
-}
-.tag.place:hover::before {
-  background: var(--pink);
-  box-shadow: 0 0 0 1.5px var(--pink);
+.tag.place:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 .tag.place small:not(:empty) {
-  min-width: 20px;
+  display: inline-block;
+  min-width: 19px;
+  margin-left: 5px;
   padding: 2px 5px;
   border-radius: 10px;
   background: var(--pink);
@@ -165,6 +182,16 @@
   width: 36px;
   height: 36px;
   background: var(--pink);
+}
+
+.tag.sign {
+  max-width: 130px;
+  font-size: 14px;
+  text-align: center;
+  white-space: normal;
+}
+.tag.sign b {
+  font-weight: 460;
 }
 
 /* ---- the panel ---- */
@@ -966,6 +993,36 @@
   border-width: 0 1.5px 1.5px;
 }
 
+.map .style {
+  position: absolute;
+  bottom: 16px;
+  left: calc(408px + 18px);
+  z-index: 1;
+  display: grid;
+  align-items: end;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  background: #fff center / 175% no-repeat;
+  box-shadow: var(--edge);
+  transition: left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.map .style span {
+  padding: 3px 0 4px;
+  background: rgb(255 255 255 / 0.9);
+  font-size: 13px;
+  font-weight: 600;
+}
+.map .style:hover span {
+  color: var(--pink);
+}
+.map.shut .style {
+  left: 34px;
+}
+
 /* ---- phones: the panel becomes a sheet ---- */
 .map.small .panel {
   inset: auto 0 0;
@@ -1029,7 +1086,7 @@
 .map.small .story {
   width: calc(100% - 32px);
 }
-.map.small .story + .tools {
+.map.small .story ~ .tools {
   margin-bottom: 64px;
 }
 .map.small .tag.note b {
@@ -1059,4 +1116,19 @@
 }
 .map.small .review .send:not(:has(button)) {
   display: none;
+}
+.map.small .style {
+  left: 12px;
+  width: 60px;
+  height: 60px;
+}
+.map.small .style span {
+  padding: 1px 0 2px;
+  font-size: 11px;
+}
+.map.small .tag.place b {
+  font-size: 14px;
+}
+.map.small .tag.sign {
+  font-size: 13px;
 }
