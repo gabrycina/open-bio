@@ -1,0 +1,234 @@
+{
+  "authors": [
+    {
+      "name": "Gabriele",
+      "github": "gabrycina"
+    }
+  ],
+  "modelUsed": "Claude Opus 5.6",
+  "scales": [
+    {
+      "id": "node",
+      "sizeMeters": 0.01,
+      "size": "1 cm",
+      "name": "Lymph node",
+      "caption": "A lymph node, where immune cells meet and compare notes.",
+      "simplifications": [
+        "The capsule is drawn see-through",
+        "Cells are drawn larger and fewer than in a real node",
+        "Colors are not real"
+      ],
+      "claims": [
+        {
+          "id": "node-zones",
+          "text": "B cells gather in follicles near the edge; T cells keep to a zone deeper inside.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1016/j.immuni.2006.10.011",
+              "locator": "Abstract: B cells migrate to follicles, T cells remain in the paracortex"
+            }
+          ]
+        },
+        {
+          "id": "node-control",
+          "text": "T and B cells respond under the direction of dendritic cells.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/32588",
+              "locator": "Abstract, first sentence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cortex",
+      "sizeMeters": 0.001,
+      "size": "1 mm",
+      "name": "T-cell zone",
+      "caption": "T cells crawl along a net of fibers, looking for their match.",
+      "simplifications": [
+        "Fibers and cells are generated, not taken from a scan"
+      ],
+      "claims": [
+        {
+          "id": "cortex-fibers",
+          "text": "A network of fibroblastic reticular cells guides T cells and marks the limits of their zone.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1016/j.immuni.2006.10.011",
+              "locator": "Abstract: the network \"supported and defined the limits of T cell movement\""
+            }
+          ]
+        },
+        {
+          "id": "cortex-speed",
+          "text": "In a living node, T cells reach peak speeds above 25 micrometers per minute.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1126/science.1070051",
+              "locator": "Abstract"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dendritic",
+      "sizeMeters": 5e-05,
+      "size": "50 µm",
+      "name": "Dendritic cell",
+      "caption": "A dendritic cell holds up scraps of a germ for T cells to inspect.",
+      "simplifications": [
+        "T cells move much faster than in life",
+        "The dendritic cell is modelled, not scanned"
+      ],
+      "claims": [
+        {
+          "id": "dendritic-carry",
+          "text": "Dendritic cells pick up foreign material in the body and carry it to lymph organs.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/32588",
+              "locator": "Abstract: they \"capture and process antigens\" and \"migrate to lymphoid organs\""
+            }
+          ]
+        },
+        {
+          "id": "dendritic-mhc",
+          "text": "They cut proteins into pieces and show them on MHC molecules.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "openstax",
+              "id": "42-2-adaptive-immune-response",
+              "locator": "Section \"Antigen-presenting Cells\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synapse",
+      "sizeMeters": 1e-05,
+      "size": "10 µm",
+      "name": "Immune synapse",
+      "caption": "One T cell finds its match and presses flat against the other cell.",
+      "simplifications": [
+        "The ring pattern forms over minutes in life, seconds here",
+        "The rings are colored in; real ones need fluorescent labels"
+      ],
+      "claims": [
+        {
+          "id": "synapse-rings",
+          "text": "T-cell receptors cluster in the middle of the contact, with a ring of adhesion molecules around them.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1126/science.285.5425.221",
+              "locator": "Abstract, first sentence"
+            },
+            {
+              "type": "doi",
+              "id": "10.1038/25764",
+              "locator": "Abstract: segregated domains in the contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "receptor",
+      "sizeMeters": 1e-08,
+      "size": "10 nm",
+      "name": "Receptor and peptide",
+      "caption": "The receptor reads a tiny peptide, and the signal starts.",
+      "simplifications": [
+        "The receptor (7PHR) and the CD4 complex (3T0E) come from two experiments and are fitted together",
+        "7PHR was solved with a class I MHC, while CD4 belongs with class II",
+        "Stems of MHC and CD4 and the loose tails are modelled",
+        "The gold light stands for the signal and is not a real thing"
+      ],
+      "claims": [
+        {
+          "id": "receptor-structure",
+          "text": "The T-cell receptor is a measured structure of 11 subunits including the bound MHC and peptide.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "pdb",
+              "id": "7PHR",
+              "locator": "Entry page: assembly and resolution, 3.08 ångströms"
+            },
+            {
+              "type": "doi",
+              "id": "10.1016/j.cell.2022.07.010",
+              "locator": "Abstract: \"comprises 11 subunits\""
+            }
+          ]
+        },
+        {
+          "id": "receptor-cd4",
+          "text": "CD4 grips the same MHC molecule without touching the receptor.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "pdb",
+              "id": "3T0E",
+              "locator": "Whole assembly"
+            },
+            {
+              "type": "doi",
+              "id": "10.1073/pnas.1118801109",
+              "locator": "Abstract: no direct contacts between TCR and CD4"
+            }
+          ]
+        },
+        {
+          "id": "receptor-close",
+          "text": "Holding the two membranes further apart weakens the signal, so a tight fit matters.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/nature03843",
+              "locator": "Abstract: longer MHC molecules greatly reduce triggering"
+            }
+          ]
+        },
+        {
+          "id": "receptor-cd3",
+          "text": "CD3 chains beside the receptor pass the signal into the T cell.",
+          "basis": "modelled",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1073/pnas.1118801109",
+              "locator": "Abstract: CD3 subunits \"transmit activation signals to the T cell\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "complex.json",
+      "origin": "Simplified from RCSB PDB entries 7PHR and 3T0E with build-complex.py",
+      "url": "https://www.rcsb.org/structure/7PHR",
+      "license": "CC0-1.0"
+    }
+  ],
+  "reviews": []
+}

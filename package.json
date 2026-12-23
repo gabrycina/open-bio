@@ -1,0 +1,45 @@
+{
+  "name": "open-bio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "An open-source, interactive 3D introduction to biology.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && prettier --check src test scripts build && npm run test && npm run build",
+    "format": "prettier --write src test scripts build",
+    "new-scene": "node scripts/new-scene.mjs",
+    "check-sources": "node scripts/check-sources.mjs",
+    "record-review": "node scripts/record-review.mjs",
+    "shots": "node scripts/shots.mjs",
+    "poster": "node scripts/poster.mjs",
+    "readme": "node scripts/readme-table.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "homepage": "https://github.com/gabrycina/open-bio"
+}

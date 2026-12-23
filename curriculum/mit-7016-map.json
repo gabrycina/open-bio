@@ -1,0 +1,3394 @@
+{
+  "about": "Which lesson covers which idea of a university introductory biology course. The ideas are written in our own words. Open Bio is independent and is not affiliated with or endorsed by MIT. Lecture recordings are at the linked MIT OpenCourseWare pages under their own license.",
+  "course": {
+    "name": "MIT 7.016 Introductory Biology, Fall 2018",
+    "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/"
+  },
+  "fields": {
+    "at": "where in the lecture video the idea comes up, minutes:seconds, approximate",
+    "scenes": "lesson slugs that must teach it",
+    "structures": "PDB entries those lessons use"
+  },
+  "lectures": [
+    {
+      "lecture": 1,
+      "topic": "Welcome and course overview",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-1-welcome-introduction-and-course-organization/",
+      "concepts": [
+        {
+          "text": "Life shares one chemistry and one ancestry, so model organisms teach us about ourselves",
+          "at": "14:45",
+          "scenes": [
+            "animal-cell-organelles"
+          ]
+        },
+        {
+          "text": "Biology spans sizes from molecules to cells to whole organisms",
+          "at": "1:25",
+          "scenes": [
+            "animal-cell-organelles"
+          ]
+        },
+        {
+          "text": "Non-covalent forces hold biological structures together",
+          "at": "1:36",
+          "scenes": [
+            "animal-cell-organelles",
+            "cell-membrane-ion-channels"
+          ]
+        },
+        {
+          "text": "Genomes can be read, compared and engineered",
+          "at": "22:12",
+          "scenes": [
+            "dna-sequencing-pcr",
+            "crispr-gene-editing"
+          ]
+        }
+      ],
+      "scenes": [
+        "animal-cell-organelles",
+        "cell-membrane-ion-channels",
+        "dna-sequencing-pcr",
+        "crispr-gene-editing"
+      ],
+      "structures": [
+        "4UG0",
+        "5ARA",
+        "3J6F",
+        "1K4C",
+        "3KTQ",
+        "5F9R",
+        "4OO8",
+        "1ERI"
+      ],
+      "uniprot": [
+        "P00829",
+        "P00847",
+        "P01837",
+        "P02721",
+        "P05630",
+        "P05631",
+        "P05632",
+        "P08708",
+        "P08865",
+        "P0A334",
+        "P13619",
+        "P13620",
+        "P13621",
+        "P15880",
+        "P18077",
+        "P18124",
+        "P18621",
+        "P19483",
+        "P19821",
+        "P23396",
+        "P26373",
+        "P32876",
+        "P32969",
+        "P35268",
+        "P36578",
+        "P39019",
+        "P39023",
+        "P40429",
+        "P42677",
+        "P42766",
+        "P46776",
+        "P46777",
+        "P46778",
+        "P46779",
+        "P46781",
+        "P46782",
+        "P46783",
+        "P47914",
+        "P49207",
+        "P50914",
+        "P60866",
+        "P61247",
+        "P61254",
+        "P61313",
+        "P61353",
+        "P61513",
+        "P61927",
+        "P62081",
+        "P62241",
+        "P62244",
+        "P62249",
+        "P62263",
+        "P62266",
+        "P62269",
+        "P62273",
+        "P62277",
+        "P62280",
+        "P62424",
+        "P62701",
+        "P62750",
+        "P62753",
+        "P62829",
+        "P62841",
+        "P62847",
+        "P62851",
+        "P62854",
+        "P62857",
+        "P62861",
+        "P62888",
+        "P62891",
+        "P62899",
+        "P62906",
+        "P62910",
+        "P62913",
+        "P62917",
+        "P62945",
+        "P62979",
+        "P62987",
+        "P63173",
+        "P63220",
+        "P63244",
+        "P83731",
+        "P83881",
+        "P84098",
+        "Q02543",
+        "Q02878",
+        "Q07020",
+        "Q96L21",
+        "Q9Y3U8"
+      ]
+    },
+    {
+      "lecture": 2,
+      "topic": "Chemical bonds, lipids and membranes",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-2-chemical-bonding-and-molecular-interactions-lipids-and-membranes/",
+      "concepts": [
+        {
+          "text": "A few elements (C, H, N, O, P, S) make up most of a cell",
+          "at": "12:28",
+          "scenes": [
+            "cell-membrane-ion-channels"
+          ]
+        },
+        {
+          "text": "Covalent bonds are strong; hydrogen bonds, charge and packing forces are weak but add up",
+          "at": "36:58",
+          "scenes": [
+            "cell-membrane-ion-channels",
+            "dna-double-helix-chromatin"
+          ]
+        },
+        {
+          "text": "Hydrophobic parts cluster away from water",
+          "at": "7:08",
+          "scenes": [
+            "cell-membrane-ion-channels",
+            "collagen-bone"
+          ]
+        },
+        {
+          "text": "Phospholipids assemble into bilayers on their own",
+          "at": "47:35",
+          "scenes": [
+            "cell-membrane-ion-channels"
+          ]
+        },
+        {
+          "text": "Saturated, cis and trans fatty acids pack differently",
+          "at": "42:32",
+          "scenes": [
+            "cell-membrane-ion-channels"
+          ]
+        },
+        {
+          "text": "Cholesterol and lipoproteins carry fats through blood",
+          "at": "43:27",
+          "scenes": [
+            "virus-entry-endocytosis",
+            "cell-membrane-ion-channels"
+          ]
+        }
+      ],
+      "scenes": [
+        "cell-membrane-ion-channels",
+        "dna-double-helix-chromatin",
+        "collagen-bone",
+        "virus-entry-endocytosis"
+      ],
+      "structures": [
+        "1K4C",
+        "1BNA",
+        "1KX5",
+        "1AOI",
+        "1CAG",
+        "3ME2",
+        "1ATK",
+        "1RU7",
+        "1HGF",
+        "1XI4",
+        "1N7D",
+        "6M0J",
+        "7DF4",
+        "6VSB"
+      ],
+      "uniprot": [
+        "O35235",
+        "O35305",
+        "P01837",
+        "P02281",
+        "P06897",
+        "P0A334",
+        "P62799",
+        "P84233"
+      ]
+    },
+    {
+      "lecture": 3,
+      "topic": "Amino acids, peptides and proteins",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-3-structures-of-amino-acids-peptides-and-proteins/",
+      "concepts": [
+        {
+          "text": "Side chains give each of the 20 amino acids its character",
+          "at": "36:57",
+          "scenes": [
+            "collagen-bone",
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "A peptide bond is flat and forms by losing water",
+          "at": "25:49",
+          "scenes": [
+            "collagen-bone",
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "Structure builds from primary to secondary, tertiary and quaternary",
+          "at": "43:19",
+          "scenes": [
+            "collagen-bone",
+            "hemoglobin-sickle-cell"
+          ]
+        },
+        {
+          "text": "Helices and sheets are held by backbone hydrogen bonds",
+          "at": "32:30",
+          "scenes": [
+            "collagen-bone",
+            "gfp-fluorescence-imaging"
+          ]
+        },
+        {
+          "text": "Collagen is a triple helix that needs a glycine at every third position",
+          "at": "49:32",
+          "scenes": [
+            "collagen-bone"
+          ]
+        },
+        {
+          "text": "One glycine change in collagen makes bones brittle",
+          "at": "47:22",
+          "scenes": [
+            "collagen-bone"
+          ]
+        },
+        {
+          "text": "Solved structures are shared in the Protein Data Bank",
+          "at": "42:23",
+          "scenes": [
+            "collagen-bone"
+          ]
+        }
+      ],
+      "scenes": [
+        "collagen-bone",
+        "ribosome-translation",
+        "hemoglobin-sickle-cell",
+        "gfp-fluorescence-imaging"
+      ],
+      "structures": [
+        "1CAG",
+        "3ME2",
+        "1ATK",
+        "4UG0",
+        "6Y0G",
+        "5LZS",
+        "2HBS",
+        "2DN1",
+        "2DN2",
+        "1EMA",
+        "1D30"
+      ],
+      "uniprot": [
+        "O35235",
+        "O35305",
+        "P08708",
+        "P08865",
+        "P15880",
+        "P18077",
+        "P18124",
+        "P18621",
+        "P23396",
+        "P25398",
+        "P26373",
+        "P32969",
+        "P35268",
+        "P36578",
+        "P39019",
+        "P39023",
+        "P40429",
+        "P42677",
+        "P42766",
+        "P46776",
+        "P46777",
+        "P46778",
+        "P46779",
+        "P46781",
+        "P46782",
+        "P46783",
+        "P47914",
+        "P49207",
+        "P50914",
+        "P60866",
+        "P61247",
+        "P61254",
+        "P61313",
+        "P61353",
+        "P61513",
+        "P61927",
+        "P62081",
+        "P62241",
+        "P62244",
+        "P62249",
+        "P62263",
+        "P62266",
+        "P62269",
+        "P62273",
+        "P62277",
+        "P62280",
+        "P62424",
+        "P62701",
+        "P62750",
+        "P62753",
+        "P62829",
+        "P62841",
+        "P62847",
+        "P62851",
+        "P62854",
+        "P62857",
+        "P62861",
+        "P62888",
+        "P62891",
+        "P62899",
+        "P62906",
+        "P62910",
+        "P62913",
+        "P62917",
+        "P62945",
+        "P62979",
+        "P62987",
+        "P63173",
+        "P63220",
+        "P63244",
+        "P68871",
+        "P69905",
+        "P83731",
+        "P83881",
+        "P84098",
+        "Q02543",
+        "Q02878",
+        "Q07020",
+        "Q96L21",
+        "Q9Y3U8"
+      ]
+    },
+    {
+      "lecture": 4,
+      "topic": "Enzymes and hemoglobin",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-4-enzymes-and-metabolism/",
+      "concepts": [
+        {
+          "text": "Free energy decides whether a reaction can run; enthalpy and entropy both count",
+          "at": "33:12",
+          "scenes": [
+            "liver-enzymes-metabolism",
+            "mitochondria-atp-synthase"
+          ]
+        },
+        {
+          "text": "Enzymes lower the activation barrier but leave the equilibrium alone",
+          "at": "45:02",
+          "scenes": [
+            "liver-enzymes-metabolism"
+          ]
+        },
+        {
+          "text": "A substrate fits an active site and is held by weak forces",
+          "at": "46:41",
+          "scenes": [
+            "liver-enzymes-metabolism",
+            "hiv-drug-targets"
+          ]
+        },
+        {
+          "text": "Hemoglobin is a tetramer that carries oxygen in red cells",
+          "at": "11:21",
+          "scenes": [
+            "hemoglobin-sickle-cell",
+            "alveolar-gas-exchange"
+          ]
+        },
+        {
+          "text": "A single glutamic acid to valine change makes a sticky patch and sickles cells",
+          "at": "15:38",
+          "scenes": [
+            "hemoglobin-sickle-cell"
+          ]
+        },
+        {
+          "text": "Sickle trait persists where malaria is common",
+          "at": "25:15",
+          "scenes": [
+            "hemoglobin-sickle-cell"
+          ]
+        }
+      ],
+      "scenes": [
+        "liver-enzymes-metabolism",
+        "mitochondria-atp-synthase",
+        "hiv-drug-targets",
+        "hemoglobin-sickle-cell",
+        "alveolar-gas-exchange"
+      ],
+      "structures": [
+        "6HYC",
+        "1TQN",
+        "3NXU",
+        "5ARA",
+        "6J5I",
+        "5VN3",
+        "1GC1",
+        "1RTD",
+        "5U1C",
+        "1HSG",
+        "2HBS",
+        "2DN1",
+        "2DN2",
+        "1CA2",
+        "4YZF"
+      ],
+      "uniprot": [
+        "A0A4X1TQQ5",
+        "A0A4X1VPE5",
+        "A0A8D0MI69",
+        "A0A8D0YCC0",
+        "A0A8D1FFA1",
+        "A5GFX4",
+        "B3UES2",
+        "B3UEZ6",
+        "K7GLT8",
+        "P00439",
+        "P00829",
+        "P00847",
+        "P01730",
+        "P02721",
+        "P04578",
+        "P05630",
+        "P05631",
+        "P05632",
+        "P08684",
+        "P13618",
+        "P13619",
+        "P13620",
+        "P13621",
+        "P19483",
+        "P32876",
+        "P80021",
+        "Q29307",
+        "Q2EN81",
+        "Q35914",
+        "Q35915",
+        "Q4VT52",
+        "Q95339"
+      ]
+    },
+    {
+      "lecture": 5,
+      "topic": "Carbohydrates and metabolism",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-5-carbohydrates-and-glycoproteins/",
+      "concepts": [
+        {
+          "text": "Sugars switch between open-chain and ring forms",
+          "at": "30:16",
+          "scenes": [
+            "liver-enzymes-metabolism"
+          ]
+        },
+        {
+          "text": "The linkage decides the polymer: glycogen stores energy, cellulose builds walls",
+          "at": "30:53",
+          "scenes": [
+            "liver-enzymes-metabolism",
+            "photosynthesis-chloroplast"
+          ]
+        },
+        {
+          "text": "Blood groups are small sugar differences on red cell surfaces",
+          "at": "43:37",
+          "scenes": [
+            "hemoglobin-sickle-cell"
+          ]
+        },
+        {
+          "text": "Phenylalanine hydroxylase turns phenylalanine into tyrosine; losing it causes PKU",
+          "at": "7:33",
+          "scenes": [
+            "liver-enzymes-metabolism"
+          ]
+        },
+        {
+          "text": "Pulling product away drives an unfavorable reaction forward",
+          "at": "18:57",
+          "scenes": [
+            "liver-enzymes-metabolism",
+            "mitochondria-atp-synthase"
+          ]
+        }
+      ],
+      "scenes": [
+        "liver-enzymes-metabolism",
+        "photosynthesis-chloroplast",
+        "hemoglobin-sickle-cell",
+        "mitochondria-atp-synthase"
+      ],
+      "structures": [
+        "6HYC",
+        "1TQN",
+        "3NXU",
+        "3WU2",
+        "5XNL",
+        "3AMK",
+        "2HBS",
+        "2DN1",
+        "2DN2",
+        "5ARA",
+        "6J5I"
+      ],
+      "uniprot": [
+        "A0A2D0TCJ0",
+        "A0A2D0TCJ1",
+        "A0A2D0TCJ2",
+        "A0A2D0TCJ3",
+        "D0VWR1",
+        "D0VWR2",
+        "D0VWR3",
+        "D0VWR4",
+        "D0VWR5",
+        "D0VWR7",
+        "D0VWR8",
+        "D5MAJ8",
+        "D5MAJ9",
+        "P00439",
+        "P06004",
+        "P06006",
+        "P06585",
+        "P08684",
+        "P0A387",
+        "P12238",
+        "P12239",
+        "P12240",
+        "P12241",
+        "P12312",
+        "P12313",
+        "P13554",
+        "P13555",
+        "P14226",
+        "P16059",
+        "P19052",
+        "P19054",
+        "P27490",
+        "P51765",
+        "P56152",
+        "P60147",
+        "P62096",
+        "P68871",
+        "P69529",
+        "P69905",
+        "Q04918",
+        "Q32902",
+        "Q7DGD4",
+        "Q7Y1T5",
+        "Q8HS25",
+        "Q8VYY1",
+        "Q9XQR3",
+        "Q9XQR6"
+      ]
+    },
+    {
+      "lecture": 6,
+      "topic": "Nucleic acids",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-6-nucleic-acids/",
+      "concepts": [
+        {
+          "text": "A nucleotide is a sugar, a phosphate and a base",
+          "at": "14:23",
+          "scenes": [
+            "dna-double-helix-chromatin"
+          ]
+        },
+        {
+          "text": "Strands run antiparallel, 5' to 3'",
+          "at": "34:58",
+          "scenes": [
+            "dna-double-helix-chromatin",
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "A pairs with T and G pairs with C, which explains Chargaff's ratios",
+          "at": "34:43",
+          "scenes": [
+            "dna-double-helix-chromatin"
+          ]
+        },
+        {
+          "text": "X-ray diffraction data revealed the double helix",
+          "at": "29:15",
+          "scenes": [
+            "dna-double-helix-chromatin"
+          ]
+        },
+        {
+          "text": "RNA uses ribose and uracil and can fold on itself",
+          "at": "10:21",
+          "scenes": [
+            "dna-double-helix-chromatin",
+            "ribosome-translation"
+          ]
+        }
+      ],
+      "scenes": [
+        "dna-double-helix-chromatin",
+        "dna-replication-fork",
+        "ribosome-translation"
+      ],
+      "structures": [
+        "1BNA",
+        "1KX5",
+        "1AOI",
+        "6XTX",
+        "6HV9",
+        "5FKV",
+        "1X9N",
+        "7BG9",
+        "4UG0",
+        "6Y0G",
+        "5LZS"
+      ],
+      "uniprot": [
+        "B4DR52",
+        "B7NZQ2",
+        "B7NZS8",
+        "G1SCJ6",
+        "G1SE28",
+        "G1SE76",
+        "G1SF08",
+        "G1SFR8",
+        "G1SGR6",
+        "G1SGX4",
+        "G1SHG0",
+        "G1SHQ2",
+        "G1SIT5",
+        "G1SIZ2",
+        "G1SJB4",
+        "G1SK22",
+        "G1SKF7",
+        "G1SMR7",
+        "G1SNY0",
+        "G1SP51",
+        "G1SQH0",
+        "G1SS70",
+        "G1STW0",
+        "G1SVB0",
+        "G1SVW5",
+        "G1SWI6",
+        "G1SY53",
+        "G1SZ12",
+        "G1T040",
+        "G1T0C1",
+        "G1T1F0",
+        "G1T6D1",
+        "G1T8A2",
+        "G1TDB3",
+        "G1TDL2",
+        "G1TFM5",
+        "G1TG89",
+        "G1TIB4",
+        "G1TJW1",
+        "G1TL06",
+        "G1TM55",
+        "G1TN62",
+        "G1TNM3",
+        "G1TPG3",
+        "G1TPV3",
+        "G1TRM4",
+        "G1TT27",
+        "G1TTN1",
+        "G1TTQ5",
+        "G1TU13",
+        "G1TUB1",
+        "G1TUB8",
+        "G1TUN8",
+        "G1TXF6",
+        "G1TXG5",
+        "G1TZ76",
+        "G1U0Q2",
+        "G1U7L1",
+        "G1U7M4",
+        "O14746",
+        "O75419",
+        "P02281",
+        "P02302",
+        "P03007",
+        "P06710",
+        "P06897",
+        "P08708",
+        "P08865",
+        "P0A988",
+        "P0C0S8",
+        "P10443",
+        "P15880",
+        "P18077",
+        "P18124",
+        "P18621",
+        "P18858",
+        "P19949",
+        "P21951",
+        "P23396",
+        "P24279",
+        "P24482",
+        "P25205",
+        "P25398",
+        "P26373",
+        "P29469",
+        "P29496",
+        "P30665",
+        "P32969",
+        "P33991",
+        "P33992",
+        "P33993",
+        "P35268",
+        "P36578",
+        "P38132",
+        "P39019",
+        "P39023",
+        "P40359",
+        "P40429",
+        "P42677",
+        "P42766",
+        "P46776",
+        "P46777",
+        "P46778",
+        "P46779",
+        "P46781",
+        "P46782",
+        "P46783",
+        "P47914",
+        "P49207",
+        "P49736",
+        "P50914",
+        "P53091",
+        "P60866",
+        "P61247",
+        "P61254",
+        "P61313",
+        "P61353",
+        "P61513",
+        "P61927",
+        "P62081",
+        "P62241",
+        "P62244",
+        "P62249",
+        "P62263",
+        "P62266",
+        "P62269",
+        "P62273",
+        "P62277",
+        "P62280",
+        "P62424",
+        "P62701",
+        "P62750",
+        "P62753",
+        "P62799",
+        "P62829",
+        "P62841",
+        "P62847",
+        "P62851",
+        "P62854",
+        "P62857",
+        "P62861",
+        "P62888",
+        "P62891",
+        "P62899",
+        "P62906",
+        "P62910",
+        "P62913",
+        "P62917",
+        "P62945",
+        "P62979",
+        "P62987",
+        "P63173",
+        "P63220",
+        "P63244",
+        "P68105",
+        "P83731",
+        "P83881",
+        "P84098",
+        "P84233",
+        "Q02543",
+        "Q02878",
+        "Q03406",
+        "Q07020",
+        "Q08032",
+        "Q12146",
+        "Q12488",
+        "Q14566",
+        "Q14691",
+        "Q96L21",
+        "Q9BRT9",
+        "Q9BRX5",
+        "Q9Y248",
+        "Q9Y3U8",
+        "U3KPD5"
+      ]
+    },
+    {
+      "lecture": 7,
+      "topic": "Replication",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-7-replication/",
+      "concepts": [
+        {
+          "text": "Radioactive labels showed that DNA, not protein, is the genetic material",
+          "at": "12:02",
+          "scenes": [
+            "bacteriophage-infection"
+          ]
+        },
+        {
+          "text": "Heavy nitrogen labelling showed each new helix keeps one old strand",
+          "at": "19:20",
+          "scenes": [
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "Helicase opens the helix and topoisomerase relieves the twist",
+          "at": "46:54",
+          "scenes": [
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "Primase lays a primer; polymerase extends only 5' to 3'",
+          "at": "39:08",
+          "scenes": [
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "One strand is copied continuously, the other in fragments",
+          "at": "45:08",
+          "scenes": [
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "Meters of DNA fit in a nucleus by wrapping on proteins",
+          "at": "26:54",
+          "scenes": [
+            "dna-double-helix-chromatin"
+          ]
+        }
+      ],
+      "scenes": [
+        "bacteriophage-infection",
+        "dna-replication-fork",
+        "dna-double-helix-chromatin"
+      ],
+      "structures": [
+        "5IV5",
+        "5IV7",
+        "6XTX",
+        "6HV9",
+        "5FKV",
+        "1X9N",
+        "7BG9",
+        "1BNA",
+        "1KX5",
+        "1AOI"
+      ],
+      "uniprot": [
+        "B4DR52",
+        "O14746",
+        "O75419",
+        "P02281",
+        "P02302",
+        "P03007",
+        "P06710",
+        "P06897",
+        "P09425",
+        "P0A988",
+        "P0C0S8",
+        "P10443",
+        "P10927",
+        "P10928",
+        "P10929",
+        "P10930",
+        "P13333",
+        "P13339",
+        "P13341",
+        "P16009",
+        "P16011",
+        "P17172",
+        "P18858",
+        "P19060",
+        "P19061",
+        "P19062",
+        "P21951",
+        "P24279",
+        "P24482",
+        "P25205",
+        "P29469",
+        "P29496",
+        "P30665",
+        "P33991",
+        "P33992",
+        "P33993",
+        "P38132",
+        "P39234",
+        "P40359",
+        "P49736",
+        "P53091",
+        "P62799",
+        "P84233",
+        "Q03406",
+        "Q08032",
+        "Q12146",
+        "Q12488",
+        "Q14566",
+        "Q14691",
+        "Q9BRT9",
+        "Q9BRX5",
+        "Q9Y248"
+      ]
+    },
+    {
+      "lecture": 8,
+      "topic": "Replication, repair and transcription",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-8-transcription/",
+      "concepts": [
+        {
+          "text": "Ligase seals gaps between fragments",
+          "at": "8:03",
+          "scenes": [
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "Telomerase extends chromosome ends",
+          "at": "6:19",
+          "scenes": [
+            "dna-replication-fork"
+          ]
+        },
+        {
+          "text": "Polymerase proofreads its own mistakes",
+          "at": "16:30",
+          "scenes": [
+            "dna-replication-fork",
+            "dna-damage-repair"
+          ]
+        },
+        {
+          "text": "Sunlight and chemicals damage bases",
+          "at": "28:18",
+          "scenes": [
+            "dna-damage-repair"
+          ]
+        },
+        {
+          "text": "Base and nucleotide excision repair cut out damage and fill the gap",
+          "at": "21:38",
+          "scenes": [
+            "dna-damage-repair"
+          ]
+        },
+        {
+          "text": "RNA polymerase copies one DNA strand into RNA",
+          "at": "41:06",
+          "scenes": [
+            "transcription-splicing"
+          ]
+        }
+      ],
+      "scenes": [
+        "dna-replication-fork",
+        "dna-damage-repair",
+        "transcription-splicing"
+      ],
+      "structures": [
+        "6XTX",
+        "6HV9",
+        "5FKV",
+        "1X9N",
+        "7BG9",
+        "6RO4",
+        "1E3M",
+        "5FLM",
+        "1I6H",
+        "7NVY",
+        "5XJC"
+      ],
+      "uniprot": [
+        "A0A287ADR4",
+        "A0A4X1TRS6",
+        "A0A4X1VEK9",
+        "A0A4X1VKG7",
+        "A0A8D1DPV6",
+        "A0A8W4F9W9",
+        "A5PJW8",
+        "B4DR52",
+        "F1RKE4",
+        "F2Z4H3",
+        "G3MZY8",
+        "I3LCB2",
+        "I3LCH3",
+        "I3LGP4",
+        "I3LSI7",
+        "O14746",
+        "O15234",
+        "O43660",
+        "O60306",
+        "O60508",
+        "O75419",
+        "O75643",
+        "O75934",
+        "O95391",
+        "O95926",
+        "P03007",
+        "P04050",
+        "P06710",
+        "P08518",
+        "P08579",
+        "P09661",
+        "P0A988",
+        "P0C0S8",
+        "P10443",
+        "P13984",
+        "P14678",
+        "P16370",
+        "P18074",
+        "P18858",
+        "P19447",
+        "P20226",
+        "P20434",
+        "P20435",
+        "P20436",
+        "P21951",
+        "P22139",
+        "P23025",
+        "P23909",
+        "P24279",
+        "P24482",
+        "P25205",
+        "P27999",
+        "P29083",
+        "P29084",
+        "P29469",
+        "P29496",
+        "P30665",
+        "P32780",
+        "P33991",
+        "P33992",
+        "P33993",
+        "P35269",
+        "P38132",
+        "P38902",
+        "P38919",
+        "P40359",
+        "P40422",
+        "P41223",
+        "P49736",
+        "P51948",
+        "P52655",
+        "P52657",
+        "P53091",
+        "P60899",
+        "P62304",
+        "P62306",
+        "P62308",
+        "P62314",
+        "P62316",
+        "P62318",
+        "Q00403",
+        "Q03406",
+        "Q08032",
+        "Q12146",
+        "Q12488",
+        "Q13573",
+        "Q13888",
+        "Q13889",
+        "Q14562",
+        "Q14566",
+        "Q14691",
+        "Q15029",
+        "Q1JQ91",
+        "Q2T9T3",
+        "Q32P73",
+        "Q32P78",
+        "Q32P79",
+        "Q32PE0",
+        "Q3T0Q3",
+        "Q3ZBC0",
+        "Q5E9B8",
+        "Q6P2Q9",
+        "Q6ZYL4",
+        "Q92759",
+        "Q96A72",
+        "Q96DI7",
+        "Q99459",
+        "Q9BRT9",
+        "Q9BRX5",
+        "Q9BZJ0",
+        "Q9H875",
+        "Q9HCG8",
+        "Q9HCS7",
+        "Q9NW64",
+        "Q9P013",
+        "Q9UMS4",
+        "Q9UQ35",
+        "Q9Y248",
+        "Q9Y3C6",
+        "Q9Y5S9"
+      ]
+    },
+    {
+      "lecture": 9,
+      "topic": "Chromatin and RNA processing",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-9-chromatin-remodeling-and-splicing/",
+      "concepts": [
+        {
+          "text": "Histone charge and modification control how open chromatin is",
+          "at": "19:11",
+          "scenes": [
+            "dna-double-helix-chromatin",
+            "transcription-splicing"
+          ]
+        },
+        {
+          "text": "Transcription begins at a start site chosen by regulatory proteins",
+          "at": "9:52",
+          "scenes": [
+            "transcription-splicing"
+          ]
+        },
+        {
+          "text": "New RNA gets a 5' cap and a tail that protect it",
+          "at": "25:27",
+          "scenes": [
+            "transcription-splicing"
+          ]
+        },
+        {
+          "text": "Splicing removes introns and joins exons",
+          "at": "31:10",
+          "scenes": [
+            "transcription-splicing"
+          ]
+        },
+        {
+          "text": "One gene can give different proteins in different tissues",
+          "at": "36:10",
+          "scenes": [
+            "transcription-splicing"
+          ]
+        }
+      ],
+      "scenes": [
+        "dna-double-helix-chromatin",
+        "transcription-splicing"
+      ],
+      "structures": [
+        "1BNA",
+        "1KX5",
+        "1AOI",
+        "5FLM",
+        "1I6H",
+        "7NVY",
+        "5XJC"
+      ],
+      "uniprot": [
+        "A0A287ADR4",
+        "A0A4X1TRS6",
+        "A0A4X1VEK9",
+        "A0A4X1VKG7",
+        "A0A8D1DPV6",
+        "A0A8W4F9W9",
+        "A5PJW8",
+        "F1RKE4",
+        "F2Z4H3",
+        "G3MZY8",
+        "I3LCB2",
+        "I3LCH3",
+        "I3LGP4",
+        "I3LSI7",
+        "O15234",
+        "O43660",
+        "O60306",
+        "O60508",
+        "O75643",
+        "O75934",
+        "O95391",
+        "O95926",
+        "P02281",
+        "P02302",
+        "P04050",
+        "P06897",
+        "P08518",
+        "P08579",
+        "P09661",
+        "P13984",
+        "P14678",
+        "P16370",
+        "P18074",
+        "P19447",
+        "P20226",
+        "P20434",
+        "P20435",
+        "P20436",
+        "P22139",
+        "P27999",
+        "P29083",
+        "P29084",
+        "P32780",
+        "P35269",
+        "P38902",
+        "P38919",
+        "P40422",
+        "P41223",
+        "P51948",
+        "P52655",
+        "P52657",
+        "P60899",
+        "P62304",
+        "P62306",
+        "P62308",
+        "P62314",
+        "P62316",
+        "P62318",
+        "P62799",
+        "P84233",
+        "Q00403",
+        "Q13573",
+        "Q13888",
+        "Q13889",
+        "Q14562",
+        "Q15029",
+        "Q1JQ91",
+        "Q2T9T3",
+        "Q32P73",
+        "Q32P78",
+        "Q32P79",
+        "Q32PE0",
+        "Q3T0Q3",
+        "Q3ZBC0",
+        "Q5E9B8",
+        "Q6P2Q9",
+        "Q6ZYL4",
+        "Q92759",
+        "Q96A72",
+        "Q96DI7",
+        "Q99459",
+        "Q9BZJ0",
+        "Q9H875",
+        "Q9HCG8",
+        "Q9HCS7",
+        "Q9NW64",
+        "Q9P013",
+        "Q9UMS4",
+        "Q9UQ35",
+        "Q9Y3C6",
+        "Q9Y5S9"
+      ]
+    },
+    {
+      "lecture": 10,
+      "topic": "Translation",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-10-translation/",
+      "concepts": [
+        {
+          "text": "Three-base codons spell amino acids, and the code is redundant",
+          "at": "24:28",
+          "scenes": [
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "Transfer RNAs match an anticodon to an amino acid",
+          "at": "15:41",
+          "scenes": [
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "Synthetases load the right amino acid and check their work",
+          "at": "30:19",
+          "scenes": [
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "Translation starts at AUG and ends at a stop codon",
+          "at": "22:20",
+          "scenes": [
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "The ribosome is two subunits built mostly of RNA",
+          "at": "34:14",
+          "scenes": [
+            "ribosome-translation"
+          ]
+        },
+        {
+          "text": "Missense and nonsense mutations change or cut short a protein",
+          "at": "45:06",
+          "scenes": [
+            "ribosome-translation",
+            "hemoglobin-sickle-cell"
+          ]
+        }
+      ],
+      "scenes": [
+        "ribosome-translation",
+        "hemoglobin-sickle-cell"
+      ],
+      "structures": [
+        "4UG0",
+        "6Y0G",
+        "5LZS",
+        "2HBS",
+        "2DN1",
+        "2DN2"
+      ],
+      "uniprot": [
+        "B7NZQ2",
+        "B7NZS8",
+        "G1SCJ6",
+        "G1SE28",
+        "G1SE76",
+        "G1SF08",
+        "G1SFR8",
+        "G1SGR6",
+        "G1SGX4",
+        "G1SHG0",
+        "G1SHQ2",
+        "G1SIT5",
+        "G1SIZ2",
+        "G1SJB4",
+        "G1SK22",
+        "G1SKF7",
+        "G1SMR7",
+        "G1SNY0",
+        "G1SP51",
+        "G1SQH0",
+        "G1SS70",
+        "G1STW0",
+        "G1SVB0",
+        "G1SVW5",
+        "G1SWI6",
+        "G1SY53",
+        "G1SZ12",
+        "G1T040",
+        "G1T0C1",
+        "G1T1F0",
+        "G1T6D1",
+        "G1T8A2",
+        "G1TDB3",
+        "G1TDL2",
+        "G1TFM5",
+        "G1TG89",
+        "G1TIB4",
+        "G1TJW1",
+        "G1TL06",
+        "G1TM55",
+        "G1TN62",
+        "G1TNM3",
+        "G1TPG3",
+        "G1TPV3",
+        "G1TRM4",
+        "G1TT27",
+        "G1TTN1",
+        "G1TTQ5",
+        "G1TU13",
+        "G1TUB1",
+        "G1TUB8",
+        "G1TUN8",
+        "G1TXF6",
+        "G1TXG5",
+        "G1TZ76",
+        "G1U0Q2",
+        "G1U7L1",
+        "G1U7M4",
+        "P08708",
+        "P08865",
+        "P15880",
+        "P18077",
+        "P18124",
+        "P18621",
+        "P19949",
+        "P23396",
+        "P25398",
+        "P26373",
+        "P32969",
+        "P35268",
+        "P36578",
+        "P39019",
+        "P39023",
+        "P40429",
+        "P42677",
+        "P42766",
+        "P46776",
+        "P46777",
+        "P46778",
+        "P46779",
+        "P46781",
+        "P46782",
+        "P46783",
+        "P47914",
+        "P49207",
+        "P50914",
+        "P60866",
+        "P61247",
+        "P61254",
+        "P61313",
+        "P61353",
+        "P61513",
+        "P61927",
+        "P62081",
+        "P62241",
+        "P62244",
+        "P62249",
+        "P62263",
+        "P62266",
+        "P62269",
+        "P62273",
+        "P62277",
+        "P62280",
+        "P62424",
+        "P62701",
+        "P62750",
+        "P62753",
+        "P62829",
+        "P62841",
+        "P62847",
+        "P62851",
+        "P62854",
+        "P62857",
+        "P62861",
+        "P62888",
+        "P62891",
+        "P62899",
+        "P62906",
+        "P62910",
+        "P62913",
+        "P62917",
+        "P62945",
+        "P62979",
+        "P62987",
+        "P63173",
+        "P63220",
+        "P63244",
+        "P68105",
+        "P68871",
+        "P69905",
+        "P83731",
+        "P83881",
+        "P84098",
+        "Q02543",
+        "Q02878",
+        "Q07020",
+        "Q96L21",
+        "Q9Y3U8",
+        "U3KPD5"
+      ]
+    },
+    {
+      "lecture": 11,
+      "topic": "Cells and their parts",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-11-cells-the-simplest-functional-units/",
+      "concepts": [
+        {
+          "text": "Cells vary enormously in size and shape",
+          "at": "2:56",
+          "scenes": [
+            "animal-cell-organelles"
+          ]
+        },
+        {
+          "text": "Membranes divide a eukaryotic cell into compartments",
+          "at": "15:31",
+          "scenes": [
+            "animal-cell-organelles"
+          ]
+        },
+        {
+          "text": "Mitochondria have their own DNA, fuse and divide, and pass from the mother",
+          "at": "26:35",
+          "scenes": [
+            "mitochondria-atp-synthase"
+          ]
+        },
+        {
+          "text": "Microtubules grow and shrink and can pull loads",
+          "at": "36:40",
+          "scenes": [
+            "mitosis-spindle",
+            "animal-cell-organelles"
+          ]
+        },
+        {
+          "text": "Endocytosis brings outside material into the cell",
+          "at": "18:27",
+          "scenes": [
+            "virus-entry-endocytosis"
+          ]
+        }
+      ],
+      "scenes": [
+        "animal-cell-organelles",
+        "mitochondria-atp-synthase",
+        "mitosis-spindle",
+        "virus-entry-endocytosis"
+      ],
+      "structures": [
+        "4UG0",
+        "5ARA",
+        "3J6F",
+        "6J5I",
+        "1JFF",
+        "2VE7",
+        "1RU7",
+        "1HGF",
+        "1XI4",
+        "1N7D",
+        "6M0J",
+        "7DF4",
+        "6VSB"
+      ],
+      "uniprot": [
+        "A0A4X1TQQ5",
+        "A0A4X1VPE5",
+        "A0A8D0MI69",
+        "A0A8D0YCC0",
+        "A0A8D1FFA1",
+        "A5GFX4",
+        "K7GLT8",
+        "P00829",
+        "P00847",
+        "P02550",
+        "P02554",
+        "P02721",
+        "P05630",
+        "P05631",
+        "P05632",
+        "P08708",
+        "P08865",
+        "P13618",
+        "P13619",
+        "P13620",
+        "P13621",
+        "P15880",
+        "P18077",
+        "P18124",
+        "P18621",
+        "P19483",
+        "P23396",
+        "P26373",
+        "P32876",
+        "P32969",
+        "P35268",
+        "P36578",
+        "P39019",
+        "P39023",
+        "P40429",
+        "P42677",
+        "P42766",
+        "P46776",
+        "P46777",
+        "P46778",
+        "P46779",
+        "P46781",
+        "P46782",
+        "P46783",
+        "P47914",
+        "P49207",
+        "P50914",
+        "P60866",
+        "P61247",
+        "P61254",
+        "P61313",
+        "P61353",
+        "P61513",
+        "P61927",
+        "P62081",
+        "P62241",
+        "P62244",
+        "P62249",
+        "P62263",
+        "P62266",
+        "P62269",
+        "P62273",
+        "P62277",
+        "P62280",
+        "P62424",
+        "P62701",
+        "P62750",
+        "P62753",
+        "P62829",
+        "P62841",
+        "P62847",
+        "P62851",
+        "P62854",
+        "P62857",
+        "P62861",
+        "P62888",
+        "P62891",
+        "P62899",
+        "P62906",
+        "P62910",
+        "P62913",
+        "P62917",
+        "P62945",
+        "P62979",
+        "P62987",
+        "P63173",
+        "P63220",
+        "P63244",
+        "P80021",
+        "P81947",
+        "P83731",
+        "P83881",
+        "P84098",
+        "Q02543",
+        "Q02878",
+        "Q07020",
+        "Q29307",
+        "Q2EN81",
+        "Q35914",
+        "Q35915",
+        "Q4VT52",
+        "Q6B856",
+        "Q95339",
+        "Q96L21",
+        "Q9Y3U8"
+      ]
+    },
+    {
+      "lecture": 12,
+      "topic": "Cell division",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-12-genetics-12014cell-division-and-segregating-genetic-material/",
+      "concepts": [
+        {
+          "text": "Diploid cells hold two homologs; gametes hold one",
+          "at": "24:24",
+          "scenes": [
+            "meiosis-crossing-over"
+          ]
+        },
+        {
+          "text": "Mitosis separates sister chromatids into identical daughters",
+          "at": "30:28",
+          "scenes": [
+            "mitosis-spindle"
+          ]
+        },
+        {
+          "text": "Chromosomes line up at the metaphase plate",
+          "at": "25:20",
+          "scenes": [
+            "mitosis-spindle"
+          ]
+        },
+        {
+          "text": "Meiosis separates homologs first, then sisters",
+          "at": "29:25",
+          "scenes": [
+            "meiosis-crossing-over"
+          ]
+        }
+      ],
+      "scenes": [
+        "meiosis-crossing-over",
+        "mitosis-spindle"
+      ],
+      "structures": [
+        "7C9C",
+        "6F5X",
+        "1DCW",
+        "1JFF",
+        "3J6F",
+        "2VE7"
+      ],
+      "uniprot": [
+        "O14777",
+        "P02550",
+        "P02554",
+        "P81947",
+        "Q14565",
+        "Q15431",
+        "Q6B856",
+        "Q8NBT2",
+        "Q9BZD4",
+        "Q9HBM1"
+      ]
+    },
+    {
+      "lecture": 13,
+      "topic": "Mendel and inheritance",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-13-genetics-22014rules-of-inheritance/",
+      "concepts": [
+        {
+          "text": "Mendel found that traits come from paired factors that separate",
+          "at": "21:59",
+          "scenes": [
+            "mendel-pea-genetics"
+          ]
+        },
+        {
+          "text": "Dominant alleles hide recessive ones in the 3 to 1 ratio",
+          "at": "24:11",
+          "scenes": [
+            "mendel-pea-genetics"
+          ]
+        },
+        {
+          "text": "Independent assortment: probabilities of separate traits multiply",
+          "at": "37:16",
+          "scenes": [
+            "mendel-pea-genetics",
+            "meiosis-crossing-over"
+          ]
+        },
+        {
+          "text": "Sex-linked traits such as white eyes follow the X chromosome",
+          "at": "43:35",
+          "scenes": [
+            "mendel-pea-genetics",
+            "pax6-eye-genetics"
+          ]
+        },
+        {
+          "text": "Many recessive alleles code for a broken enzyme",
+          "at": "4:10",
+          "scenes": [
+            "mendel-pea-genetics",
+            "liver-enzymes-metabolism"
+          ]
+        }
+      ],
+      "scenes": [
+        "mendel-pea-genetics",
+        "meiosis-crossing-over",
+        "pax6-eye-genetics",
+        "liver-enzymes-metabolism"
+      ],
+      "structures": [
+        "3AMK",
+        "7C9C",
+        "6F5X",
+        "1DCW",
+        "6PAX",
+        "6HYC",
+        "1TQN",
+        "3NXU"
+      ],
+      "uniprot": [
+        "P26367",
+        "Q01401",
+        "Q14565",
+        "Q15431"
+      ]
+    },
+    {
+      "lecture": 14,
+      "topic": "Linkage and gene maps",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-14-genetics-32014linkage-crossing-over/",
+      "concepts": [
+        {
+          "text": "Genes close together on a chromosome are inherited together",
+          "at": "12:46",
+          "scenes": [
+            "meiosis-crossing-over"
+          ]
+        },
+        {
+          "text": "Homologs swap segments by crossing over",
+          "at": "35:13",
+          "scenes": [
+            "meiosis-crossing-over"
+          ]
+        },
+        {
+          "text": "Recombination frequency measures map distance in centimorgans",
+          "at": "21:52",
+          "scenes": [
+            "meiosis-crossing-over"
+          ]
+        },
+        {
+          "text": "All four products of one meiosis can be read in yeast spores",
+          "at": "43:13",
+          "scenes": [
+            "meiosis-crossing-over"
+          ]
+        }
+      ],
+      "scenes": [
+        "meiosis-crossing-over"
+      ],
+      "structures": [
+        "7C9C",
+        "6F5X",
+        "1DCW"
+      ],
+      "uniprot": [
+        "Q14565",
+        "Q15431"
+      ]
+    },
+    {
+      "lecture": 15,
+      "topic": "Genetic screens and development",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-15-genetics-42014the-power-of-model-organisms-in-biological-discovery/",
+      "concepts": [
+        {
+          "text": "A forward genetic screen makes random mutants, then finds the gene",
+          "at": "9:03",
+          "scenes": [
+            "apoptosis-worm"
+          ]
+        },
+        {
+          "text": "Worm mutants revealed the genes for programmed cell death",
+          "at": "32:19",
+          "scenes": [
+            "apoptosis-worm"
+          ]
+        },
+        {
+          "text": "Neighboring cells engulf the dead cell",
+          "at": "31:23",
+          "scenes": [
+            "apoptosis-worm"
+          ]
+        },
+        {
+          "text": "Fly mutants revealed body-pattern genes such as hedgehog and notch",
+          "at": "24:38",
+          "scenes": [
+            "pax6-eye-genetics"
+          ]
+        },
+        {
+          "text": "Clock genes drive a daily rhythm",
+          "at": "40:53",
+          "scenes": [
+            "pax6-eye-genetics"
+          ]
+        }
+      ],
+      "scenes": [
+        "apoptosis-worm",
+        "pax6-eye-genetics"
+      ],
+      "structures": [
+        "3LQQ",
+        "1TY4",
+        "3J2T",
+        "1PAU",
+        "6PAX"
+      ],
+      "uniprot": [
+        "O14727",
+        "O61667",
+        "P26367",
+        "P30429",
+        "P41958",
+        "P42574",
+        "P62894"
+      ]
+    },
+    {
+      "lecture": 16,
+      "topic": "Cloning and gene editing",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-16-recombinant-dna-and-cloning/",
+      "concepts": [
+        {
+          "text": "Restriction enzymes cut at exact sequences and leave sticky ends",
+          "at": "11:31",
+          "scenes": [
+            "crispr-gene-editing"
+          ]
+        },
+        {
+          "text": "Plasmids carry foreign DNA into bacteria; antibiotic resistance selects them",
+          "at": "5:34",
+          "scenes": [
+            "crispr-gene-editing"
+          ]
+        },
+        {
+          "text": "A library of clones finds a gene by rescuing a mutant",
+          "at": "30:01",
+          "scenes": [
+            "crispr-gene-editing",
+            "cell-cycle-cyclin-cdk"
+          ]
+        },
+        {
+          "text": "Cas9 finds its target by pairing a guide RNA with DNA, then cuts both strands",
+          "at": "43:53",
+          "scenes": [
+            "crispr-gene-editing"
+          ]
+        },
+        {
+          "text": "Cells mend the cut, and a donor template can rewrite the sequence",
+          "at": "44:44",
+          "scenes": [
+            "crispr-gene-editing"
+          ]
+        }
+      ],
+      "scenes": [
+        "crispr-gene-editing",
+        "cell-cycle-cyclin-cdk"
+      ],
+      "structures": [
+        "5F9R",
+        "4OO8",
+        "1ERI",
+        "1FIN",
+        "1QMZ",
+        "1N4M"
+      ],
+      "uniprot": [
+        "P00642",
+        "P06400",
+        "P20248",
+        "P24941",
+        "Q14209",
+        "Q99ZW2"
+      ]
+    },
+    {
+      "lecture": 17,
+      "topic": "PCR, sequencing and markers",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-17-genomes-and-dna-sequencing/",
+      "concepts": [
+        {
+          "text": "PCR copies a chosen stretch with two primers and repeated heating",
+          "at": "32:20",
+          "scenes": [
+            "dna-sequencing-pcr"
+          ]
+        },
+        {
+          "text": "Dideoxynucleotides stop synthesis, so fragment lengths spell the sequence",
+          "at": "40:48",
+          "scenes": [
+            "dna-sequencing-pcr"
+          ]
+        },
+        {
+          "text": "Gels sort DNA fragments by length",
+          "at": "23:34",
+          "scenes": [
+            "dna-sequencing-pcr"
+          ]
+        },
+        {
+          "text": "Repeats and single-base differences act as markers along the genome",
+          "at": "16:54",
+          "scenes": [
+            "dna-sequencing-pcr",
+            "pax6-eye-genetics"
+          ]
+        },
+        {
+          "text": "Linkage to markers locates disease genes",
+          "at": "12:35",
+          "scenes": [
+            "dna-sequencing-pcr",
+            "pax6-eye-genetics"
+          ]
+        }
+      ],
+      "scenes": [
+        "dna-sequencing-pcr",
+        "pax6-eye-genetics"
+      ],
+      "structures": [
+        "3KTQ",
+        "6PAX"
+      ],
+      "uniprot": [
+        "P19821",
+        "P26367"
+      ]
+    },
+    {
+      "lecture": 18,
+      "topic": "Finding human genes",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-18-snps-and-human-genetics/",
+      "concepts": [
+        {
+          "text": "A family tree and markers narrow a trait to a chromosome region",
+          "at": "10:16",
+          "scenes": [
+            "pax6-eye-genetics"
+          ]
+        },
+        {
+          "text": "Reverse transcriptase makes cDNA, a copy of the genes a tissue uses",
+          "at": "35:51",
+          "scenes": [
+            "pax6-eye-genetics",
+            "hiv-drug-targets"
+          ]
+        },
+        {
+          "text": "Losing one copy of PAX6 causes aniridia; its fly relative is eyeless",
+          "at": "45:40",
+          "scenes": [
+            "pax6-eye-genetics"
+          ]
+        },
+        {
+          "text": "In situ hybridization shows where a gene is switched on",
+          "at": "45:06",
+          "scenes": [
+            "pax6-eye-genetics"
+          ]
+        }
+      ],
+      "scenes": [
+        "pax6-eye-genetics",
+        "hiv-drug-targets"
+      ],
+      "structures": [
+        "6PAX",
+        "5VN3",
+        "1GC1",
+        "1RTD",
+        "5U1C",
+        "1HSG"
+      ],
+      "uniprot": [
+        "B3UES2",
+        "B3UEZ6",
+        "P01730",
+        "P03366",
+        "P03367",
+        "P04578",
+        "P04585",
+        "P26367",
+        "P39476"
+      ]
+    },
+    {
+      "lecture": 19,
+      "topic": "Protein traffic",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-19-cell-trafficking-and-protein-localization/",
+      "concepts": [
+        {
+          "text": "Short sequences in a protein act as its address label",
+          "at": "45:06",
+          "scenes": [
+            "protein-trafficking-nuclear-pore"
+          ]
+        },
+        {
+          "text": "Proteins with a nuclear localization sequence pass the nuclear pore",
+          "at": "29:19",
+          "scenes": [
+            "protein-trafficking-nuclear-pore"
+          ]
+        },
+        {
+          "text": "Secreted and membrane proteins are made at the endoplasmic reticulum",
+          "at": "38:39",
+          "scenes": [
+            "protein-trafficking-nuclear-pore",
+            "animal-cell-organelles"
+          ]
+        },
+        {
+          "text": "Vesicles carry cargo between compartments",
+          "at": "39:43",
+          "scenes": [
+            "protein-trafficking-nuclear-pore",
+            "synapse-neurotransmitters"
+          ]
+        },
+        {
+          "text": "Lipid tags, phosphates and ubiquitin change where a protein goes",
+          "at": "22:18",
+          "scenes": [
+            "protein-trafficking-nuclear-pore",
+            "proteasome-quality-control"
+          ]
+        }
+      ],
+      "scenes": [
+        "protein-trafficking-nuclear-pore",
+        "animal-cell-organelles",
+        "synapse-neurotransmitters",
+        "proteasome-quality-control"
+      ],
+      "structures": [
+        "7R5K",
+        "7R5J",
+        "1EE5",
+        "1EJL",
+        "4UG0",
+        "5ARA",
+        "3J6F",
+        "1SFC",
+        "3KG2",
+        "5WEO",
+        "6BQG",
+        "5GJR",
+        "1UBQ"
+      ],
+      "uniprot": [
+        "O75694",
+        "P00829",
+        "P00847",
+        "P02721",
+        "P05630",
+        "P05631",
+        "P05632",
+        "P08708",
+        "P08865",
+        "P13619",
+        "P13620",
+        "P13621",
+        "P15880",
+        "P18077",
+        "P18124",
+        "P18621",
+        "P19483",
+        "P19491",
+        "P23396",
+        "P26373",
+        "P32851",
+        "P32876",
+        "P32969",
+        "P35268",
+        "P35658",
+        "P36578",
+        "P37198",
+        "P39019",
+        "P39023",
+        "P40429",
+        "P42677",
+        "P42766",
+        "P46776",
+        "P46777",
+        "P46778",
+        "P46779",
+        "P46781",
+        "P46782",
+        "P46783",
+        "P47914",
+        "P49207",
+        "P49792",
+        "P50914",
+        "P52948",
+        "P55735",
+        "P57740",
+        "P60866",
+        "P60881",
+        "P61247",
+        "P61254",
+        "P61313",
+        "P61353",
+        "P61513",
+        "P61927",
+        "P62081",
+        "P62241",
+        "P62244",
+        "P62249",
+        "P62263",
+        "P62266",
+        "P62269",
+        "P62273",
+        "P62277",
+        "P62280",
+        "P62424",
+        "P62701",
+        "P62750",
+        "P62753",
+        "P62829",
+        "P62841",
+        "P62847",
+        "P62851",
+        "P62854",
+        "P62857",
+        "P62861",
+        "P62888",
+        "P62891",
+        "P62899",
+        "P62906",
+        "P62910",
+        "P62913",
+        "P62917",
+        "P62945",
+        "P62979",
+        "P62987",
+        "P63045",
+        "P63173",
+        "P63220",
+        "P63244",
+        "P83731",
+        "P83881",
+        "P84098",
+        "Q02543",
+        "Q02878",
+        "Q07020",
+        "Q12769",
+        "Q5SRE5",
+        "Q7Z3B4",
+        "Q8N1F7",
+        "Q8NFH3",
+        "Q8NFH4",
+        "Q8NFH5",
+        "Q8TEM1",
+        "Q8WUM0",
+        "Q8WYP5",
+        "Q92621",
+        "Q96EE3",
+        "Q96L21",
+        "Q99567",
+        "Q9BTX1",
+        "Q9BVL2",
+        "Q9BW27",
+        "Q9NRG9",
+        "Q9Y3U8"
+      ]
+    },
+    {
+      "lecture": 20,
+      "topic": "Protein quality and signaling basics",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-20-cell-signaling-12014overview/",
+      "concepts": [
+        {
+          "text": "Chaperones help proteins fold",
+          "at": "4:34",
+          "scenes": [
+            "proteasome-quality-control"
+          ]
+        },
+        {
+          "text": "Ubiquitin tags misfolded proteins for the proteasome",
+          "at": "9:42",
+          "scenes": [
+            "proteasome-quality-control"
+          ]
+        },
+        {
+          "text": "Misfolded proteins that spread cause disease such as prion disorders",
+          "at": "16:08",
+          "scenes": [
+            "proteasome-quality-control"
+          ]
+        },
+        {
+          "text": "Signals can act on the same cell, a neighbor or a distant organ",
+          "at": "37:41",
+          "scenes": [
+            "insulin-signaling-glut4",
+            "gpcr-adrenaline"
+          ]
+        },
+        {
+          "text": "Steroids pass the membrane; most signals bind surface receptors",
+          "at": "44:43",
+          "scenes": [
+            "gpcr-adrenaline"
+          ]
+        },
+        {
+          "text": "Good signaling is specific, amplified and switched off by feedback",
+          "at": "36:10",
+          "scenes": [
+            "gpcr-adrenaline",
+            "insulin-signaling-glut4"
+          ]
+        }
+      ],
+      "scenes": [
+        "proteasome-quality-control",
+        "insulin-signaling-glut4",
+        "gpcr-adrenaline"
+      ],
+      "structures": [
+        "5GJR",
+        "1UBQ",
+        "6PXV",
+        "7WSM",
+        "7WSN",
+        "3SN6"
+      ],
+      "uniprot": [
+        "A6XGL2",
+        "O00231",
+        "O00232",
+        "O00487",
+        "O14818",
+        "O43242",
+        "P00720",
+        "P04896",
+        "P06213",
+        "P07550",
+        "P0CG48",
+        "P14672",
+        "P17980",
+        "P20618",
+        "P25786",
+        "P25787",
+        "P25788",
+        "P25789",
+        "P28066",
+        "P28070",
+        "P28072",
+        "P28074",
+        "P35998",
+        "P43686",
+        "P48556",
+        "P49720",
+        "P49721",
+        "P51665",
+        "P54311",
+        "P55036",
+        "P60896",
+        "P60900",
+        "P62191",
+        "P62195",
+        "P62333",
+        "P63212",
+        "Q13200",
+        "Q15008",
+        "Q99436",
+        "Q99460",
+        "Q9UNM6"
+      ]
+    },
+    {
+      "lecture": 21,
+      "topic": "Signaling pathways",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-21-cell-signaling-22014examples/",
+      "concepts": [
+        {
+          "text": "Kinases add phosphate, phosphatases remove it",
+          "at": "20:45",
+          "scenes": [
+            "insulin-signaling-glut4",
+            "cell-cycle-cyclin-cdk"
+          ]
+        },
+        {
+          "text": "G proteins are switches: on with GTP, off with GDP",
+          "at": "13:10",
+          "scenes": [
+            "gpcr-adrenaline",
+            "lung-to-kras-g12c"
+          ]
+        },
+        {
+          "text": "Seven-helix receptors activate trimeric G proteins",
+          "at": "26:41",
+          "scenes": [
+            "gpcr-adrenaline"
+          ]
+        },
+        {
+          "text": "Adenylate cyclase makes cyclic AMP, which spreads the signal",
+          "at": "34:14",
+          "scenes": [
+            "gpcr-adrenaline"
+          ]
+        },
+        {
+          "text": "Adrenaline ends in glucose release from glycogen",
+          "at": "30:10",
+          "scenes": [
+            "gpcr-adrenaline"
+          ]
+        },
+        {
+          "text": "Receptor tyrosine kinases pair up and phosphorylate each other",
+          "at": "44:16",
+          "scenes": [
+            "insulin-signaling-glut4",
+            "tumor-invasion-her2"
+          ]
+        }
+      ],
+      "scenes": [
+        "insulin-signaling-glut4",
+        "cell-cycle-cyclin-cdk",
+        "gpcr-adrenaline",
+        "lung-to-kras-g12c",
+        "tumor-invasion-her2"
+      ],
+      "structures": [
+        "6PXV",
+        "7WSM",
+        "7WSN",
+        "1FIN",
+        "1QMZ",
+        "1N4M",
+        "3SN6",
+        "6OIM",
+        "1N8Z",
+        "3Q2V",
+        "1JV2"
+      ],
+      "uniprot": [
+        "A6XGL2",
+        "P00720",
+        "P04896",
+        "P06213",
+        "P07550",
+        "P14672",
+        "P20248",
+        "P24941",
+        "P54311",
+        "P63212"
+      ]
+    },
+    {
+      "lecture": 22,
+      "topic": "Neurons and action potentials",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-22-neurons-action-potential-and-optogenetics/",
+      "concepts": [
+        {
+          "text": "Pumps and channels keep the inside of a resting neuron negative",
+          "at": "8:42",
+          "scenes": [
+            "neuron-action-potential"
+          ]
+        },
+        {
+          "text": "Voltage-gated sodium channels open at threshold and depolarize the membrane",
+          "at": "43:17",
+          "scenes": [
+            "neuron-action-potential",
+            "cardiac-action-potential"
+          ]
+        },
+        {
+          "text": "The signal travels one way along the axon",
+          "at": "30:18",
+          "scenes": [
+            "neuron-action-potential"
+          ]
+        },
+        {
+          "text": "Myelin speeds the signal; losing it causes multiple sclerosis",
+          "at": "31:40",
+          "scenes": [
+            "neuron-action-potential"
+          ]
+        },
+        {
+          "text": "Calcium entry makes vesicles release neurotransmitter",
+          "at": "43:47",
+          "scenes": [
+            "synapse-neurotransmitters"
+          ]
+        },
+        {
+          "text": "Reuptake clears the cleft, and some antidepressants block it",
+          "at": "47:46",
+          "scenes": [
+            "synapse-neurotransmitters"
+          ]
+        },
+        {
+          "text": "Light-gated channels let researchers trigger neurons",
+          "at": "50:14",
+          "scenes": [
+            "neuron-action-potential"
+          ]
+        }
+      ],
+      "scenes": [
+        "neuron-action-potential",
+        "cardiac-action-potential",
+        "synapse-neurotransmitters"
+      ],
+      "structures": [
+        "6J8J",
+        "2R9R",
+        "6LQA",
+        "5VA1",
+        "1SFC",
+        "3KG2",
+        "5WEO",
+        "6BQG"
+      ],
+      "uniprot": [
+        "O60939",
+        "O88602",
+        "P0ABE7",
+        "P19491",
+        "P28335",
+        "P32851",
+        "P60881",
+        "P62483",
+        "P63045",
+        "Q07699",
+        "Q12809",
+        "Q14524",
+        "Q15858"
+      ]
+    },
+    {
+      "lecture": 23,
+      "topic": "The cell cycle",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-23-cell-cycle-and-checkpoints/",
+      "concepts": [
+        {
+          "text": "The cycle runs G1, S, G2, M in order",
+          "at": "8:00",
+          "scenes": [
+            "cell-cycle-cyclin-cdk"
+          ]
+        },
+        {
+          "text": "Temperature-sensitive yeast mutants uncovered the cycle genes",
+          "at": "22:39",
+          "scenes": [
+            "cell-cycle-cyclin-cdk"
+          ]
+        },
+        {
+          "text": "A kinase is active only while bound to its cyclin",
+          "at": "10:54",
+          "scenes": [
+            "cell-cycle-cyclin-cdk"
+          ]
+        },
+        {
+          "text": "Destroying cyclin through ubiquitin drives the cycle forward",
+          "at": "46:15",
+          "scenes": [
+            "cell-cycle-cyclin-cdk",
+            "proteasome-quality-control"
+          ]
+        },
+        {
+          "text": "Checkpoints pause the cycle when DNA is damaged",
+          "at": "29:18",
+          "scenes": [
+            "cell-cycle-cyclin-cdk",
+            "dna-damage-repair"
+          ]
+        }
+      ],
+      "scenes": [
+        "cell-cycle-cyclin-cdk",
+        "proteasome-quality-control",
+        "dna-damage-repair"
+      ],
+      "structures": [
+        "1FIN",
+        "1QMZ",
+        "1N4M",
+        "5GJR",
+        "1UBQ",
+        "6RO4",
+        "1E3M"
+      ],
+      "uniprot": [
+        "O00231",
+        "O00232",
+        "O00487",
+        "O14818",
+        "O43242",
+        "P06400",
+        "P0CG48",
+        "P17980",
+        "P18074",
+        "P19447",
+        "P20248",
+        "P20618",
+        "P23025",
+        "P23909",
+        "P24941",
+        "P25786",
+        "P25787",
+        "P25788",
+        "P25789",
+        "P28066",
+        "P28070",
+        "P28072",
+        "P28074",
+        "P35998",
+        "P43686",
+        "P48556",
+        "P49720",
+        "P49721",
+        "P51665",
+        "P55036",
+        "P60896",
+        "P60900",
+        "P62191",
+        "P62195",
+        "P62333",
+        "Q13200",
+        "Q13888",
+        "Q13889",
+        "Q14209",
+        "Q15008",
+        "Q6ZYL4",
+        "Q92759",
+        "Q99436",
+        "Q99460",
+        "Q9UNM6"
+      ]
+    },
+    {
+      "lecture": 24,
+      "topic": "Stem cells",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-24-stem-cells-apoptosis-and-tissue-homeostasis/",
+      "concepts": [
+        {
+          "text": "Stem cells renew themselves and give rise to specialized cells",
+          "at": "35:16",
+          "scenes": [
+            "intestinal-crypt-wnt"
+          ]
+        },
+        {
+          "text": "The gut lining is replaced every few days from the crypts",
+          "at": "6:10",
+          "scenes": [
+            "intestinal-crypt-wnt"
+          ]
+        },
+        {
+          "text": "Paneth cells form the niche that supplies Wnt",
+          "at": "27:00",
+          "scenes": [
+            "intestinal-crypt-wnt"
+          ]
+        },
+        {
+          "text": "Wnt stops the destruction complex, so beta-catenin builds up",
+          "at": "34:12",
+          "scenes": [
+            "intestinal-crypt-wnt"
+          ]
+        },
+        {
+          "text": "Cell death balances cell birth",
+          "at": "38:29",
+          "scenes": [
+            "apoptosis-worm",
+            "intestinal-crypt-wnt"
+          ]
+        }
+      ],
+      "scenes": [
+        "intestinal-crypt-wnt",
+        "apoptosis-worm"
+      ],
+      "structures": [
+        "4F0A",
+        "1TH1",
+        "1JDH",
+        "1JPW",
+        "3LQQ",
+        "1TY4",
+        "3J2T",
+        "1PAU"
+      ],
+      "uniprot": [
+        "O14727",
+        "O61667",
+        "P25054",
+        "P28026",
+        "P30429",
+        "P35222",
+        "P41958",
+        "P42574",
+        "P62894",
+        "Q61091",
+        "Q9NQB0"
+      ]
+    },
+    {
+      "lecture": 25,
+      "topic": "Cancer genes",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-25-cancer-1/",
+      "concepts": [
+        {
+          "text": "Oncogenes push growth when switched on",
+          "at": "2:28",
+          "scenes": [
+            "bcr-abl-imatinib",
+            "lung-to-kras-g12c"
+          ]
+        },
+        {
+          "text": "Tumor suppressors must usually lose both copies",
+          "at": "37:53",
+          "scenes": [
+            "cell-cycle-cyclin-cdk",
+            "intestinal-crypt-wnt"
+          ]
+        },
+        {
+          "text": "Retinoblastoma protein holds back E2F until cyclin-CDK acts",
+          "at": "19:49",
+          "scenes": [
+            "cell-cycle-cyclin-cdk"
+          ]
+        },
+        {
+          "text": "Losing APC starts most colon polyps",
+          "at": "44:35",
+          "scenes": [
+            "intestinal-crypt-wnt"
+          ]
+        },
+        {
+          "text": "BCR-ABL is a stuck-on kinase that imatinib blocks",
+          "at": "50:17",
+          "scenes": [
+            "bcr-abl-imatinib"
+          ]
+        }
+      ],
+      "scenes": [
+        "bcr-abl-imatinib",
+        "lung-to-kras-g12c",
+        "cell-cycle-cyclin-cdk",
+        "intestinal-crypt-wnt"
+      ],
+      "structures": [
+        "1IEP",
+        "6OIM",
+        "1FIN",
+        "1QMZ",
+        "1N4M",
+        "4F0A",
+        "1TH1",
+        "1JDH",
+        "1JPW"
+      ],
+      "uniprot": [
+        "P00520",
+        "P01116",
+        "P20248",
+        "P24941"
+      ]
+    },
+    {
+      "lecture": 26,
+      "topic": "Invasion and new therapies",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-26-cancer-2/",
+      "concepts": [
+        {
+          "text": "Tumor cells ignore the need for growth and survival signals",
+          "at": "20:39",
+          "scenes": [
+            "tumor-invasion-her2"
+          ]
+        },
+        {
+          "text": "Cells loosen E-cadherin contacts and turn migratory",
+          "at": "29:46",
+          "scenes": [
+            "tumor-invasion-her2"
+          ]
+        },
+        {
+          "text": "Actin pushes the front edge and integrins grip the matrix",
+          "at": "44:47",
+          "scenes": [
+            "tumor-invasion-her2"
+          ]
+        },
+        {
+          "text": "Some tumors depend on HER2, and an antibody can target it",
+          "at": "26:12",
+          "scenes": [
+            "tumor-invasion-her2"
+          ]
+        },
+        {
+          "text": "Releasing brakes on immune cells can fight tumors",
+          "at": "1:19",
+          "scenes": [
+            "bcr-abl-imatinib",
+            "tumor-invasion-her2"
+          ]
+        }
+      ],
+      "scenes": [
+        "tumor-invasion-her2",
+        "bcr-abl-imatinib"
+      ],
+      "structures": [
+        "1N8Z",
+        "3Q2V",
+        "1JV2",
+        "1IEP"
+      ],
+      "uniprot": [
+        "P00520",
+        "P04626",
+        "P05106",
+        "P06756",
+        "P09803"
+      ]
+    },
+    {
+      "lecture": 27,
+      "topic": "Fluorescence",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-27-visualizing-life2014dyes-and-stains/",
+      "concepts": [
+        {
+          "text": "Fluorescent dyes absorb short wavelengths and emit longer ones",
+          "at": "9:31",
+          "scenes": [
+            "gfp-fluorescence-imaging"
+          ]
+        },
+        {
+          "text": "DAPI and ethidium bind DNA in different ways",
+          "at": "20:25",
+          "scenes": [
+            "gfp-fluorescence-imaging",
+            "dna-double-helix-chromatin"
+          ]
+        },
+        {
+          "text": "Labeled antibodies show where a protein is",
+          "at": "39:03",
+          "scenes": [
+            "gfp-fluorescence-imaging",
+            "antibody-antigen"
+          ]
+        }
+      ],
+      "scenes": [
+        "gfp-fluorescence-imaging",
+        "dna-double-helix-chromatin",
+        "antibody-antigen"
+      ],
+      "structures": [
+        "1EMA",
+        "1D30",
+        "1BNA",
+        "1KX5",
+        "1AOI",
+        "1IGT",
+        "1FDL"
+      ],
+      "uniprot": [
+        "P00698",
+        "P01837",
+        "P01863",
+        "P01868",
+        "P02281",
+        "P02302",
+        "P06897",
+        "P42212",
+        "P62799",
+        "P84233"
+      ]
+    },
+    {
+      "lecture": 28,
+      "topic": "Fluorescent proteins",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-28-visualizing-life2014fluorescent-proteins/",
+      "concepts": [
+        {
+          "text": "GFP builds its own glowing center from three of its amino acids",
+          "at": "23:23",
+          "scenes": [
+            "gfp-fluorescence-imaging"
+          ]
+        },
+        {
+          "text": "Fusing GFP to a protein shows it in living cells",
+          "at": "16:49",
+          "scenes": [
+            "gfp-fluorescence-imaging"
+          ]
+        },
+        {
+          "text": "Arrays compare which genes are on in two samples",
+          "at": "10:37",
+          "scenes": [
+            "gfp-fluorescence-imaging",
+            "pax6-eye-genetics"
+          ]
+        }
+      ],
+      "scenes": [
+        "gfp-fluorescence-imaging",
+        "pax6-eye-genetics"
+      ],
+      "structures": [
+        "1EMA",
+        "1D30",
+        "6PAX"
+      ],
+      "uniprot": [
+        "P26367",
+        "P42212"
+      ]
+    },
+    {
+      "lecture": 29,
+      "topic": "Microscopy",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-29-cell-imaging-techniques/",
+      "concepts": [
+        {
+          "text": "Diffraction limits a light microscope to about 200 nm",
+          "at": "14:56",
+          "scenes": [
+            "gfp-fluorescence-imaging"
+          ]
+        },
+        {
+          "text": "Super-resolution finds single molecules one at a time",
+          "at": "40:55",
+          "scenes": [
+            "gfp-fluorescence-imaging"
+          ]
+        },
+        {
+          "text": "Electron microscopy sees finer detail in fixed samples",
+          "at": "16:10",
+          "scenes": [
+            "gfp-fluorescence-imaging"
+          ]
+        }
+      ],
+      "scenes": [
+        "gfp-fluorescence-imaging"
+      ],
+      "structures": [
+        "1EMA",
+        "1D30"
+      ],
+      "uniprot": [
+        "P42212"
+      ]
+    },
+    {
+      "lecture": 30,
+      "topic": "Innate and adaptive immunity",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-30-immunology-12014diversity-specificity-and-b-cells/",
+      "concepts": [
+        {
+          "text": "Innate immunity is immediate; adaptive immunity learns and remembers",
+          "at": "9:35",
+          "scenes": [
+            "complement-attack",
+            "antibody-antigen"
+          ]
+        },
+        {
+          "text": "An antibody has two heavy and two light chains with variable tips",
+          "at": "21:26",
+          "scenes": [
+            "antibody-antigen"
+          ]
+        },
+        {
+          "text": "Shuffled gene segments make huge antibody diversity",
+          "at": "37:07",
+          "scenes": [
+            "antibody-antigen"
+          ]
+        },
+        {
+          "text": "Vaccination began with cowpox against smallpox",
+          "at": "1:42",
+          "scenes": [
+            "antibody-antigen"
+          ]
+        }
+      ],
+      "scenes": [
+        "complement-attack",
+        "antibody-antigen"
+      ],
+      "structures": [
+        "2I07",
+        "6H04",
+        "1IGT",
+        "1FDL"
+      ],
+      "uniprot": [
+        "P00698",
+        "P01024",
+        "P01031",
+        "P01837",
+        "P01863",
+        "P01868",
+        "P02748",
+        "P07357",
+        "P07358",
+        "P07360",
+        "P10643",
+        "P13671"
+      ]
+    },
+    {
+      "lecture": 31,
+      "topic": "T cells and antibodies",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-31-immunology-22014memory-t-cells-and-autoimmunity/",
+      "concepts": [
+        {
+          "text": "Affinity maturation and class switching improve the response",
+          "at": "35:22",
+          "scenes": [
+            "antibody-antigen"
+          ]
+        },
+        {
+          "text": "MHC molecules display peptides to T cells",
+          "at": "11:02",
+          "scenes": [
+            "lymph-node-tcr"
+          ]
+        },
+        {
+          "text": "CD4 cells help and CD8 cells kill",
+          "at": "47:11",
+          "scenes": [
+            "lymph-node-tcr"
+          ]
+        },
+        {
+          "text": "Selection removes T cells that attack the self",
+          "at": "42:16",
+          "scenes": [
+            "lymph-node-tcr"
+          ]
+        },
+        {
+          "text": "Tumors can exploit inhibitory receptors",
+          "at": "48:45",
+          "scenes": [
+            "lymph-node-tcr"
+          ]
+        }
+      ],
+      "scenes": [
+        "antibody-antigen",
+        "lymph-node-tcr"
+      ],
+      "structures": [
+        "1IGT",
+        "1FDL",
+        "7PHR",
+        "3T0E"
+      ],
+      "uniprot": [
+        "A0A5B9",
+        "P00698",
+        "P01730",
+        "P01837",
+        "P01848",
+        "P01863",
+        "P01868",
+        "P01903",
+        "P01911",
+        "P04234",
+        "P04439",
+        "P07766",
+        "P09693",
+        "P20963",
+        "P40967",
+        "P42212",
+        "P61769"
+      ]
+    },
+    {
+      "lecture": 32,
+      "topic": "Bacteria and cell walls",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-32-infectious-disease-viruses/",
+      "note": "The page title says viruses; the recorded lecture covers bacteria, cell walls and penicillin.",
+      "concepts": [
+        {
+          "text": "A mesh of peptidoglycan stops bacteria from bursting",
+          "at": "20:40",
+          "scenes": [
+            "penicillin-cell-wall"
+          ]
+        },
+        {
+          "text": "Gram stain tells thick walls from thin double-membrane ones",
+          "at": "21:54",
+          "scenes": [
+            "penicillin-cell-wall"
+          ]
+        },
+        {
+          "text": "Penicillin and vancomycin block wall cross-links in different ways",
+          "at": "41:03",
+          "scenes": [
+            "penicillin-cell-wall"
+          ]
+        },
+        {
+          "text": "Resistance evolves quickly under treatment",
+          "at": "0:50",
+          "scenes": [
+            "penicillin-cell-wall"
+          ]
+        }
+      ],
+      "scenes": [
+        "penicillin-cell-wall"
+      ],
+      "structures": [
+        "1VQQ",
+        "1MWU",
+        "2DHH"
+      ],
+      "uniprot": [
+        "P31224",
+        "Q93IC2"
+      ]
+    },
+    {
+      "lecture": 33,
+      "topic": "Viruses and efflux pumps",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-33-anti-virals/",
+      "note": "The page title says antivirals; the recorded lecture covers viruses and efflux pumps.",
+      "concepts": [
+        {
+          "text": "Efflux pumps throw antibiotics back out",
+          "at": "5:52",
+          "scenes": [
+            "penicillin-cell-wall"
+          ]
+        },
+        {
+          "text": "Viruses pack a genome in a symmetric protein shell",
+          "at": "31:02",
+          "scenes": [
+            "bacteriophage-infection",
+            "virus-entry-endocytosis"
+          ]
+        },
+        {
+          "text": "Some viruses steal a membrane envelope from the host",
+          "at": "37:45",
+          "scenes": [
+            "virus-entry-endocytosis"
+          ]
+        },
+        {
+          "text": "Influenza swaps genome segments, which can start pandemics",
+          "at": "43:04",
+          "scenes": [
+            "virus-entry-endocytosis"
+          ]
+        },
+        {
+          "text": "Viruses use the host's machinery to copy themselves",
+          "at": "12:25",
+          "scenes": [
+            "bacteriophage-infection",
+            "virus-entry-endocytosis"
+          ]
+        }
+      ],
+      "scenes": [
+        "penicillin-cell-wall",
+        "bacteriophage-infection",
+        "virus-entry-endocytosis"
+      ],
+      "structures": [
+        "1VQQ",
+        "1MWU",
+        "2DHH",
+        "5IV5",
+        "5IV7",
+        "1RU7",
+        "1HGF",
+        "1XI4",
+        "1N7D",
+        "6M0J",
+        "7DF4",
+        "6VSB"
+      ],
+      "uniprot": [
+        "P01130",
+        "P03438",
+        "P03452",
+        "P04973",
+        "P09425",
+        "P0DTC2",
+        "P10927",
+        "P10928",
+        "P10929",
+        "P10930",
+        "P13333",
+        "P13339",
+        "P13341",
+        "P16009",
+        "P16011",
+        "P17172",
+        "P19060",
+        "P19061",
+        "P19062",
+        "P31224",
+        "P39234",
+        "P49951",
+        "Q93IC2",
+        "Q9BYF1"
+      ]
+    },
+    {
+      "lecture": 34,
+      "topic": "HIV and its drugs",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-34-bacteria-and-antibiotic-resistance/",
+      "note": "The page title says antibiotic resistance; the recorded lecture is mostly about HIV drugs.",
+      "concepts": [
+        {
+          "text": "HIV uses gp120 to bind CD4 and a coreceptor",
+          "at": "16:53",
+          "scenes": [
+            "hiv-drug-targets"
+          ]
+        },
+        {
+          "text": "Reverse transcriptase copies viral RNA to DNA; chain-ending drugs stop it",
+          "at": "34:52",
+          "scenes": [
+            "hiv-drug-targets"
+          ]
+        },
+        {
+          "text": "Integrase puts the viral copy into the genome",
+          "at": "20:11",
+          "scenes": [
+            "hiv-drug-targets"
+          ]
+        },
+        {
+          "text": "Protease cuts the polyprotein, and inhibitors fill its active site",
+          "at": "39:15",
+          "scenes": [
+            "hiv-drug-targets"
+          ]
+        },
+        {
+          "text": "Combining drugs slows resistance",
+          "at": "12:04",
+          "scenes": [
+            "hiv-drug-targets"
+          ]
+        }
+      ],
+      "scenes": [
+        "hiv-drug-targets"
+      ],
+      "structures": [
+        "5VN3",
+        "1GC1",
+        "1RTD",
+        "5U1C",
+        "1HSG"
+      ],
+      "uniprot": [
+        "B3UES2",
+        "B3UEZ6",
+        "P01730",
+        "P03366",
+        "P03367",
+        "P04578",
+        "P04585",
+        "P39476"
+      ]
+    },
+    {
+      "lecture": 35,
+      "topic": "Reprogramming cells",
+      "url": "https://ocw.mit.edu/courses/7-016-introductory-biology-fall-2018/resources/lecture-35-human-cloning-and-embryonic-stem-cells/",
+      "concepts": [
+        {
+          "text": "Early embryo cells can form every tissue",
+          "at": "9:37",
+          "scenes": [
+            "ips-cell-reprogramming"
+          ]
+        },
+        {
+          "text": "Nuclear transfer showed that adult cells keep the full genome",
+          "at": "22:09",
+          "scenes": [
+            "ips-cell-reprogramming"
+          ]
+        },
+        {
+          "text": "A few transcription factors turn an adult cell back into a stem cell",
+          "at": "27:09",
+          "scenes": [
+            "ips-cell-reprogramming"
+          ]
+        },
+        {
+          "text": "Reprogrammed cells can be made from a patient",
+          "at": "28:45",
+          "scenes": [
+            "ips-cell-reprogramming"
+          ]
+        }
+      ],
+      "scenes": [
+        "ips-cell-reprogramming"
+      ],
+      "structures": [
+        "6T90"
+      ],
+      "uniprot": [
+        "P04908",
+        "P06899",
+        "P42212",
+        "P48431",
+        "P62805",
+        "P68431",
+        "Q01860"
+      ]
+    }
+  ],
+  "beyondTheCourse": [
+    "sarcomere-muscle",
+    "nephron-filtration",
+    "bacterial-flagellum"
+  ]
+}

@@ -1,0 +1,45 @@
+name: Expert review
+description: Filled in for you by the review page of each lesson
+title: 'Review of '
+labels: ['needs-bio-review']
+body:
+  - type: markdown
+    attributes:
+      value: It is easier to start from a lesson. Press Sources, then "Check it yourself", and this form fills itself in.
+  - type: input
+    id: scene
+    attributes:
+      label: Scene
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Role
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Public link
+      description: ORCID, GitHub or a university page
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Answers
+    validations:
+      required: true

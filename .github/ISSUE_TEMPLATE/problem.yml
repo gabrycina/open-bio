@@ -1,0 +1,26 @@
+name: Report a problem
+description: A wrong fact, a misleading picture, or something that does not work
+title: 'Problem: '
+labels: ['needs-bio-review']
+body:
+  - type: input
+    id: scene
+    attributes:
+      label: Scene
+      description: The last part of the page address, for example lymph-node-tcr
+    validations:
+      required: true
+  - type: input
+    id: claim
+    attributes:
+      label: Fact or place
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: A source, if you have one

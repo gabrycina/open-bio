@@ -1,0 +1,3 @@
+# Who counts as a reviewer is confirmed by a maintainer
+/src/content/reviewers.json @gabrycina
+/.github/ @gabrycina

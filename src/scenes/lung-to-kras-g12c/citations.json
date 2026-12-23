@@ -1,0 +1,299 @@
+{
+  "authors": [
+    {
+      "name": "Gabriele",
+      "github": "gabrycina"
+    }
+  ],
+  "modelUsed": "Claude Opus 5.6",
+  "scales": [
+    {
+      "id": "lung",
+      "sizeMeters": 0.1,
+      "size": "10 cm",
+      "name": "Human lung",
+      "caption": "A cancer the size of a grape, growing in a human lung.",
+      "simplifications": [
+        "Ribs, heart and muscle are left out",
+        "The zoom from here to the tissue is shortened on screen; the ruler keeps true size"
+      ],
+      "claims": [
+        {
+          "id": "lung-ras-share",
+          "text": "About 19% of people with cancer have a RAS mutation in their tumor.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1158/0008-5472.CAN-19-3682",
+              "locator": "Abstract: \"approximately 19% of patients with cancer harbor Ras mutations\""
+            }
+          ]
+        },
+        {
+          "id": "lung-kras-common",
+          "text": "KRAS is the most often mutated cancer-driving gene.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/s41586-019-1694-1",
+              "locator": "Abstract, first sentence"
+            }
+          ]
+        },
+        {
+          "id": "lung-airways",
+          "text": "Air reaches the lung through the trachea, which splits into bronchi and ever finer branches.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "openstax",
+              "id": "39-1-systems-of-gas-exchange",
+              "locator": "Section \"Mammalian Systems\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tissue",
+      "sizeMeters": 0.001,
+      "size": "1 mm",
+      "name": "Tumor tissue",
+      "caption": "Tumor cells crowd around the blood vessels that feed them.",
+      "simplifications": [
+        "Cell positions are generated, not taken from a patient sample",
+        "Colors are not real"
+      ],
+      "claims": [
+        {
+          "id": "tissue-vessels",
+          "text": "Growing tumors make the body build new blood vessels to supply them.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1016/j.cell.2011.02.013",
+              "locator": "Abstract: \"inducing angiogenesis\" is one of six hallmarks"
+            }
+          ]
+        },
+        {
+          "id": "tissue-mixed",
+          "text": "A tumor is a mix: cancer cells grow among normal cells that they recruit.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1016/j.cell.2011.02.013",
+              "locator": "Abstract, last part: the \"tumor microenvironment\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cell",
+      "sizeMeters": 1e-05,
+      "size": "10 µm",
+      "name": "Cancer cell",
+      "caption": "One cancer cell, with its growth signal stuck on.",
+      "simplifications": [
+        "Organelles are fewer and simpler than in a real cell",
+        "Signal proteins are drawn far larger than they are"
+      ],
+      "claims": [
+        {
+          "id": "cell-relay",
+          "text": "RAS passes the growth signal to RAF, then MEK, then ERK.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "openstax",
+              "id": "9-3-response-to-the-signal",
+              "locator": "Paragraph on the MAPK/ERK pathway"
+            }
+          ]
+        },
+        {
+          "id": "cell-stuck",
+          "text": "Cancer mutations in RAS slow the GTP cutting that normally switches it off.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/nature12796",
+              "locator": "Abstract: \"impairing GTP hydrolysis\""
+            }
+          ]
+        },
+        {
+          "id": "cell-nucleus",
+          "text": "ERK acts on many targets that control cell growth and division.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "pubmed",
+              "id": "32576977",
+              "locator": "Abstract, sentences 1 and 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "membrane",
+      "sizeMeters": 1e-07,
+      "size": "100 nm",
+      "name": "Cell membrane",
+      "caption": "KRAS, the stuck switch, hangs from the inside of the membrane.",
+      "simplifications": [
+        "The tail that ties KRAS to the membrane is modelled; it is missing from the crystal",
+        "The zoom from the cell to here is shortened on screen; the ruler keeps true size"
+      ],
+      "claims": [
+        {
+          "id": "membrane-thickness",
+          "text": "Cell membranes are 5 to 10 nanometers thick.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "openstax",
+              "id": "5-1-components-and-structure",
+              "locator": "Section \"Fluid Mosaic Model\", first paragraph"
+            }
+          ]
+        },
+        {
+          "id": "membrane-lipids",
+          "text": "The membrane is a double layer of lipids with proteins floating in it.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "openstax",
+              "id": "5-1-components-and-structure",
+              "locator": "Section \"Fluid Mosaic Model\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "sizeMeters": 5e-09,
+      "size": "5 nm",
+      "name": "KRAS G12C protein",
+      "caption": "One KRAS protein. A hidden groove is its weak spot.",
+      "simplifications": [
+        "Water and thermal motion are left out"
+      ],
+      "claims": [
+        {
+          "id": "protein-structure",
+          "text": "The KRAS shape is a crystal structure of human KRAS G12C, measured to 1.65 ångströms.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "pdb",
+              "id": "6OIM",
+              "locator": "Entry page: title and resolution"
+            },
+            {
+              "type": "uniprot",
+              "id": "P01116",
+              "locator": "Human KRAS sequence"
+            }
+          ]
+        },
+        {
+          "id": "protein-gdp",
+          "text": "The drug-bound KRAS holds GDP, the off-state molecule.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "pdb",
+              "id": "6OIM",
+              "locator": "Ligand GDP"
+            },
+            {
+              "type": "doi",
+              "id": "10.1038/nature12796",
+              "locator": "Abstract: the inhibitors shift RAS toward GDP"
+            }
+          ]
+        },
+        {
+          "id": "protein-pocket",
+          "text": "The drug sits in a groove below the Switch II loop that earlier RAS structures did not show.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/nature12796",
+              "locator": "Abstract: \"a new pocket that is not apparent in previous structures of Ras\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pocket",
+      "sizeMeters": 5e-10,
+      "size": "5 Å",
+      "name": "Sotorasib in its pocket",
+      "caption": "Sotorasib bonds to the mutated cysteine and locks KRAS off.",
+      "simplifications": [
+        "Hydrogen atoms are hidden",
+        "Only the residues that touch the drug are drawn as atoms"
+      ],
+      "claims": [
+        {
+          "id": "pocket-covalent",
+          "text": "Sotorasib is bonded to the sulfur of cysteine 12, at 1.8 ångströms.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "pdb",
+              "id": "6OIM",
+              "locator": "Distance from Cys12 SG to atom C25 of ligand MOV"
+            }
+          ]
+        },
+        {
+          "id": "pocket-hbonds",
+          "text": "Lysine 16 and arginine 68 hold the drug with hydrogen bonds of 2.8 and 3.2 ångströms.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "pdb",
+              "id": "6OIM",
+              "locator": "Distances Lys16 NZ to MOV O2, and Arg68 NH2 to MOV O3"
+            }
+          ]
+        },
+        {
+          "id": "pocket-mutant-only",
+          "text": "Drugs of this kind need the mutant cysteine, so normal KRAS is left alone.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1038/nature12796",
+              "locator": "Abstract: \"do not affect the wild-type protein\""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "6oim.pdb",
+      "origin": "RCSB Protein Data Bank entry 6OIM",
+      "url": "https://www.rcsb.org/structure/6OIM",
+      "license": "CC0-1.0"
+    }
+  ],
+  "reviews": []
+}

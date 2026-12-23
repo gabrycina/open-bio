@@ -1,0 +1,74 @@
+{
+  "authors": [{ "name": "Your name", "github": "your-github-handle" }],
+  "modelUsed": "The model that wrote the scene, for example Claude Opus 5.6",
+  "scales": [
+    {
+      "id": "drop",
+      "sizeMeters": 0.002,
+      "size": "2 mm",
+      "name": "Water drop",
+      "caption": "A small drop of water, held together by its own surface.",
+      "simplifications": ["The zoom from here to the molecules is shortened on screen; the ruler keeps true size"],
+      "claims": [
+        {
+          "id": "drop-surface",
+          "text": "Water molecules attract each other, which gives water its surface tension.",
+          "basis": "illustrated",
+          "sources": [
+            {
+              "type": "openstax",
+              "id": "2-2-water",
+              "locator": "Section \"Water's Cohesive and Adhesive Properties\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crowd",
+      "sizeMeters": 3e-9,
+      "size": "3 nm",
+      "name": "Water molecules",
+      "caption": "Inside, molecules jostle a few atoms' width apart.",
+      "simplifications": ["Molecules are placed at random with the density of water, not taken from a simulation"],
+      "claims": [
+        {
+          "id": "crowd-spacing",
+          "text": "In liquid water the nearest oxygen atoms are about 2.8 Å apart.",
+          "basis": "measured",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1063/1.4790861",
+              "locator": "Abstract: nearest neighbor maximum at 2.80(1) Å"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecule",
+      "sizeMeters": 3e-10,
+      "size": "3 Å",
+      "name": "Hydrogen bond",
+      "caption": "A hydrogen of one molecule points at the oxygen of the next.",
+      "simplifications": ["Atoms are drawn smaller than their real reach, and colors are not real"],
+      "claims": [
+        {
+          "id": "molecule-shape",
+          "text": "Water is bent: two bonds of about 0.96 Å at an angle of about 104.5 degrees.",
+          "basis": "modelled",
+          "sources": [
+            {
+              "type": "doi",
+              "id": "10.1063/1.1924506",
+              "locator": "Abstract: equilibrium bond length and angle of H2(16)O"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "reviews": []
+}
