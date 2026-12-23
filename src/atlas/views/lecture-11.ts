@@ -225,7 +225,7 @@ export const lecture11: View[] = [
     notes: [
       { text: 'Outside the cell', at: [-120, 40, 0], d: [-20, -30], when: [-1, 0.4] },
       { text: 'Receptor', at: [16, 6, 10], d: [150, -60], tone: '#3a4fc4', when: [0.12, 0.34] },
-      { text: 'Clathrin coat', at: [36, -60, 20], d: [120, 50], tone: '#187563', when: [0.44, 0.72] },
+      { text: 'Clathrin coat', at: [55, -52, 0], d: [110, 50], tone: '#187563', when: [0.44, 0.72] },
       { text: 'Vesicle', sub: 'now inside', at: [40, -110, 0], d: [120, -10], when: [0.95, 2] },
     ],
     claims: [
