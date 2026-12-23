@@ -33,6 +33,8 @@ Colors come from `src/atlas/palette.ts` and nowhere else. One thing keeps one co
 
 The front page is `/` and the map is `/map`. The front page has its own folder, `src/landing/`, and loads the 3D code only after everything on it has arrived.
 
+The live site counts visits with PostHog (`src/analytics.ts`): no cookies, no recordings, nothing that people type. Your copy counts nothing.
+
 It is laid out like an online map, because people already know how to use one: a slim rail, a search box, a panel and the map. When a design choice is open, look at how Apple Maps and Google Maps solve it first.
 
 Finding the way follows five rules. Keep them when you add something:

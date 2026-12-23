@@ -280,6 +280,39 @@
   height: var(--size);
   transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.landing h1 .word {
+  display: inline-block;
+  clip-path: inset(-0.1em -0.2em -0.17em);
+}
+.landing h1 .word + .word {
+  margin-left: 0.24em;
+}
+.landing h1 i {
+  display: inline-block;
+  font-style: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing h1.enter i {
+    animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--k) * 45ms) backwards;
+  }
+  .landing .foot.enter > * {
+    animation: appear 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.75s backwards;
+  }
+  .landing .foot.enter > * + * {
+    animation-delay: 0.85s;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(1.05em);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
 .landing h1 {
   transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -655,7 +688,9 @@
 }
 .landing .cells circle {
   fill: var(--core);
-  transition: r 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.landing .cells path {
+  transition: fill 0.2s;
 }
 .landing .cells b {
   position: absolute;
@@ -679,8 +714,8 @@
   }
 }
 @media (hover: hover) {
-  .landing .cells a:hover circle {
-    r: 50px;
+  .landing .cells a:hover path {
+    fill: var(--core);
   }
   .landing .cells a:hover svg {
     scale: 1.08;
@@ -826,8 +861,11 @@
     line-height: 0.82;
     white-space: normal;
   }
-  .landing h1 span {
+  .landing h1 .word {
     display: block;
+  }
+  .landing h1 .word + .word {
+    margin-left: 0;
   }
   .landing .cell {
     --size: min(112vw, 58svh);

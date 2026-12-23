@@ -1,6 +1,7 @@
 // The part that matters most: who makes this, and how to join.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HUE } from '../atlas/palette'
+import record from '../atlas/reviews.json'
 import { REPO, reviewers } from '../atlas/ui/library'
 import { NextIcon } from '../ui/icons'
 import { Link } from '../ui/Link'
@@ -13,6 +14,8 @@ interface Person {
 }
 /** Experts who checked something count as much as people who wrote code. */
 const experts: Person[] = Object.values(reviewers).flatMap((r) => (r.github ? [{ login: r.github }] : []))
+/** Who is known to be here even when GitHub does not answer. */
+const known: Person[] = [...record.authors.map((a) => ({ login: a.github })), ...experts]
 interface Issue {
   number: number
   title: string
@@ -25,7 +28,7 @@ interface Issue {
  *  Without an answer the page still says everything that matters. */
 function useProject() {
   const box = useRef<HTMLElement>(null),
-    [people, setPeople] = useState(experts),
+    [people, setPeople] = useState(known),
     [issues, setIssues] = useState<Issue[]>([])
   useEffect(() => {
     const ask = async <T,>(what: string) => {
