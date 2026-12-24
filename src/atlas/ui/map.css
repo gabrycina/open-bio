@@ -424,6 +424,8 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: 80px 24px 36px;
+  scroll-padding-top: 84px;
+  scroll-padding-bottom: 108px;
   scrollbar-width: thin;
 }
 .map .body h1 {
@@ -496,7 +498,7 @@
 }
 /* room between the last line and the foot */
 .map .page > :nth-last-child(2) {
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 .map .back {
   display: flex;
@@ -736,14 +738,35 @@
   margin-top: 18px;
 }
 .map .claims li > button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
   font-size: 15px;
   text-align: left;
 }
-.map .claims li > button:hover {
-  color: var(--accent);
+/* a small target says that a fact can be shown in the picture; it fills in once it is */
+.map .claims .cue {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--soft);
+}
+.map .claims .cue svg {
+  width: 14px;
+  height: 14px;
+}
+.map .claims li > button:hover .cue {
+  color: var(--ink);
+}
+.map .claims li > button[aria-pressed='true'] .cue {
+  background: var(--ink);
+  color: #fff;
 }
 .map .body .source {
   margin-top: 4px;
@@ -1704,6 +1727,8 @@
 }
 .map.small .body {
   padding: 4px 16px calc(28px + env(safe-area-inset-bottom));
+  scroll-padding-top: 12px;
+  scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 .map.small .foot {
   bottom: calc(-28px - env(safe-area-inset-bottom));

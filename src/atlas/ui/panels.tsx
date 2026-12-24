@@ -4,6 +4,7 @@ import { formatLength } from '../../engine/units'
 import {
   BackIcon,
   CloseIcon,
+  FocusIcon,
   LinkIcon,
   MinusIcon,
   NextIcon,
@@ -439,11 +440,13 @@ function Share() {
 
 export function IdeaPanel({
   view,
+  active,
   show,
   check,
   warm,
 }: {
   view: View
+  active?: string
   show(target: string): void
   check(): void
   warm: Warm
@@ -462,30 +465,41 @@ export function IdeaPanel({
         <h2>Facts</h2>
         <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} check={check} />
         <ul className="claims">
-          {view.claims.map((c) => (
-            <li key={c.id}>
-              <button onClick={() => show(`claim:${c.id}`)} title="Show it in the picture">
-                {c.text}
-              </button>
-              <p className="fine">
-                {BASIS[c.basis]}. {c.sources.length > 1 ? 'Sources: ' : 'Source: '}
-                {c.sources.map((s, i) => (
-                  <span key={s.type + s.id + s.locator}>
-                    {i > 0 && ', '}
-                    <a href={sourceUrl(s)} target="_blank" rel="noreferrer" title={s.locator}>
-                      {SOURCE_NAME[s.type]}
-                      {s.type !== 'openstax' && ` ${s.id}`}
-                    </a>
+          {view.claims.map((c) => {
+            const target = `claim:${c.id}`
+            return (
+              <li key={c.id}>
+                <button
+                  type="button"
+                  aria-pressed={active === target}
+                  onClick={() => show(target)}
+                  title="Show it in the picture"
+                >
+                  <span>{c.text}</span>
+                  <span className="cue" aria-hidden="true">
+                    <FocusIcon />
                   </span>
-                ))}
-                {status.items[`claim:${c.id}`].state !== 'unchecked' && (
-                  <>
-                    . <State target={`claim:${c.id}`} />
-                  </>
-                )}
-              </p>
-            </li>
-          ))}
+                </button>
+                <p className="fine">
+                  {BASIS[c.basis]}. {c.sources.length > 1 ? 'Sources: ' : 'Source: '}
+                  {c.sources.map((s, i) => (
+                    <span key={s.type + s.id + s.locator}>
+                      {i > 0 && ', '}
+                      <a href={sourceUrl(s)} target="_blank" rel="noreferrer" title={s.locator}>
+                        {SOURCE_NAME[s.type]}
+                        {s.type !== 'openstax' && ` ${s.id}`}
+                      </a>
+                    </span>
+                  ))}
+                  {status.items[`claim:${c.id}`].state !== 'unchecked' && (
+                    <>
+                      . <State target={`claim:${c.id}`} />
+                    </>
+                  )}
+                </p>
+              </li>
+            )
+          })}
         </ul>
       </section>
       <section>
