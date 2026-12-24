@@ -19,7 +19,6 @@ import { placeById } from '../places'
 import type { Kind, Place, View } from '../types'
 import { views } from '../views'
 import { Board } from './boards'
-import { HUE, legendFor, type ColorKey } from './legend'
 import {
   REPO,
   MINIS,
@@ -439,25 +438,6 @@ function Share() {
   )
 }
 
-function ColorLegend({ legend }: { legend: ColorKey }) {
-  return (
-    <section className="legend" aria-label={legend.title}>
-      <h2 className="legend-title">{legend.title}</h2>
-      <ul className="legend-list">
-        {legend.swatches.map((swatch) => (
-          <li key={swatch.name}>
-            <i
-              className={swatch.tone === 'white' ? 'swatch light' : 'swatch'}
-              style={{ background: HUE[swatch.tone] }}
-            />
-            <span>{swatch.name}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 export function IdeaPanel({
   view,
   active,
@@ -472,8 +452,7 @@ export function IdeaPanel({
   warm: Warm
 }) {
   const topic = topicById.get(view.topic)!,
-    [before, next] = [beside(view, -1), beside(view, 1)],
-    legend = legendFor(placeById.get(view.place))
+    [before, next] = [beside(view, -1), beside(view, 1)]
   return (
     <div className="page">
       <Back href={pathOf.topic(topic.id)} to={topic.name}>
@@ -481,20 +460,18 @@ export function IdeaPanel({
       </Back>
       <h1>{view.title}</h1>
       <p className="lead">{view.caption}</p>
-      {legend && <ColorLegend legend={legend} />}
       {view.board && <Board of={view.board} />}
       <section>
         <h2>Facts</h2>
         <Trust targets={checks.ofView.get(view.id)!.map((c) => c.target)} check={check} />
         <ul className="claims">
           {view.claims.map((c) => {
-            const target = `claim:${c.id}`,
-              on = active === target
+            const target = `claim:${c.id}`
             return (
-              <li key={c.id} className={on ? 'on' : undefined}>
+              <li key={c.id}>
                 <button
                   type="button"
-                  aria-pressed={on}
+                  aria-pressed={active === target}
                   onClick={() => show(target)}
                   title="Show it in the picture"
                 >
@@ -596,8 +573,7 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
       href: up.id === 'cell' ? pathOf.home : pathOf.place(up.id),
       does: 'Zoom out',
       name: up.name,
-    },
-    legend = legendFor(place)
+    }
   return (
     <div className="page">
       <Back href={out?.href ?? pathOf.home} to={up?.name ?? 'All topics'}>
@@ -606,7 +582,6 @@ export function PlacePanel({ place, check, warm }: { place: Place; check(): void
       <h1>{place.name}</h1>
       <p className="sub">{across(place)}</p>
       <p className="lead">{place.about}</p>
-      {legend && <ColorLegend legend={legend} />}
       {!!deeper.length && (
         <section>
           <h2>Inside</h2>
