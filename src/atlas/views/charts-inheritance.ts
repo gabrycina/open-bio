@@ -11,7 +11,7 @@ export const chartsInheritance: View[] = [
     topic: 'mendel-and-inheritance',
     idea: 'Mendel found that traits come from paired factors that separate',
     kind: 'data',
-    title: 'Pairs that come apart',
+    title: 'Law of segregation',
     caption:
       'A pea has two copies of each factor and passes on one. So a plant can carry a trait it does not show. Mendel found them by growing one more generation.',
     place: 'chromatin',
@@ -61,7 +61,7 @@ export const chartsInheritance: View[] = [
     topic: 'mendel-and-inheritance',
     idea: 'Dominant alleles hide recessive ones in the 3 to 1 ratio',
     kind: 'data',
-    title: 'Three to one, seven times',
+    title: 'Dominance and the 3 to 1 ratio',
     caption:
       'One copy of the stronger form is enough to show it. So three in four offspring look like one grandparent, and one in four like the other.',
     place: 'nucleus',
@@ -112,7 +112,7 @@ export const chartsInheritance: View[] = [
     topic: 'mendel-and-inheritance',
     idea: 'Independent assortment: probabilities of separate traits multiply',
     kind: 'data',
-    title: 'Two traits, two separate draws',
+    title: 'Law of independent assortment',
     caption:
       'Three in four seeds are round. Three in four are yellow. If the two do not affect each other, 9 in 16 are both. Mendel counted, and it fits.',
     place: 'nucleus',
@@ -159,7 +159,7 @@ export const chartsInheritance: View[] = [
     topic: 'mendel-and-inheritance',
     idea: 'Sex-linked traits such as white eyes follow the X chromosome',
     kind: 'data',
-    title: 'White eyes follow the X',
+    title: 'X-linked inheritance',
     caption:
       'In one family of flies, every grandchild with white eyes was male. A male has a single X chromosome, so nothing hides the trait on it.',
     place: 'nucleus',
@@ -200,7 +200,7 @@ export const chartsInheritance: View[] = [
     topic: 'linkage-and-gene-maps',
     idea: 'Genes close together on a chromosome are inherited together',
     kind: 'data',
-    title: 'Neighbors travel together',
+    title: 'Genetic linkage',
     caption:
       'Before a chromosome is passed on, the two copies swap pieces. Two genes that sit close are rarely split. Two that sit far apart often are.',
     place: 'chromatin',
@@ -240,7 +240,7 @@ export const chartsInheritance: View[] = [
     topic: 'linkage-and-gene-maps',
     idea: 'Recombination frequency measures map distance in centimorgans',
     kind: 'data',
-    title: 'The first map of genes',
+    title: 'Recombination frequency and gene mapping',
     caption:
       'If far apart means split more often, then counting splits measures distance. One split in 100 is one centimorgan. In 1913 this gave the first gene map.',
     place: 'chromatin',

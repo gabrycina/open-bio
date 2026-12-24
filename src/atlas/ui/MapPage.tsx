@@ -223,6 +223,11 @@ export function MapPage({ path }: { path: string }) {
     document.title = title ? `${title} | Open Bio` : 'Open Bio: one connected picture of biology'
   }, [title])
 
+  // a link with the short id of an idea shows the full address
+  useEffect(() => {
+    if (subject.type === 'view') go(pathOf.view(subject.view) + location.search, true)
+  }, [subject])
+
   const poster = thumbOf(first.current.view ?? first.current.place),
     fit = Math.max(
       tall / (tall - cover.bottom),

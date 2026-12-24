@@ -396,17 +396,17 @@ const Shelf = () => (
     <ul>
       <Part id="golgi" src={media('cell-golgi.webp')} />
       <Part id="nucleus" src={media('cell-nucleus.webp')} />
-      {idea('virus', 'A virus leaves a cell', 'cog')}
-      {idea('motor', 'A motor that walks', 'wide')}
-      {idea('synapse', 'One nerve cell calls the next')}
-      {idea('mitosis', 'One cell becomes two', 'round')}
-      {idea('ribosome', 'Building a protein')}
-      {idea('ras', 'Ras, a switch for growth', 'cog')}
+      {idea('virus', 'Viral budding', 'cog')}
+      {idea('motor', 'Kinesin transport', 'wide')}
+      {idea('synapse', 'Synaptic transmission')}
+      {idea('mitosis', 'Mitosis', 'round')}
+      {idea('ribosome', 'Translation')}
+      {idea('ras', 'Ras GTPase', 'cog')}
       <Play loop="dna" shape="round" name="DNA double helix" href={pathOf.place('dna')} />
-      {idea('replication', 'Copying DNA', 'wide')}
-      <Play loop="cas9" name="Cas9, the gene scissors" href="/idea/guide-finds-cas9-cuts" />
-      {idea('embryo', 'Your first week', 'round')}
-      {idea('swallow', 'The cell swallows')}
+      {idea('replication', 'DNA replication', 'wide')}
+      <Play loop="cas9" name="CRISPR-Cas9" href="/idea/guide-finds-cas9-cuts" />
+      {idea('embryo', 'Blastocyst formation', 'round')}
+      {idea('swallow', 'Endocytosis')}
     </ul>
     <p className="on">
       <Link className="pill primary" href={pathOf.home}>

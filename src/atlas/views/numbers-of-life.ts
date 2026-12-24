@@ -30,7 +30,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'carbohydrates-and-metabolism',
     idea: 'Pulling product away drives an unfavorable reaction forward',
     kind: 'data',
-    title: 'Pulled over the hill',
+    title: 'Reactions driven by product removal',
     caption:
       'The green enzyme has to work uphill. It moves forward only because the orange enzyme at once takes away what it makes, shown in red.',
     place: 'push-and-pull',
@@ -103,7 +103,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'mendel-and-inheritance',
     idea: 'Many recessive alleles code for a broken enzyme',
     kind: 'data',
-    title: 'One letter lost, no enzyme',
+    title: 'Recessive loss-of-function alleles',
     caption:
       'The gene for blood group A makes an enzyme that adds the blue sugar. The O gene lacks one letter, so its enzyme is broken. One good copy is enough: O stays hidden.',
     place: 'blood-groups',
@@ -162,7 +162,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'linkage-and-gene-maps',
     idea: 'All four products of one meiosis can be read in yeast spores',
     kind: 'data',
-    title: 'All four, side by side',
+    title: 'Tetrad analysis in yeast',
     caption:
       'Yeast keeps the four products of one meiosis in a sac. Laid side by side, they show every swap: where one changes from blue to red, another changes back.',
     place: 'four-spores',
@@ -206,7 +206,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'genetic-screens-and-development',
     idea: 'A forward genetic screen makes random mutants, then finds the gene',
     kind: 'data',
-    title: 'Break first, ask later',
+    title: 'Forward genetic screens',
     caption:
       'Damage the DNA of many flies at random. Keep the few whose young look wrong. Only then look for the gene that broke. The chart shows how a famous search narrowed down.',
     place: 'dna',
@@ -253,7 +253,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'pcr-sequencing-and-markers',
     idea: 'Dideoxynucleotides stop synthesis, so fragment lengths spell the sequence',
     kind: 'data',
-    title: 'Spelled by stopping',
+    title: 'Sanger sequencing',
     caption:
       'The black letter lacks the hook for the next one, so the copy ends here. Stop copies at every A, C, G or T, sort them by length, and the gel spells the sequence.',
     place: 'stopped-copy',
@@ -316,7 +316,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'pcr-sequencing-and-markers',
     idea: 'Linkage to markers locates disease genes',
     kind: 'data',
-    title: 'A signpost next to the gene',
+    title: 'Linkage mapping of disease genes',
     caption:
       'Nobody knew the gene behind Huntington’s disease. But in large families one marker was passed on together with the illness. So the gene had to be close by.',
     place: 'nucleus',
@@ -365,7 +365,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'finding-human-genes',
     idea: 'A family tree and markers narrow a trait to a chromosome region',
     kind: 'data',
-    title: 'The piece they all share',
+    title: 'Pedigree analysis and gene mapping',
     caption:
       'Black: ill. Pink: what is left of the grandmother’s chromosome. Swaps cut it in different places, but all who are ill still have the red piece. The gene is in there.',
     place: 'family-tree',
@@ -414,7 +414,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'protein-quality-and-signaling-basics',
     idea: 'Good signaling is specific, amplified and switched off by feedback',
     kind: 'data',
-    title: 'On, loud, and off again',
+    title: 'Receptor activation and desensitization',
     caption:
       'Left, a receptor, in blue, passes a signal to its partner. Right, a relative that has done its work: it got tags, in red, and a plug sits in the partner’s place.',
     place: 'signal-on-and-off',
@@ -467,7 +467,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'stem-cells',
     idea: 'Cell death balances cell birth',
     kind: 'data',
-    title: 'As many die as are born',
+    title: 'Cell turnover in the human body',
     caption:
       'Every day your body replaces about 330 billion cells, most of them blood cells. If none died, you would have twice as many cells in three months.',
     place: 'sizes',
@@ -552,7 +552,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'cancer-genes',
     idea: 'Oncogenes push growth when switched on',
     kind: 'comparison',
-    title: 'Stuck in the on position',
+    title: 'Oncogenic Ras mutations',
     caption:
       'Ras tells cells to grow while it holds GTP, and stops when it cuts off the red part. In many cancers one changed letter breaks that cut, and Ras stays on.',
     place: 'ras',
@@ -595,7 +595,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'cancer-genes',
     idea: 'Tumor suppressors must usually lose both copies',
     kind: 'comparison',
-    title: 'Two hits to lose a brake',
+    title: 'Tumor suppressors and the two-hit hypothesis',
     caption:
       'One working copy of this brake is enough. A child born with one broken copy is a single accident away from a tumor of the eye, and most get several.',
     place: 'retinoblastoma-protein',
@@ -646,7 +646,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'cancer-genes',
     idea: 'Losing APC starts most colon polyps',
     kind: 'comparison',
-    title: 'The first step to a polyp',
+    title: 'APC loss in colon polyps',
     caption:
       'APC, in red, holds on to a growth signal called beta-catenin, in green, so that it can be destroyed. Most polyps of the colon have already lost it.',
     place: 'apc-and-catenin',
@@ -695,7 +695,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'fluorescent-proteins',
     idea: 'Arrays compare which genes are on in two samples',
     kind: 'data',
-    title: 'The colors of hunger',
+    title: 'Gene expression microarrays',
     caption:
       'Each spot is one gene of yeast. Blue: more active after the sugar ran out. Red: less active. Gray: the same. One look compares two samples, gene by gene.',
     place: 'gene-array',
@@ -750,7 +750,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'innate-and-adaptive-immunity',
     idea: 'Innate immunity is immediate; adaptive immunity learns and remembers',
     kind: 'comparison',
-    title: 'The fast guard and the one that learns',
+    title: 'Innate and adaptive immune recognition',
     caption:
       'Left, a sensor everyone is born with: it knows one sign of many bacteria, in red. Right, an antibody: its dark tips are made to measure. That takes longer, but lasts.',
     place: 'two-kinds-of-guard',
@@ -813,7 +813,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'innate-and-adaptive-immunity',
     idea: 'Vaccination began with cowpox against smallpox',
     kind: 'data',
-    title: 'A mild cousin teaches the defense',
+    title: 'Smallpox vaccination and cross-reactive antibodies',
     caption:
       'The vaccine virus is a close cousin of smallpox. This protein of its coat, in orange, is almost the same in both. So an antibody made against one can fit the other.',
     place: 'pox-virus-protein',
@@ -865,7 +865,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'bacteria-and-cell-walls',
     idea: 'Resistance evolves quickly under treatment',
     kind: 'place',
-    title: 'Twenty days to resistance',
+    title: 'Evolution of antibiotic resistance',
     caption:
       'An antibiotic, in black, blocks an enzyme that bacteria need. Under steady pressure they changed at the red spots around it, and soon the drug hardly worked.',
     place: 'escape-from-a-drug',
@@ -918,7 +918,7 @@ export const numbersOfLifeViews: View[] = [
     topic: 'reprogramming-cells',
     idea: 'Reprogrammed cells can be made from a patient',
     kind: 'data',
-    title: 'A patient’s nerve cells in a dish',
+    title: 'Disease modeling with patient-derived neurons',
     caption:
       'Skin cells of a sick child were turned into stem cells, then into nerve cells. Soon far fewer were left than in cells from the healthy mother.',
     place: 'cells-of-a-patient',

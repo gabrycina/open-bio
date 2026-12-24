@@ -6,7 +6,7 @@ export const cancerGenes: View[] = [
     topic: 'cancer-genes',
     idea: 'Retinoblastoma protein holds back E2F until cyclin-CDK acts',
     kind: 'place',
-    title: 'The brake holds E2F',
+    title: 'Retinoblastoma protein and E2F',
     caption:
       'E2F switches on genes for cell division. The retinoblastoma protein grips the part it needs for that, in red, and hides it.',
     place: 'retinoblastoma-protein',
@@ -81,7 +81,7 @@ export const cancerGenes: View[] = [
     topic: 'cancer-genes',
     idea: 'BCR-ABL is a stuck-on kinase that imatinib blocks',
     kind: 'place',
-    title: 'A drug wedged into the kinase',
+    title: 'Imatinib inhibition of BCR-ABL',
     caption:
       'In one kind of leukemia the kinase ABL is always on. The drug imatinib, in red, sits deep between its two halves and holds it in a shape that cannot work.',
     place: 'abl-and-imatinib',

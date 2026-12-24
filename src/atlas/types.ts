@@ -181,6 +181,7 @@ export interface View {
   /** the idea in curriculum/mit-7016-map.json this view teaches, word for word */
   idea: string
   kind: Kind
+  /** the standard term, as a textbook index has it; also the address: /idea/dna-ligase */
   title: string
   /** one or two plain sentences */
   caption: string

@@ -6,7 +6,7 @@ export const translation: View[] = [
     topic: 'translation',
     idea: 'Transfer RNAs match an anticodon to an amino acid',
     kind: 'place',
-    title: 'One end reads, one end carries',
+    title: 'Transfer RNA: anticodon and amino acid',
     caption:
       'Transfer RNA is an adapter. Three letters at one end pair with the message. The other end holds the amino acid that those letters stand for.',
     place: 'transfer-rna',
@@ -48,7 +48,7 @@ export const translation: View[] = [
     topic: 'translation',
     idea: 'The ribosome is two subunits built mostly of RNA',
     kind: 'place',
-    title: 'A machine made mostly of RNA',
+    title: 'Ribosome structure',
     caption:
       'The ribosome has a small part that holds the message and a large part that joins amino acids. Both are built from RNA and protein, but mostly from RNA.',
     place: 'ribosome',

@@ -6,7 +6,7 @@ export const invasionAndNewTherapies: View[] = [
     topic: 'invasion-and-new-therapies',
     idea: 'Some tumors depend on HER2, and an antibody can target it',
     kind: 'place',
-    title: 'An antibody grips a growth receptor',
+    title: 'HER2 and trastuzumab',
     caption:
       'HER2 stands on the cell surface and tells the cell to grow. Some breast cancers carry far too much of it. The drug trastuzumab grabs it near its foot.',
     place: 'her2',
@@ -59,7 +59,7 @@ export const invasionAndNewTherapies: View[] = [
     topic: 'invasion-and-new-therapies',
     idea: 'Releasing brakes on immune cells can fight tumors',
     kind: 'place',
-    title: 'Cover the brake, free the T cell',
+    title: 'Immune checkpoint blockade with nivolumab',
     caption:
       'PD-1 is a brake on T cells, and PD-L1 pushes it. The antibody nivolumab sits on PD-1 first. The pale shape shows where PD-L1 would need to be.',
     place: 'pd1-and-nivolumab',

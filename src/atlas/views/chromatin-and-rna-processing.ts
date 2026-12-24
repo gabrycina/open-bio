@@ -6,7 +6,7 @@ export const chromatinAndRnaProcessing: View[] = [
     topic: 'chromatin-and-rna-processing',
     idea: 'Transcription begins at a start site chosen by regulatory proteins',
     kind: 'place',
-    title: 'A protein that bends DNA to mark the start',
+    title: 'Transcription initiation at the TATA box',
     caption:
       'TATA-binding protein sits on the DNA like a saddle on a horse and bends it sharply. That marks a place where the copying of a gene can begin.',
     place: 'tata-binding-protein',

@@ -194,7 +194,9 @@ export function find(query: string, most = 24): Hit[] {
             named * 4 +
             (e.found.type === 'topic' ? 0 : about) +
             (e.found.type === 'view' && e.found.view.story ? 0.5 : 0) +
-            (plain(e.title).startsWith(words[0]) ? 2 : 0),
+            (plain(e.title).startsWith(words[0]) ? 2 : 0) +
+            // the very name of a place
+            (e.found.type === 'place' && e.called?.some((n) => plain(n) === plain(query).trim()) ? 3 : 0),
         }
       })
       .sort((a, b) => b.score - a.score),

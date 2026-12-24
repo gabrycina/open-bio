@@ -6,7 +6,7 @@ export const innateAndAdaptiveImmunity: View[] = [
     topic: 'innate-and-adaptive-immunity',
     idea: 'An antibody has two heavy and two light chains with variable tips',
     kind: 'place',
-    title: 'Four chains, two gripping tips',
+    title: 'Antibody structure',
     caption:
       'Two long heavy chains in blue, two short light chains in orange. Only the dark tips differ much from one antibody to the next. They grip the target.',
     place: 'antibody',

@@ -6,7 +6,7 @@ export const chromatin: View[] = [
     topic: 'chromatin-and-rna-processing',
     idea: 'Histone charge and modification control how open chromatin is',
     kind: 'comparison',
-    title: 'Opposite charges hold DNA',
+    title: 'Histone charge and modification',
     caption:
       'Red is negative, blue is positive. DNA wraps tightly around the blue spots of the histones. Cells can cover a blue spot with a small tag, and the DNA packs more loosely.',
     place: 'histone-charge',

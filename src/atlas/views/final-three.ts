@@ -15,7 +15,7 @@ export const finalThree: View[] = [
     topic: 'the-cell-cycle',
     idea: 'Temperature-sensitive yeast mutants uncovered the cycle genes',
     kind: 'data',
-    title: 'Warm them up, and all stop at one point',
+    title: 'Temperature-sensitive cell cycle mutants',
     caption:
       'Each mutant yeast has one gene that fails in the warmth. All its cells then stop at the same step, so that step needs this gene.',
     place: 'yeast-in-the-warmth',
@@ -78,7 +78,7 @@ export const finalThree: View[] = [
     topic: 'the-cell-cycle',
     idea: 'Checkpoints pause the cycle when DNA is damaged',
     kind: 'process',
-    title: 'First mend, then divide',
+    title: 'DNA damage checkpoint',
     caption:
       'A thread of DNA breaks. The cell notices and stops its clock just before it would divide. Once the thread is mended, the clock runs on.',
     place: 'cell-that-waits',
@@ -124,7 +124,7 @@ export const finalThree: View[] = [
     topic: 't-cells-and-antibodies',
     idea: 'Selection removes T cells that attack the self',
     kind: 'process',
-    title: 'Hold on too tightly, and you are out',
+    title: 'Negative selection of T cells in the thymus',
     caption:
       'Each young T cell has its own kind of receptor. In the thymus they touch pieces of the body itself. Those that grip too tightly die. The others may leave.',
     place: 'school-of-t-cells',

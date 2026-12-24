@@ -10,7 +10,7 @@ export const trafficAndWalls: View[] = [
     topic: 'protein-traffic',
     idea: 'Proteins with a nuclear localization sequence pass the nuclear pore',
     kind: 'process',
-    title: 'Only with an address',
+    title: 'Nuclear import through the nuclear pore',
     caption:
       'Two copies of one protein, in blue. One carries the address, in red. Importin takes hold of it and brings it through the pore. The other one stays out.',
     place: 'nuclear-pore',
@@ -67,7 +67,7 @@ export const trafficAndWalls: View[] = [
     topic: 'protein-quality-and-signaling-basics',
     idea: 'Ubiquitin tags misfolded proteins for the proteasome',
     kind: 'process',
-    title: 'Tagged, then taken apart',
+    title: 'Ubiquitin-proteasome system',
     caption:
       'A chain of ubiquitin, in yellow, marks a protein as waste. The proteasome holds the chain, pulls the protein in like a thread and cuts it into short pieces.',
     place: 'proteasome',
@@ -120,7 +120,7 @@ export const trafficAndWalls: View[] = [
     topic: 'signaling-pathways',
     idea: 'Receptor tyrosine kinases pair up and phosphorylate each other',
     kind: 'process',
-    title: 'It takes two',
+    title: 'Receptor tyrosine kinase dimerization',
     caption:
       'A growth signal, in yellow, lands on two receptors and brings them together. Inside the cell, each one now puts phosphate, in red, on the tail of the other.',
     place: 'egf-receptor',
@@ -194,7 +194,7 @@ export const trafficAndWalls: View[] = [
     topic: 'bacteria-and-cell-walls',
     idea: 'Penicillin and vancomycin block wall cross-links in different ways',
     kind: 'comparison',
-    title: 'Jam the tool, or hide the part',
+    title: 'Cell wall inhibition by penicillin and vancomycin',
     caption:
       'Bacteria tie their wall together with cross-links. Penicillin, left, jams the enzyme that ties them. Vancomycin, right, wraps the piece to be tied.',
     place: 'penicillin-and-vancomycin',
@@ -250,7 +250,7 @@ export const trafficAndWalls: View[] = [
     topic: 'viruses-and-efflux-pumps',
     idea: 'Efflux pumps throw antibiotics back out',
     kind: 'process',
-    title: 'Thrown out again',
+    title: 'Antibiotic efflux pumps',
     caption:
       'This pump of E. coli reaches through both of its membranes. It catches antibiotics, in red, and pushes them out before they can do harm.',
     place: 'efflux-pump',

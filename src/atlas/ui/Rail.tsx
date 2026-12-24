@@ -15,6 +15,10 @@ const load = (): string[] => {
     return []
   }
 }
+const titled = (path: string) => {
+  const s = subjectOf(path)
+  return s.type === 'view' ? pathOf.view(s.view) : path
+}
 const isFound = (path: string) => ['view', 'place'].includes(subjectOf(path).type)
 
 /** The last few places and ideas opened. One already in the list keeps its spot, so nothing
@@ -25,7 +29,8 @@ export function useRecent(path: string): Found[] {
     if (isFound(path)) setList((old) => (old.includes(path) ? old : [path, ...old].slice(0, 6)))
   }, [path])
   useEffect(() => localStorage.setItem(KEY, JSON.stringify(list)), [list])
-  return list.filter(isFound).map((p) => subjectOf(p) as Found)
+  // an idea has two addresses, its id and its title, and belongs here once
+  return [...new Set(list.filter(isFound).map(titled))].map((p) => subjectOf(p) as Found)
 }
 
 export function Rail({

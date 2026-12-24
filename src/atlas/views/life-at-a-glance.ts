@@ -13,7 +13,7 @@ export const lifeAtAGlance: View[] = [
     topic: 'life-at-a-glance',
     idea: 'Life shares one chemistry and one ancestry, so model organisms teach us about ourselves',
     kind: 'data',
-    title: 'You and yeast share this protein',
+    title: 'Cytochrome c conservation across species',
     caption:
       'Four species make the same small protein, with the same shape. Red marks each building block that differs from the human one.',
     place: 'cytochrome-c',
@@ -77,7 +77,7 @@ export const lifeAtAGlance: View[] = [
     topic: 'life-at-a-glance',
     idea: 'Biology spans sizes from molecules to cells to whole organisms',
     kind: 'zoom',
-    title: 'From a sugar to you',
+    title: 'Scales of life, from molecule to organism',
     caption:
       'A person is over a billion times longer than a sugar molecule. Here each thing is much larger than the one before, yet drawn as if they were alike.',
     place: 'sizes-of-life',
@@ -139,7 +139,7 @@ export const lifeAtAGlance: View[] = [
     topic: 'life-at-a-glance',
     idea: 'Non-covalent forces hold biological structures together',
     kind: 'place',
-    title: 'Many weak pulls make a firm grip',
+    title: 'Non-covalent interactions between proteins',
     caption:
       'These two proteins share no chemical bond. Dotted lines mark 14 weak pulls between them. Together they hold tight, and can still let go.',
     place: 'barnase-barstar',
@@ -184,7 +184,7 @@ export const lifeAtAGlance: View[] = [
     topic: 'life-at-a-glance',
     idea: 'Genomes can be read, compared and engineered',
     kind: 'data',
-    title: 'Read one genome, write another',
+    title: 'Natural and synthetic genomes',
     caption:
       'Three bacterial genomes, all at one scale. The large one was read in 1997. The two small ones were designed on a computer and built in a lab.',
     place: 'three-genomes',

@@ -12,7 +12,7 @@ export const signalsAndNerves: View[] = [
     topic: 'protein-traffic',
     idea: 'Short sequences in a protein act as its address label',
     kind: 'place',
-    title: 'An address in seven letters',
+    title: 'Nuclear localization signal',
     caption:
       'In red: seven amino acids of a virus protein. They mean "to the nucleus". Importin reads them in a groove made for them.',
     place: 'nuclear-address',
@@ -67,7 +67,7 @@ export const signalsAndNerves: View[] = [
     topic: 'protein-quality-and-signaling-basics',
     idea: 'Misfolded proteins that spread cause disease such as prion disorders',
     kind: 'place',
-    title: 'The wrong shape spreads',
+    title: 'Prion protein misfolding',
     caption:
       'Left, the prion protein as it should be. Right, the same protein misfolded and stacked. The end of the stack gives its shape to the next copy.',
     place: 'prion',
@@ -123,7 +123,7 @@ export const signalsAndNerves: View[] = [
     topic: 'protein-quality-and-signaling-basics',
     idea: 'Steroids pass the membrane; most signals bind surface receptors',
     kind: 'comparison',
-    title: 'One goes in, one stays out',
+    title: 'Intracellular and cell-surface receptors',
     caption:
       'Cortisol, a steroid, slips through the membrane to a receptor inside the cell. Adrenaline cannot: its receptor waits at the surface.',
     place: 'two-ways-in',
@@ -181,7 +181,7 @@ export const signalsAndNerves: View[] = [
     topic: 'signaling-pathways',
     idea: 'Kinases add phosphate, phosphatases remove it',
     kind: 'comparison',
-    title: 'Phosphate on, phosphate off',
+    title: 'Kinases and phosphatases',
     caption:
       'The insulin receptor is a kinase. It put three phosphates, in red, on its own loop. The phosphatase PTP1B grips that loop to take them off.',
     place: 'kinase-and-phosphatase',
@@ -242,7 +242,7 @@ export const signalsAndNerves: View[] = [
     topic: 'signaling-pathways',
     idea: 'Adenylate cyclase makes cyclic AMP, which spreads the signal',
     kind: 'process',
-    title: 'A messenger is made',
+    title: 'Cyclic AMP production by adenylate cyclase',
     caption:
       'A G protein, in orange, docks on adenylate cyclase. The enzyme turns ATP into cyclic AMP, a small messenger that spreads through the cell.',
     place: 'adenylate-cyclase',
@@ -297,7 +297,7 @@ export const signalsAndNerves: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'Pumps and channels keep the inside of a resting neuron negative',
     kind: 'process',
-    title: 'Three out, two in, and a leak',
+    title: 'Resting membrane potential',
     caption:
       'The pump throws three sodium out and takes two potassium in. Potassium leaks back out through a channel. So the inside loses plus charge and stays negative.',
     place: 'pump-and-leak',
@@ -352,7 +352,7 @@ export const signalsAndNerves: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'Voltage-gated sodium channels open at threshold and depolarize the membrane',
     kind: 'process',
-    title: 'A gate that feels voltage',
+    title: 'Voltage-gated sodium channels',
     caption:
       'At rest, the negative inside pulls the charged red helices down, and the gate is shut. When the voltage drops, they rise, the gate opens and sodium rushes in.',
     place: 'sodium-channel',
@@ -408,7 +408,7 @@ export const signalsAndNerves: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'Light-gated channels let researchers trigger neurons',
     kind: 'place',
-    title: 'A switch made of light',
+    title: 'Channelrhodopsin and optogenetics',
     caption:
       'This channel comes from a green alga. Light hits the yellow molecule inside, and the channel opens. Put into a neuron, it lets light trigger a signal.',
     place: 'light-gated-channel',

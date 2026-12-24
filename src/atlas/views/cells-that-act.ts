@@ -15,14 +15,14 @@ export const cellsThatAct: View[] = [
     topic: 'stem-cells',
     idea: 'The gut lining is replaced every few days from the crypts',
     kind: 'process',
-    title: 'A new lining every few days',
+    title: 'Renewal of the intestinal epithelium',
     caption:
-      'New cells, in green, are born deep in the pits. They push the old ones, in pink, up the fingers. At the tip, old cells let go.',
+      'New cells, in green, are born deep in the crypts. They push the old ones, in pink, up the villi. At the tip, old cells are shed.',
     place: 'gut-lining',
     story: { seconds: 14 },
     notes: [
-      { text: 'Finger', sub: 'called a villus', at: [0, 208, 0], d: [70, -50], when: [-1, 0.2] },
-      { text: 'Pit', sub: 'called a crypt', at: [66, -60, 0], d: [60, 190], when: [-1, 0.2] },
+      { text: 'Villus', sub: 'a finger-like fold', at: [0, 208, 0], d: [70, -50], when: [-1, 0.2] },
+      { text: 'Crypt', sub: 'a pit between villi', at: [66, -60, 0], d: [60, 190], when: [-1, 0.2] },
       { text: 'New cells rise', at: [174, 70, 0], d: [40, -40], tone: GREEN, when: [0.45, 0.95] },
       { text: 'Old cells let go', at: [138, 205, 0], d: [160, -10], tone: RED, when: [0.4, 2] },
     ],
@@ -35,24 +35,24 @@ export const cellsThatAct: View[] = [
       },
       {
         id: 'gut-upward',
-        text: 'The cells travel up while they mature, and die at the tip of the finger.',
+        text: 'The cells travel up while they mature, and die at the tip of the villus.',
         basis: 'measured',
         sources: [doi('10.1038/s41575-018-0021-x', 'Abstract, sentence 2')],
         look: { height: 120, at: [0, 185, 0], story: 0.6, mark: [0, 206, 0] },
       },
       {
         id: 'gut-mouse',
-        text: 'In mice, cells marked while they were born were all gone from the fingers after 6 days.',
+        text: 'In mice, cells marked while they were born were all gone from the villi after 6 days.',
         basis: 'measured',
         sources: [doi('10.1097/SHK.0000000000001117', 'Abstract: not detectable on villi after 6 days')],
         look: { story: 1, mark: [27, 100, 0] },
       },
     ],
     simplified: [
-      'Drawn by hand, as a thin slice. Real fingers and pits are round, and fingers are often longer',
-      'The sizes of the fingers, the pits and the cells are estimates',
-      'In life, several pits feed one finger',
-      'What fills the inside of the fingers, such as blood vessels, is left out',
+      'Drawn by hand, as a thin slice. Real villi and crypts are round, and villi are often longer',
+      'The sizes of the villi, the crypts and the cells are estimates',
+      'In life, several crypts feed one villus',
+      'What fills the inside of the villi, such as blood vessels, is left out',
     ],
   },
   {
@@ -60,9 +60,9 @@ export const cellsThatAct: View[] = [
     topic: 'stem-cells',
     idea: 'Paneth cells form the niche that supplies Wnt',
     kind: 'place',
-    title: 'The neighbors of a stem cell',
+    title: 'Paneth cells and the stem cell niche',
     caption:
-      'At the bottom of the pit, slim stem cells sit between broad Paneth cells. Paneth cells make Wnt and other signals that keep them stem cells.',
+      'At the bottom of the crypt, slim stem cells sit between broad Paneth cells. Paneth cells make Wnt and other signals that keep them stem cells.',
     place: 'gut-lining',
     shot: { height: 62, at: [66, -84, 0], wide: 1.3, pitch: 0.08 },
     notes: [
@@ -73,7 +73,7 @@ export const cellsThatAct: View[] = [
     claims: [
       {
         id: 'paneth-side-by-side',
-        text: 'Stem cells and Paneth cells sit side by side at the bottom of the pit.',
+        text: 'Stem cells and Paneth cells sit side by side at the bottom of the crypt.',
         basis: 'measured',
         sources: [doi('10.1038/nature09637', 'Abstract, sentences 2 and 4, in mice')],
         look: { height: 40, at: [66, -96, 0], mark: [66, -104, 3] },
@@ -103,9 +103,9 @@ export const cellsThatAct: View[] = [
     topic: 'stem-cells',
     idea: 'Stem cells renew themselves and give rise to specialized cells',
     kind: 'process',
-    title: 'Some stay, some leave',
+    title: 'Stem cell self-renewal and differentiation',
     caption:
-      'Stem cells, in dark green, divide and stay at the bottom. Daughters that end up outside move up and take on a job, such as making slime (blue).',
+      'Stem cells, in dark green, divide and stay at the bottom. Daughters that end up outside move up and become specialized, for example to make mucus (blue).',
     place: 'gut-lining',
     shot: { height: 112, at: [66, -66, 0], wide: 1.1, pitch: 0.08 },
     story: { seconds: 14 },
@@ -124,7 +124,7 @@ export const cellsThatAct: View[] = [
     claims: [
       {
         id: 'stem-all-kinds',
-        text: 'One kind of stem cell at the bottom of the pit gave rise to every kind of cell in the lining within 60 days.',
+        text: 'One kind of stem cell at the bottom of the crypt gave rise to every kind of cell in the lining within 60 days.',
         basis: 'measured',
         sources: [doi('10.1038/nature06196', 'Abstract: "generated all epithelial lineages", in mice')],
         look: { story: 1, mark: [83, -30, 3] },
@@ -144,7 +144,7 @@ export const cellsThatAct: View[] = [
     ],
     simplified: [
       'The stem cells are not seen splitting. Only the new cells that leave them are shown',
-      'Drawn by hand. The sizes of the pit and its cells are estimates',
+      'Drawn by hand. The sizes of the crypt and its cells are estimates',
       'New cells divide a few more times on the way up, which is left out',
       'There are more kinds of cells than the two drawn here',
     ],
@@ -154,7 +154,7 @@ export const cellsThatAct: View[] = [
     topic: 'reprogramming-cells',
     idea: 'Early embryo cells can form every tissue',
     kind: 'process',
-    title: 'One week, and still every choice',
+    title: 'Blastocyst formation and pluripotency',
     caption:
       'The egg divides into ever smaller cells, then becomes a hollow ball. The clump inside can still form every tissue of the body.',
     place: 'embryo',
@@ -213,7 +213,7 @@ export const cellsThatAct: View[] = [
     topic: 'reprogramming-cells',
     idea: 'Nuclear transfer showed that adult cells keep the full genome',
     kind: 'process',
-    title: 'A grown nucleus starts again',
+    title: 'Somatic cell nuclear transfer',
     caption:
       'The nucleus of an egg is taken out. One from a grown cell goes in, and the egg starts to divide. This is how the sheep Dolly was made.',
     place: 'nuclear-transfer',
@@ -271,17 +271,17 @@ export const cellsThatAct: View[] = [
     topic: 'genetic-screens-and-development',
     idea: 'Neighboring cells engulf the dead cell',
     kind: 'process',
-    title: 'A neighbor clears up',
+    title: 'Clearance of apoptotic cells',
     caption:
-      'A dying cell shrinks, blisters and shows a sign that says: eat me. The cell next to it reaches around it, closes, and digests it.',
+      'A dying cell shrinks, blisters and shows an “eat-me” signal on its surface. The cell next to it reaches around it, engulfs it and digests it.',
     place: 'dead-cell',
     story: { seconds: 14 },
     notes: [
       { text: 'Dying cell', at: [-13, 6, 3], d: [-70, -100], tone: CORAL, when: [-1, 0.28] },
       { text: 'Neighbor', at: [9, 8.8, 3], d: [110, -60], tone: BLUE, when: [-1, 0.28] },
       {
-        text: '"Eat me" sign',
-        sub: 'a fat from inside the membrane',
+        text: '“Eat-me” signal',
+        sub: 'a lipid from inside the membrane',
         at: [-13.6, -2, 3],
         d: [-130, 140],
         tone: GOLD,
@@ -300,7 +300,7 @@ export const cellsThatAct: View[] = [
       },
       {
         id: 'engulf-sign',
-        text: 'The sign is most likely a fat, phosphatidylserine. It is kept on the inner side of the membrane until the cell dies.',
+        text: 'The signal is most likely a lipid, phosphatidylserine. It is kept on the inner side of the membrane until the cell dies.',
         basis: 'measured',
         sources: [doi('10.1016/j.tcb.2015.08.003', 'Abstract, sentences 2 and 3')],
         look: { height: 16, at: [-9, 0, 0], story: 0.3, mark: [-12, 0, 5] },
@@ -324,9 +324,9 @@ export const cellsThatAct: View[] = [
     topic: 'viruses-and-efflux-pumps',
     idea: 'Some viruses steal a membrane envelope from the host',
     kind: 'process',
-    title: 'A coat stolen from the cell',
+    title: 'Viral budding and the envelope',
     caption:
-      'Parts of a new HIV gather under the skin of the cell and push outward. The skin wraps around them and closes. The virus leaves in the cell’s own membrane.',
+      'Parts of a new HIV gather under the cell membrane and push outward. The membrane wraps around them and closes. The virus leaves with an envelope made of it.',
     place: 'virus-budding',
     story: { seconds: 13 },
     notes: [
@@ -338,9 +338,9 @@ export const cellsThatAct: View[] = [
         tone: GREEN,
         when: [-1, 0.1],
       },
-      { text: 'Skin of the cell', at: [-170, 6, -60], d: [-20, -120], tone: CORAL, when: [-1, 0.55] },
+      { text: 'Cell membrane', at: [-170, 6, -60], d: [-20, -120], tone: CORAL, when: [-1, 0.55] },
       { text: 'Genes of the virus', at: [26, 52, -10], d: [250, -150], tone: RED, when: [0.42, 0.64] },
-      { text: 'Stolen membrane', at: [-68, 170, 0], d: [-190, -40], tone: CORAL, when: [0.95, 2] },
+      { text: 'Viral envelope', at: [-68, 170, 0], d: [-190, -40], tone: CORAL, when: [0.95, 2] },
       {
         text: 'Proteins of the cell',
         sub: 'come along',
@@ -384,7 +384,7 @@ export const cellsThatAct: View[] = [
     topic: 'viruses-and-efflux-pumps',
     idea: 'Influenza swaps genome segments, which can start pandemics',
     kind: 'process',
-    title: 'Two flu viruses mix',
+    title: 'Influenza genome reassortment',
     caption:
       'Flu keeps its genes in eight loose pieces. When two kinds of flu enter the same cell, their pieces mix, and a new kind can leave.',
     place: 'flu-swap',
@@ -448,9 +448,9 @@ export const cellsThatAct: View[] = [
     topic: 'invasion-and-new-therapies',
     idea: 'Cells loosen E-cadherin contacts and turn migratory',
     kind: 'process',
-    title: 'A cell breaks loose',
+    title: 'Epithelial-mesenchymal transition (EMT)',
     caption:
-      'Cells of a lining hold hands with a protein, E-cadherin. One cell lets go, gets through the floor and crawls off. Tumors can spread this way.',
+      'Cells of an epithelium are joined by a protein, E-cadherin. One cell lets go, breaks through the basement membrane and crawls off. Tumors can spread this way.',
     place: 'loose-cell',
     story: { seconds: 13 },
     notes: [
@@ -463,7 +463,7 @@ export const cellsThatAct: View[] = [
         when: [-1, 0.3],
       },
       {
-        text: 'Floor',
+        text: 'Basement membrane',
         sub: 'a thin mesh of proteins',
         at: [-47, -2.2, 6],
         d: [10, 60],
@@ -476,7 +476,7 @@ export const cellsThatAct: View[] = [
     claims: [
       {
         id: 'loose-lost',
-        text: 'E-cadherin is the main glue between lining cells, and human cancers of such linings often lose it.',
+        text: 'E-cadherin is the main protein that joins epithelial cells, and human cancers of epithelia often lose it.',
         basis: 'measured',
         sources: [doi('10.1038/32433', 'Abstract, sentence 2')],
         look: { height: 32, at: [6, 7, 0], story: 0, mark: [6.1, 9.8, 6] },
@@ -489,7 +489,7 @@ export const cellsThatAct: View[] = [
       },
       {
         id: 'loose-floor',
-        text: 'To get out, a cell must break the floor. It has enzymes that can cut the proteins of the floor.',
+        text: 'To get out, a cell must break the basement membrane. It has enzymes that can cut its proteins.',
         basis: 'measured',
         sources: [doi('10.1016/j.ejcb.2016.06.002', 'Abstract, on the basement membrane and MMPs')],
         look: { height: 40, at: [0, 0, 0], story: 0.46, mark: [0, -1.6, 6] },

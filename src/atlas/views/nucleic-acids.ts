@@ -6,7 +6,7 @@ export const nucleicAcids: View[] = [
     topic: 'nucleic-acids',
     idea: 'A nucleotide is a sugar, a phosphate and a base',
     kind: 'place',
-    title: 'One link of the chain',
+    title: 'Nucleotide structure',
     caption:
       'DNA is a chain of links like this one. Sugar and phosphate make the chain. The base carries the message.',
     place: 'nucleotide',
@@ -30,7 +30,7 @@ export const nucleicAcids: View[] = [
     topic: 'nucleic-acids',
     idea: "Strands run antiparallel, 5' to 3'",
     kind: 'place',
-    title: 'Two strands, two directions',
+    title: 'Antiparallel DNA strands',
     caption:
       'Each strand has a start, called 5′, and an end, called 3′. In a double helix one runs up and the other runs down.',
     place: 'dna',
@@ -70,7 +70,7 @@ export const nucleicAcids: View[] = [
     topic: 'nucleic-acids',
     idea: "A pairs with T and G pairs with C, which explains Chargaff's ratios",
     kind: 'comparison',
-    title: 'A with T, G with C',
+    title: 'Complementary base pairing',
     caption:
       'Both pairs have the same width, so they stack neatly inside the helix. A and T share two hydrogen bonds, G and C share three.',
     place: 'base-pairs',
@@ -118,7 +118,7 @@ export const nucleicAcids: View[] = [
     topic: 'nucleic-acids',
     idea: 'X-ray diffraction data revealed the double helix',
     kind: 'data',
-    title: 'How X-rays showed the helix',
+    title: 'X-ray diffraction of DNA',
     caption:
       'X-rays scatter off DNA into a cross, the mark of a helix. The spacing of the marks gives its size.',
     place: 'dna',
@@ -167,7 +167,7 @@ export const nucleicAcids: View[] = [
     topic: 'nucleic-acids',
     idea: 'RNA uses ribose and uracil and can fold on itself',
     kind: 'comparison',
-    title: 'RNA differs in two small places',
+    title: 'Chemical differences between DNA and RNA',
     caption:
       'RNA has one more oxygen on its sugar, and uses the letter U where DNA uses T. Both changes are circled.',
     place: 'dna-and-rna',
@@ -204,7 +204,7 @@ export const nucleicAcids: View[] = [
     topic: 'nucleic-acids',
     idea: 'RNA uses ribose and uracil and can fold on itself',
     kind: 'process',
-    title: 'RNA folds on itself',
+    title: 'RNA folding',
     caption:
       'RNA is usually a single strand. Letters on the same strand pair up, and the thread folds into a shape that can do a job.',
     place: 'transfer-rna',

@@ -6,7 +6,7 @@ export const aminoAcids: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'Side chains give each of the 20 amino acids its character',
     kind: 'comparison',
-    title: 'Same backbone, twenty side chains',
+    title: 'The 20 amino acids and their side chains',
     caption:
       'All twenty share the gray part. The colored part is different: yellow mostly avoids water, green mixes with it, blue can carry a plus charge and red a minus charge.',
     place: 'amino-acids',
@@ -79,7 +79,7 @@ export const aminoAcids: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'Structure builds from primary to secondary, tertiary and quaternary',
     kind: 'zoom',
-    title: 'String, helix, fold, team',
+    title: 'Four levels of protein structure',
     caption:
       'A protein is a string of amino acids. Parts of it coil up, the whole string folds, and folded chains can team up. The red stretch is the same piece in all four.',
     place: 'four-levels',
@@ -155,7 +155,7 @@ export const aminoAcids: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'Helices and sheets are held by backbone hydrogen bonds',
     kind: 'place',
-    title: 'Held together by the backbone',
+    title: 'Alpha helices and beta sheets',
     caption:
       'Black dashes are hydrogen bonds. In a helix they run along the coil. In a sheet they tie neighboring strands. The side chains are not needed for them.',
     place: 'helix-and-sheet',
@@ -244,7 +244,7 @@ export const aminoAcids: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'Collagen is a triple helix that needs a glycine at every third position',
     kind: 'place',
-    title: 'Glycine fits in the middle',
+    title: 'Collagen triple helix',
     caption:
       'Three chains wind into a rope. Every third bead, in black, is glycine, the smallest amino acid. Seen from the end, the glycines sit where the chains meet.',
     place: 'collagen',
@@ -326,7 +326,7 @@ export const aminoAcids: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'One glycine change in collagen makes bones brittle',
     kind: 'comparison',
-    title: 'One atom too many',
+    title: 'Glycine substitution in collagen',
     caption:
       'Above, a normal rope. Below, one glycine in every chain is an alanine, in red. Its extra carbon needs room in the middle, so the chains are pushed apart.',
     place: 'collagen-changed',

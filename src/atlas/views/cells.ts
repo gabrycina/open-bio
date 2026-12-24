@@ -6,7 +6,7 @@ export const cells: View[] = [
     topic: 'cells-and-their-parts',
     idea: 'Cells vary enormously in size and shape',
     kind: 'comparison',
-    title: 'Cells of every size',
+    title: 'Cell size and shape',
     caption: 'All of these are single cells, drawn to the same scale. The shape of each one fits its job.',
     place: 'sizes',
     notes: [
@@ -51,14 +51,14 @@ export const cells: View[] = [
     topic: 'cells-and-their-parts',
     idea: 'Membranes divide a eukaryotic cell into compartments',
     kind: 'place',
-    title: 'A cell has rooms',
+    title: 'Compartments of a eukaryotic cell',
     caption:
-      'Membranes split the cell into rooms, so different jobs can run side by side. Click any name to go in.',
+      'Membranes divide the cell into compartments, so different reactions can run side by side. Click any name to go in.',
     place: 'cell',
     claims: [
       {
         id: 'rooms-compartments',
-        text: 'Animal cells keep separate jobs in separate rooms, each closed off by its own membrane.',
+        text: 'Animal cells keep separate jobs in separate compartments, each closed off by its own membrane.',
         basis: 'illustrated',
         sources: [{ type: 'openstax', id: '4-3-eukaryotic-cells', locator: 'Opening paragraphs' }],
       },
@@ -87,7 +87,7 @@ export const cells: View[] = [
     topic: 'cells-and-their-parts',
     idea: 'Mitochondria have their own DNA, fuse and divide, and pass from the mother',
     kind: 'process',
-    title: 'Mitochondria meet and part',
+    title: 'Mitochondrial fusion and fission',
     caption:
       'Two mitochondria join, mix what is inside them, and split again. The large dots are their own small rings of DNA.',
     place: 'mitochondria',
@@ -132,7 +132,7 @@ export const cells: View[] = [
     topic: 'cells-and-their-parts',
     idea: 'Microtubules grow and shrink and can pull loads',
     kind: 'process',
-    title: 'A tube that grows and shrinks',
+    title: 'Microtubule dynamic instability',
     caption:
       'A microtubule grows as protein pairs land on its end. Then, without warning, it peels apart. Cells use this to search and to pull.',
     place: 'microtubule',
@@ -168,7 +168,7 @@ export const cells: View[] = [
     topic: 'cells-and-their-parts',
     idea: 'Microtubules grow and shrink and can pull loads',
     kind: 'process',
-    title: 'A motor that walks',
+    title: 'Kinesin transport along microtubules',
     caption:
       'Kinesin has two feet. One holds on while the other swings forward, and the load follows, 8 nm at a time.',
     place: 'motor',
@@ -184,7 +184,7 @@ export const cells: View[] = [
       },
       {
         text: 'Load',
-        sub: 'a small bubble of membrane',
+        sub: 'a small sac of membrane',
         at: [-68, 70, 14],
         to: [44, 70, 14],
         d: [-130, -30],
@@ -217,7 +217,7 @@ export const cells: View[] = [
     topic: 'cells-and-their-parts',
     idea: 'Endocytosis brings outside material into the cell',
     kind: 'process',
-    title: 'The cell swallows',
+    title: 'Receptor-mediated endocytosis',
     caption:
       'Receptors catch LDL particles outside. The membrane folds in around them, pinches off, and carries them inside.',
     place: 'endocytosis',

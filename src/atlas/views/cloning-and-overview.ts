@@ -11,7 +11,7 @@ export const cloningAndOverview: View[] = [
     topic: 'cloning-and-gene-editing',
     idea: 'Cells mend the cut, and a donor template can rewrite the sequence',
     kind: 'process',
-    title: 'Mend the cut, or rewrite it',
+    title: 'End joining and homology-directed repair',
     caption:
       'A cell can join the two ends, and may lose a few letters. Or it copies the missing part from a donor. Then the new letters of the donor stay.',
     place: 'mended-cut',
@@ -72,7 +72,7 @@ export const cloningAndOverview: View[] = [
     topic: 'cloning-and-gene-editing',
     idea: 'Plasmids carry foreign DNA into bacteria; antibiotic resistance selects them',
     kind: 'process',
-    title: 'Only those with the ring survive',
+    title: 'Plasmid transformation and antibiotic selection',
     caption:
       'A foreign piece of DNA is put into a small ring, a plasmid. The ring also protects against an antibiotic. So only a bacterium that took it up lives on.',
     place: 'plasmid',
@@ -120,7 +120,7 @@ export const cloningAndOverview: View[] = [
     topic: 'cloning-and-gene-editing',
     idea: 'A library of clones finds a gene by rescuing a mutant',
     kind: 'comparison',
-    title: 'Find the gene by whom it saves',
+    title: 'Gene cloning by complementation',
     caption:
       'These yeast cells have a broken gene and cannot divide. Each got a different human gene on a ring. One cell divides again, so its ring holds the gene.',
     place: 'clone-library',
@@ -176,7 +176,7 @@ export const cloningAndOverview: View[] = [
     topic: 'finding-human-genes',
     idea: 'Reverse transcriptase makes cDNA, a copy of the genes a tissue uses',
     kind: 'process',
-    title: 'From message back to DNA',
+    title: 'Reverse transcription and cDNA',
     caption:
       'A short primer sticks to the tail of a message. From there, reverse transcriptase writes the message as DNA. It shows which genes a tissue uses.',
     place: 'copying-a-message',
@@ -238,7 +238,7 @@ export const cloningAndOverview: View[] = [
     topic: 'finding-human-genes',
     idea: 'In situ hybridization shows where a gene is switched on',
     kind: 'place',
-    title: 'Color where a gene is on',
+    title: 'In situ hybridization',
     caption:
       'A piece of DNA or RNA that pairs with the message of one gene is made visible. It sticks only in cells that read the gene. In this fly embryo they form seven bands.',
     place: 'fly-embryo',
@@ -283,7 +283,7 @@ export const cloningAndOverview: View[] = [
     topic: 'genetic-screens-and-development',
     idea: 'Fly mutants revealed body-pattern genes such as hedgehog and notch',
     kind: 'comparison',
-    title: 'Break a gene, see what it does',
+    title: 'Hedgehog and Notch mutants in flies',
     caption:
       'Without the gene hedgehog, a fly larva has bristles all over and no belts. When the signal of the gene Notch is weak, wings get nicks. So both genes set the pattern.',
     place: 'fly-mutants',
@@ -340,7 +340,7 @@ export const cloningAndOverview: View[] = [
     topic: 'genetic-screens-and-development',
     idea: 'Clock genes drive a daily rhythm',
     kind: 'process',
-    title: 'A protein that tells the time',
+    title: 'Circadian clock genes',
     caption:
       'The cell reads a clock gene and its protein piles up. Hours later the protein enters the nucleus and stops its own gene. It is broken down, and a new day starts.',
     place: 'clock-cell',
@@ -422,7 +422,7 @@ export const cloningAndOverview: View[] = [
     topic: 'dna-replication',
     idea: 'Heavy nitrogen labelling showed each new helix keeps one old strand',
     kind: 'comparison',
-    title: 'Half old, half new',
+    title: 'Semiconservative replication (Meselson-Stahl)',
     caption:
       'Bacteria first grew on heavy nitrogen, then on light. In a spinning tube, DNA floats at a depth that shows its weight. One copy later, all of it is half heavy.',
     place: 'three-generations',

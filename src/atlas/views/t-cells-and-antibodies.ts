@@ -6,7 +6,7 @@ export const tCellsAndAntibodies: View[] = [
     topic: 't-cells-and-antibodies',
     idea: 'MHC molecules display peptides to T cells',
     kind: 'place',
-    title: 'A small piece of a virus on display',
+    title: 'Antigen presentation by MHC molecules',
     caption:
       'MHC molecules stand on the cell surface and hold up short pieces of protein. A T cell looks from this side. A foreign piece tells it that something is wrong.',
     place: 'mhc-and-peptide',
@@ -62,7 +62,7 @@ export const tCellsAndAntibodies: View[] = [
     topic: 't-cells-and-antibodies',
     idea: 'Tumors can exploit inhibitory receptors',
     kind: 'place',
-    title: 'Some tumors push the brake of T cells',
+    title: 'Tumor immune evasion through PD-L1',
     caption:
       'T cells carry a brake called PD-1. Some tumor cells show PD-L1, which fits onto it and pushes it. The T cell holds back, and the tumor is spared.',
     place: 'pd1-and-pdl1',

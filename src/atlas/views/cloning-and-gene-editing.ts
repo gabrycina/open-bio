@@ -6,7 +6,7 @@ export const cloningAndGeneEditing: View[] = [
     topic: 'cloning-and-gene-editing',
     idea: 'Restriction enzymes cut at exact sequences and leave sticky ends',
     kind: 'place',
-    title: 'Scissors that read before they cut',
+    title: 'Restriction enzymes and sticky ends',
     caption:
       'Two copies of EcoRI grip the DNA where it reads GAATTC. Each cuts one strand. The cuts are not opposite each other, so short loose ends remain.',
     place: 'ecori',
@@ -50,7 +50,7 @@ export const cloningAndGeneEditing: View[] = [
     topic: 'cloning-and-gene-editing',
     idea: 'Cas9 finds its target by pairing a guide RNA with DNA, then cuts both strands',
     kind: 'place',
-    title: 'The guide finds the spot, Cas9 cuts',
+    title: 'CRISPR-Cas9 target recognition and cleavage',
     caption:
       'The guide RNA pairs with one DNA strand, letter by letter. If it fits, two parts of Cas9 cut the DNA, one part for each strand.',
     place: 'cas9',

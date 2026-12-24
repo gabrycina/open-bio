@@ -7,7 +7,7 @@ export const chartsDna: View[] = [
     topic: 'dna-replication',
     idea: 'Radioactive labels showed that DNA, not protein, is the genetic material',
     kind: 'data',
-    title: 'What the virus sends in',
+    title: 'DNA as genetic material (Hershey-Chase)',
     caption:
       'A virus was marked twice: its protein with sulfur, its DNA with phosphorus. The protein stayed outside the cell. The DNA went in and was passed on.',
     place: 'dna',
@@ -52,7 +52,7 @@ export const chartsDna: View[] = [
     topic: 'translation',
     idea: 'Three-base codons spell amino acids, and the code is redundant',
     kind: 'data',
-    title: 'Sixty-four words for twenty',
+    title: 'The genetic code',
     caption:
       'Three letters make a word. Four letters give 64 words, but there are only 20 amino acids. So most amino acids have several words.',
     place: 'transfer-rna',
@@ -104,7 +104,7 @@ export const chartsDna: View[] = [
     topic: 'pcr-sequencing-and-markers',
     idea: 'Gels sort DNA fragments by length',
     kind: 'data',
-    title: 'Short pieces run ahead',
+    title: 'Gel electrophoresis',
     caption:
       'An enzyme like this one cuts DNA into pieces. Pulled through a gel, short pieces slip along faster than long ones, so they sort themselves by length.',
     place: 'ecori',
@@ -159,7 +159,7 @@ export const chartsDna: View[] = [
     topic: 'pcr-sequencing-and-markers',
     idea: 'Repeats and single-base differences act as markers along the genome',
     kind: 'data',
-    title: 'Landmarks in the genome',
+    title: 'Genetic markers: SNPs and repeats',
     caption:
       'People differ at millions of known spots in their DNA. Most are a single letter. Each spot is a landmark that can be followed through a family.',
     place: 'base-pairs',

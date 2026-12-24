@@ -6,7 +6,7 @@ export const proteinQuality: View[] = [
     topic: 'protein-quality-and-signaling-basics',
     idea: 'Chaperones help proteins fold',
     kind: 'place',
-    title: 'A quiet room to fold in',
+    title: 'Chaperone-assisted protein folding',
     caption:
       'This barrel is cut open. A new protein is shut inside, under the lid, where it can fold without sticking to others.',
     place: 'chaperone',

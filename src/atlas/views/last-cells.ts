@@ -17,9 +17,9 @@ export const lastCells: View[] = [
     topic: 'protein-traffic',
     idea: 'Vesicles carry cargo between compartments',
     kind: 'process',
-    title: 'Parcels of membrane carry the cargo',
+    title: 'Vesicular transport',
     caption:
-      'A coat bends the wall of one compartment into a bubble with cargo inside. The bubble drops its coat, crosses over, and melts into the next compartment.',
+      'A coat bends the membrane of one compartment into a vesicle with cargo inside. The vesicle sheds its coat, crosses over, and fuses with the next compartment.',
     place: 'vesicle-traffic',
     story: { seconds: 16 },
     notes: [
@@ -41,15 +41,15 @@ export const lastCells: View[] = [
       },
       {
         text: 'Coat',
-        sub: 'bends the wall',
+        sub: 'bends the membrane',
         at: [36, -52, 0],
         d: [120, -60],
         tone: GREEN,
         when: [0.28, 0.42],
       },
       {
-        text: 'Parcel',
-        sub: 'called a vesicle',
+        text: 'Vesicle',
+        sub: 'carries the cargo',
         at: [-31, -154, 0],
         to: [-31, 120, 0],
         d: [-120, 0],
@@ -57,7 +57,7 @@ export const lastCells: View[] = [
         when: [0.44, 0.64],
       },
       {
-        text: 'Clasp',
+        text: 'SNARE proteins',
         sub: 'two halves that must fit',
         at: [-15, 90, 0],
         d: [-150, 120],
@@ -75,14 +75,14 @@ export const lastCells: View[] = [
     claims: [
       {
         id: 'parcel-bud-and-fuse',
-        text: 'Cargo travels between compartments in bubbles that bud from one and fuse with the next.',
+        text: 'Cargo travels between compartments in vesicles that bud from one and fuse with the next.',
         basis: 'measured',
         sources: [doi('10.1016/s0092-8674(03)01079-1', 'Abstract, sentence 2')],
         look: { story: 0.55, mark: [0, 0, 0] },
       },
       {
         id: 'parcel-coat',
-        text: 'Proteins of the coat pick the cargo and shape the bubble. Bubbles that kept their whole coat did not fuse.',
+        text: 'Proteins of the coat pick the cargo and shape the vesicle. Vesicles that kept their whole coat did not fuse.',
         basis: 'measured',
         sources: [
           doi('10.1016/s0092-8674(03)01079-1', 'Abstract: budding and cargo selection are mediated by coats'),
@@ -92,15 +92,15 @@ export const lastCells: View[] = [
       },
       {
         id: 'parcel-clasp',
-        text: 'The two halves of the clasp, SNARE proteins, link the two membranes, which then become one.',
+        text: 'The two halves of the SNARE complex link the two membranes, which then become one.',
         basis: 'measured',
         sources: [doi('10.1016/s0092-8674(00)81404-x', 'Abstract: SNAREs alone can fuse two membranes')],
         look: { height: 190, at: [0, 70, 0], story: 0.69, mark: [0, 92, 0] },
       },
     ],
     simplified: [
-      'Cut in half, and drawn by hand. The bubble has the measured width, 60 to 65 nm. Other sizes are estimates',
-      'Between these two places there is often another stop, and motor proteins pull the bubble along',
+      'Cut in half, and drawn by hand. The vesicle has the measured width, 60 to 65 nm. Other sizes are estimates',
+      'Between these two places there is often another stop, and motor proteins pull the vesicle along',
       'Real compartments are larger. The Golgi is a stack of several sacs, and only one is drawn',
     ],
   },
@@ -109,7 +109,7 @@ export const lastCells: View[] = [
     topic: 'invasion-and-new-therapies',
     idea: 'Actin pushes the front edge and integrins grip the matrix',
     kind: 'process',
-    title: 'Push in front, grip below',
+    title: 'Actin, integrins and cell migration',
     caption:
       'Threads of actin grow at their tips and push the edge of the cell forward. Integrins reach through the membrane and hold on to the fibers below.',
     place: 'front-edge',
@@ -198,7 +198,7 @@ export const lastCells: View[] = [
     topic: 'invasion-and-new-therapies',
     idea: 'Tumor cells ignore the need for growth and survival signals',
     kind: 'comparison',
-    title: 'Growing without being told',
+    title: 'Growth factor independence of tumor cells',
     caption:
       'Normal cells divide and stay alive only while signals, in yellow, tell them to. Take the signals away, and tumor cells carry on by themselves.',
     place: 'two-dishes',
@@ -264,7 +264,7 @@ export const lastCells: View[] = [
     topic: 'reprogramming-cells',
     idea: 'A few transcription factors turn an adult cell back into a stem cell',
     kind: 'process',
-    title: 'Four proteins turn a cell back',
+    title: 'Induced pluripotent stem cells',
     caption:
       'Four proteins that switch genes on and off enter the nucleus of a skin cell. It turns back into a stem cell and grows into a tight group of cells.',
     place: 'made-young-again',
@@ -347,7 +347,7 @@ export const lastCells: View[] = [
     topic: 'viruses-and-efflux-pumps',
     idea: "Viruses use the host's machinery to copy themselves",
     kind: 'process',
-    title: 'A virus borrows the cell’s ribosomes',
+    title: 'Viral translation by host ribosomes',
     caption:
       'Poliovirus brings in little more than its genes, one thread of RNA. Ribosomes of the cell read it and build the parts for many new viruses.',
     place: 'virus-at-work',
@@ -414,7 +414,7 @@ export const lastCells: View[] = [
     ],
     simplified: [
       'Virus shell and ribosome have measured shapes at one scale. The rest is drawn by hand',
-      'In life the cell first swallows the virus, which lets its genes out from a small bubble just under the skin',
+      'In life the cell first swallows the virus, which releases its genome from a small vesicle just under the cell membrane',
       'A copying enzyme of the virus makes the new RNA, in two steps. The enzyme is not drawn',
       'The RNA is drawn far too short, and a real cell makes far more viruses than seven',
       'How they leave the cell is not shown',

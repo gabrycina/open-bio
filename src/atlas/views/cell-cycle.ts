@@ -6,7 +6,7 @@ export const cellCycle: View[] = [
     topic: 'the-cell-cycle',
     idea: 'A kinase is active only while bound to its cyclin',
     kind: 'place',
-    title: 'The kinase needs its cyclin',
+    title: 'Cyclin-dependent kinase activation',
     caption:
       'CDK2 is a kinase: it hands phosphate from ATP to other proteins. Cyclin leans on its side, pushes the red helix into place and opens the way in. Alone, CDK2 is idle.',
     place: 'cyclin-and-cdk2',

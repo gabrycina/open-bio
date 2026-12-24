@@ -13,9 +13,9 @@ const THINGS: [id: string, name: string, href: string, x: number, y: number, siz
   ['antibody', 'Antibody', '/idea/four-chains-variable-tips', -0.52, -0.34, 0.33],
   ['hemoglobin', 'Hemoglobin', '/idea/shapes-anyone-can-use', -0.56, 0.36, 0.3],
   ['cold-virus', 'Cold virus', '/place/cold-virus', 0.42, 0.52, 0.27],
-  ['green-fluorescent-protein', 'Glowing protein', '/idea/blue-in-green-out', 0.02, -0.66, 0.24],
+  ['green-fluorescent-protein', 'Green fluorescent protein', '/idea/blue-in-green-out', 0.02, -0.66, 0.24],
   ['transfer-rna', 'Transfer RNA', '/idea/rna-folds', -0.06, 0.7, 0.23],
-  ['her2', 'HER2 and its drug', '/idea/an-antibody-against-her2', 0.76, 0.12, 0.22],
+  ['her2', 'HER2 and trastuzumab', '/idea/an-antibody-against-her2', 0.76, 0.12, 0.22],
   ['proteasome', 'Proteasome', '/idea/tagged-and-taken-apart', -0.8, 0.02, 0.2],
 ]
 interface Body {

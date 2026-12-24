@@ -10,20 +10,20 @@ const UM = 1e-6,
 const BENCHES: Omit<Place, 'in' | 'at' | 'quiet' | 'levels'>[] = [
   {
     id: 'vesicle-traffic',
-    name: 'A parcel between compartments',
+    name: 'Transport vesicle',
     also: ['vesicle', 'transport vesicle', 'COPII', 'SNARE', 'secretory pathway', 'ER to Golgi'],
     unit: NM,
     radius: 290,
     shot: { height: 390, wide: 1.32, pitch: 0.1 },
     rest: 0.5,
-    about: 'A small bubble of membrane that carries proteins from one compartment of the cell to the next.',
+    about: 'A small sac of membrane that carries proteins from one compartment of the cell to the next.',
     sources: [
       doi('10.1016/0092-8674(94)90138-4', 'Abstract: vesicles are 60 to 65 nm wide, their coat 10 nm thick'),
     ],
   },
   {
     id: 'front-edge',
-    name: 'Front edge of a crawling cell',
+    name: 'Leading edge of a migrating cell',
     also: ['lamellipodium', 'actin', 'integrin', 'Arp2/3', 'focal adhesion', 'cell migration'],
     unit: NM,
     radius: 330,
@@ -34,7 +34,7 @@ const BENCHES: Omit<Place, 'in' | 'at' | 'quiet' | 'levels'>[] = [
   },
   {
     id: 'two-dishes',
-    name: 'Two dishes of cells',
+    name: 'Normal and tumor cell cultures',
     also: ['growth factor', 'survival signal', 'cell culture', 'tumor cells', 'hallmarks of cancer'],
     unit: UM,
     radius: 165,
@@ -45,7 +45,7 @@ const BENCHES: Omit<Place, 'in' | 'at' | 'quiet' | 'levels'>[] = [
   },
   {
     id: 'made-young-again',
-    name: 'A skin cell made young again',
+    name: 'Reprogrammed skin cell',
     also: [
       'iPS cells',
       'induced pluripotent stem cells',
@@ -64,7 +64,7 @@ const BENCHES: Omit<Place, 'in' | 'at' | 'quiet' | 'levels'>[] = [
   },
   {
     id: 'virus-at-work',
-    name: 'A virus and the ribosomes of its host',
+    name: 'Poliovirus and host ribosomes',
     also: ['poliovirus', 'viral replication', 'infection', 'host cell', 'RNA virus', '2PLV'],
     unit: NM,
     radius: 230,
