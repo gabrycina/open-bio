@@ -116,7 +116,7 @@ const mapped: Place[] = [
     id: 'dna',
     name: 'DNA double helix',
     tone: 'blue',
-    also: ['deoxyribonucleic acid', 'B-DNA', '1BNA', 'double helix'],
+    also: ['DNA', 'deoxyribonucleic acid', 'B-DNA', '1BNA', 'double helix'],
     in: 'chromatin',
     deeper: 'base-pairs',
     at: [38, 4, 24],
@@ -169,7 +169,7 @@ const mapped: Place[] = [
   },
   {
     id: 'dna-and-rna',
-    name: 'DNA and RNA links',
+    name: 'DNA and RNA nucleotides',
     also: ['ribose', 'uracil', 'thymine'],
     in: 'dna',
     at: [70, -40, 0],
@@ -292,7 +292,7 @@ const mapped: Place[] = [
   },
   {
     id: 'motor',
-    name: 'Kinesin at work',
+    name: 'Kinesin',
     also: ['motor protein', 'transport', 'vesicle', '3KIN'],
     in: 'microtubule',
     at: [0, 0, 0],
@@ -341,7 +341,7 @@ const mapped: Place[] = [
   },
   {
     id: 'micelle',
-    name: 'Oily tails in water',
+    name: 'Micelle',
     also: ['hydrophobic effect', 'micelle', 'detergent'],
     in: 'membrane',
     at: [60, 40, 0],
@@ -356,7 +356,7 @@ const mapped: Place[] = [
   },
   {
     id: 'assembly',
-    name: 'Lipids in water',
+    name: 'Lipid bilayer assembly',
     also: ['vesicle', 'liposome', 'self-assembly'],
     in: 'membrane',
     at: [60, 130, 0],

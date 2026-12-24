@@ -6,9 +6,9 @@ export const fluorescentProteins: View[] = [
     topic: 'fluorescent-proteins',
     idea: 'GFP builds its own glowing center from three of its amino acids',
     kind: 'place',
-    title: 'A lamp made from three amino acids',
+    title: 'GFP structure and chromophore',
     caption:
-      'A barrel of eleven strands protects a small lamp. The protein makes the lamp itself: three amino acids in a row join into rings that glow green.',
+      'A barrel of eleven strands protects the chromophore, the part that glows. The protein makes it by itself: three amino acids in a row join into rings.',
     place: 'green-fluorescent-protein',
     notes: [
       {

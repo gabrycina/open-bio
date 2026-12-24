@@ -120,6 +120,9 @@ describe('ideas', () => {
   test('ids are never used twice', () => {
     expect(new Set(claimIds).size).toBe(claimIds.length)
     expect(new Set(views.map((v) => v.id)).size).toBe(views.length)
+    // ideas open at their id and at their title
+    const at = views.flatMap((v) => [...new Set([v.id, slug(v.title)])])
+    expect(at.filter((a, i) => at.indexOf(a) !== i)).toEqual([])
   })
   test.each(views.map((v) => [v.id, v] as const))('%s', (_, v) => {
     const ideas = topicById.get(v.topic)?.ideas
@@ -259,11 +262,11 @@ describe('search', () => {
     ['trans fat', 'straight-and-bent-fats'],
     ['walks', 'a-motor-that-walks'],
     ['nerves', 'neurons-and-action-potentials'],
-    ['hemoglobin', 'enzymes-and-hemoglobin'],
+    ['hemoglobin', 'four-chains-four-irons'],
     // what the front page suggests
     ['how a cell divides', 'one-cell-becomes-two'],
     ['how DNA is copied', 'dna-replication'],
-    ['antibody', 'an-antibody-against-her2'],
+    ['antibody', 'four-chains-variable-tips'],
     ['CRISPR', 'guide-finds-cas9-cuts'],
     ['cancer', 'cancer-genes'],
   ])('%s finds %s', (q, id) => expect(first(q)).toBe(id))

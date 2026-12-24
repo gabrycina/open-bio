@@ -55,7 +55,7 @@ export const chartsMolecules: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'Solved structures are shared in the Protein Data Bank',
     kind: 'data',
-    title: 'Shapes that anyone can use',
+    title: 'The Protein Data Bank',
     caption:
       'When scientists work out the shape of a molecule, they put it in one public library. This hemoglobin comes from there, and so do most molecules on this map.',
     place: 'hemoglobin',
@@ -83,7 +83,7 @@ export const chartsMolecules: View[] = [
     topic: 'enzymes-and-hemoglobin',
     idea: 'Enzymes lower the activation barrier but leave the equilibrium alone',
     kind: 'data',
-    title: 'A lower hill, the same valley',
+    title: 'Activation energy and enzyme catalysis',
     caption:
       'Every reaction has a hill to climb. An enzyme makes the hill lower, so the reaction runs sooner. Where it starts and where it ends stay the same.',
     place: 'lysozyme',
@@ -163,7 +163,7 @@ export const chartsMolecules: View[] = [
     topic: 'enzymes-and-hemoglobin',
     idea: 'Free energy decides whether a reaction can run; enthalpy and entropy both count',
     kind: 'data',
-    title: 'Two pushes, one sum',
+    title: 'Free energy, enthalpy and entropy',
     caption:
       'A drug stays in a protein if the sum of two pushes favors it: heat given off, and disorder gained. That sum is the free energy.',
     place: 'hiv-protease',
@@ -220,7 +220,7 @@ export const chartsMolecules: View[] = [
     topic: 'enzymes-and-hemoglobin',
     idea: 'Sickle trait persists where malaria is common',
     kind: 'data',
-    title: 'One copy is a shield',
+    title: 'Sickle cell trait and malaria protection',
     caption:
       'Two copies of the sickle gene cause disease. One copy protects against malaria, which is why the gene stays common where malaria is.',
     place: 'sickle-hemoglobin',

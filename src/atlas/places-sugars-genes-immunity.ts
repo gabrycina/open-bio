@@ -45,7 +45,7 @@ const BENCHES: Bench[] = [
   {
     id: 'blood-groups',
     pack: 'blood-groups',
-    name: 'Blood group sugars',
+    name: 'ABO antigens',
     in: 'membrane',
     radius: 24,
     shot: { height: 23, wide: 1.72, at: [-0.8, 0.6, 0] },
@@ -71,7 +71,7 @@ const BENCHES: Bench[] = [
   {
     id: 'dna-dyes',
     pack: 'dna-dyes',
-    name: 'Dyes on DNA',
+    name: 'DNA-binding dyes',
     in: 'nucleus',
     radius: 38,
     shot: { height: 58, wide: 1.2, at: [-1, -1, 0] },
@@ -104,7 +104,7 @@ const BENCHES: Bench[] = [
   {
     id: 'matured-antibody',
     pack: 'matured',
-    name: 'A trained antibody',
+    name: 'Affinity-matured antibody',
     in: 'membrane',
     radius: 46,
     shot: { height: 92, wide: 0.85 },
@@ -115,7 +115,7 @@ const BENCHES: Bench[] = [
   {
     id: 'limit-of-light',
     pack: 'limit',
-    name: 'The limit of light',
+    name: 'Diffraction limit',
     in: 'microtubule',
     unit: 1e-9,
     radius: 1250,
@@ -134,7 +134,7 @@ const BENCHES: Bench[] = [
   {
     id: 'light-and-electrons',
     pack: 'closer',
-    name: 'Light and electrons',
+    name: 'Light and electron microscopy',
     in: 'microtubule',
     unit: 1e-9,
     radius: 215,
@@ -161,7 +161,7 @@ const BENCHES: Bench[] = [
   {
     id: 'two-kinds-of-label',
     pack: 'labels',
-    name: 'Two kinds of label',
+    name: 'Fluorescent labels',
     in: 'microtubule',
     unit: 1e-9,
     radius: 108,
@@ -177,7 +177,7 @@ const BENCHES: Bench[] = [
   {
     id: 'reach-of-a-signal',
     pack: 'reach',
-    name: 'Reach of a signal',
+    name: 'Autocrine, paracrine and endocrine signals',
     in: 'cell',
     unit: 1e-6,
     radius: 90,
@@ -195,14 +195,14 @@ const BENCHES: Bench[] = [
   {
     id: 'antibody-gene',
     pack: 'shuffle',
-    name: 'An antibody gene',
+    name: 'Antibody gene segments',
     in: 'nucleus',
     unit: 1.8e-8,
     radius: 80,
     shot: { height: 76, wide: 1.95, at: [0, -2, 0] },
     rest: 1,
     about: 'The DNA from which a young B cell builds a gene of its own.',
-    also: ['V(D)J', 'recombination', 'RAG', 'gene segments', 'B cell', 'diversity'],
+    also: ['VDJ', 'V(D)J', 'recombination', 'RAG', 'gene segments', 'B cell', 'diversity'],
     sources: [{ type: 'doi', id: '10.1002/j.1460-2075.1984.tb01955.x', locator: 'Abstract' }],
   },
 ]

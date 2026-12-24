@@ -6,7 +6,7 @@ export const enzymes: View[] = [
     topic: 'enzymes-and-hemoglobin',
     idea: 'A substrate fits an active site and is held by weak forces',
     kind: 'place',
-    title: 'A groove that fits a sugar chain',
+    title: 'Enzyme active site and substrate binding',
     caption:
       'Lysozyme is an enzyme that cuts sugar chains. Three sugars lie in its groove here. Many weak bonds, none of them permanent, hold them in place.',
     place: 'lysozyme',
@@ -85,7 +85,7 @@ export const enzymes: View[] = [
     topic: 'enzymes-and-hemoglobin',
     idea: 'Hemoglobin is a tetramer that carries oxygen in red cells',
     kind: 'place',
-    title: 'Four chains, four seats for oxygen',
+    title: 'Hemoglobin structure and oxygen binding',
     caption:
       'Hemoglobin is a team of four chains. Each holds a flat red ring, the heme, with an iron atom in its center. That is where oxygen, in black, sits.',
     place: 'hemoglobin',
@@ -162,7 +162,7 @@ export const enzymes: View[] = [
     topic: 'enzymes-and-hemoglobin',
     idea: 'A single glutamic acid to valine change makes a sticky patch and sickles cells',
     kind: 'zoom',
-    title: 'One change makes hemoglobin stick',
+    title: 'Sickle cell hemoglobin',
     caption:
       'In sickle hemoglobin one amino acid is different: a valine, in black. It slots into a pocket of the next molecule, in red. Molecule by molecule, long fibers grow.',
     place: 'sickle-hemoglobin',

@@ -6,7 +6,7 @@ export const neurons: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'Reuptake clears the cleft, and some antidepressants block it',
     kind: 'place',
-    title: 'A drug stuck in the pump',
+    title: 'Serotonin reuptake inhibition by paroxetine',
     caption:
       'This pump takes serotonin back into the nerve cell. Cut open, it shows the drug paroxetine stuck where serotonin should sit.',
     place: 'serotonin-transporter',

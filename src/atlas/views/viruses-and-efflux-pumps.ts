@@ -6,7 +6,7 @@ export const virusesAndEffluxPumps: View[] = [
     topic: 'viruses-and-efflux-pumps',
     idea: 'Viruses pack a genome in a symmetric protein shell',
     kind: 'place',
-    title: 'One block, sixty times',
+    title: 'Icosahedral viral capsid',
     caption:
       'The shell of this cold virus is one block, repeated sixty times. Five blocks meet at each of twelve corners. The virus keeps its genome inside.',
     place: 'cold-virus',

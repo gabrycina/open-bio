@@ -7,7 +7,7 @@ export const chartsCells: View[] = [
     topic: 'genetic-screens-and-development',
     idea: 'Worm mutants revealed the genes for programmed cell death',
     kind: 'data',
-    title: 'Cells that are meant to die',
+    title: 'Programmed cell death in C. elegans',
     caption:
       'A tiny worm makes the same cells every time, and the same ones die on schedule. In worms with a broken ced-3 or ced-4 gene, those cells live on.',
     place: 'cell',
@@ -44,7 +44,7 @@ export const chartsCells: View[] = [
     topic: 'fluorescence',
     idea: 'Fluorescent dyes absorb short wavelengths and emit longer ones',
     kind: 'data',
-    title: 'Blue in, green out',
+    title: 'Fluorescence excitation and emission',
     caption:
       'A glowing molecule takes in light and gives back light of a longer wavelength. The shift lets a microscope block the lamp and see only the glow.',
     place: 'green-fluorescent-protein',
@@ -104,7 +104,7 @@ export const chartsCells: View[] = [
     topic: 'hiv-and-its-drugs',
     idea: 'Combining drugs slows resistance',
     kind: 'data',
-    title: 'Three drugs at once',
+    title: 'Combination antiretroviral therapy',
     caption:
       'HIV changes fast and can escape a single drug. Escaping three at the same time is much harder, so the virus stays down for longer.',
     place: 'hiv-protease',

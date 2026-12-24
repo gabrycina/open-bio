@@ -12,7 +12,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'amino-acids-peptides-and-proteins',
     idea: 'A peptide bond is flat and forms by losing water',
     kind: 'process',
-    title: 'Two become one, and water leaves',
+    title: 'Peptide bond formation',
     caption:
       'One amino acid gives up OH, the other an H. Together they leave as water. The new bond, in black, cannot turn freely: it holds six atoms in one flat sheet.',
     place: 'peptide-bond',
@@ -52,7 +52,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'carbohydrates-and-metabolism',
     idea: 'Sugars switch between open-chain and ring forms',
     kind: 'process',
-    title: 'A sugar bites its own tail',
+    title: 'Ring formation in glucose',
     caption:
       'Glucose is a chain of six carbons. The oxygen near one end, in orange, can reach the carbon at the other end, in black. They join, and the chain becomes a ring.',
     place: 'sugar-ring',
@@ -100,7 +100,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'carbohydrates-and-metabolism',
     idea: 'The linkage decides the polymer: glycogen stores energy, cellulose builds walls',
     kind: 'comparison',
-    title: 'Same sugar, different link',
+    title: 'Glycosidic bonds in cellulose and starch',
     caption:
       'Both chains are seven glucose units long. Linked one way, they make a straight rod for plant walls. Linked the other way, they curl up: that is how fuel is stored.',
     place: 'glucose-chains',
@@ -150,7 +150,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'carbohydrates-and-metabolism',
     idea: 'Blood groups are small sugar differences on red cell surfaces',
     kind: 'comparison',
-    title: 'One sugar makes the blood group',
+    title: 'ABO blood group antigens',
     caption:
       'Group O carries two sugars at this tip. Group A adds a third, in blue. Group B adds a different one, in green. A and B differ only by the few atoms in black.',
     place: 'blood-groups',
@@ -201,7 +201,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'carbohydrates-and-metabolism',
     idea: 'Phenylalanine hydroxylase turns phenylalanine into tyrosine; losing it causes PKU',
     kind: 'place',
-    title: 'The enzyme behind PKU',
+    title: 'Phenylalanine hydroxylase and PKU',
     caption:
       'This enzyme adds one oxygen to phenylalanine, with the help of an iron atom. If it is broken, phenylalanine piles up in the blood and harms the brain: that is PKU.',
     place: 'phenylalanine-hydroxylase',
@@ -253,7 +253,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'fluorescence',
     idea: 'DAPI and ethidium bind DNA in different ways',
     kind: 'comparison',
-    title: 'In the groove, or between the steps',
+    title: 'DNA dyes: DAPI and ethidium',
     caption:
       'Both kinds of dye light up DNA. DAPI, in blue, lies along the narrow groove. Flat dyes such as ethidium, in orange, push in between two steps of the ladder.',
     place: 'dna-dyes',
@@ -304,27 +304,27 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 't-cells-and-antibodies',
     idea: 'CD4 cells help and CD8 cells kill',
     kind: 'comparison',
-    title: 'Two grips for two kinds of T cell',
+    title: 'CD4 and CD8 coreceptors',
     caption:
-      'Cells show scraps of protein, in black, on a display. CD4, on helper T cells, grips one kind of display. CD8, on killer T cells, grips the other kind.',
+      'Cells show peptides, short pieces of protein, on MHC molecules. CD4, on helper T cells, binds MHC class II. CD8, on killer T cells, binds MHC class I.',
     place: 'cd4-and-cd8',
     notes: [
       { text: 'CD4', sub: 'on cells that help', at: [-14, 40, 0], d: [-230, -40], tone: '#2f5f9c' },
       { text: 'CD8', sub: 'on cells that kill', at: [78, 10, 0], d: [30, -210], tone: '#a03c3a' },
-      { text: 'Display, class II', at: [-68, -40, 0], d: [-60, 80], tone: '#a85a14' },
-      { text: 'Display, class I', at: [44, -34, 0], d: [10, 90], tone: '#8a6a2a' },
+      { text: 'MHC class II', at: [-68, -40, 0], d: [-60, 80], tone: '#a85a14' },
+      { text: 'MHC class I', at: [44, -34, 0], d: [10, 90], tone: '#8a6a2a' },
     ],
     claims: [
       {
         id: 'cd8-class-one',
-        text: 'CD8 is a pair of chains. It clamps a loop of the class I display between them.',
+        text: 'CD8 is a pair of chains. It clamps a loop of the MHC class I molecule between them.',
         basis: 'measured',
         sources: [doi('10.1038/42523', 'Abstract: "a flexible loop of the alpha3 domain is clamped"')],
         look: { height: 80, at: [52, 0, 0], mark: [55, -7.3, 2.8] },
       },
       {
         id: 'cd4-class-two',
-        text: 'CD4 touches the class II display far from the scrap, near the cell that shows it. So a T cell receptor can read the scrap at the same time.',
+        text: 'CD4 touches the MHC class II molecule far from the peptide, near the cell that shows it. So a T cell receptor can read the peptide at the same time.',
         basis: 'measured',
         sources: [
           pdb('3T0E', 'Atoms of chain E within 4 Å of chains A and B'),
@@ -340,7 +340,7 @@ export const sugarsGenesImmunityViews: View[] = [
       },
     ],
     simplified: [
-      'The T cell receptor, which reads the scrap, is left out. So are the two cells and their membranes',
+      'The T cell receptor, which reads the peptide, is left out. So are the two cells and their membranes',
       'Only the outer parts of the proteins are shown',
       'Some CD4 cells can kill too. The two jobs are the rule, not a law',
     ],
@@ -350,7 +350,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 'finding-human-genes',
     idea: 'Losing one copy of PAX6 causes aniridia; its fly relative is eyeless',
     kind: 'comparison',
-    title: 'The eye gene of people and flies',
+    title: 'PAX6 and eye development',
     caption:
       'PAX6 holds DNA and helps to build eyes. People with one working copy lack an iris. The fly has almost the same protein: only the parts in red are different.',
     place: 'pax6',
@@ -407,7 +407,7 @@ export const sugarsGenesImmunityViews: View[] = [
     topic: 't-cells-and-antibodies',
     idea: 'Affinity maturation and class switching improve the response',
     kind: 'place',
-    title: 'Nine small changes, 30,000 times better',
+    title: 'Antibody affinity maturation',
     caption:
       'B cells change their antibody at random, and those that hold best survive. Here nine changes, in purple, made one antibody grip its target 30,000 times more tightly.',
     place: 'matured-antibody',

@@ -6,7 +6,7 @@ export const hivAndItsDrugs: View[] = [
     topic: 'hiv-and-its-drugs',
     idea: 'HIV uses gp120 to bind CD4 and a coreceptor',
     kind: 'place',
-    title: 'How HIV takes hold of a cell',
+    title: 'HIV entry: gp120 and CD4',
     caption:
       'gp120 sits on the outside of HIV. It grips CD4, a protein on some immune cells. Then it needs a second protein on the cell before the virus can enter.',
     place: 'gp120-and-cd4',
@@ -53,7 +53,7 @@ export const hivAndItsDrugs: View[] = [
     topic: 'hiv-and-its-drugs',
     idea: 'Reverse transcriptase copies viral RNA to DNA; chain-ending drugs stop it',
     kind: 'place',
-    title: 'Copying the virus, until a dead end',
+    title: 'HIV reverse transcriptase and chain terminators',
     caption:
       'Reverse transcriptase writes DNA along the genes of HIV. Some drugs are building blocks with no place to attach the next one. Copying stops there.',
     place: 'reverse-transcriptase',
@@ -107,7 +107,7 @@ export const hivAndItsDrugs: View[] = [
     topic: 'hiv-and-its-drugs',
     idea: 'Protease cuts the polyprotein, and inhibitors fill its active site',
     kind: 'place',
-    title: 'A drug jams the scissors of HIV',
+    title: 'HIV protease inhibitors',
     caption:
       'HIV makes its proteins as one long chain, and protease cuts it into working parts. The drug indinavir fills the tunnel where the chain would lie.',
     place: 'hiv-protease',

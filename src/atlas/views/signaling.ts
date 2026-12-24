@@ -6,7 +6,7 @@ export const signaling: View[] = [
     topic: 'signaling-pathways',
     idea: 'G proteins are switches: on with GTP, off with GDP',
     kind: 'process',
-    title: 'Off with two, on with three',
+    title: 'Ras GTPase: GDP and GTP states',
     caption:
       'Ras is a switch. With GDP, which has two phosphates, it is off. GTP brings a third one, in red. Two loops close in on it, and Ras can pass the signal on.',
     place: 'ras',
@@ -106,7 +106,7 @@ export const signaling: View[] = [
     topic: 'signaling-pathways',
     idea: 'Seven-helix receptors activate trimeric G proteins',
     kind: 'place',
-    title: 'A message through the membrane',
+    title: 'G protein-coupled receptors',
     caption:
       'A signal, in yellow, sits in the receptor from outside. Inside the cell, the receptor grips a G protein of three parts.',
     place: 'receptor-and-g-protein',

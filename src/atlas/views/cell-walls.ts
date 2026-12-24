@@ -10,7 +10,7 @@ export const cellWalls: View[] = [
     topic: 'bacteria-and-cell-walls',
     idea: 'A mesh of peptidoglycan stops bacteria from bursting',
     kind: 'place',
-    title: 'Held together by a net',
+    title: 'Peptidoglycan cell wall',
     caption:
       'The inside of a bacterium pushes outwards. A net around the cell, made of peptidoglycan, holds it. On the right the net is torn: the cell bulges out and will burst.',
     place: 'peptidoglycan-net',
@@ -85,7 +85,7 @@ export const cellWalls: View[] = [
     topic: 'bacteria-and-cell-walls',
     idea: 'Gram stain tells thick walls from thin double-membrane ones',
     kind: 'comparison',
-    title: 'Who keeps the purple?',
+    title: 'Gram-positive and Gram-negative cell walls',
     caption:
       'Both kinds of bacteria take up a purple dye. Then comes a wash with alcohol. The thick wall on the left keeps the dye in. The thin one on the right lets it go.',
     place: 'gram-stain',

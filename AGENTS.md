@@ -104,7 +104,8 @@ A place marked `quiet` is a bench: it is shown alone, off to the side of its par
 - **Never write review records.** Only people with the right background check facts.
 - **Copy nothing** from textbooks, lectures or websites. OpenStax does not allow its book to be fed to AI models: link its pages, but do not load them.
 - **It is an atlas, not a course.** Say topic and idea, never lecture or lesson, and do not name the course on the site.
-- **Plain words on screen.** Short sentences, no jargon that the picture does not explain.
+- **Titles are the standard term.** Name an idea or a place as a textbook index would: "Receptor-mediated endocytosis", not "The cell swallows". No riddles, no metaphors, no "it". The caption below explains it in plain words. The title is also the address of the idea.
+- **Plain words below the title.** Short sentences, no jargon that the picture does not explain.
 - Keep three.js out of what `src/atlas/ui/` imports. It belongs to the worker, so the page itself opens at once.
 
 ## The two older zooms

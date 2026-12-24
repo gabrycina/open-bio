@@ -1,8 +1,9 @@
 import { go } from '../../ui/router'
 import type { Goal } from '../engine/messages'
 import { placeById } from '../places'
+import { slug } from '../topics'
 import type { Place, View } from '../types'
-import { viewById, views } from '../views'
+import { views } from '../views'
 import { topicById, type Topic } from './library'
 
 /** What the address names. */
@@ -13,11 +14,14 @@ export type Subject =
   | { type: 'topic'; topic: Topic }
   | { type: 'missing' }
 
+/** An idea lives at its title. Its id leads there too, so old links go on working. */
+const viewAt = new Map(views.flatMap((v) => [v.id, slug(v.title)].map((at) => [at, v] as const)))
+
 export function subjectOf(path: string): Subject {
   const [, page, id = ''] = path.split('/')
   // the map used to start at /, and its list of topics had a page of its own
   if (!page || (['map', 'topics'].includes(page) && !id)) return { type: 'home' }
-  const view = viewById.get(id),
+  const view = viewAt.get(id),
     place = placeById.get(id),
     topic = topicById.get(id)
   if (page === 'idea' && view) return { type: 'view', view }
@@ -39,7 +43,7 @@ export const goalOf = (s: Subject): Goal | undefined =>
           : undefined
 export const pathOf = {
   home: '/map',
-  view: (v: View) => `/idea/${v.id}`,
+  view: (v: View) => `/idea/${slug(v.title)}`,
   place: (id: string) => `/place/${id}`,
   topic: (id: string) => `/topic/${id}`,
 }

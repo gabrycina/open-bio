@@ -10,7 +10,7 @@ const BENCHES: (Omit<Place, 'in' | 'at' | 'quiet' | 'levels'> & { pack: string }
   {
     id: 'yeast-in-the-warmth',
     pack: 'warm',
-    name: 'Yeast, cool and warm',
+    name: 'Temperature-sensitive yeast',
     also: ['budding yeast', 'cdc mutants', 'Hartwell', 'temperature sensitive', 'cell cycle genes'],
     unit: UM,
     radius: 27,
@@ -24,7 +24,7 @@ const BENCHES: (Omit<Place, 'in' | 'at' | 'quiet' | 'levels'> & { pack: string }
   {
     id: 'cell-that-waits',
     pack: 'waiting',
-    name: 'A cell that waits for its DNA',
+    name: 'DNA damage checkpoint',
     also: ['checkpoint', 'DNA damage', 'G2 checkpoint', 'double strand break', 'RAD9', 'cell cycle arrest'],
     unit: 1.15 * UM,
     radius: 15.5,
@@ -37,7 +37,7 @@ const BENCHES: (Omit<Place, 'in' | 'at' | 'quiet' | 'levels'> & { pack: string }
   {
     id: 'school-of-t-cells',
     pack: 'thymus',
-    name: 'Test for young T cells',
+    name: 'T cell selection in the thymus',
     also: [
       'thymus',
       'negative selection',

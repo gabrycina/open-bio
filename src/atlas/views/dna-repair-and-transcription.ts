@@ -6,7 +6,7 @@ export const dnaRepairAndTranscription: View[] = [
     topic: 'dna-repair-and-transcription',
     idea: 'Ligase seals gaps between fragments',
     kind: 'place',
-    title: 'A ring that mends broken DNA',
+    title: 'DNA ligase',
     caption:
       'One strand is whole. The other comes in two pieces that touch but are not joined. Ligase closes around the DNA like a ring and seals the break.',
     place: 'dna-ligase',
@@ -63,7 +63,7 @@ export const dnaRepairAndTranscription: View[] = [
     topic: 'dna-repair-and-transcription',
     idea: 'RNA polymerase copies one DNA strand into RNA',
     kind: 'place',
-    title: 'One strand is read, RNA is written',
+    title: 'Transcription by RNA polymerase',
     caption:
       'DNA enters from the right and opens. The enzyme reads only the dark strand and builds a matching strand of RNA on it, letter by letter.',
     place: 'rna-polymerase',

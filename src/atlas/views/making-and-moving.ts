@@ -10,7 +10,7 @@ export const makingAndMoving: View[] = [
     topic: 'protein-traffic',
     idea: 'Secreted and membrane proteins are made at the endoplasmic reticulum',
     kind: 'process',
-    title: 'Made straight through a membrane',
+    title: 'Protein synthesis at the endoplasmic reticulum',
     caption:
       'A new protein starts with a signal, in yellow. It brings the ribosome to a channel in the ER membrane. The chain goes through while it is still being made.',
     place: 'ribosome-on-the-er',
@@ -92,7 +92,7 @@ export const makingAndMoving: View[] = [
     topic: 'protein-traffic',
     idea: 'Lipid tags, phosphates and ubiquitin change where a protein goes',
     kind: 'process',
-    title: 'Small tags, new places',
+    title: 'Lipidation, phosphorylation and ubiquitination of K-Ras',
     caption:
       'Three copies of the protein K-Ras. A lipid tail ties each one to the membrane. Then one gets a phosphate and one a ubiquitin, and both let go.',
     place: 'three-tags',
@@ -172,9 +172,9 @@ export const makingAndMoving: View[] = [
     topic: 'the-cell-cycle',
     idea: 'Destroying cyclin through ubiquitin drives the cycle forward',
     kind: 'process',
-    title: 'How the cell ends a division',
+    title: 'Cyclin degradation and mitotic exit',
     caption:
-      'CDK1 drives the cell into division, but only with cyclin. One machine marks cyclin with ubiquitin, another cuts it up. CDK1 stops, and the cycle can go on.',
+      'CDK1 drives the cell into division, but only with cyclin. APC/C marks cyclin with ubiquitin, and the proteasome cuts it up. CDK1 stops, and the cycle can go on.',
     place: 'end-of-cyclin',
     story: { seconds: 14 },
     notes: [
@@ -186,7 +186,7 @@ export const makingAndMoving: View[] = [
         when: [-1, 0.03],
         tone: '#8a2f5c',
       },
-      { text: 'Tagging machine', sub: 'APC/C', at: [-230, 130, 0], d: [-20, -70], tone: '#5b3a7a' },
+      { text: 'APC/C', sub: 'adds ubiquitin', at: [-230, 130, 0], d: [-20, -70], tone: '#5b3a7a' },
       {
         text: 'Ubiquitin',
         sub: 'the mark',
@@ -196,8 +196,8 @@ export const makingAndMoving: View[] = [
         tone: '#96700a',
       },
       {
-        text: 'Shredder',
-        sub: 'the proteasome',
+        text: 'Proteasome',
+        sub: 'cuts cyclin up',
         at: [122, -20, 0],
         d: [-110, -60],
         when: [0.44, 2],
@@ -244,7 +244,7 @@ export const makingAndMoving: View[] = [
     topic: 'signaling-pathways',
     idea: 'Adrenaline ends in glucose release from glycogen',
     kind: 'zoom',
-    title: 'From a fright to sugar',
+    title: 'Adrenaline signaling and glycogen breakdown',
     caption:
       'Adrenaline lands outside the cell. Inside, each protein switches on the next one, from gray to color. The last one cuts glucose off glycogen, the store of sugar.',
     place: 'adrenaline-to-glucose',
@@ -328,7 +328,7 @@ export const makingAndMoving: View[] = [
     topic: 'stem-cells',
     idea: 'Wnt stops the destruction complex, so beta-catenin builds up',
     kind: 'process',
-    title: 'A signal that stops the shredding',
+    title: 'Wnt signaling and beta-catenin',
     caption:
       'The cell keeps making beta-catenin, and destroys it at once. Then the signal Wnt arrives. The destruction stops, and beta-catenin fills the cell and reaches the DNA.',
     place: 'wnt-and-beta-catenin',

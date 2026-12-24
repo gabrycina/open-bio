@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite'
 import { places } from '../src/atlas/places.ts'
+import { slug } from '../src/atlas/topics.ts'
 import { views } from '../src/atlas/views/index.ts'
 
 /**
@@ -26,7 +27,8 @@ export function headStart(): Plugin {
           // which drawing opens at which address
           first: Record<string, string | undefined> = {}
         for (const p of places) if (p.levels.length) first['place/' + p.id] = pack(p.levels[0].pack)
-        for (const v of views) first['idea/' + v.id] = first['place/' + v.place]
+        for (const v of views)
+          for (const at of [v.id, slug(v.title)]) first['idea/' + at] = first['place/' + v.place]
         if (!first['place/cell'] || !engine || !font)
           throw new Error('The first files of the map were not found in the build.')
         const packs = [...new Set(Object.values(first).filter((f) => !!f))],

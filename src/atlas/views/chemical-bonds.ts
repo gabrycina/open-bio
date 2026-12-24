@@ -6,7 +6,7 @@ export const chemicalBonds: View[] = [
     topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'A few elements (C, H, N, O, P, S) make up most of a cell',
     kind: 'data',
-    title: 'Life uses very few elements',
+    title: 'Elemental composition of cells',
     caption:
       'Take the water out of a cell, and almost every atom left is hydrogen, carbon, oxygen or nitrogen.',
     place: 'phospholipid',
@@ -55,7 +55,7 @@ export const chemicalBonds: View[] = [
     topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Covalent bonds are strong; hydrogen bonds, charge and packing forces are weak but add up',
     kind: 'comparison',
-    title: 'Strong bonds, weak bonds',
+    title: 'Covalent and hydrogen bonds',
     caption:
       'Solid rods are covalent bonds, which hold a molecule together. Dashes are hydrogen bonds: longer, weaker, easy to open.',
     place: 'base-pairs',
@@ -100,7 +100,7 @@ export const chemicalBonds: View[] = [
     topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Hydrophobic parts cluster away from water',
     kind: 'process',
-    title: 'Oil hides from water',
+    title: 'Hydrophobic effect and micelles',
     caption:
       'Oily tails drift in water until they meet. Together they touch less water, so they stay together, heads on the outside.',
     place: 'micelle',
@@ -142,16 +142,16 @@ export const chemicalBonds: View[] = [
     topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Phospholipids assemble into bilayers on their own',
     kind: 'process',
-    title: 'Membranes build themselves',
+    title: 'Lipid bilayer self-assembly',
     caption:
-      'Loose lipids clump, spread into a sheet two layers thick, and close into a bubble. Nothing directs them.',
+      'Loose lipids clump, spread into a bilayer, a sheet two layers thick, and close into a vesicle. Nothing directs them.',
     place: 'assembly',
     story: { seconds: 12 },
     notes: [
       { text: 'Loose lipids', at: [-14, 8, 6], d: [-60, -70], when: [-1, 0.12] },
-      { text: 'Double layer', at: [15, 0, 6], d: [90, -90], when: [0.52, 0.64] },
+      { text: 'Bilayer', at: [15, 0, 6], d: [90, -90], when: [0.52, 0.64] },
       {
-        text: 'Closed bubble',
+        text: 'Closed vesicle',
         sub: 'water inside and outside',
         at: [7, 8, 6],
         d: [110, -70],
@@ -187,7 +187,7 @@ export const chemicalBonds: View[] = [
       },
     ],
     simplified: [
-      'The path from loose lipids to a bubble is drawn, not simulated',
+      'The path from loose lipids to a vesicle is drawn, not simulated',
       'Lipids are drawn more thinly spread than in a real membrane, so their tails can be seen',
     ],
   },
@@ -196,7 +196,7 @@ export const chemicalBonds: View[] = [
     topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Saturated, cis and trans fatty acids pack differently',
     kind: 'comparison',
-    title: 'Straight fats pack, bent fats do not',
+    title: 'Saturated, trans and cis fatty acids',
     caption:
       'One double bond makes the difference. In a trans fat the chain stays straight; in a cis fat it bends, and neighbors cannot come close.',
     place: 'fatty-acids',
@@ -238,7 +238,7 @@ export const chemicalBonds: View[] = [
     topic: 'chemical-bonds-lipids-and-membranes',
     idea: 'Cholesterol and lipoproteins carry fats through blood',
     kind: 'place',
-    title: 'How fat travels in blood',
+    title: 'LDL and lipid transport in blood',
     caption:
       'Fat does not dissolve in blood, so it rides inside particles like this one. It is cut open here to show its oily core.',
     place: 'ldl',

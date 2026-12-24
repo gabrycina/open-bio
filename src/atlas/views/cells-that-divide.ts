@@ -13,7 +13,7 @@ export const cellsThatDivide: View[] = [
     topic: 'cell-division',
     idea: 'Mitosis separates sister chromatids into identical daughters',
     kind: 'process',
-    title: 'One cell becomes two',
+    title: 'Mitosis',
     caption:
       'The DNA is already copied: each chromosome is two equal threads, held together. The threads part, and each new cell gets a full set.',
     place: 'mitosis',
@@ -89,7 +89,7 @@ export const cellsThatDivide: View[] = [
     topic: 'cell-division',
     idea: 'Chromosomes line up at the metaphase plate',
     kind: 'place',
-    title: 'Lined up in the middle',
+    title: 'Metaphase chromosome alignment',
     caption:
       'Before anything parts, all chromosomes stand in one plane, halfway between two poles. Each is held from both sides, like a rope in a tug of war.',
     place: 'mitosis',
@@ -139,7 +139,7 @@ export const cellsThatDivide: View[] = [
     topic: 'cell-division',
     idea: 'Meiosis separates homologs first, then sisters',
     kind: 'process',
-    title: 'Two divisions, one set',
+    title: 'Meiosis',
     caption:
       'First, the matching chromosomes from mother and father part. Then the two copies of each part. Four cells form, each with half the chromosomes.',
     place: 'meiosis',
@@ -185,7 +185,7 @@ export const cellsThatDivide: View[] = [
     topic: 'cell-division',
     idea: 'Diploid cells hold two homologs; gametes hold one',
     kind: 'comparison',
-    title: 'Two sets and one set',
+    title: 'Diploid and haploid cells',
     caption:
       'A body cell has 46 chromosomes in 23 pairs: one of each from the mother, one from the father. An egg or a sperm has 23, one of each.',
     place: 'chromosome-sets',
@@ -221,7 +221,7 @@ export const cellsThatDivide: View[] = [
     topic: 'linkage-and-gene-maps',
     idea: 'Homologs swap segments by crossing over',
     kind: 'process',
-    title: 'Chromosomes trade ends',
+    title: 'Crossing over in meiosis',
     caption:
       'Matching chromosomes from mother and father lie side by side. Two of the threads break at the same spot and swap ends. New mixes of genes are the result.',
     place: 'crossing-over',
@@ -282,7 +282,7 @@ export const cellsThatDivide: View[] = [
     topic: 'the-cell-cycle',
     idea: 'The cycle runs G1, S, G2, M in order',
     kind: 'process',
-    title: 'Four steps, always in this order',
+    title: 'Cell cycle phases: G1, S, G2 and M',
     caption:
       'G1: the cell grows. S: it copies its DNA. G2: it gets ready. M: it divides. Then both new cells start again at G1.',
     place: 'cell-cycle',
@@ -325,7 +325,7 @@ export const cellsThatDivide: View[] = [
     topic: 'dna-replication',
     idea: 'Meters of DNA fit in a nucleus by wrapping on proteins',
     kind: 'zoom',
-    title: 'Two meters in a nucleus',
+    title: 'DNA packaging in the nucleus',
     caption:
       'Each nucleus holds over two meters of DNA. It fits because the thread winds around protein spools, and the row of spools folds up.',
     place: 'dna-on-spools',

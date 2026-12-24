@@ -15,7 +15,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-replication',
     idea: 'Helicase opens the helix and topoisomerase relieves the twist',
     kind: 'process',
-    title: 'One opens the helix, one lets it untwist',
+    title: 'Helicase and topoisomerase',
     caption:
       'Helicase pulls the two strands apart. That winds the DNA ahead too tight. Topoisomerase cuts it for a moment, lets it turn, and closes it again.',
     place: 'replication-fork',
@@ -66,7 +66,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-replication',
     idea: "Primase lays a primer; polymerase extends only 5' to 3'",
     kind: 'process',
-    title: 'It needs a start, and knows one direction',
+    title: 'Primers and 5′ to 3′ DNA synthesis',
     caption:
       "DNA polymerase cannot start from nothing. Primase lays a short primer, in yellow. Polymerase then adds letters to one end only, called 3'.",
     place: 'replication-fork',
@@ -131,7 +131,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-replication',
     idea: 'One strand is copied continuously, the other in fragments',
     kind: 'process',
-    title: 'One copy in one go, one copy in pieces',
+    title: 'Leading and lagging strands',
     caption:
       'The two old strands run in opposite directions. The upper copy follows the fork without a break. The lower one is made backwards, piece by piece.',
     place: 'replication-fork',
@@ -172,7 +172,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-repair-and-transcription',
     idea: 'Telomerase extends chromosome ends',
     kind: 'place',
-    title: 'It brings its own pattern',
+    title: 'Telomerase and telomere extension',
     caption:
       'Telomerase makes the ends of chromosomes longer. It carries a short piece of RNA inside and copies it into DNA, again and again.',
     place: 'telomerase',
@@ -216,7 +216,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-repair-and-transcription',
     idea: 'Polymerase proofreads its own mistakes',
     kind: 'place',
-    title: 'A pen and an eraser in one enzyme',
+    title: 'DNA polymerase proofreading',
     caption:
       'DNA polymerase has one site that adds letters and one that removes them. After a mistake, the end of the new strand moves over and gets trimmed.',
     place: 'dna-polymerase',
@@ -266,7 +266,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-repair-and-transcription',
     idea: 'Sunlight and chemicals damage bases',
     kind: 'comparison',
-    title: 'Sunlight can weld two letters together',
+    title: 'Thymine dimers from UV damage',
     caption:
       'Left: two neighboring T in healthy DNA, stacked but free. Right: ultraviolet light has joined them with two new bonds, and the helix bends.',
     place: 'thymine-dimer',
@@ -309,7 +309,7 @@ export const machinesOfDna: View[] = [
     topic: 'dna-repair-and-transcription',
     idea: 'Base and nucleotide excision repair cut out damage and fill the gap',
     kind: 'place',
-    title: 'The bad letter is flipped out and cut off',
+    title: 'Base excision repair',
     caption:
       'This human enzyme found a damaged G. It bends the DNA, swings the bad letter out of the helix into a pocket, and cuts it off. Others fill the gap.',
     place: 'repair-enzyme',
@@ -361,7 +361,7 @@ export const machinesOfDna: View[] = [
     topic: 'chromatin-and-rna-processing',
     idea: "New RNA gets a 5' cap and a tail that protect it",
     kind: 'place',
-    title: 'Both ends of a message are covered',
+    title: 'mRNA 5′ cap and poly(A) tail',
     caption:
       'A finished message starts with a cap, in red, and ends in a long tail of A. Proteins hold both ends. Bare ends would soon be eaten away.',
     place: 'cap-and-tail',
@@ -403,7 +403,7 @@ export const machinesOfDna: View[] = [
     topic: 'translation',
     idea: 'Synthetases load the right amino acid and check their work',
     kind: 'place',
-    title: 'One site loads, another checks',
+    title: 'Aminoacyl-tRNA synthetase and proofreading',
     caption:
       'This enzyme puts the amino acid isoleucine on its transfer RNA. A second site, in yellow, takes off wrong ones. Here the RNA reaches in to be checked.',
     place: 'trna-synthetase',
@@ -445,7 +445,7 @@ export const machinesOfDna: View[] = [
     topic: 'hiv-and-its-drugs',
     idea: 'Integrase puts the viral copy into the genome',
     kind: 'place',
-    title: 'The virus joins our DNA',
+    title: 'HIV integrase and proviral DNA',
     caption:
       'Integrase of HIV holds both ends of the viral DNA, in red, against a piece of host DNA, in blue. At the black dots they have become one strand.',
     place: 'hiv-integrase',
@@ -492,7 +492,7 @@ export const machinesOfDna: View[] = [
     topic: 'pcr-sequencing-and-markers',
     idea: 'PCR copies a chosen stretch with two primers and repeated heating',
     kind: 'process',
-    title: 'One, two, four, eight',
+    title: 'Polymerase chain reaction (PCR)',
     caption:
       'Heat parts the strands. Two short primers, in yellow, land on both sides of the chosen stretch, and an enzyme copies from there. Each round doubles it.',
     place: 'pcr',
@@ -549,7 +549,7 @@ export const machinesOfDna: View[] = [
     topic: 'chromatin-and-rna-processing',
     idea: 'Splicing removes introns and joins exons',
     kind: 'process',
-    title: 'The middle is cut out, the ends are joined',
+    title: 'RNA splicing',
     caption:
       'Fresh RNA has stretches that are not needed, called introns. One end of the intron is tied into a loop. Then the outer pieces, the exons, are joined.',
     place: 'splicing',
@@ -591,7 +591,7 @@ export const machinesOfDna: View[] = [
     topic: 'chromatin-and-rna-processing',
     idea: 'One gene can give different proteins in different tissues',
     kind: 'comparison',
-    title: 'One gene, two hormones',
+    title: 'Alternative splicing: calcitonin and CGRP',
     caption:
       'The thyroid keeps the red piece of this RNA and makes calcitonin. Nerve cells skip it, keep the green ones, and make another small protein, CGRP.',
     place: 'one-gene-two-messages',
@@ -634,7 +634,7 @@ export const machinesOfDna: View[] = [
     topic: 'translation',
     idea: 'Translation starts at AUG and ends at a stop codon',
     kind: 'process',
-    title: 'It looks for the start and lets go at the stop',
+    title: 'Translation from start to stop codon',
     caption:
       'The small part of the ribosome slides to the first AUG, in green. The large part joins, and a protein grows until a stop codon, in red, is reached.',
     place: 'ribosome-at-work',
@@ -687,7 +687,7 @@ export const machinesOfDna: View[] = [
     topic: 'translation',
     idea: 'Missense and nonsense mutations change or cut short a protein',
     kind: 'comparison',
-    title: 'One wrong letter: a swap or a full stop',
+    title: 'Missense and nonsense mutations',
     caption:
       'The start of beta-globin, part of hemoglobin. One changed letter can swap one amino acid, in red, or say stop too early, so the rest is never made.',
     place: 'changed-messages',

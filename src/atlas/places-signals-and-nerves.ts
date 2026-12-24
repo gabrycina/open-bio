@@ -25,7 +25,7 @@ const ROWS: Row[] = [
   {
     id: 'nuclear-address',
     pack: 'address',
-    name: 'Importin with an address',
+    name: 'Importin and a nuclear localization signal',
     also: ['nuclear localization signal', 'NLS', 'importin alpha', 'SV40'],
     in: 'nucleus',
     radius: 56,
@@ -35,7 +35,7 @@ const ROWS: Row[] = [
   },
   {
     id: 'prion',
-    name: 'Prion protein, two shapes',
+    name: 'Prion protein',
     also: ['PrP', 'mad cow disease', 'amyloid', 'misfolding', 'Creutzfeldt-Jakob'],
     in: 'cell',
     radius: 90,
@@ -80,7 +80,7 @@ const ROWS: Row[] = [
   {
     id: 'two-ways-in',
     pack: 'through',
-    name: 'Cortisol and adrenaline',
+    name: 'Cortisol and adrenaline receptors',
     also: ['steroid hormone', 'glucocorticoid receptor', 'surface receptor'],
     in: 'membrane',
     radius: 100,
@@ -92,7 +92,7 @@ const ROWS: Row[] = [
   {
     id: 'pump-and-leak',
     pack: 'resting',
-    name: 'Sodium pump and potassium channel',
+    name: 'Sodium-potassium pump and potassium channel',
     also: ['resting potential', 'Na,K-ATPase', 'TRAAK', 'K2P', 'ion gradient'],
     in: 'membrane',
     radius: 120,
@@ -175,7 +175,7 @@ const ROWS: Row[] = [
   {
     id: 'axon',
     pack: 'impulse',
-    name: 'Signal in an axon',
+    name: 'Axon',
     also: ['action potential', 'nerve impulse', 'refractory period', 'neuron'],
     in: 'sizes',
     unit: 1e-6,
@@ -234,7 +234,7 @@ const ROWS: Row[] = [
   {
     id: 'three-tags',
     pack: 'tags',
-    name: 'K-Ras with three tags',
+    name: 'Modified K-Ras',
     also: ['farnesyl', 'lipid anchor', 'phosphorylation', 'ubiquitin', 'membrane anchor', 'KRAS'],
     in: 'membrane',
     radius: 160,
@@ -246,7 +246,7 @@ const ROWS: Row[] = [
   {
     id: 'end-of-cyclin',
     pack: 'cyclin-end',
-    name: 'The end of cyclin',
+    name: 'Cyclin degradation',
     also: ['APC/C', 'anaphase-promoting complex', 'cyclin B', 'CDK1', 'proteasome', 'exit from mitosis'],
     in: 'cell',
     radius: 340,
@@ -263,7 +263,7 @@ const ROWS: Row[] = [
   {
     id: 'adrenaline-to-glucose',
     pack: 'cascade',
-    name: 'From adrenaline to glucose',
+    name: 'Adrenaline signaling pathway',
     also: [
       'glycogen',
       'PKA',
@@ -307,7 +307,7 @@ const ROWS: Row[] = [
   {
     id: 'peptidoglycan-net',
     pack: 'net',
-    name: 'The net around a bacterium',
+    name: 'Peptidoglycan',
     also: ['peptidoglycan', 'cell wall', 'murein', 'sacculus', 'turgor', 'lysis', 'E. coli'],
     in: 'sizes',
     unit: 1e-6,
@@ -325,7 +325,7 @@ const ROWS: Row[] = [
   {
     id: 'gram-stain',
     pack: 'stain',
-    name: 'Two kinds of bacterial wall',
+    name: 'Bacterial cell walls',
     also: [
       'Gram-positive',
       'Gram-negative',

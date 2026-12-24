@@ -11,7 +11,7 @@ const BENCHES: Bench[] = [
   {
     pack: 'dimer-0',
     id: 'thymine-dimer',
-    name: 'Damaged DNA',
+    name: 'Thymine dimer',
     also: ['thymine dimer', 'UV', 'mutation', 'pyrimidine dimer'],
     in: 'nucleus',
     radius: 32,
@@ -55,7 +55,7 @@ const BENCHES: Bench[] = [
   {
     pack: 'cap-and-tail-0',
     id: 'cap-and-tail',
-    name: 'The two ends of a message',
+    name: 'mRNA cap and tail',
     also: ['mRNA', "5' cap", 'poly(A) tail', 'eIF4E', 'PABP'],
     in: 'nucleus',
     radius: 84,
@@ -66,7 +66,7 @@ const BENCHES: Bench[] = [
   {
     pack: 'synthetase-0',
     id: 'trna-synthetase',
-    name: 'Transfer RNA synthetase',
+    name: 'Aminoacyl-tRNA synthetase',
     also: ['aminoacyl-tRNA synthetase', 'isoleucine', 'IleRS'],
     in: 'ribosome',
     radius: 72,
@@ -128,7 +128,7 @@ const BENCHES: Bench[] = [
     pack: 'two-messages-0',
     unit: 1e-9,
     id: 'one-gene-two-messages',
-    name: 'One gene, two messages',
+    name: 'Calcitonin gene transcripts',
     also: ['alternative splicing', 'calcitonin', 'CGRP', 'isoform'],
     in: 'nucleus',
     radius: 58,
@@ -140,7 +140,7 @@ const BENCHES: Bench[] = [
     pack: 'reading-0',
     unit: 1e-9,
     id: 'ribosome-at-work',
-    name: 'A ribosome at work',
+    name: 'Translating ribosome',
     also: ['translation', 'start codon', 'AUG', 'stop codon', 'initiation', 'termination'],
     in: 'ribosome',
     radius: 56,
@@ -152,7 +152,7 @@ const BENCHES: Bench[] = [
   {
     pack: 'mutations-0',
     id: 'changed-messages',
-    name: 'Three versions of one message',
+    name: 'Beta-globin mRNA variants',
     also: ['mutation', 'missense', 'nonsense', 'beta-globin', 'thalassemia', 'sickle cell'],
     in: 'ribosome',
     radius: 54,

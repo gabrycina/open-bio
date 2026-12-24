@@ -11,7 +11,7 @@ export const seeingAndSignals: View[] = [
     topic: 'microscopy',
     idea: 'Diffraction limits a light microscope to about 200 nm',
     kind: 'comparison',
-    title: 'Why small things blur',
+    title: 'Diffraction limit of light microscopy',
     caption:
       'Light spreads out, so every point becomes a smear about 200 nanometers wide. Two thin tubes closer together than that melt into one.',
     place: 'limit-of-light',
@@ -59,7 +59,7 @@ export const seeingAndSignals: View[] = [
     topic: 'microscopy',
     idea: 'Super-resolution finds single molecules one at a time',
     kind: 'process',
-    title: 'A sharp picture, one dot at a time',
+    title: 'Single-molecule super-resolution microscopy',
     caption:
       'If only a few molecules glow at once, each makes a smear of its own. Its middle can be found very exactly. Mark it, let others glow, and a sharp picture grows.',
     place: 'one-molecule-at-a-time',
@@ -103,7 +103,7 @@ export const seeingAndSignals: View[] = [
     topic: 'microscopy',
     idea: 'Electron microscopy sees finer detail in fixed samples',
     kind: 'comparison',
-    title: 'Where light sees nothing, electrons see a wall',
+    title: 'Light and electron microscopy compared',
     caption:
       'Both circles are 180 nanometers wide. Light shows one even glow. Electrons show two tubes and the proteins in their walls. But the cell must be fixed or frozen first.',
     place: 'light-and-electrons',
@@ -149,7 +149,7 @@ export const seeingAndSignals: View[] = [
     topic: 'fluorescence',
     idea: 'Labeled antibodies show where a protein is',
     kind: 'place',
-    title: 'Antibodies carry the light',
+    title: 'Immunofluorescence staining',
     caption:
       'A first antibody, in light blue, holds only the protein you look for. A second one, in violet, holds the first and carries a dye. Where it glows, there is the protein.',
     place: 'two-kinds-of-label',
@@ -188,13 +188,13 @@ export const seeingAndSignals: View[] = [
     topic: 'fluorescent-proteins',
     idea: 'Fusing GFP to a protein shows it in living cells',
     kind: 'place',
-    title: 'A lamp grown onto the protein',
+    title: 'GFP fusion proteins',
     caption:
       'Join the gene for GFP to the gene of your protein, and the cell builds both as one piece. The protein now glows by itself, while the cell lives on.',
     place: 'two-kinds-of-label',
     shot: { height: 122, wide: 0.9, at: [62, 4, 0] },
     notes: [
-      { text: 'GFP', sub: 'the lamp', at: [77, 20, 0], d: [90, -40], tone: '#2f6b48' },
+      { text: 'GFP', sub: 'the fluorescent part', at: [77, 20, 0], d: [90, -40], tone: '#2f6b48' },
       { text: 'Protein', sub: 'here a microtubule', at: [59, -36, 12], d: [-190, 60], tone: '#24665a' },
     ],
     claims: [
@@ -225,8 +225,8 @@ export const seeingAndSignals: View[] = [
       },
     ],
     simplified: [
-      'The shapes are measured. The thin link and the places of the lamps are drawn by hand',
-      'Usually only some of the proteins carry a lamp, because the cell also makes its own without one',
+      'The shapes are measured. The thin link and the places of the GFPs are drawn by hand',
+      'Usually only some of the proteins carry GFP, because the cell also makes its own without one',
     ],
   },
   {
@@ -234,7 +234,7 @@ export const seeingAndSignals: View[] = [
     topic: 'protein-quality-and-signaling-basics',
     idea: 'Signals can act on the same cell, a neighbor or a distant organ',
     kind: 'comparison',
-    title: 'To itself, to a neighbor, to the whole body',
+    title: 'Autocrine, paracrine and endocrine signaling',
     caption:
       'A cell sends out signal molecules, in red. They can land on the cell that sent them, on the cell next door, or travel with the blood to an organ far away.',
     place: 'reach-of-a-signal',
@@ -277,7 +277,7 @@ export const seeingAndSignals: View[] = [
     topic: 'innate-and-adaptive-immunity',
     idea: 'Shuffled gene segments make huge antibody diversity',
     kind: 'process',
-    title: 'A gene built from a kit',
+    title: 'V(D)J recombination',
     caption:
       'No one is born with a gene for every antibody. Each young B cell picks one V, one D and one J piece at random, joins them, and throws away the DNA in between.',
     place: 'antibody-gene',

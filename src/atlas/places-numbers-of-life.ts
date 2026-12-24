@@ -10,7 +10,7 @@ const BENCHES: Bench[] = [
   {
     id: 'stopped-copy',
     pack: 'stopper',
-    name: 'A stopped copy',
+    name: 'Chain-terminated DNA',
     in: 'nucleus',
     radius: 48,
     shot: { height: 86, wide: 0.95, at: [-3, 1, 0] },
@@ -32,7 +32,7 @@ const BENCHES: Bench[] = [
   {
     id: 'escape-from-a-drug',
     pack: 'escape',
-    name: 'Trimethoprim in its target',
+    name: 'Dihydrofolate reductase and trimethoprim',
     in: 'cell',
     radius: 32,
     shot: { height: 58, wide: 0.95 },
@@ -54,7 +54,7 @@ const BENCHES: Bench[] = [
   {
     id: 'push-and-pull',
     pack: 'pull',
-    name: 'Two enzymes in a row',
+    name: 'Malate dehydrogenase and citrate synthase',
     in: 'mitochondrion',
     radius: 90,
     shot: { height: 135, wide: 1.6 },
@@ -65,7 +65,7 @@ const BENCHES: Bench[] = [
   {
     id: 'signal-on-and-off',
     pack: 'plug',
-    name: 'A signal, on and off',
+    name: 'GPCR with G protein and with arrestin',
     in: 'membrane',
     radius: 110,
     shot: { height: 156, wide: 1.5, at: [-3, 2, 0] },
@@ -77,7 +77,7 @@ const BENCHES: Bench[] = [
   {
     id: 'two-kinds-of-guard',
     pack: 'guards',
-    name: 'Two kinds of guard',
+    name: 'TLR4 and antibody',
     in: 'membrane',
     radius: 180,
     shot: { height: 250, wide: 1.45, at: [12, -14, 0] },
@@ -88,7 +88,7 @@ const BENCHES: Bench[] = [
   {
     id: 'four-spores',
     pack: 'spores',
-    name: 'Four yeast spores',
+    name: 'Yeast tetrad',
     in: 'cell',
     unit: 1e-6,
     radius: 13,
@@ -100,7 +100,7 @@ const BENCHES: Bench[] = [
   {
     id: 'family-tree',
     pack: 'family',
-    name: 'Family tree',
+    name: 'Family pedigree',
     in: 'nucleus',
     unit: 1e-6,
     radius: 20,
@@ -112,7 +112,7 @@ const BENCHES: Bench[] = [
   {
     id: 'gene-array',
     pack: 'array',
-    name: 'Gene array',
+    name: 'DNA microarray',
     in: 'cell',
     unit: 1e-4,
     radius: 14,
@@ -124,7 +124,7 @@ const BENCHES: Bench[] = [
   {
     id: 'cells-of-a-patient',
     pack: 'patient',
-    name: 'Cells of a patient',
+    name: 'Patient-derived cells',
     in: 'cell',
     unit: 1e-6,
     radius: 128,

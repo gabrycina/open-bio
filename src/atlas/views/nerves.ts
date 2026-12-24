@@ -9,7 +9,7 @@ export const nerves: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'The signal travels one way along the axon',
     kind: 'process',
-    title: 'Why it never turns back',
+    title: 'Action potentials and the refractory period',
     caption:
       'A signal runs along an axon. In yellow, channels are open and sodium comes in. Behind it, in gray, they cannot open again for a moment. So it can only go forward.',
     place: 'axon',
@@ -70,7 +70,7 @@ export const nerves: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'Myelin speeds the signal; losing it causes multiple sclerosis',
     kind: 'comparison',
-    title: 'Jump, or crawl',
+    title: 'Myelin and saltatory conduction',
     caption:
       'Two nerve fibers in sleeves of myelin. The signal jumps from gap to gap. Below, one sleeve is lost, as in multiple sclerosis, and the signal crawls.',
     place: 'myelin',
@@ -118,9 +118,9 @@ export const nerves: View[] = [
     topic: 'neurons-and-action-potentials',
     idea: 'Calcium entry makes vesicles release neurotransmitter',
     kind: 'process',
-    title: 'Across the gap',
+    title: 'Synaptic transmission',
     caption:
-      'A signal arrives and opens channels for calcium, in green. Calcium makes a vesicle open. Its messenger, in yellow, spills out and lands on the next neuron.',
+      'A signal arrives and opens channels for calcium, in green. Calcium makes a vesicle open. Its neurotransmitter, in yellow, is released and binds to the next neuron.',
     place: 'synapse',
     story: { seconds: 12 },
     notes: [
@@ -135,19 +135,19 @@ export const nerves: View[] = [
       },
       {
         text: 'Vesicle',
-        sub: 'full of messenger',
+        sub: 'full of neurotransmitter',
         at: [0, 42, 0],
         d: [-130, -130],
         when: [-1, 0.7],
         tone: '#a5432c',
       },
       { text: 'Receptors', sub: 'of the next neuron', at: [-44, -33, 2], d: [-70, 90], tone: '#2b56a0' },
-      { text: 'Messenger', at: [58, -14, 8], d: [170, 40], when: [0.88, 2], tone: '#96700a' },
+      { text: 'Neurotransmitter', at: [58, -14, 8], d: [170, 40], when: [0.88, 2], tone: '#96700a' },
     ],
     claims: [
       {
         id: 'calcium-triggers',
-        text: 'Calcium that enters the nerve ending makes vesicles release their messenger in less than a thousandth of a second.',
+        text: 'Calcium that enters the nerve ending makes vesicles release neurotransmitter in less than a thousandth of a second.',
         basis: 'measured',
         sources: [doi('10.1016/j.neuron.2013.10.022', 'Abstract, first sentence')],
         look: { story: 0.45, mark: [0, 4, 4] },
@@ -178,7 +178,7 @@ export const nerves: View[] = [
     simplified: [
       'Drawn by hand at true sizes. The front half is cut away, and only one vesicle is shown open',
       'The proteins that hold the vesicle and pull the membranes together are left out',
-      'A real vesicle holds many more messenger molecules, and they are smaller',
+      'A real vesicle holds many more neurotransmitter molecules, and they are smaller',
     ],
   },
 ]
