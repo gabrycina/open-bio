@@ -22,7 +22,7 @@ export const cellsThatAct: View[] = [
     story: { seconds: 14 },
     notes: [
       { text: 'Villus', sub: 'a finger-like fold', at: [0, 208, 0], d: [70, -50], when: [-1, 0.2] },
-      { text: 'Crypt', sub: 'a pit between villi', at: [66, -60, 0], d: [60, 190], when: [-1, 0.2] },
+      { text: 'Crypt', sub: 'a pit between villi', at: [66, -60, 0], d: [60, 150], when: [-1, 0.2] },
       { text: 'New cells rise', at: [174, 70, 0], d: [40, -40], tone: GREEN, when: [0.45, 0.95] },
       { text: 'Old cells let go', at: [138, 205, 0], d: [160, -10], tone: RED, when: [0.4, 2] },
     ],
