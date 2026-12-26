@@ -417,7 +417,7 @@ function Trust({ targets, check }: { targets: string[]; check(): void }) {
     </p>
   )
 }
-function Share() {
+function Share({ path = () => location.pathname }: { path?: () => string }) {
   const [done, setDone] = useState(false)
   useEffect(() => {
     if (!done) return
@@ -428,9 +428,7 @@ function Share() {
     <button
       className="share"
       title="Copy the link"
-      onClick={() =>
-        navigator.clipboard.writeText(location.origin + location.pathname).then(() => setDone(true))
-      }
+      onClick={() => navigator.clipboard.writeText(location.origin + path()).then(() => setDone(true))}
     >
       <ShareIcon />
       <span aria-live="polite">{done ? 'Copied' : 'Share'}</span>
@@ -444,19 +442,21 @@ export function IdeaPanel({
   show,
   check,
   warm,
+  moment,
 }: {
   view: View
   active?: string
   show(target: string): void
   check(): void
   warm: Warm
+  moment(): number | undefined
 }) {
   const topic = topicById.get(view.topic)!,
     [before, next] = [beside(view, -1), beside(view, 1)]
   return (
     <div className="page">
       <Back href={pathOf.topic(topic.id)} to={topic.name}>
-        <Share />
+        <Share path={() => pathOf.view(view, view.story ? moment() : undefined)} />
       </Back>
       <h1>{view.title}</h1>
       <p className="lead">{view.caption}</p>

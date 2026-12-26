@@ -9,6 +9,8 @@ export interface MapControls {
   send(c: Command): void
   /** Calls back for every drawn frame, outside React, so nothing re-renders 60 times a second. */
   onFrame(f: (u: Frame) => void): () => void
+  /** A paused story's latest moment, without re-rendering for each frame. */
+  storyMoment(view: string): number | undefined
 }
 export interface MapState {
   phase: 'loading' | 'ready' | 'failed'
@@ -142,8 +144,15 @@ export function useMap(
   const map = useMemo<MapControls>(
     () => ({
       send(c) {
-        if (c.type === 'fly') wanted.current.go = c
+        if (c.type === 'fly') {
+          wanted.current.go = c
+          last.current = null
+        }
         worker.current?.postMessage(c)
+      },
+      storyMoment(view) {
+        const frame = last.current
+        if (frame?.view === view && !frame.flying && !frame.playing) return frame.story
       },
       onFrame(f) {
         listeners.current.add(f)

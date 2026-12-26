@@ -73,6 +73,8 @@ export type Update =
       /** the innermost place the camera is in */
       here: string
       flying: boolean
+      /** The idea whose story is shown in this frame. */
+      view?: string
       story: number
       playing: boolean
       /** somebody has turned, slid or zoomed since the last flight */

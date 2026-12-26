@@ -736,6 +736,7 @@ export class Atlas {
       height: this.cam.h,
       here: this.around(this.cam.c, this.cam.h / this.fit),
       flying: !!this.flight,
+      view: this.goal.view,
       story: this.story,
       playing: this.playing || this.rewinding,
       over: this.over,

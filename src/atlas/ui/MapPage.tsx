@@ -43,8 +43,10 @@ function useNarrow() {
 }
 type Sheet = 'low' | 'half' | 'full'
 
-export function MapPage({ path }: { path: string }) {
-  const subject = useMemo(() => subjectOf(path), [path]),
+export function MapPage({ path, search }: { path: string; search: string }) {
+  const subject = useMemo(() => subjectOf(path + search), [path, search]),
+    moment = subject.type === 'view' ? subject.moment : undefined,
+    destination = moment === undefined ? path : `${path}?at=${moment}`,
     small = useNarrow(),
     [open, setOpen] = useState(true),
     [sheet, setSheet] = useState<Sheet>('half'),
@@ -77,10 +79,10 @@ export function MapPage({ path }: { path: string }) {
   }, [])
 
   // ---- the address moves the camera ---------------------------------------------
-  const flown = useRef(path)
+  const flown = useRef(destination)
   useEffect(() => {
-    if (flown.current === path) return
-    flown.current = path
+    if (flown.current === destination) return
+    flown.current = destination
     setQuery('')
     setOpen(true)
     // while reviewing, the first open question decides where to look
@@ -92,7 +94,7 @@ export function MapPage({ path }: { path: string }) {
     const goal = goalOf(subject)
     if (goal) map.send({ type: 'fly', ...goal })
     if (subject.type === 'missing') document.title = 'Open Bio'
-  }, [path, subject, map])
+  }, [destination, subject, map])
   // what comes next is fetched while this is being read
   useEffect(() => {
     if (state.phase !== 'ready' || subject.type !== 'view') return
@@ -151,9 +153,10 @@ export function MapPage({ path }: { path: string }) {
   const list = useMemo(() => checksHere(subject), [subject])
   // the address says so too, so a reload or a shared link stays in review
   useEffect(() => {
-    const query = reviewing ? '?review' : ''
+    const parts = [reviewing ? 'review' : '', moment === undefined ? '' : `at=${moment}`].filter(Boolean),
+      query = parts.length ? `?${parts.join('&')}` : ''
     if (location.search !== query) history.replaceState(null, '', location.pathname + query)
-  }, [path, reviewing])
+  }, [path, reviewing, moment])
   const select = useCallback(
     (target: string) => {
       setActive(target)
@@ -268,7 +271,16 @@ export function MapPage({ path }: { path: string }) {
       />
     )
   else if (subject.type === 'view')
-    body = <IdeaPanel view={subject.view} active={active} show={select} check={check} warm={warm} />
+    body = (
+      <IdeaPanel
+        view={subject.view}
+        active={active}
+        show={select}
+        check={check}
+        warm={warm}
+        moment={() => map.storyMoment(subject.view.id)}
+      />
+    )
   else if (subject.type === 'place') body = <PlacePanel place={subject.place} check={check} warm={warm} />
   else if (subject.type === 'topic') body = <TopicPanel topic={subject.topic} warm={warm} />
   else

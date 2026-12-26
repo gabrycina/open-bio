@@ -11,11 +11,11 @@ export function go(path: string, quiet = false) {
   history[quiet ? 'replaceState' : 'pushState'](null, '', path)
   notify()
 }
-export const usePath = () =>
+export const useAddress = () =>
   useSyncExternalStore(
     (f) => {
       listeners.add(f)
       return () => listeners.delete(f)
     },
-    () => location.pathname,
+    () => location.pathname + location.search,
   )
